@@ -1,0 +1,8 @@
+# OS & Editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+node_modules/
+.vscode/
+.idea/

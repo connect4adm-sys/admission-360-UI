@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog, Cutoff Analysis &amp; Counselling Guides | Admission 360</title>
+<meta name="description" content="Read Admission-360 guides on Engineering cutoff analysis, JEE Main &amp; NEET counselling updates, admission deadlines, university comparisons &amp; round strategies.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="blog">
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="siteHeader"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Blog</span></nav>
+      <h1>Cutoff Analysis &amp; Counselling Knowledge Hub</h1>
+      <p>Actionable strategies for JoSAA, NEET MCC rounds, deadline calendars, and transparent college comparisons.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-panel" style="grid-template-columns:minmax(0,1fr)">
+        <div class="filter-group">
+          <label for="blogSearch">Search Articles</label>
+          <input type="text" id="blogSearch" placeholder="Search cutoff analysis, NEET, JEE, deadlines...">
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Blog categories">
+        <button class="tab active" role="tab" aria-selected="true" data-blog-cat="All">All Guides</button>
+        <button class="tab" role="tab" aria-selected="false" data-blog-cat="Cutoff Analysis">Cutoff Analysis</button>
+        <button class="tab" role="tab" aria-selected="false" data-blog-cat="Counselling Updates">Counselling Updates</button>
+        <button class="tab" role="tab" aria-selected="false" data-blog-cat="Admission Deadlines">Admission Deadlines</button>
+        <button class="tab" role="tab" aria-selected="false" data-blog-cat="University Comparison">University Comparison</button>
+        <button class="tab" role="tab" aria-selected="false" data-blog-cat="Round Strategy Blogs">Round Strategy Blogs</button>
+      </div>
+
+      <div class="blog-grid stagger" id="blogGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Article Reader Modal -->
+<div class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="artTitle" aria-hidden="true">
+  <div class="consult-backdrop" data-art-close></div>
+  <div class="article-dialog">
+    <button class="consult-close" data-art-close aria-label="Close article">×</button>
+    <span class="badge badge-sage" id="artCat">Category</span>
+    <span style="font-size:.8rem;color:var(--muted);margin-left:8px" id="artMeta"></span>
+    <h2 id="artTitle">Article Title</h2>
+    <div class="article-content" id="artBody"></div>
+    <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border-soft);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <button class="btn btn-primary btn-sm" data-open-consult>Discuss With a Counselor</button>
+      <button class="btn btn-secondary btn-sm" data-art-close>Close Guide</button>
+    </div>
+  </div>
+</div>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

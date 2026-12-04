@@ -1,0 +1,46 @@
+/* ============================================================
+   ANIMATIONS — COMPOSITOR-SAFE & MOTION-PREFERENCE GATED
+   ============================================================ */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;background:linear-gradient(90deg var(--in-oklab),var(--sapphire),var(--sky));transform-origin:left center;transform:scaleX(var(--scroll-p,0));pointer-events:none}
+
+/* Default static visible state for reduced-motion users & pre-JS fallback */
+.reveal,.reveal-scale{opacity:1;transform:none}
+
+@media(prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: scroll()){
+    .scroll-progress{animation:scrollProgressGrow linear both;animation-timeline:scroll()}
+    @keyframes scrollProgressGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+
+  .hero-bg-media img{transform:scale(1.03);animation:heroBgIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes heroBgIn{from{transform:scale(1.1);opacity:.65}to{transform:scale(1.03);opacity:1}}
+
+  .hero-copy h1 em::after{transform:scaleX(0);transform-origin:left;animation:underlineReveal .85s ease .45s forwards}
+  @keyframes underlineReveal{to{transform:scaleX(1)}}
+
+  .pulse-badge .live-dot,.live-dot{animation:pulseSky 2s infinite}
+  @keyframes pulseSky{
+    0%{box-shadow:0 0 0 0 rgba(168,196,236,.65)}
+    70%{box-shadow:0 0 0 9px rgba(168,196,236,0)}
+    100%{box-shadow:0 0 0 0 rgba(168,196,236,0)}
+  }
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+
+  .reveal-scale{opacity:0;transform:scale(.96);transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+  .reveal-scale.visible{opacity:1;transform:none}
+
+  .stagger > *:nth-child(2){transition-delay:.05s}
+  .stagger > *:nth-child(3){transition-delay:.10s}
+  .stagger > *:nth-child(4){transition-delay:.15s}
+  .stagger > *:nth-child(5){transition-delay:.20s}
+  .stagger > *:nth-child(6){transition-delay:.25s}
+  .stagger > *:nth-child(7){transition-delay:.30s}
+  .stagger > *:nth-child(8){transition-delay:.35s}
+
+  .consult-modal.open{animation:consultFade .3s ease both}
+  .consult-modal.open .consult-dialog{animation:consultScale .38s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes consultFade{from{opacity:0}to{opacity:1}}
+  @keyframes consultScale{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+}

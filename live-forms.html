@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Application Forms (28 Partner Universities) | Admission 360</title>
+<meta name="description" content="Apply directly to 28 top Indian universities accepting 2026 applications — Bennett, SRM, LPU, Woxsen, Chitkara, Graphic Era, Pearl Academy &amp; more.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="live-forms">
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="siteHeader"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Live Forms</span></nav>
+      <h1>Live University Application Forms 2026</h1>
+      <p>Track active admission portals across 28 premier Indian partner universities with verified form fees and guided application support.</p>
+      <div class="page-hero-stats">
+        <span class="ph-pill"><strong>28</strong> Partner Universities</span>
+        <span class="ph-pill"><strong>2026</strong> Admissions Open</span>
+        <span class="ph-pill"><strong>Free</strong> Form Assistance</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-panel">
+        <div class="filter-group">
+          <label for="lfSearch">Search University, City or Stream</label>
+          <input type="text" id="lfSearch" placeholder="e.g. Bennett, SRM, Woxsen, Design, Dehradun...">
+        </div>
+        <div class="filter-group">
+          <label for="lfFee">Filter by Application Fee</label>
+          <select id="lfFee">
+            <option value="all">All 28 Universities</option>
+            <option value="priced">Listed Fee Only</option>
+            <option value="under1500">₹1,500 or Less</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="lfCount">Loading forms...</span>
+        <button class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Private University Direct Admission">Need Help Choosing Forms?</button>
+      </div>
+
+      <div class="uni-partner-grid stagger" id="lfGrid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

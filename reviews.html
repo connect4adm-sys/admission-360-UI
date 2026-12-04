@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified Student Reviews &amp; Experiences | Admission 360</title>
+    <meta name="description"
+        content="Read verified 5-star reviews from Admission-360 students admitted into B.Tech, BCA, M.Tech, B.Des &amp; B.Com programmes across India.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body data-page="reviews">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div id="siteHeader"></div>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span>
+                    <span>Student Reviews</span></nav>
+                <h1>Real Student Voices &amp; Counselling Experiences</h1>
+                <p>See how Admission-360 mentors helped students across Delhi NCR, Patna, Pune, Kota &amp; Indore secure
+                    verified seats with clarity.</p>
+                <div class="page-hero-stats">
+                    <span class="ph-pill"><strong>5.0 / 5</strong> Student Rating</span>
+                    <a href="#write-review" class="ph-pill">Share Your Story ↓</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">Testimonials</p>
+                        <h2 class="section-title">Filter Reviews by Stream</h2>
+                    </div>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Filter reviews by stream">
+                    <button class="tab active" role="tab" aria-selected="true" data-rev-filter="All">All</button>
+                    <button class="tab" role="tab" aria-selected="false" data-rev-filter="B.Tech">B.Tech</button>
+                    <button class="tab" role="tab" aria-selected="false" data-rev-filter="BCA">BCA</button>
+                    <button class="tab" role="tab" aria-selected="false" data-rev-filter="M.Tech">M.Tech</button>
+                    <button class="tab" role="tab" aria-selected="false" data-rev-filter="B.Des">B.Des</button>
+                    <button class="tab" role="tab" aria-selected="false" data-rev-filter="B.Com">B.Com</button>
+                </div>
+
+                <div class="college-grid stagger" id="reviewsGrid"></div>
+            </div>
+        </section>
+
+        <section class="section cream" id="write-review">
+            <div class="container" style="max-width:680px">
+                <div class="compare-shell">
+                    <p class="section-eyebrow">Submit Your Experience</p>
+                    <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:8px;color:var(--midnight)">
+                        Write a Verified Review</h2>
+                    <p style="font-size:.9rem;color:var(--muted);margin-bottom:20px">Guided by Admission-360? Share
+                        how counselling helped your college decision.</p>
+                    <form id="reviewForm">
+                        <div class="form-field">
+                            <label for="revName">Your Full Name</label>
+                            <input type="text" id="revName" placeholder="e.g. Priya Singh" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="revCourse">Course / Stream</label>
+                            <select id="revCourse" required>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="BCA">BCA</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="MBA / PGDM">MBA / PGDM</option>
+                                <option value="MBBS / NEET">MBBS / NEET</option>
+                                <option value="B.Des">B.Des</option>
+                                <option value="B.Com">B.Com</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="revQuote">Your Experience</label>
+                            <textarea id="revQuote" rows="4"
+                                placeholder="Share how our counsellors assisted with college shortlisting, cutoffs or documentation..."
+                                required
+                                style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);font-family:inherit"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Publish Review Preview</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages.js"></script>
+</body>
+
+</html>

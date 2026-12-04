@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrance Exams 2026 &amp; NEET UG Cutoff Explorer | Admission 360</title>
+    <meta name="description"
+        content="Track JEE Main, NEET UG, CAT, CLAT, GATE &amp; CUET UG 2026 dates, conducting bodies and explore official MCC &amp; State NEET UG closing ranks.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body data-page="exams">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div id="siteHeader"></div>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span>
+                    <span>Entrance Exams</span></nav>
+                <h1>Indian Entrance Exams &amp; NEET UG Cutoff Explorer</h1>
+                <p>Stay ahead of NTA, IIT, IIM, and NLU Consortium schedules — plus search verified MCC 15% AIQ and
+                    State Quota MBBS closing ranks.</p>
+                <div class="page-hero-stats">
+                    <a href="#calendar" class="ph-pill"><strong>6</strong> Major National Exams</a>
+                    <a href="#neet-explorer" class="ph-pill"><strong>18</strong> MCC &amp; State NEET Cutoffs</a>
+                    <a href="admissions.html" class="ph-pill"><strong>17</strong> Counselling Tracks</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="calendar">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">Exam Calendar 2026</p>
+                        <h2 class="section-title">National Entrance Exams by Stream</h2>
+                        <p class="section-sub">Filter exams across Engineering, Medical, Management and Law.</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-open-consult="Exam Strategy & Counselling"
+                        data-consult-note="Get round-by-round exam and counselling timeline help.">Plan Your Exam
+                        Timeline</button>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Exam stream filter">
+                    <button class="tab active" role="tab" aria-selected="true" data-exam-stream="All">All Exams</button>
+                    <button class="tab" role="tab" aria-selected="false"
+                        data-exam-stream="Engineering">Engineering</button>
+                    <button class="tab" role="tab" aria-selected="false" data-exam-stream="Medical">Medical</button>
+                    <button class="tab" role="tab" aria-selected="false"
+                        data-exam-stream="Management">Management</button>
+                    <button class="tab" role="tab" aria-selected="false" data-exam-stream="Law">Law</button>
+                </div>
+
+                <div class="exam-grid" id="examsListGrid"></div>
+            </div>
+        </section>
+
+        <section class="section cream" id="neet-explorer">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">MCC &amp; State NEET Counselling</p>
+                        <h2 class="section-title">Live NEET UG Cutoff &amp; Seat Matrix Explorer</h2>
+                        <p class="section-sub">Search AIIMS, JIPMER, GMC and State Quota MBBS closing ranks by quota and
+                            category.</p>
+                    </div>
+                    <a href="neet-guidance.html" class="btn btn-secondary btn-sm">Dedicated NEET Desk →</a>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="NEET quota scope">
+                    <button class="tab active" role="tab" aria-selected="true" data-neet-scope="All India">All India MCC
+                        (15% AIQ)</button>
+                    <button class="tab" role="tab" aria-selected="false" data-neet-scope="State">State Quota
+                        (85%)</button>
+                    <button class="tab" role="tab" aria-selected="false" data-neet-scope="All">All Cutoffs</button>
+                </div>
+
+                <div class="filter-panel" style="margin-bottom:18px">
+                    <div class="search-input-wrap" style="min-width:220px;flex:1">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <input type="text" id="neetSearch"
+                            placeholder="Search college or state (e.g. AIIMS, VMMC, Maharashtra)..."
+                            aria-label="Search NEET colleges">
+                    </div>
+                    <select class="search-select" id="neetQuota" aria-label="Filter by quota">
+                        <option value="">All Quotas</option>
+                        <option>AIQ</option>
+                        <option>DU Quota</option>
+                        <option>IPU Quota</option>
+                        <option>AFMC</option>
+                        <option>ESI/IP</option>
+                        <option>Govt Quota</option>
+                        <option>MNG</option>
+                        <option>NRI</option>
+                    </select>
+                    <select class="search-select" id="neetCat" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                        <option>GEN</option>
+                        <option>OBC</option>
+                        <option>SC</option>
+                    </select>
+                </div>
+
+                <p id="neetCount" style="font-size:.875rem;color:var(--muted);margin-bottom:14px;font-weight:600"></p>
+
+                <div class="data-table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Institute</th>
+                                <th>Est.</th>
+                                <th>Quota</th>
+                                <th>Course</th>
+                                <th>Cat.</th>
+                                <th>R1 Rank</th>
+                                <th>R2 Rank</th>
+                                <th>R3 Rank</th>
+                                <th>Annual Fees</th>
+                                <th>Bond</th>
+                                <th>Stipend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="neetBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages.js"></script>
+</body>
+
+</html>

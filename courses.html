@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses &amp; Online Degree Finder | Admission 360</title>
+    <meta name="description"
+        content="Explore B.Tech, MBA, MBBS, BBA, BCA, B.Des, Law, Pharmacy and 17+ UGC-DEB approved Online Degree programmes with career outcomes and admission guidance.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body data-page="courses">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div id="siteHeader"></div>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span>
+                    <span>Courses &amp; Programmes</span></nav>
+                <h1>Explore Courses That Match Your Career Goals</h1>
+                <p>Filter Bachelors, Masters, Diploma and Certification tracks across India's top streams, plus UGC-DEB
+                    accredited Online Degrees.</p>
+                <div class="page-hero-stats">
+                    <a href="#programmes" class="ph-pill"><strong>13+</strong> Core Degree Tracks</a>
+                    <a href="#online" class="ph-pill"><strong>17</strong> Online Universities</a>
+                    <a href="live-forms.html" class="ph-pill"><strong>28+</strong> Live Partner Forms</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="programmes">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">Course Finder</p>
+                        <h2 class="section-title">Regular Degree, Diploma &amp; Certification Courses</h2>
+                        <p class="section-sub">Filter by study level, goal (high-placement, government-exam, research),
+                            or search any course name.</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-open-consult="Course Selection Guidance"
+                        data-consult-note="Get personalized course-to-career mapping from an Admission-360 counsellor.">Book
+                        Course Counselling</button>
+                </div>
+
+                <div class="filter-panel" style="margin-bottom:24px">
+                    <div class="search-input-wrap" style="min-width:220px;flex:1">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <input type="text" id="crsSearch" placeholder="Search courses (e.g. B.Tech, MBA, MBBS, BCA)..."
+                            aria-label="Search courses">
+                    </div>
+                    <select class="search-select" id="crsGoal" aria-label="Filter by career goal">
+                        <option value="">All Goals</option>
+                        <option value="High-placement">High-placement</option>
+                        <option value="Government-exam">Government-exam</option>
+                        <option value="Research">Research</option>
+                    </select>
+                </div>
+
+                <div class="tabs" role="tablist" aria-label="Course level" id="btech">
+                    <button class="tab active" role="tab" aria-selected="true" data-crs-level="all">All Levels</button>
+                    <button class="tab" role="tab" aria-selected="false" data-crs-level="UG">Bachelors (UG)</button>
+                    <button class="tab" role="tab" aria-selected="false" data-crs-level="PG" id="mba">Masters
+                        (PG)</button>
+                    <button class="tab" role="tab" aria-selected="false" data-crs-level="Diploma">Diploma</button>
+                    <button class="tab" role="tab" aria-selected="false" data-crs-level="Cert"
+                        id="bca">Certification</button>
+                </div>
+
+                <div class="programme-grid" id="crsGrid"></div>
+            </div>
+        </section>
+
+        <section class="section cream" id="online">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">UGC-DEB Online Degrees</p>
+                        <h2 class="section-title">Accredited Online Universities in India</h2>
+                        <p class="section-sub">Earn UGC-recognized Online MBA, MCA, BBA, BCA &amp; B.Com degrees while
+                            working or preparing for competitive exams.</p>
+                    </div>
+                    <a href="online-degrees.html" class="btn btn-secondary btn-sm">Explore All 17 Online Hubs →</a>
+                </div>
+                <div class="college-grid stagger" id="crsOnlineGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages.js"></script>
+</body>
+
+</html>

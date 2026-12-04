@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us &amp; Regional Offices | Admission 360</title>
+<meta name="description" content="Contact Admission-360 at +91 7500803666 or hello@admission-360.com. Visit C-240, Golden I - Techzone IV, Noida Extension or Patna, Kota, Indore, Dehradun &amp; Kolkata desks.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="contact">
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="siteHeader"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact Us</span></nav>
+      <h1>Talk to an Admission-360 Counselor</h1>
+      <p>Call +91 7500803666, write to hello@admission-360.com, book a Zoho slot, or visit our Noida HQ &amp; 5 regional centers.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="enquiry-band">
+        <div class="enquiry-copy">
+          <p class="section-eyebrow">Direct Support</p>
+          <h2>Get Free Personalized Guidance Within 2 Hours.</h2>
+          <p>Whether you need JoSAA / NEET round help, private university direct admission, online degrees, or study abroad support — we are here.</p>
+          <ul class="trust-list">
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Phone:</strong> <a href="tel:+917500803666" style="color:var(--sapphire-deep);text-decoration:underline">+91 7500803666</a></span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Email:</strong> <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a></span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Head Office:</strong> C-240, Golden I - Techzone IV, Noida Extension, UP - 201306</span></li>
+            <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Direct Calendar:</strong> <a href="https://admission360.zohobookings.in/#/counseling" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">Book Zoho Counselling Slot</a></span></li>
+          </ul>
+        </div>
+        <form class="enquiry-form" id="contactForm" novalidate>
+          <div class="form-field"><label for="ctName">Full Name</label><input type="text" id="ctName" placeholder="e.g. Rohan Sharma" required><p class="error">Please enter your full name.</p></div>
+          <div class="form-field"><label for="ctPhone">10-Digit Mobile Number</label><input type="tel" id="ctPhone" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" required><p class="error">Please enter a valid 10-digit mobile number.</p></div>
+          <div class="form-field"><label for="ctEmail">Email Address</label><input type="email" id="ctEmail" placeholder="you@example.com" required><p class="error">Please enter a valid email address.</p></div>
+          <div class="form-field"><label for="ctTopic">Counselling Need</label>
+            <select id="ctTopic" required>
+              <option value="">Select topic</option>
+              <option>Engineering (JoSAA / AKTU / Direct)</option>
+              <option>Medical (NEET MCC / State)</option>
+              <option>Management &amp; MBA / PGDM</option>
+              <option>Online Degrees</option>
+              <option>Study Abroad</option>
+              <option>Premium SOP / LOR / Interview Prep</option>
+            </select>
+            <p class="error">Please select a topic.</p>
+          </div>
+          <div class="form-field"><label for="ctMsg">Message <span class="opt">(optional)</span></label><textarea id="ctMsg" rows="3" placeholder="Share your rank, preferred city, or target universities..."></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block">Request Counselor Callback</button>
+          <p class="form-consent">By submitting, you agree to our <a href="legal.html#privacy">Privacy Policy</a> &amp; <a href="legal.html#terms">Terms</a>.</p>
+          <p class="form-status demo" id="contactStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream">
+    <div class="container">
+      <div class="section-header reveal">
+        <div><p class="section-eyebrow">Regional Desks</p><h2 class="section-title">Noida HQ &amp; 5 Regional Counselling Offices</h2></div>
+      </div>
+      <div class="office-grid stagger" id="contactOffices"></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header center reveal">
+        <p class="section-eyebrow">FAQs</p>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-wrap" id="faqWrap"></div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

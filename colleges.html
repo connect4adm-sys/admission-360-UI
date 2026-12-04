@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Colleges Directory &amp; Compare | Admission 360</title>
+<meta name="description" content="Search and filter 10,000+ colleges across India by city, stream, college type, degree, and fee budget. Compare up to 3 institutions side by side.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="colleges">
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="siteHeader"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>India Colleges</span></nav>
+      <h1>Explore Colleges Across India</h1>
+      <p>Filter verified institutions by city, stream, degree level, ownership type, and annual budget — then compare up to 3 colleges side by side.</p>
+      <div class="page-hero-stats">
+        <span class="ph-pill"><strong>10,000+</strong> Colleges Indexed</span>
+        <span class="ph-pill"><strong>200+</strong> Indian Cities</span>
+        <span class="ph-pill"><strong>3-College</strong> Side-by-Side Compare</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-panel">
+        <div class="filter-group">
+          <label for="colSearch">Search College / Exam</label>
+          <input type="text" id="colSearch" placeholder="e.g. ABES, Bennett, JEE, MBA...">
+        </div>
+        <div class="filter-group">
+          <label for="colCity">City / Region</label>
+          <select id="colCity">
+            <option value="">All Cities</option>
+            <option>Delhi NCR</option><option>Navi Mumbai</option><option>Thane</option><option>Hyderabad</option><option>Pune</option><option>Bangalore</option><option>Mangalore</option><option>Dehradun</option><option>Chandigarh</option><option>Phagwara</option><option>Mathura</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="colStream">Stream</label>
+          <select id="colStream">
+            <option value="">All Streams</option>
+            <option>Engineering</option><option>Medical</option><option>Management &amp; MBA</option><option>Computer Applications</option><option>Law</option><option>Pharmacy</option><option>Design &amp; Arts</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="colType">College Type</label>
+          <select id="colType">
+            <option value="">All Types</option>
+            <option>Private</option><option>Autonomous</option><option>Deemed</option><option>Government</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="colDegree">Degree Level</label>
+          <select id="colDegree">
+            <option value="">All Levels</option>
+            <option>UG Degree</option><option>PG Degree</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="colMaxFee">Max Budget: <strong id="colMaxFeeVal" style="color:var(--sapphire-deep)">Any</strong></label>
+          <input type="range" id="colMaxFee" min="100000" max="2000000" step="50000" value="2000000">
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="colCount">Loading colleges...</span>
+        <button class="btn btn-secondary btn-sm" id="resetColleges">Reset Filters</button>
+      </div>
+
+      <div class="college-grid stagger" id="collegeGrid"></div>
+    </div>
+  </section>
+
+  <section class="section cream" id="compare">
+    <div class="container">
+      <div class="section-header reveal">
+        <div><p class="section-eyebrow">Side-by-Side Comparison</p><h2 class="section-title">Compare Shortlisted Colleges</h2><p class="section-sub">Tick "Compare" on up to 3 college cards above to inspect fees, accepted exams, and ownership side by side.</p></div>
+      </div>
+      <div class="compare-shell">
+        <div class="compare-tray" id="compareTray">
+          <div class="compare-slot" data-slot="0">Select a college above</div>
+          <div class="compare-slot" data-slot="1">Select a college above</div>
+          <div class="compare-slot" data-slot="2">Select a college above</div>
+          <button class="btn btn-primary" onclick="renderComparison()">Compare now</button>
+        </div>
+        <div class="compare-table-wrap" id="compareTableWrap">
+          <table class="compare-table" id="compareTable"><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="compare-note" id="compareHint">Tick "Compare" on any college card above to populate this tray.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIRF 2025 College Rankings in India | Admission 360</title>
+    <meta name="description"
+        content="Explore official NIRF 2025 India Rankings across Engineering, Management, Medical and Law — verified Ministry of Education disclosures.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+
+<body data-page="rankings">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div id="siteHeader"></div>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span>
+                    <span>NIRF Rankings</span></nav>
+                <h1>NIRF 2025 Official College Rankings</h1>
+                <p>Switch streams to view top Ministry of Education NIRF 2025 scores across Engineering, Management,
+                    Medical and Law.</p>
+                <div class="page-hero-stats">
+                    <span class="ph-pill"><strong>NIRF 2025</strong> Verified Scores</span>
+                    <a href="colleges.html" class="ph-pill">Compare Partner Colleges →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="section-eyebrow">Official Disclosures</p>
+                        <h2 class="section-title" id="rkCaption">NIRF 2025 Engineering Rankings — Ministry of
+                            Education</h2>
+                        <p class="section-sub">Admission-360 reproduces published scores accurately without paid ranking
+                            boosts.</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-open-consult="NIRF Shortlist Guidance"
+                        data-consult-note="Get realistic cutoff targets for NIRF top-ranked Engineering, MBA, Medical or Law colleges.">Shortlist
+                        by My Rank</button>
+                </div>
+
+                <div class="ranking-controls">
+                    <select aria-label="Ranking year">
+                        <option>2025</option>
+                    </select>
+                    <select aria-label="Ranking agency">
+                        <option>NIRF (Ministry of Education)</option>
+                    </select>
+                    <select id="rkStream" aria-label="Select ranking stream">
+                        <option value="Engineering">Engineering</option>
+                        <option value="Management">Management</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Law">Law</option>
+                    </select>
+                    <select aria-label="Region">
+                        <option>All India</option>
+                    </select>
+                </div>
+
+                <div class="ranking-table-wrap">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Institution</th>
+                                <th>NIRF Score</th>
+                                <th>Location</th>
+                                <th>Official Publisher</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rkBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="siteFooter"></div>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/layout.js"></script>
+    <script src="assets/js/pages.js"></script>
+</body>
+
+</html>
