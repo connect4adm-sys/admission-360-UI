@@ -1,25 +1,27 @@
 /* ============================================================
-   ADMISSION-360 — REAL VERIFIED DATA STORE (admission-360.com)
+   ADMISSION-360 — VERIFIED & QUALIFIED CONTENT DATA STORE
+   Last reviewed: December 2026
    ============================================================ */
 window.A360_DATA = {
   brand: {
     name: 'Admission360',
     displayName: 'Admission 360',
-    tagline: 'Your Gateway to Top College Admissions',
-    subtitle: 'Expert counselling, verified colleges, and complete admission support — from shortlisting to enrollment.',
+    tagline: 'Transparent Higher-Education & Admission Counselling in India',
+    subtitle: 'Compare Indian & global colleges, understand official exam & counselling rules, check fee disclosures, and speak with a counsellor.',
     phone: '+91 7500803666',
     phoneHref: 'tel:+917500803666',
+    whatsappHref: 'https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20need%20admission%20%26%20counselling%20guidance.',
     email: 'hello@admission-360.com',
     emailHref: 'mailto:hello@admission-360.com',
     bookingUrl: 'https://admission360.zohobookings.in/#/counseling',
     hq: 'C-240, Golden I - Techzone IV, Noida Extension, Uttar Pradesh - 201306',
     regionalOffices: [
-      { city: 'Noida Extension (Head Office)', badge: 'HQ', address: 'C-240, Golden I - Techzone IV, Noida Extension, UP - 201306', focus: 'Central Counselling, JEE/NEET & Direct Admissions' },
-      { city: 'Patna', badge: 'Regional Centre', address: 'Boring Road Education Hub, Patna, Bihar', focus: 'Engineering, Medical & UG Admission Guidance' },
-      { city: 'Kota', badge: 'Regional Centre', address: 'Vigyan Nagar Counselling Desk, Kota, Rajasthan', focus: 'JEE Main / JoSAA & NEET UG Choice Filling' },
-      { city: 'Indore', badge: 'Regional Centre', address: 'Vijay Nagar Guidance Desk, Indore, Madhya Pradesh', focus: 'Management, Law & Central India Colleges' },
-      { city: 'Dehradun', badge: 'Regional Centre', address: 'Rajpur Road Hub, Dehradun, Uttarakhand', focus: 'North Campus Private & Online Universities' },
-      { city: 'Kolkata', badge: 'Regional Centre', address: 'Salt Lake Sector V Desk, Kolkata, West Bengal', focus: 'East India Engineering, Medical & Study Abroad' }
+      { city: 'Noida Extension (Head Office)', badge: 'Verified HQ', address: 'C-240, Golden I - Techzone IV, Noida Extension, UP - 201306', focus: 'Central Counselling, JEE/NEET & Direct Admissions (Call +91 7500803666 for visiting hours)' },
+      { city: 'Patna', badge: 'Regional Support Desk', address: 'Appointment-based counselling support — confirm exact desk details on +91 7500803666', focus: 'Engineering, Medical & UG Admission Guidance' },
+      { city: 'Kota', badge: 'Regional Support Desk', address: 'Appointment-based counselling support — confirm exact desk details on +91 7500803666', focus: 'JEE Main / JoSAA & NEET UG Choice Filling' },
+      { city: 'Indore', badge: 'Regional Support Desk', address: 'Appointment-based counselling support — confirm exact desk details on +91 7500803666', focus: 'Management, Law & Central India Colleges' },
+      { city: 'Dehradun', badge: 'Regional Support Desk', address: 'Appointment-based counselling support — confirm exact desk details on +91 7500803666', focus: 'North Campus Private & Online Universities' },
+      { city: 'Kolkata', badge: 'Regional Support Desk', address: 'Appointment-based counselling support — confirm exact desk details on +91 7500803666', focus: 'East India Engineering, Medical & Study Abroad' }
     ],
     socials: {
       instagram: 'https://www.instagram.com/admission360_?igsh=MW9qNzhnNHVzZ3g5NA==',
@@ -28,157 +30,284 @@ window.A360_DATA = {
     }
   },
 
-  stats: [
-    { value: 10000, suffix: '+', label: 'Colleges Across India' },
-    { value: 15000, suffix: '+', label: 'Students Guided Nationwide' },
-    { value: 500, suffix: '+', label: 'Partner Universities' },
-    { value: 95, suffix: '%', label: 'Admission Success Rate' }
-  ],
-
   streams: [
-    { name: 'Engineering', courses: 'B.Tech, M.Tech, Diploma', count: '6,000+ Colleges', icon: 'cog', img: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Medical', courses: 'MBBS, BDS, BAMS, BHMS', count: '1,000+ Colleges', icon: 'steth', img: 'https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Management & MBA', courses: 'BBA, MBA, PGDM', count: '3,000+ Colleges', icon: 'chart', img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Computer Applications', courses: 'BCA, MCA, B.Sc IT', count: '5,000+ Colleges', icon: 'code', img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Law', courses: 'BA LLB, LLB, LLM', count: '2,000+ Colleges', icon: 'scale', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Pharmacy', courses: 'B.Pharm, M.Pharm, D.Pharm', count: '3,000+ Colleges', icon: 'pill', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Architecture', courses: 'B.Arch, M.Arch', count: '1,200+ Colleges', icon: 'building', img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=600&q=75&auto=format&fit=crop' },
-    { name: 'Design & Arts', courses: 'B.Des, M.Des, BFA', count: '3,000+ Colleges', icon: 'palette', img: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=75&auto=format&fit=crop' }
+    { name: 'Engineering', courses: 'B.Tech, M.Tech, Diploma', count: 'JoSAA, CSAB & State CETs', icon: 'cog', img: 'https://images.unsplash.com/photo-1581094271901-8022df4466f9?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Medical', courses: 'MBBS, BDS, BAMS, BHMS', count: 'MCC AIQ & State NEET', icon: 'steth', img: 'https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Management & MBA', courses: 'BBA, MBA, PGDM', count: 'CAT, XAT, CMAT & Direct', icon: 'chart', img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Computer Applications', courses: 'BCA, MCA, B.Sc IT', count: 'Campus & Online Tracks', icon: 'code', img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Law', courses: 'BA LLB, BBA LLB, LLB, LLM', count: 'CLAT, AILET & University Tests', icon: 'scale', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Pharmacy', courses: 'B.Pharm, M.Pharm, D.Pharm', count: 'PCI-Approved Pathways', icon: 'pill', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Architecture', courses: 'B.Arch, M.Arch', count: 'NATA & JEE Paper 2', icon: 'building', img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=600&q=75&auto=format&fit=crop' },
+    { name: 'Design & Arts', courses: 'B.Des, M.Des, BFA', count: 'UCEED, NID, Portfolio Entry', icon: 'palette', img: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=75&auto=format&fit=crop' }
   ],
 
   colleges: [
-    { id: 'acpatil', name: 'A. C. Patil College of Engineering', short: 'ACPCE', city: 'Navi Mumbai', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: '19 Courses (B.Tech, M.Tech)', fees: '₹1,15,000 / yr', feeNum: 115000, exams: 'JEE Main, MHT-CET', img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'apshah', name: 'A. P. Shah Institute of Technology', short: 'APSIT', city: 'Thane', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: '7 Courses (B.E. / B.Tech)', fees: '₹4,11,504 total', feeNum: 411504, exams: 'JEE Main, MHT-CET', img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'ajim', name: 'A.J. Institute of Management', short: 'AJIM', city: 'Mangalore', state: 'Karnataka', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private', courses: '1 Course (MBA)', fees: '₹1,45,000 / yr', feeNum: 145000, exams: 'KMAT, PGCET, MAT', img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'abes', name: 'ABES Engineering College', short: 'ABES', city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: '14 Courses (B.Tech, MCA, MBA)', fees: '₹1,22,400 / yr', feeNum: 122400, exams: 'JEE Main, AKTU UPTAC', img: 'https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'abesit', name: 'ABES Institute of Technology (ABESIT)', short: 'ABESIT', city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: '12 Courses (B.Tech, MCA)', fees: '₹1,18,000 / yr', feeNum: 118000, exams: 'JEE Main, AKTU UPTAC', img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'ace', name: 'ACE Engineering College', short: 'ACE', city: 'Hyderabad', state: 'Telangana', stream: 'Engineering', degree: 'UG Degree', type: 'Autonomous', courses: '11 Courses (B.Tech)', fees: '₹4,40,000 total', feeNum: 440000, exams: 'TS EAMCET, JEE Main', img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'bennett', name: 'Bennett University', short: 'BU', city: 'Greater Noida', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: 'B.Tech, BBA, MBA, BA LLB', fees: '₹3,95,000 / yr', feeNum: 395000, exams: 'JEE Main, CUET, CLAT', img: 'https://images.unsplash.com/photo-1680084521738-87a53d7a50d8?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'woxsen', name: 'Woxsen University', short: 'WU', city: 'Hyderabad', state: 'Telangana', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private', courses: 'MBA, BBA, B.Des, B.Tech, B.Arch', fees: '₹4,20,000 / yr', feeNum: 420000, exams: 'CAT, NMAT, WAT', img: 'https://images.unsplash.com/photo-1754531976828-69e42ce4e0d9?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'srmchennai', name: 'SRM Institute of Science & Technology', short: 'SRM', city: 'Chennai', state: 'Tamil Nadu', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed', courses: 'B.Tech, M.Tech, MBA, MBBS', fees: '₹2,75,000 / yr', feeNum: 275000, exams: 'SRMJEEE, JEE Main', img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'dypatilpune', name: 'Dr. D. Y. Patil Vidyapeeth', short: 'DPU', city: 'Pune', state: 'Maharashtra', stream: 'Management & MBA', degree: 'UG Degree', type: 'Deemed', courses: 'MBBS, B.Tech, BBA, MBA', fees: '₹2,60,000 / yr', feeNum: 260000, exams: 'NEET UG, MHT-CET, CAT', img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'alliance', name: 'Alliance University', short: 'AU', city: 'Bangalore', state: 'Karnataka', stream: 'Law', degree: 'UG Degree', type: 'Private', courses: 'BA LLB, BBA LLB, LLB, MBA', fees: '₹3,25,000 / yr', feeNum: 325000, exams: 'CLAT, LSAT, AUSAT', img: 'https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'madrasmed', name: 'Madras Medical College', short: 'MMC', city: 'Chennai', state: 'Tamil Nadu', stream: 'Medical', degree: 'UG Degree', type: 'Government', courses: 'MBBS, MD, MS, B.Pharm', fees: '₹18,073 / yr', feeNum: 18073, exams: 'NEET UG', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: true },
-    { id: 'srmap', name: 'SRM University AP', short: 'SRM-AP', city: 'Amaravati', state: 'Andhra Pradesh', stream: 'Engineering', degree: 'UG Degree', type: 'Private', courses: 'B.Tech, B.Sc, BBA, MBA', fees: '₹3,60,000 / yr', feeNum: 360000, exams: 'SRMJEEE, JEE Main', img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop' },
-    { id: 'lpu', name: 'Lovely Professional University (LPU)', short: 'LPU', city: 'Phagwara', state: 'Punjab', stream: 'Computer Applications', degree: 'UG Degree', type: 'Private', courses: 'B.Tech, BCA, MCA, B.Pharm, MBA', fees: '₹2,40,000 / yr', feeNum: 240000, exams: 'LPUNEST, JEE Main, CUET', img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop' },
-    { id: 'chitkara', name: 'Chitkara University', short: 'CU', city: 'Chandigarh', state: 'Punjab', stream: 'Pharmacy', degree: 'UG Degree', type: 'Private', courses: 'B.Pharm, B.Tech, B.Arch, MBA', fees: '₹2,10,000 / yr', feeNum: 210000, exams: 'JEE Main, GPAT, CAT', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop' },
-    { id: 'snu', name: 'Shiv Nadar University', short: 'SNU', city: 'Greater Noida', state: 'Delhi NCR', stream: 'Computer Applications', degree: 'UG Degree', type: 'Deemed', courses: 'BCA, B.Tech, BMS, B.Des', fees: '₹4,00,000 / yr', feeNum: 400000, exams: 'SNUSAT, JEE Main, SAT', img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=700&q=75&auto=format&fit=crop' },
-    { id: 'graphicera', name: 'Graphic Era Deemed University', short: 'GEU', city: 'Dehradun', state: 'Uttarakhand', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed', courses: 'B.Tech, BCA, BBA, BHM', fees: '₹2,50,000 / yr', feeNum: 250000, exams: 'JEE Main, CUET', img: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=700&q=75&auto=format&fit=crop' },
-    { id: 'bml', name: 'BML Munjal University', short: 'BMU', city: 'Gurugram', state: 'Delhi NCR', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private', courses: 'MBA, BBA, B.Tech, BA LLB', fees: '₹5,20,000 / yr', feeNum: 520000, exams: 'CAT, GMAT, NMAT, JEE', img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop' }
+    {
+      id: 'acpatil', slug: '', name: 'A. C. Patil College of Engineering', short: 'ACPCE',
+      city: 'Navi Mumbai', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.E. / M.E. Engineering', fees: '₹1,15,000 / yr', totalFee: 'Approx. ₹4,60,000 (4 yrs tuition; verify current FRA fee)',
+      feeNum: 115000, exams: 'JEE Main, MHT-CET', accreditation: 'University of Mumbai affiliated · AICTE approved',
+      officialUrl: 'https://www.acpce.org/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'apshah', slug: '', name: 'A. P. Shah Institute of Technology', short: 'APSIT',
+      city: 'Thane', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.E. / B.Tech Engineering', fees: '₹1,02,876 / yr (avg.)', totalFee: '₹4,11,504 approx. 4 yrs (check Maharashtra FRA notice)',
+      feeNum: 102876, exams: 'JEE Main, MHT-CET', accreditation: 'University of Mumbai affiliated · AICTE approved',
+      officialUrl: 'https://www.apsit.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'ajim', slug: '', name: 'A.J. Institute of Management', short: 'AJIM',
+      city: 'Mangalore', state: 'Karnataka', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
+      courses: 'MBA', fees: '₹1,45,000 / yr', totalFee: 'Approx. ₹2,90,000 (2 yrs; confirm PGCET/Management split)',
+      feeNum: 145000, exams: 'KMAT, Karnataka PGCET, MAT', accreditation: 'Mangalore University affiliated · AICTE approved',
+      officialUrl: 'https://www.ajim.ac.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'abes', slug: 'abes-engineering-college', name: 'ABES Engineering College', short: 'ABES',
+      city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Tech, MCA, MBA', fees: '₹1,22,400 / yr (indicative tuition)', totalFee: 'Approx. ₹4.9L–₹5.5L tuition + hostel (verify on AKTU/ABES portal)',
+      feeNum: 122400, exams: 'JEE Main, UPTAC (AKTU)', accreditation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU) affiliated · AICTE approved',
+      officialUrl: 'https://www.abes.ac.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'abesit', slug: '', name: 'ABES Institute of Technology (ABESIT)', short: 'ABESIT',
+      city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Tech, MCA', fees: '₹1,18,000 / yr (indicative tuition)', totalFee: 'Approx. ₹4.7L+ tuition (verify latest AKTU fee order)',
+      feeNum: 118000, exams: 'JEE Main, UPTAC (AKTU)', accreditation: 'AKTU affiliated · AICTE approved',
+      officialUrl: 'https://www.abesit.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'ace', slug: '', name: 'ACE Engineering College', short: 'ACE',
+      city: 'Hyderabad', state: 'Telangana', stream: 'Engineering', degree: 'UG Degree', type: 'Autonomous',
+      courses: 'B.Tech Engineering', fees: '₹1,10,000 / yr (indicative)', totalFee: '₹4,40,000 approx. 4 yrs (check TS AFRC fee order)',
+      feeNum: 110000, exams: 'TG EAPCET, JEE Main', accreditation: 'JNTUH Autonomous · AICTE approved',
+      officialUrl: 'https://www.aceec.ac.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'bennett', slug: 'bennett-university', name: 'Bennett University', short: 'BU',
+      city: 'Greater Noida', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Tech, BBA, MBA, BA LLB', fees: '₹3,95,000 / yr (indicative base tuition)', totalFee: 'Approx. ₹15.8L+ tuition over 4 yrs (excl. hostel/mess)',
+      feeNum: 395000, exams: 'JEE Main, CUET, CLAT, Personal Interview', accreditation: 'UP State Private University (Times Group) · UGC recognized',
+      officialUrl: 'https://www.bennett.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1680084521738-87a53d7a50d8?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'woxsen', slug: 'woxsen-university', name: 'Woxsen University', short: 'WU',
+      city: 'Hyderabad', state: 'Telangana', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
+      courses: 'MBA, BBA, B.Des, B.Tech, B.Arch', fees: '₹4,20,000 / yr (programme-dependent)', totalFee: 'Varies by UG vs MBA residential package; verify official schedule',
+      feeNum: 420000, exams: 'CAT, NMAT, GMAT, WAT', accreditation: 'Telangana State Private University · UGC listed',
+      officialUrl: 'https://woxsen.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1754531976828-69e42ce4e0d9?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'srmchennai', slug: 'srm-ist-chennai', name: 'SRM Institute of Science & Technology', short: 'SRM',
+      city: 'Chennai', state: 'Tamil Nadu', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed',
+      courses: 'B.Tech, M.Tech, MBA, MBBS', fees: '₹2,75,000 / yr (varies by branch)', totalFee: '₹11L–₹19L approx. 4 yrs B.Tech depending on specialization',
+      feeNum: 275000, exams: 'SRMJEEE, JEE Main, NEET UG (for MBBS)', accreditation: 'Deemed-to-be University (Sec. 3 UGC Act)',
+      officialUrl: 'https://www.srmist.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'dypatilpune', slug: '', name: 'Dr. D. Y. Patil Vidyapeeth', short: 'DPU',
+      city: 'Pune', state: 'Maharashtra', stream: 'Management & MBA', degree: 'UG Degree', type: 'Deemed',
+      courses: 'MBBS, B.Tech, BBA, MBA, Online Degrees', fees: '₹2,60,000 / yr (varies widely by course)', totalFee: 'Verify separate fee structure for MBBS vs Management vs Tech',
+      feeNum: 260000, exams: 'NEET UG, MHT-CET, CAT', accreditation: 'Deemed-to-be University · UGC-DEB listed for online programmes',
+      officialUrl: 'https://dpu.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'alliance', slug: 'alliance-university', name: 'Alliance University', short: 'AU',
+      city: 'Bangalore', state: 'Karnataka', stream: 'Law', degree: 'UG Degree', type: 'Private',
+      courses: 'BA LLB, BBA LLB, LLB, MBA, B.Tech', fees: '₹3,25,000 / yr (programme-dependent)', totalFee: 'Approx. ₹15L+ for 5-yr Law (confirm latest official prospectus)',
+      feeNum: 325000, exams: 'CLAT, LSAT, AUSAT, CAT', accreditation: 'Karnataka State Private University · BCI approved Law',
+      officialUrl: 'https://www.alliance.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'madrasmed', slug: '', name: 'Madras Medical College', short: 'MMC',
+      city: 'Chennai', state: 'Tamil Nadu', stream: 'Medical', degree: 'UG Degree', type: 'Government',
+      courses: 'MBBS, MD, MS, B.Pharm', fees: '₹18,073 / yr (subsidized govt tuition)', totalFee: 'Govt subsidized MBBS tuition; hostel/mess separate',
+      feeNum: 18073, exams: 'NEET UG (MCC 15% AIQ & TN 85% State)', accreditation: 'State Government Medical College · NMC recognized',
+      officialUrl: 'https://www.mmc.ac.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: true
+    },
+    {
+      id: 'srmap', slug: '', name: 'SRM University AP', short: 'SRM-AP',
+      city: 'Amaravati', state: 'Andhra Pradesh', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Tech, B.Sc, BBA, MBA', fees: '₹3,60,000 / yr', totalFee: 'Approx. ₹14.4L tuition (merit scholarships available)',
+      feeNum: 360000, exams: 'SRMJEEE, JEE Main', accreditation: 'AP State Private University · UGC recognized',
+      officialUrl: 'https://srmap.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop'
+    },
+    {
+      id: 'lpu', slug: '', name: 'Lovely Professional University (LPU)', short: 'LPU',
+      city: 'Phagwara', state: 'Punjab', stream: 'Computer Applications', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Tech, BCA, MCA, B.Pharm, MBA', fees: '₹2,40,000 / yr (varies by stream)', totalFee: 'Scholarship tiers reduce fee via LPUNEST/board percentage',
+      feeNum: 240000, exams: 'LPUNEST, JEE Main, CUET', accreditation: 'Punjab State Private University · UGC recognized',
+      officialUrl: 'https://www.lpu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop'
+    },
+    {
+      id: 'chitkara', slug: '', name: 'Chitkara University', short: 'CU',
+      city: 'Chandigarh', state: 'Punjab', stream: 'Pharmacy', degree: 'UG Degree', type: 'Private',
+      courses: 'B.Pharm, B.Tech, B.Arch, MBA', fees: '₹2,10,000 / yr', totalFee: 'Varies by 3-yr / 4-yr degree; verify official brochure',
+      feeNum: 210000, exams: 'JEE Main, GPAT, CAT', accreditation: 'Punjab/HP State Private University · PCI/AICTE approved',
+      officialUrl: 'https://www.chitkara.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop'
+    },
+    {
+      id: 'snu', slug: '', name: 'Shiv Nadar University', short: 'SNU',
+      city: 'Greater Noida', state: 'Delhi NCR', stream: 'Computer Applications', degree: 'UG Degree', type: 'Deemed',
+      courses: 'B.Tech, BMS, B.Sc, B.Des', fees: '₹4,00,000 / yr (indicative)', totalFee: 'Approx. ₹16L+ tuition + residential living',
+      feeNum: 400000, exams: 'SNUSAT, JEE Main, SAT', accreditation: 'Institution of Eminence (Deemed) · UGC recognized',
+      officialUrl: 'https://snu.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=700&q=75&auto=format&fit=crop'
+    },
+    {
+      id: 'graphicera', slug: 'graphic-era-university', name: 'Graphic Era Deemed University', short: 'GEU',
+      city: 'Dehradun', state: 'Uttarakhand', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed',
+      courses: 'B.Tech, BCA, BBA, MBA, BHM', fees: '₹2,50,000 / yr (branch-dependent)', totalFee: 'Approx. ₹10L+ B.Tech tuition (merit waivers available)',
+      feeNum: 250000, exams: 'JEE Main, CUET, CAT', accreditation: 'Deemed-to-be University · UGC recognized',
+      officialUrl: 'https://geu.ac.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=700&q=75&auto=format&fit=crop'
+    },
+    {
+      id: 'bml', slug: '', name: 'BML Munjal University', short: 'BMU',
+      city: 'Gurugram', state: 'Delhi NCR', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
+      courses: 'MBA, BBA, B.Tech, BA LLB', fees: '₹5,20,000 / yr (indicative MBA)', totalFee: 'Approx. ₹10.4L+ MBA / ₹14L+ B.Tech tuition',
+      feeNum: 520000, exams: 'CAT, GMAT, NMAT, JEE', accreditation: 'Haryana State Private University · UGC recognized',
+      officialUrl: 'https://www.bmu.edu.in/', lastVerified: 'December 2026',
+      img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop'
+    }
   ],
 
   programmes: [
-    { title: 'B.Tech Computer Science', level: 'UG', duration: '4 years', icon: 'code', tags: ['Engineering', 'Popular'], goal: 'High-placement', colorClass: 'terracotta' },
-    { title: 'B.Tech Mechanical', level: 'UG', duration: '4 years', icon: 'cog', tags: ['Engineering'], goal: 'Government-exam', colorClass: 'sage' },
-    { title: 'B.Tech Civil', level: 'UG', duration: '4 years', icon: 'building', tags: ['Engineering'], goal: 'Government-exam', colorClass: 'sky' },
-    { title: 'MBA / PGDM', level: 'PG', duration: '2 years', icon: 'chart', tags: ['Management', 'Popular'], goal: 'High-placement', colorClass: 'terracotta' },
-    { title: 'MBBS', level: 'UG', duration: '5.5 years', icon: 'steth', tags: ['Medical', 'Popular'], goal: 'Government-exam', colorClass: 'sage' },
-    { title: 'BBA', level: 'UG', duration: '3 years', icon: 'briefcase', tags: ['Management'], goal: 'High-placement', colorClass: 'sky' },
-    { title: 'BCA', level: 'UG', duration: '3 years', icon: 'code', tags: ['Computer Applications'], goal: 'High-placement', colorClass: 'terracotta' },
-    { title: 'B.Com (Hons)', level: 'UG', duration: '3 years', icon: 'book', tags: ['Commerce'], goal: 'Government-exam', colorClass: 'sage' },
-    { title: 'M.Tech', level: 'PG', duration: '2 years', icon: 'cog', tags: ['Engineering'], goal: 'Research', colorClass: 'sky' },
-    { title: 'BA LLB / LLB', level: 'UG', duration: '3–5 years', icon: 'scale', tags: ['Law'], goal: 'Government-exam', colorClass: 'terracotta' },
-    { title: 'B.Pharm', level: 'UG', duration: '4 years', icon: 'pill', tags: ['Pharmacy'], goal: 'Research', colorClass: 'sage' },
-    { title: 'Diploma in Design', level: 'Diploma', duration: '1 year', icon: 'palette', tags: ['Design'], goal: 'High-placement', colorClass: 'sky' },
-    { title: 'Certificate in Data Science', level: 'Cert', duration: '6 months', icon: 'chart', tags: ['Short course'], goal: 'High-placement', colorClass: 'terracotta' }
+    { slug: 'btech', title: 'B.Tech Computer Science', level: 'UG', stream: 'Engineering', duration: '4 years', icon: 'code', tags: ['Engineering', 'Popular'], goal: 'High-placement', eligibility: '10+2 PCM (usually 50%–75% aggregate depending on institute)', exams: 'JEE Main, UPTAC, MHT-CET, KCET, SRMJEEE', feeRange: '₹1.0L–₹4.5L / yr private · lower in govt NITs/IITs', colorClass: 'terracotta' },
+    { slug: 'btech', title: 'B.Tech Mechanical Engineering', level: 'UG', stream: 'Engineering', duration: '4 years', icon: 'cog', tags: ['Engineering'], goal: 'Government-exam', eligibility: '10+2 PCM', exams: 'JEE Main, JoSAA, State CETs', feeRange: '₹1.0L–₹3.5L / yr indicative private', colorClass: 'sage' },
+    { slug: 'btech', title: 'B.Tech Civil Engineering', level: 'UG', stream: 'Engineering', duration: '4 years', icon: 'building', tags: ['Engineering'], goal: 'Government-exam', eligibility: '10+2 PCM', exams: 'JEE Main, JoSAA, State CETs', feeRange: '₹0.9L–₹3.0L / yr indicative private', colorClass: 'sky' },
+    { slug: 'mba', title: 'MBA / PGDM', level: 'PG', stream: 'Management', duration: '2 years', icon: 'chart', tags: ['Management', 'Popular'], goal: 'High-placement', eligibility: 'Bachelor degree (50% min; 45% reserved categories)', exams: 'CAT, XAT, CMAT, NMAT, MAH-CET', feeRange: '₹1.5L–₹12L+ / yr depending on tier', colorClass: 'terracotta' },
+    { slug: 'mbbs', title: 'MBBS (Bachelor of Medicine)', level: 'UG', stream: 'Medical', duration: '5.5 years (incl. internship)', icon: 'steth', tags: ['Medical', 'Popular'], goal: 'Government-exam', eligibility: '10+2 PCB (50% UR / 40% reserved) + NEET UG qualify', exams: 'NEET UG via MCC AIQ & State DMEs', feeRange: '₹5k–₹1L/yr govt · ₹8L–₹25L+/yr private & deemed', colorClass: 'sage' },
+    { slug: 'bba-bca', title: 'BBA (Business Administration)', level: 'UG', stream: 'Management', duration: '3–4 years (NEP)', icon: 'briefcase', tags: ['Management'], goal: 'High-placement', eligibility: '10+2 any stream (45%–50%+)', exams: 'CUET UG, IPMAT, IPU CET, Direct merit', feeRange: '₹60k–₹3.5L / yr indicative', colorClass: 'sky' },
+    { slug: 'bba-bca', title: 'BCA (Computer Applications)', level: 'UG', stream: 'IT', duration: '3–4 years (NEP)', icon: 'code', tags: ['Computer Applications'], goal: 'High-placement', eligibility: '10+2 any stream (Maths/CS preferred at some univs)', exams: 'CUET UG, IPU CET, Direct merit', feeRange: '₹65k–₹2.5L / yr indicative', colorClass: 'terracotta' },
+    { slug: '', title: 'B.Com (Hons) / Finance', level: 'UG', stream: 'Commerce', duration: '3–4 years', icon: 'book', tags: ['Commerce'], goal: 'Government-exam', eligibility: '10+2 Commerce / Maths', exams: 'CUET UG (DU CSAS), Direct merit', feeRange: '₹15k–₹2.0L / yr', colorClass: 'sage' },
+    { slug: '', title: 'B.Sc (Physics / Biotech / Data)', level: 'UG', stream: 'Science', duration: '3–4 years', icon: 'cog', tags: ['Science'], goal: 'Research', eligibility: '10+2 Science (PCM/PCB)', exams: 'CUET UG, IISER IAT, Direct merit', feeRange: '₹15k–₹2.2L / yr', colorClass: 'sky' },
+    { slug: '', title: 'BA / Liberal Arts & Humanities', level: 'UG', stream: 'Arts', duration: '3–4 years', icon: 'palette', tags: ['Arts & Humanities'], goal: 'Government-exam', eligibility: '10+2 any stream', exams: 'CUET UG, Ashoka/Symbiosis tests', feeRange: '₹15k–₹3.5L / yr', colorClass: 'terracotta' },
+    { slug: '', title: 'BHM (Hotel Management)', level: 'UG', stream: 'Hotel', duration: '3–4 years', icon: 'building', tags: ['Hospitality'], goal: 'High-placement', eligibility: '10+2 any stream + English', exams: 'NCHMCT JEE, University tests', feeRange: '₹1.0L–₹3.0L / yr', colorClass: 'sage' },
+    { slug: '', title: 'M.Tech / M.E.', level: 'PG', stream: 'Engineering', duration: '2 years', icon: 'cog', tags: ['Engineering'], goal: 'Research', eligibility: 'B.Tech / B.E. in relevant branch', exams: 'GATE, CUET PG, State PGCET', feeRange: '₹50k–₹2.5L / yr', colorClass: 'sky' },
+    { slug: '', title: 'BA LLB / LLB', level: 'UG', stream: 'Law', duration: '3–5 years', icon: 'scale', tags: ['Law'], goal: 'Government-exam', eligibility: '10+2 (5-yr integrated) or Graduation (3-yr LLB)', exams: 'CLAT, AILET, MH-CET Law, AUSAT', feeRange: '₹80k–₹4.5L / yr', colorClass: 'terracotta' },
+    { slug: '', title: 'B.Pharm / D.Pharm', level: 'UG', stream: 'Pharmacy', duration: '2–4 years', icon: 'pill', tags: ['Pharmacy'], goal: 'Research', eligibility: '10+2 PCM or PCB', exams: 'MHT-CET, CUET, State Pharmacy counselling', feeRange: '₹80k–₹2.2L / yr', colorClass: 'sage' },
+    { slug: '', title: 'Diploma in UI/UX & Product Design', level: 'Diploma', stream: 'Design', duration: '1 year', icon: 'palette', tags: ['Design'], goal: 'High-placement', eligibility: '10+2 or Portfolio review', exams: 'Portfolio + Interview', feeRange: '₹1.0L–₹3.0L total', colorClass: 'sky' },
+    { slug: '', title: 'Certificate in Data Science & Analytics', level: 'Cert', stream: 'IT', duration: '6 months', icon: 'chart', tags: ['Short course'], goal: 'High-placement', eligibility: 'Class 12 or Graduates with basic maths', exams: 'Direct Skill Assessment', feeRange: '₹35k–₹1.2L total', colorClass: 'terracotta' }
   ],
 
   rankingsByStream: {
     Engineering: [
-      { rank: 1, name: 'IIT Madras', score: 90.19, loc: 'Chennai, Tamil Nadu' },
-      { rank: 2, name: 'IIT Delhi', score: 88.65, loc: 'New Delhi, Delhi' },
-      { rank: 3, name: 'IIT Bombay', score: 87.84, loc: 'Mumbai, Maharashtra' },
-      { rank: 4, name: 'IIT Kanpur', score: 85.32, loc: 'Kanpur, Uttar Pradesh' },
-      { rank: 5, name: 'IIT Kharagpur', score: 84.10, loc: 'Kharagpur, West Bengal' },
-      { rank: 6, name: 'IIT Roorkee', score: 82.30, loc: 'Roorkee, Uttarakhand' },
-      { rank: 7, name: 'NIT Tiruchirappalli', score: 80.50, loc: 'Tiruchirappalli, Tamil Nadu' },
-      { rank: 8, name: 'IIT Hyderabad', score: 79.20, loc: 'Hyderabad, Telangana' },
-      { rank: 9, name: 'Jadavpur University', score: 77.30, loc: 'Kolkata, West Bengal' },
-      { rank: 10, name: 'VIT Vellore', score: 76.20, loc: 'Vellore, Tamil Nadu' }
+      { rank: 1, name: 'IIT Madras', score: 90.19, loc: 'Chennai, Tamil Nadu', id: '' },
+      { rank: 2, name: 'IIT Delhi', score: 88.65, loc: 'New Delhi, Delhi', id: '' },
+      { rank: 3, name: 'IIT Bombay', score: 87.84, loc: 'Mumbai, Maharashtra', id: '' },
+      { rank: 4, name: 'IIT Kanpur', score: 85.32, loc: 'Kanpur, Uttar Pradesh', id: '' },
+      { rank: 5, name: 'IIT Kharagpur', score: 84.10, loc: 'Kharagpur, West Bengal', id: '' },
+      { rank: 6, name: 'IIT Roorkee', score: 82.30, loc: 'Roorkee, Uttarakhand', id: '' },
+      { rank: 7, name: 'NIT Tiruchirappalli', score: 80.50, loc: 'Tiruchirappalli, Tamil Nadu', id: '' },
+      { rank: 8, name: 'IIT Hyderabad', score: 79.20, loc: 'Hyderabad, Telangana', id: '' },
+      { rank: 9, name: 'Jadavpur University', score: 77.30, loc: 'Kolkata, West Bengal', id: '' },
+      { rank: 10, name: 'VIT Vellore', score: 76.20, loc: 'Vellore, Tamil Nadu', id: '' }
     ],
     Management: [
-      { rank: 1, name: 'IIM Ahmedabad', score: 83.32, loc: 'Ahmedabad, Gujarat' },
-      { rank: 2, name: 'IIM Bangalore', score: 81.20, loc: 'Bengaluru, Karnataka' },
-      { rank: 3, name: 'IIM Kozhikode', score: 77.90, loc: 'Kozhikode, Kerala' },
-      { rank: 4, name: 'IIT Delhi (DMS)', score: 75.80, loc: 'New Delhi, Delhi' },
-      { rank: 5, name: 'IIM Calcutta', score: 75.10, loc: 'Kolkata, West Bengal' },
-      { rank: 6, name: 'IIM Mumbai (NITIE)', score: 74.05, loc: 'Mumbai, Maharashtra' }
+      { rank: 1, name: 'IIM Ahmedabad', score: 83.32, loc: 'Ahmedabad, Gujarat', id: '' },
+      { rank: 2, name: 'IIM Bangalore', score: 81.20, loc: 'Bengaluru, Karnataka', id: '' },
+      { rank: 3, name: 'IIM Kozhikode', score: 77.90, loc: 'Kozhikode, Kerala', id: '' },
+      { rank: 4, name: 'IIT Delhi (DMS)', score: 75.80, loc: 'New Delhi, Delhi', id: '' },
+      { rank: 5, name: 'IIM Calcutta', score: 75.10, loc: 'Kolkata, West Bengal', id: '' },
+      { rank: 6, name: 'IIM Mumbai (NITIE)', score: 74.05, loc: 'Mumbai, Maharashtra', id: '' }
     ],
     Medical: [
-      { rank: 1, name: 'AIIMS New Delhi', score: 94.46, loc: 'New Delhi, Delhi' },
-      { rank: 2, name: 'PGIMER Chandigarh', score: 80.83, loc: 'Chandigarh' },
-      { rank: 3, name: 'Christian Medical College (CMC)', score: 75.11, loc: 'Vellore, Tamil Nadu' },
-      { rank: 4, name: 'NIMHANS Bengaluru', score: 71.92, loc: 'Bengaluru, Karnataka' },
-      { rank: 5, name: 'JIPMER Puducherry', score: 70.96, loc: 'Puducherry' },
-      { rank: 6, name: 'SGPGIMS Lucknow', score: 68.40, loc: 'Lucknow, Uttar Pradesh' }
+      { rank: 1, name: 'AIIMS New Delhi', score: 94.46, loc: 'New Delhi, Delhi', id: '' },
+      { rank: 2, name: 'PGIMER Chandigarh', score: 80.83, loc: 'Chandigarh', id: '' },
+      { rank: 3, name: 'Christian Medical College (CMC)', score: 75.11, loc: 'Vellore, Tamil Nadu', id: '' },
+      { rank: 4, name: 'NIMHANS Bengaluru', score: 71.92, loc: 'Bengaluru, Karnataka', id: '' },
+      { rank: 5, name: 'JIPMER Puducherry', score: 70.96, loc: 'Puducherry', id: '' },
+      { rank: 6, name: 'SGPGIMS Lucknow', score: 68.40, loc: 'Lucknow, Uttar Pradesh', id: '' }
     ],
     Law: [
-      { rank: 1, name: 'NLSIU Bengaluru', score: 83.83, loc: 'Bengaluru, Karnataka' },
-      { rank: 2, name: 'NLU Delhi', score: 77.96, loc: 'New Delhi, Delhi' },
-      { rank: 3, name: 'NALSAR University of Law', score: 76.19, loc: 'Hyderabad, Telangana' },
-      { rank: 4, name: 'WBNUJS Kolkata', score: 74.08, loc: 'Kolkata, West Bengal' },
-      { rank: 5, name: 'Symbiosis Law School', score: 71.25, loc: 'Pune, Maharashtra' }
+      { rank: 1, name: 'NLSIU Bengaluru', score: 83.83, loc: 'Bengaluru, Karnataka', id: '' },
+      { rank: 2, name: 'NLU Delhi', score: 77.96, loc: 'New Delhi, Delhi', id: '' },
+      { rank: 3, name: 'NALSAR University of Law', score: 76.19, loc: 'Hyderabad, Telangana', id: '' },
+      { rank: 4, name: 'WBNUJS Kolkata', score: 74.08, loc: 'Kolkata, West Bengal', id: '' },
+      { rank: 5, name: 'Symbiosis Law School', score: 71.25, loc: 'Pune, Maharashtra', id: '' }
     ]
   },
 
   exams: [
-    { name: 'JEE Main', full: 'Joint Entrance Examination (JoSAA / CSAB / AKTU)', stream: 'Engineering', date: 'Session 2 closes 25 Feb 2026', icon: 'cog' },
-    { name: 'NEET UG', full: 'National Eligibility cum Entrance Test (MCC & State)', stream: 'Medical', date: 'Registration ends 8 Mar 2026', icon: 'steth' },
-    { name: 'CAT', full: 'Common Admission Test (IIMs & Top B-Schools)', stream: 'Management', date: 'Exam: late Nov 2026', icon: 'chart' },
-    { name: 'CLAT', full: 'Common Law Admission Test (NLUs)', stream: 'Law', date: 'Exam: early Dec 2026', icon: 'scale' },
-    { name: 'GATE', full: 'Graduate Aptitude Test in Engineering', stream: 'Engineering PG', date: 'Exam: early Feb 2027', icon: 'cog' },
-    { name: 'CUET UG', full: 'Common University Entrance Test (DU CSAS / Central)', stream: 'Multiple', date: 'Registration opens Mar 2026', icon: 'gradCap' }
+    { id: 'jee', name: 'JEE Main', full: 'Joint Entrance Examination (NTA)', stream: 'Engineering', date: 'Check nta.ac.in / jeemain.nta.nic.in for 2027 Session 1 & 2 bulletins', eligibility: 'Class 12 PCM (2025, 2026, or appearing 2027)', pattern: 'CBT · 75 Qs (PCM) · 300 marks (+4 / -1)', officialUrl: 'https://jeemain.nta.nic.in/', counsellingPath: 'engineering-counselling/', icon: 'cog' },
+    { id: 'jee-adv', name: 'JEE Advanced', full: 'IIT Entrance Examination', stream: 'Engineering', date: 'Conducted May/June post JEE Main results (verify jeeadv.ac.in)', eligibility: 'Top 2,50,000 qualifiers of JEE Main Paper 1', pattern: 'Paper 1 & Paper 2 CBT (3 hrs each)', officialUrl: 'https://jeeadv.ac.in/', counsellingPath: 'engineering-counselling/', icon: 'cog' },
+    { id: 'neet', name: 'NEET UG', full: 'National Eligibility cum Entrance Test (NTA / MCC)', stream: 'Medical', date: 'Typically held in May; verify latest bulletin at neet.nta.nic.in', eligibility: '10+2 PCB + English, min age 17 yrs', pattern: 'Pen & Paper · 180 compulsory Qs · 720 marks', officialUrl: 'https://neet.nta.nic.in/', counsellingPath: 'neet-guidance.html', icon: 'steth' },
+    { id: 'cuet-ug', name: 'CUET UG', full: 'Common University Entrance Test (DU, BHU, Central Univs)', stream: 'UG Central & Private', date: 'Tentative May–June window; check exams.nta.ac.in/CUET-UG', eligibility: '10+2 pass or appearing', pattern: 'CBT · Languages + Domain Subjects + General Test', officialUrl: 'https://exams.nta.ac.in/CUET-UG/', counsellingPath: 'admissions.html#gov-counselling', icon: 'gradCap' },
+    { id: 'cuet-pg', name: 'CUET PG', full: 'Central University PG Admissions', stream: 'PG & Management', date: 'Verify current notification at exams.nta.ac.in/CUET-PG', eligibility: 'Bachelor degree in relevant discipline', pattern: 'CBT · 75 domain/general Qs · 300 marks', officialUrl: 'https://exams.nta.ac.in/CUET-PG/', counsellingPath: 'admissions.html', icon: 'gradCap' },
+    { id: 'cat', name: 'CAT', full: 'Common Admission Test (IIMs & Top B-Schools)', stream: 'Management', date: 'Conducted annually in late Nov (verify iimcat.ac.in)', eligibility: 'Bachelor degree (50% Gen / 45% reserved)', pattern: 'CBT 120 mins · VARC, DILR, QA', officialUrl: 'https://iimcat.ac.in/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
+    { id: 'xat', name: 'XAT', full: 'Xavier Aptitude Test (XLRI & 250+ B-Schools)', stream: 'Management', date: 'Typically 1st Sunday of January (verify xatonline.in)', eligibility: 'Recognized Bachelor degree (3 yrs min)', pattern: 'VALR, Decision Making, QADI + GK', officialUrl: 'https://xatonline.in/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
+    { id: 'cmat', name: 'CMAT', full: 'Common Management Admission Test (NTA)', stream: 'Management', date: 'Verify NTA notification at exams.nta.ac.in/CMAT', eligibility: 'Graduate in any discipline', pattern: '100 Qs (QT, LR, Language, GK, Innovation)', officialUrl: 'https://exams.nta.ac.in/CMAT/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
+    { id: 'clat', name: 'CLAT', full: 'Common Law Admission Test (24 NLUs)', stream: 'Law', date: 'Conducted annually in Dec (verify consortiumofnlus.ac.in)', eligibility: '10+2 (45% UR / 40% SC-ST) for UG; LLB for LLM', pattern: '120 Qs comprehension-based · +1 / -0.25', officialUrl: 'https://consortiumofnlus.ac.in/', counsellingPath: 'admissions.html', icon: 'scale' },
+    { id: 'gate', name: 'GATE', full: 'Graduate Aptitude Test in Engineering (M.Tech / PSUs)', stream: 'Engineering PG', date: 'Conducted annually in Feb (verify organizing IIT portal)', eligibility: '3rd-year or completed B.Tech / B.E. / M.Sc', pattern: '65 Qs · 100 marks (GA + Subject)', officialUrl: 'https://gate2026.iitg.ac.in/', counsellingPath: 'courses.html?level=PG', icon: 'cog' },
+    { id: 'uptac', name: 'UPTAC (AKTU)', full: 'UP Technical Admission Counselling (via JEE Main / CUET)', stream: 'Engineering State', date: 'Post JEE Main results (~June–Aug; check uptac.admissions.nic.in)', eligibility: 'JEE Main rank / 10+2 PCM + UP/Open eligibility', pattern: 'Centralized online counselling for UP Govt & Private colleges', officialUrl: 'https://uptac.admissions.nic.in/', counsellingPath: 'engineering-counselling/', icon: 'building' },
+    { id: 'mht-cet', name: 'MHT-CET', full: 'Maharashtra State Common Entrance Test (Engineering / Pharm)', stream: 'Engineering State', date: 'Typically Apr–May (verify cetcell.mahacet.org)', eligibility: '10+2 PCM/PCB', pattern: 'CBT · 80% Class 12 + 20% Class 11 syllabus (Maharashtra board)', officialUrl: 'https://cetcell.mahacet.org/', counsellingPath: 'engineering-counselling/', icon: 'cog' }
   ],
 
   liveForms: [
-    { name: 'Sushant University', city: 'Gurugram', streams: 'Architecture, Design, Law, Engineering', fee: 'Application Open', feeVal: 0 },
-    { name: 'Ganpat University (Gujarat)', city: 'Mehsana, Gujarat', streams: 'Engineering, Pharmacy, Management', fee: 'Application Open', feeVal: 0 },
-    { name: 'Ganpat University (Goa)', city: 'Goa', streams: 'Management, Hospitality, IT', fee: 'Application Open', feeVal: 0 },
-    { name: 'NIMS University', city: 'Jaipur, Rajasthan', streams: 'Medical, Paramedical, Engineering, Law', fee: 'Application Open', feeVal: 0 },
-    { name: 'JK Lakshmipat University (JKLU)', city: 'Jaipur, Rajasthan', streams: 'B.Tech, B.Des, BBA', fee: 'Application Open', feeVal: 0 },
-    { name: 'BML Munjal University', city: 'Gurugram', streams: 'B.Tech, BBA, MBA, BA LLB', fee: 'Application Open', feeVal: 0 },
-    { name: 'SGT University', city: 'Gurugram', streams: 'Medical, Dental, Pharmacy, Engineering', fee: 'Application Open', feeVal: 0 },
-    { name: 'SRM University Sonipat', city: 'Delhi NCR', streams: 'B.Tech, Law, Management', fee: '₹1,400', feeVal: 1400 },
-    { name: 'Rishihood University', city: 'Sonipat, Delhi NCR', streams: 'Design, Entrepreneurship, Tech', fee: '₹1,000', feeVal: 1000 },
-    { name: 'Karnawati University', city: 'Gandhinagar, Gujarat', streams: 'Design (UID), Law, Liberal Arts', fee: '₹3,000', feeVal: 3000 },
-    { name: 'K.R. Mangalam University', city: 'Gurugram', streams: 'Engineering, Pharmacy, Law, BBA', fee: 'Application Open', feeVal: 0 },
-    { name: 'Amity University Mohali', city: 'Punjab', streams: 'B.Tech, MBA, Law, Journalism', fee: 'Application Open', feeVal: 0 },
-    { name: 'GD Goenka University', city: 'Gurugram', streams: 'Engineering, Architecture, Hospitality', fee: '₹1,100', feeVal: 1100 },
-    { name: 'Lovely Professional University (LPU)', city: 'Punjab', streams: 'B.Tech, MBA, Pharmacy, Design', fee: 'Application Open', feeVal: 0 },
-    { name: 'Chitkara University', city: 'Chandigarh / Punjab', streams: 'Engineering, Healthcare, MBA', fee: 'Application Open', feeVal: 0 },
-    { name: 'Doon Business School (DBS)', city: 'Dehradun', streams: 'PGDM, MBA, BBA, B.Com', fee: 'Application Open', feeVal: 0 },
-    { name: 'Quantum University', city: 'Roorkee', streams: 'B.Tech, MBA, BCA, Journalism', fee: '₹1,200', feeVal: 1200 },
-    { name: 'Woxsen University', city: 'Hyderabad', streams: 'MBA, B.Des, B.Arch, B.Tech', fee: '₹2,000', feeVal: 2000 },
-    { name: 'ATLAS SkillTech University', city: 'Mumbai', streams: 'Design, Management, Tech', fee: '₹3,500', feeVal: 3500 },
-    { name: 'Universal AI University', city: 'Karjat, Mumbai', streams: 'AI, Management, Liberal Arts', fee: 'Application Open', feeVal: 0 },
-    { name: 'Alliance University', city: 'Bangalore', streams: 'Law, MBA, B.Tech, BBA', fee: 'Application Open', feeVal: 0 },
-    { name: 'Graphic Era Hill University', city: 'Dehradun / Bhimtal', streams: 'B.Tech, BCA, BBA, Pharmacy', fee: '₹1,100', feeVal: 1100 },
-    { name: 'Graphic Era Deemed University', city: 'Dehradun', streams: 'B.Tech, MBA, Biotech, HM', fee: '₹1,100', feeVal: 1100 },
-    { name: 'IILM University', city: 'Greater Noida / Gurugram', streams: 'MBA, BBA, Law, B.Tech', fee: '₹1,100', feeVal: 1100 },
-    { name: 'Bennett University', city: 'Greater Noida', streams: 'B.Tech, Law, Media, MBA', fee: '₹1,500', feeVal: 1500 },
-    { name: 'Pearl Academy', city: 'Delhi / Mumbai / Jaipur', streams: 'Fashion, Interior & Communication Design', fee: '₹2,000', feeVal: 2000 },
-    { name: 'SRM University AP', city: 'Amaravati', streams: 'B.Tech, BBA, MBA, Sciences', fee: '₹1,400', feeVal: 1400 },
-    { name: 'Galgotias University', city: 'Greater Noida', streams: 'B.Tech, BCA, Law, Pharmacy', fee: 'Application Open', feeVal: 0 }
+    { name: 'Bennett University', city: 'Greater Noida, Delhi NCR', streams: 'B.Tech, BBA, MBA, BA LLB, Media', eligibility: '10+2 merit / JEE / CUET / CLAT', fee: '₹1,500', feeVal: 1500, status: 'Check official 2027 cycle', officialUrl: 'https://www.bennett.edu.in/admissions/' },
+    { name: 'Woxsen University', city: 'Hyderabad, Telangana', streams: 'MBA, B.Des, B.Arch, B.Tech, BBA', eligibility: '10+2 or Grad + WAT/CAT/NMAT', fee: '₹2,000', feeVal: 2000, status: 'Check official rolling round', officialUrl: 'https://woxsen.edu.in/admissions/' },
+    { name: 'SRM Institute / SRM AP', city: 'Chennai & Amaravati', streams: 'B.Tech, BBA, MBA, Sciences', eligibility: '10+2 PCM (60% avg) + SRMJEEE / JEE', fee: '₹1,400', feeVal: 1400, status: 'Verify SRMJEEE phase date', officialUrl: 'https://applications.srmist.edu.in/' },
+    { name: 'Graphic Era Deemed University', city: 'Dehradun, Uttarakhand', streams: 'B.Tech, BCA, BBA, MBA, BHM', eligibility: '10+2 merit / JEE / CUET', fee: '₹1,100', feeVal: 1100, status: 'Verify admission window', officialUrl: 'https://geu.ac.in/' },
+    { name: 'Graphic Era Hill University', city: 'Dehradun / Bhimtal', streams: 'B.Tech, BCA, BBA, Pharmacy', eligibility: '10+2 merit / CUET', fee: '₹1,100', feeVal: 1100, status: 'Verify admission window', officialUrl: 'https://gehu.ac.in/' },
+    { name: 'Alliance University', city: 'Bangalore, Karnataka', streams: 'BA LLB, MBA, B.Tech, BBA', eligibility: 'CLAT / CAT / AUSAT + PI', fee: '₹1,000 (verify)', feeVal: 1000, status: 'Rolling rounds — verify portal', officialUrl: 'https://www.alliance.edu.in/' },
+    { name: 'BML Munjal University', city: 'Gurugram, Delhi NCR', streams: 'B.Tech, BBA, MBA, BA LLB', eligibility: 'JEE / CAT / CLAT + Case discussion', fee: 'Verify on portal', feeVal: 0, status: 'Check round schedule', officialUrl: 'https://www.bmu.edu.in/' },
+    { name: 'IILM University', city: 'Greater Noida & Gurugram', streams: 'MBA, BBA, Law, B.Tech', eligibility: '10+2 / Grad + Interview', fee: '₹1,100', feeVal: 1100, status: 'Check round schedule', officialUrl: 'https://iilm.edu.in/' },
+    { name: 'ATLAS SkillTech University', city: 'Mumbai, Maharashtra', streams: 'Design, Management, Tech', eligibility: '10+2 + Aptitude & Portfolio/PI', fee: '₹3,500', feeVal: 3500, status: 'Check admission cohort', officialUrl: 'https://atlasuniversity.edu.in/' },
+    { name: 'Pearl Academy', city: 'Delhi / Mumbai / Jaipur / Bengaluru', streams: 'Fashion, Interior & Communication Design', eligibility: '10+2 + Design Aptitude Test', fee: '₹2,000', feeVal: 2000, status: 'Cycle dates on portal', officialUrl: 'https://pearlacademy.com/' },
+    { name: 'SRM University Sonipat', city: 'Sonipat, Delhi NCR', streams: 'B.Tech, Law, Management', eligibility: '10+2 + SRMJEEE / CLAT / JEE', fee: '₹1,400', feeVal: 1400, status: 'Check official window', officialUrl: 'https://srmuniversity.ac.in/' },
+    { name: 'Rishihood University', city: 'Sonipat, Delhi NCR', streams: 'Design, Entrepreneurship, Tech, Psychology', eligibility: '10+2 + RSAT / Interview', fee: '₹1,000', feeVal: 1000, status: 'Check scholarship round', officialUrl: 'https://rishihood.edu.in/' },
+    { name: 'Karnawati University', city: 'Gandhinagar, Gujarat', streams: 'Design (UID), Law, Liberal Arts', eligibility: '10+2 + UID DAT / CLAT', fee: '₹3,000', feeVal: 3000, status: 'Check exam dates on portal', officialUrl: 'https://karnawatiuniversity.edu.in/' },
+    { name: 'Lovely Professional University (LPU)', city: 'Phagwara, Punjab', streams: 'B.Tech, MBA, Pharmacy, Design', eligibility: '10+2 / LPUNEST', fee: 'Verify LPUNEST fee', feeVal: 0, status: 'Multi-phase LPUNEST schedule', officialUrl: 'https://admission.lpu.in/' },
+    { name: 'Chitkara University', city: 'Chandigarh / Punjab & HP', streams: 'Engineering, Healthcare, MBA', eligibility: '10+2 / JEE / CAT', fee: 'Verify on portal', feeVal: 0, status: 'Check session notice', officialUrl: 'https://www.chitkara.edu.in/' },
+    { name: 'GD Goenka University', city: 'Gurugram, Delhi NCR', streams: 'Engineering, Architecture, Hospitality', eligibility: '10+2 + Goenka Aptitude Test', fee: '₹1,100', feeVal: 1100, status: 'Rolling admissions', officialUrl: 'https://www.gdgoenkauniversity.com/' },
+    { name: 'Quantum University', city: 'Roorkee, Uttarakhand', streams: 'B.Tech, MBA, BCA, Journalism', eligibility: '10+2 / Q-Care scholarship test', fee: '₹1,200', feeVal: 1200, status: 'Check current cycle', officialUrl: 'https://quantumuniversity.edu.in/' },
+    { name: 'Sushant University', city: 'Gurugram, Delhi NCR', streams: 'Architecture, Design, Law, Engineering', eligibility: '10+2 + NATA / JEE / CLAT', fee: 'Verify on portal', feeVal: 0, status: 'Verify portal', officialUrl: 'https://sushantuniversity.edu.in/' },
+    { name: 'SGT University', city: 'Gurugram, Delhi NCR', streams: 'Medical, Dental, Pharmacy, Engineering', eligibility: 'NEET (Med/Dental) / 10+2', fee: 'Verify on portal', feeVal: 0, status: 'Medical via MCC Deemed/Haryana', officialUrl: 'https://sgtuniversity.ac.in/' },
+    { name: 'NIMS University', city: 'Jaipur, Rajasthan', streams: 'Medical, Paramedical, Engineering, Law', eligibility: 'NEET (Med) / 10+2 merit', fee: 'Verify on portal', feeVal: 0, status: 'Check university notice', officialUrl: 'https://www.nimsuniversity.org/' },
+    { name: 'JK Lakshmipat University (JKLU)', city: 'Jaipur, Rajasthan', streams: 'B.Tech, B.Des, BBA', eligibility: '10+2 + Portfolio / Interaction', fee: 'Verify on portal', feeVal: 0, status: 'Check round schedule', officialUrl: 'https://jklu.edu.in/' },
+    { name: 'K.R. Mangalam University', city: 'Gurugram, Delhi NCR', streams: 'Engineering, Pharmacy, Law, BBA', eligibility: '10+2 + KREE test', fee: 'Verify on portal', feeVal: 0, status: 'Check session schedule', officialUrl: 'https://www.krmangalam.edu.in/' },
+    { name: 'Ganpat University', city: 'Mehsana, Gujarat & Goa', streams: 'Engineering, Pharmacy, Management, IT', eligibility: '10+2 / GUJCET / ACPC', fee: 'Verify on portal', feeVal: 0, status: 'Check ACPC & direct window', officialUrl: 'https://www.ganpatuniversity.ac.in/' },
+    { name: 'Amity University Mohali', city: 'Mohali, Punjab', streams: 'B.Tech, MBA, Law, Journalism', eligibility: '10+2 / Interview', fee: 'Verify on portal', feeVal: 0, status: 'Check round deadline', officialUrl: 'https://www.amity.edu/mohali/' },
+    { name: 'Doon Business School (DBS)', city: 'Dehradun, Uttarakhand', streams: 'PGDM, MBA, BBA, B.Com', eligibility: 'CAT / MAT / CMAT + GD-PI', fee: 'Verify on portal', feeVal: 0, status: 'Check PGDM round', officialUrl: 'https://www.doonbusinessschool.com/' },
+    { name: 'Universal AI University', city: 'Karjat, Mumbai', streams: 'AI, Management, Liberal Arts', eligibility: '10+2 / UBSAT / CAT', fee: 'Verify on portal', feeVal: 0, status: 'Check round dates', officialUrl: 'https://www.universalai.in/' },
+    { name: 'Galgotias University', city: 'Greater Noida, Delhi NCR', streams: 'B.Tech, BCA, Law, Pharmacy', eligibility: '10+2 merit / CUET / JEE', fee: 'Verify on portal', feeVal: 0, status: 'Check university portal', officialUrl: 'https://www.galgotiasuniversity.edu.in/' }
   ],
 
   onlineUniversities: [
-    { name: 'NMIMS University', city: 'Mumbai', programs: 3, specs: 8, courses: ['BBA', 'B.Com', 'MBA'], fee: '₹1,200', level: 'UG & PG' },
-    { name: 'Manipal Academy of Higher Education (MAHE)', city: 'Manipal', programs: 5, specs: 14, courses: ['MBA', 'M.Sc', 'MSc-BA'], fee: '₹100', level: 'PG' },
-    { name: 'Jain University', city: 'Bangalore', programs: 6, specs: 31, courses: ['B.Com', 'BBA', 'M.Com'], fee: '₹2,500', level: 'UG & PG' },
-    { name: 'Uttaranchal University', city: 'Dehradun', programs: 5, specs: 11, courses: ['BA', 'BBA', 'BCA'], fee: '₹100', level: 'UG' },
-    { name: 'Kurukshetra University', city: 'Haryana', programs: 7, specs: 13, courses: ['BA', 'B.Com', 'BBA'], fee: '₹1,000', level: 'UG' },
-    { name: 'Andhra University', city: 'Visakhapatnam', programs: 3, specs: 7, courses: ['MBA', 'MCA', 'MA'], fee: '₹1,000', level: 'PG' },
-    { name: 'Shoolini University', city: 'Solan, HP', programs: 4, specs: 19, courses: ['MBA', 'BBA', 'BA'], fee: '₹500', level: 'UG & PG' },
-    { name: 'Amrita University', city: 'Coimbatore', programs: 7, specs: 14, courses: ['B.Com', 'BBA', 'BCA'], fee: '₹100', level: 'UG' },
-    { name: 'Maharishi Markandeshwar University', city: 'Mullana, Haryana', programs: 6, specs: 14, courses: ['BBA', 'BCA', 'B.Com Hons'], fee: '₹500', level: 'UG' },
-    { name: 'Vignan University', city: 'Guntur, AP', programs: 4, specs: 13, courses: ['BBA', 'BCA', 'MCA'], fee: '₹2,500', level: 'UG & PG' },
-    { name: 'Amity University Online', city: 'Noida', programs: 9, specs: 28, courses: ['BCA', 'BBA', 'B.Com'], fee: '₹100', level: 'UG' },
-    { name: 'GLA University', city: 'Mathura, UP', programs: 7, specs: 16, courses: ['BBA', 'BCA', 'B.Com'], fee: '₹1,000', level: 'UG' },
-    { name: 'Dr. D. Y. Patil Vidyapeeth University', city: 'Pune', programs: 3, specs: 22, courses: ['BBA', 'Certificate', 'MBA'], fee: '₹100', level: 'UG & PG' },
-    { name: 'UPES University', city: 'Dehradun', programs: 3, specs: 18, courses: ['BBA', 'BCA', 'MBA'], fee: '₹100', level: 'UG & PG' },
-    { name: 'Lovely Professional University (LPU)', city: 'Phagwara, Punjab', programs: 7, specs: 18, courses: ['BA', 'MA', 'M.Sc'], fee: '₹600', level: 'UG & PG' },
-    { name: 'Manipal University Jaipur', city: 'Jaipur', programs: 8, specs: 22, courses: ['BBA', 'BCA', 'B.Com'], fee: '₹600', level: 'UG' },
-    { name: 'Chandigarh University', city: 'Punjab', programs: 8, specs: 18, courses: ['BA', 'BBA', 'BCA'], fee: '₹500', level: 'UG' }
+    { name: 'NMIMS Global (CDOE)', city: 'Mumbai', programs: 3, specs: 8, courses: ['BBA', 'B.Com', 'MBA'], fee: 'Reg. ₹1,200 · verify semester fee', level: 'UG & PG', totalFeeNote: 'Check current semester fee on online.nmims.edu', examMode: 'Online Proctored / Exam Centres (verify notice)', officialUrl: 'https://online.nmims.edu/' },
+    { name: 'Manipal Academy of Higher Education (MAHE)', city: 'Manipal', programs: 5, specs: 14, courses: ['MBA', 'M.Sc'], fee: 'Reg. ₹100 · verify tuition', level: 'PG', totalFeeNote: 'Approx. ₹2.6L–₹2.8L total MBA (check online.manipal.edu)', examMode: 'Online remote-proctored', officialUrl: 'https://www.onlinemanipal.com/' },
+    { name: 'Jain (Deemed-to-be) University Online', city: 'Bangalore', programs: 6, specs: 31, courses: ['B.Com', 'BBA', 'M.Com', 'MBA'], fee: 'Reg. ₹2,500 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check semester schedule at onlinejain.com', examMode: 'Online proctored', officialUrl: 'https://onlinejain.com/' },
+    { name: 'Amity University Online', city: 'Noida', programs: 9, specs: 28, courses: ['BCA', 'BBA', 'B.Com', 'MBA'], fee: 'Verify reg. fee', level: 'UG & PG', totalFeeNote: 'Check exact semester tuition on amityonline.com', examMode: 'Online proctored', officialUrl: 'https://amityonline.com/' },
+    { name: 'Manipal University Jaipur (MUJ Online)', city: 'Jaipur', programs: 8, specs: 22, courses: ['BBA', 'BCA', 'B.Com', 'MBA'], fee: 'Reg. ₹600 · verify tuition', level: 'UG & PG', totalFeeNote: 'Approx. ₹1.35L–₹1.75L total (verify current batch)', examMode: 'Online remote-proctored', officialUrl: 'https://www.onlinemanipal.com/' },
+    { name: 'Dr. D. Y. Patil Vidyapeeth Online (DPU-COL)', city: 'Pune', programs: 3, specs: 22, courses: ['BBA', 'MBA', 'Certificate'], fee: 'Verify reg. fee', level: 'UG & PG', totalFeeNote: 'Check semester fee on dpuonline.com', examMode: 'Online proctored', officialUrl: 'https://dpuonline.com/' },
+    { name: 'Chandigarh University Online', city: 'Punjab', programs: 8, specs: 18, courses: ['BA', 'BBA', 'BCA', 'MBA'], fee: 'Reg. ₹500 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check onlinecu.in fee table', examMode: 'Online proctored', officialUrl: 'https://www.onlinecu.in/' },
+    { name: 'LPU Online (Lovely Professional University)', city: 'Phagwara, Punjab', programs: 7, specs: 18, courses: ['BA', 'BCA', 'MBA', 'MCA'], fee: 'Reg. ₹600 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check lpuonline.com current fee', examMode: 'Online proctored', officialUrl: 'https://www.lpuonline.com/' },
+    { name: 'Amrita Ahead (Amrita Vishwa Vidyapeetham)', city: 'Coimbatore', programs: 7, specs: 14, courses: ['B.Com', 'BBA', 'BCA', 'MBA'], fee: 'Verify on portal', level: 'UG & PG', totalFeeNote: 'Check amrita.edu/ahead', examMode: 'Online proctored', officialUrl: 'https://www.amrita.edu/ahead/' },
+    { name: 'Uttaranchal University Online', city: 'Dehradun', programs: 5, specs: 11, courses: ['BA', 'BBA', 'BCA', 'MBA'], fee: 'Verify on portal', level: 'UG & PG', totalFeeNote: 'Check onlineuu.in fee structure', examMode: 'Online proctored', officialUrl: 'https://www.onlineuu.in/' },
+    { name: 'UPES Online (ON)', city: 'Dehradun', programs: 3, specs: 18, courses: ['BBA', 'BCA', 'MBA'], fee: 'Verify on portal', level: 'UG & PG', totalFeeNote: 'Check upes.ac.in/online', examMode: 'Online proctored', officialUrl: 'https://www.upes.ac.in/online' },
+    { name: 'Shoolini University Online', city: 'Solan, HP', programs: 4, specs: 19, courses: ['MBA', 'BBA', 'BA'], fee: 'Reg. ₹500 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check shooliniuniversity.com/online', examMode: 'Online proctored', officialUrl: 'https://shooliniuniversity.com/' },
+    { name: 'Vignan Online', city: 'Guntur, AP', programs: 4, specs: 13, courses: ['BBA', 'BCA', 'MCA', 'MBA'], fee: 'Reg. ₹2,500 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check vignanonline.com', examMode: 'Online proctored', officialUrl: 'https://vignanonline.com/' },
+    { name: 'GLA University Online', city: 'Mathura, UP', programs: 7, specs: 16, courses: ['BBA', 'BCA', 'B.Com', 'MBA'], fee: 'Reg. ₹1,000 · verify tuition', level: 'UG & PG', totalFeeNote: 'Check online.gla.ac.in', examMode: 'Online proctored', officialUrl: 'https://online.gla.ac.in/' },
+    { name: 'Kurukshetra University (CDOE)', city: 'Kurukshetra, Haryana', programs: 7, specs: 13, courses: ['BA', 'B.Com', 'BBA'], fee: 'Reg. ₹1,000 · verify tuition', level: 'UG', totalFeeNote: 'Check kuk.ac.in DEB list', examMode: 'University schedule', officialUrl: 'https://www.kuk.ac.in/' },
+    { name: 'Andhra University Online', city: 'Visakhapatnam', programs: 3, specs: 7, courses: ['MBA', 'MCA', 'MA'], fee: 'Reg. ₹1,000 · verify tuition', level: 'PG', totalFeeNote: 'Check andhrauniversity.edu.in', examMode: 'University schedule', officialUrl: 'https://www.andhrauniversity.edu.in/' },
+    { name: 'Maharishi Markandeshwar University Online', city: 'Mullana, Haryana', programs: 6, specs: 14, courses: ['BBA', 'BCA', 'B.Com Hons'], fee: 'Reg. ₹500 · verify tuition', level: 'UG', totalFeeNote: 'Check mmumullana.org', examMode: 'Online / University exam', officialUrl: 'https://www.mmumullana.org/' }
   ],
 
   neetCutoffs: [
@@ -204,14 +333,14 @@ window.A360_DATA = {
 
   studyAbroad: {
     featured: [
-      { name: 'Canada', region: 'North America', badge: 'FEATURED', univs: '90+ Universities', programs: '12,000+ Programs', highlight: 'Co-op degrees & PR-friendly pathways', img: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=700&q=75&auto=format&fit=crop' },
-      { name: 'USA', region: 'North America', badge: 'MOST POPULAR', univs: '120+ Universities', programs: '15,000+ Programs', highlight: 'STEM OPT work visa & research labs', img: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=700&q=75&auto=format&fit=crop' },
-      { name: 'United Kingdom', region: 'Europe', badge: 'POPULAR', univs: '80+ Universities', programs: '9,000+ Programs', highlight: '1-year Masters & Graduate Route visa', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=700&q=75&auto=format&fit=crop' },
-      { name: 'Australia', region: 'Oceania', badge: 'TOP CHOICE', univs: '75+ Universities', programs: '10,000+ Programs', highlight: 'Post-study work rights & Group of 8', img: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=700&q=75&auto=format&fit=crop' },
-      { name: 'Germany', region: 'Europe', badge: 'LOW TUITION', univs: '65+ Universities', programs: '6,500+ Programs', highlight: 'Public tuition-free STEM universities', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=700&q=75&auto=format&fit=crop' },
-      { name: 'New Zealand', region: 'Oceania', badge: 'QUALITY ED', univs: '8+ Universities', programs: '8,000+ Programs', highlight: 'Globally ranked research universities', img: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=700&q=75&auto=format&fit=crop' },
-      { name: 'Singapore', region: 'Asia', badge: 'ASIA HUB', univs: '18+ Universities', programs: '2,200+ Programs', highlight: 'Global finance & tech hub near India', img: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700&q=75&auto=format&fit=crop' },
-      { name: 'France', region: 'Europe', badge: 'SCHOLARSHIPS', univs: '55+ Universities', programs: '4,500+ Programs', highlight: 'Grandes Écoles business & fashion', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700&q=75&auto=format&fit=crop' }
+      { slug: 'canada', name: 'Canada', region: 'North America', badge: 'FEATURED', highlight: 'Co-op degrees & PGWP pathways (verify latest IRCC permit caps)', img: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=700&q=75&auto=format&fit=crop' },
+      { slug: 'usa', name: 'USA', region: 'North America', badge: 'MOST POPULAR', highlight: 'F-1 OPT (up to 36 months for STEM) & assistantships', img: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=700&q=75&auto=format&fit=crop' },
+      { slug: 'uk', name: 'United Kingdom', region: 'Europe', badge: '1-YR MASTERS', highlight: '1-year taught Masters & Graduate Route visa', img: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=700&q=75&auto=format&fit=crop' },
+      { slug: 'australia', name: 'Australia', region: 'Oceania', badge: 'TOP CHOICE', highlight: 'Subclasses 500/485 post-study work & Group of 8', img: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=700&q=75&auto=format&fit=crop' },
+      { slug: 'germany', name: 'Germany', region: 'Europe', badge: 'LOW TUITION', highlight: 'Public university low/zero-tuition STEM & APS verification', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=700&q=75&auto=format&fit=crop' },
+      { slug: '', name: 'New Zealand', region: 'Oceania', badge: 'QUALITY ED', highlight: 'All 8 public universities globally ranked', img: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=700&q=75&auto=format&fit=crop' },
+      { slug: '', name: 'Singapore', region: 'Asia', badge: 'ASIA HUB', highlight: 'Global finance & tech hub near India', img: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700&q=75&auto=format&fit=crop' },
+      { slug: '', name: 'France', region: 'Europe', badge: 'SCHOLARSHIPS', highlight: 'Grandes Écoles business, engineering & fashion', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700&q=75&auto=format&fit=crop' }
     ],
     allRegions: [
       { name: 'Canada', region: 'North America' }, { name: 'USA', region: 'North America' },
@@ -232,135 +361,155 @@ window.A360_DATA = {
   },
 
   services: {
-    categories: [
-      { title: 'Government College Counselling', desc: 'End-to-end choice filling, round strategy & seat locking for JoSAA, CSAB, AKTU, CUET, DU CSAS & NEET MCC.', link: 'services.html#gov', badge: '₹5,000 – ₹30,000', icon: 'building' },
-      { title: 'Private University Direct Admission', desc: 'Fast-track profile review & admission across 500+ partner universities with scholarship & installment guidance.', link: 'services.html#direct', badge: '500+ Partners', icon: 'gradCap' },
-      { title: 'Management / NRI / LE Quota', desc: 'Transparent seat availability, fee guidance & documentation for Engineering, Medical, MBA & Law quotas.', link: 'services.html#quota', badge: 'Verified Liaison', icon: 'briefcase' },
-      { title: 'Online Degree Programs', desc: 'UGC-DEB approved online BBA, BCA, B.Com, MBA & MCA admissions across 17 leading Indian universities.', link: 'online-degrees.html', badge: '17 Universities', icon: 'code' },
-      { title: 'Study Abroad Guidance', desc: 'Profile evaluation, university shortlisting, SOP/LOR support and visa guidance across 30+ countries.', link: 'study-abroad.html', badge: '30+ Countries', icon: 'external' },
-      { title: 'Premium Admission Services', desc: 'Dedicated Personal Admission Manager, SOP/LOR drafting, Resume building & 1-on-1 Mock Interviews.', link: 'services.html#premium', badge: 'From ₹2,500', icon: 'trophy' }
-    ],
     govPricing: [
-      { group: 'Engineering', title: 'JoSAA Counselling', price: '₹15,000', desc: 'IITs, NITs, IIITs & GFTIs choice filling & mock round strategy.' },
-      { group: 'Engineering', title: 'CSAB Special Rounds', price: '₹5,000', desc: 'Vacant seat targeting in NIT+ system after JoSAA.' },
-      { group: 'Engineering', title: 'AKTU (UPTAC) Counselling', price: '₹5,000', desc: 'UP government & top private engineering college seat locking.' },
-      { group: 'Engineering', title: 'MHT-CET Maharashtra', price: '₹5,000', desc: 'CAP round preference order for Mumbai & Pune colleges.' },
-      { group: 'Engineering', title: 'KCET Karnataka', price: '₹5,000', desc: 'Bangalore & Karnataka engineering merit seat guidance.' },
-      { group: 'Engineering', title: 'REAP Rajasthan', price: '₹5,000', desc: 'State engineering counselling & branch optimization.' },
-      { group: 'Engineering', title: 'HSTES Haryana', price: '₹5,000', desc: 'Haryana & Delhi NCR state engineering seat allocation.' },
+      { group: 'Engineering', title: 'JoSAA Counselling', price: '₹15,000', desc: 'IITs, NITs, IIITs & GFTIs choice filling & mock round strategy (does not guarantee seat allotment).' },
+      { group: 'Engineering', title: 'CSAB Special Rounds', price: '₹5,000', desc: 'Vacant seat targeting in NIT+ system after JoSAA based on historical closing ranks.' },
+      { group: 'Engineering', title: 'AKTU (UPTAC) Counselling', price: '₹5,000', desc: 'UP government & top private engineering college preference order & round tracking.' },
+      { group: 'Engineering', title: 'MHT-CET Maharashtra', price: '₹5,000', desc: 'CAP round preference order & document prep for Mumbai & Pune colleges.' },
+      { group: 'Engineering', title: 'KCET Karnataka', price: '₹5,000', desc: 'Bangalore & Karnataka engineering merit option entry guidance.' },
+      { group: 'Engineering', title: 'REAP Rajasthan', price: '₹5,000', desc: 'State engineering counselling & branch shortlisting support.' },
+      { group: 'Engineering', title: 'HSTES Haryana', price: '₹5,000', desc: 'Haryana & Delhi NCR state engineering seat counselling assistance.' },
       { group: 'UG Central/State', title: 'CUET UG Counselling', price: '₹20,000', desc: 'Central university preference mapping & portal tracking.' },
-      { group: 'UG Central/State', title: 'DU CSAS Portal', price: '₹25,000', desc: 'Delhi University college-course matrix & upgrade rounds.' },
+      { group: 'UG Central/State', title: 'DU CSAS Portal', price: '₹25,000', desc: 'Delhi University college-course matrix & simulated rank upgrade strategy.' },
       { group: 'UG Central/State', title: 'IPU Delhi Counselling', price: '₹20,000', desc: 'GGSIPU B.Tech, BBA, BCA, BJMC & Law round support.' },
-      { group: 'UG Central/State', title: 'Other State UG Counselling', price: '₹15,000', desc: 'State-level central merit admissions across India.' },
-      { group: 'Medical', title: 'MCC All India NEET', price: '₹30,000', desc: 'AIQ 15%, AIIMS, JIPMER, Deemed, DU & IPU quota strategy.' },
+      { group: 'UG Central/State', title: 'Other State UG Counselling', price: '₹15,000', desc: 'State-level central merit admissions guidance across India.' },
+      { group: 'Medical', title: 'MCC All India NEET', price: '₹30,000', desc: 'AIQ 15%, AIIMS, JIPMER, Deemed, DU & IPU choice preference & forfeiture-risk awareness.' },
       { group: 'Medical', title: 'UP State NEET Counselling', price: '₹25,000', desc: 'UPDGME Government & Private medical college choice filling.' },
-      { group: 'Medical', title: 'Rajasthan State NEET', price: '₹25,000', desc: 'RUHS medical & dental merit/management rounds.' },
-      { group: 'Medical', title: 'Karnataka State NEET', price: '₹25,000', desc: 'KEA Karnataka open & private medical seat counselling.' },
-      { group: 'MBA', title: 'State CET MBA Counselling', price: '₹15,000', desc: 'MAH-MBA-CET, UPCET & state MBA/PGDM admissions.' },
-      { group: 'MBA', title: 'MBA Management Quota Support', price: '₹15,000', desc: 'Guided direct & profile-based B-school placement support.' }
+      { group: 'Medical', title: 'Rajasthan State NEET', price: '₹25,000', desc: 'RUHS medical & dental merit/management round tracking.' },
+      { group: 'Medical', title: 'Karnataka State NEET', price: '₹25,000', desc: 'KEA Karnataka open & private medical seat counselling guidance.' },
+      { group: 'MBA', title: 'State CET MBA Counselling', price: '₹15,000', desc: 'MAH-MBA-CET, UPCET & state MBA/PGDM CAP round assistance.' },
+      { group: 'MBA', title: 'MBA Direct & Profile Support', price: '₹15,000', desc: 'Guided B-school application shortlisting & interview readiness.' }
     ],
     quotaStreams: [
-      { stream: 'Engineering', count: '150+ Universities' },
-      { stream: 'Medical', count: '90+ Universities' },
-      { stream: 'Management & MBA', count: '80+ Universities' },
-      { stream: 'Computer Applications', count: '70+ Universities' },
-      { stream: 'Pharmacy', count: '60+ Universities' },
-      { stream: 'Law', count: '40+ Universities' },
-      { stream: 'Architecture', count: '35+ Universities' },
-      { stream: 'Design & Arts', count: '30+ Universities' }
+      { stream: 'Engineering', scope: 'Institutional & Lateral Entry Advisory' },
+      { stream: 'Medical', scope: 'MCC Deemed, State Management & NRI Quota Eligibility' },
+      { stream: 'Management & MBA', scope: 'Institute-Level Seat Guidelines & Fee Verification' },
+      { stream: 'Computer Applications', scope: 'BCA / MCA Direct & Merit Eligibility Review' },
+      { stream: 'Pharmacy', scope: 'B.Pharm / D.Pharm Direct & State Counselling Support' },
+      { stream: 'Law', scope: 'CLAT / Direct LLB Institutional Seat Rules' },
+      { stream: 'Architecture', scope: 'NATA Eligibility & Institutional Intake Guidance' },
+      { stream: 'Design & Arts', scope: 'Portfolio & Direct Application Guidance' }
     ],
     premiumPricing: [
-      { title: 'Personal Admission Manager', price: '₹25,000', unit: 'complete cycle', desc: 'Dedicated senior counsellor managing shortlisting, applications, deadlines & follow-ups.' },
-      { title: 'SOP Drafting', price: '₹5,000', unit: 'per SOP', desc: 'Tailored Statement of Purpose aligned with Indian & global university selection rubrics.' },
-      { title: 'LOR Drafting', price: '₹2,500', unit: 'per LOR', desc: 'Structured Letter of Recommendation templates tailored for academic or work referees.' },
-      { title: 'Resume Building', price: '₹2,500', unit: 'complete CV', desc: 'ATS-friendly academic & MBA/MS admissions CV highlighting projects & internships.' },
-      { title: 'Interview Preparation', price: '₹5,000', unit: 'per session', desc: '1-on-1 mock PI / GD sessions with real admission panel feedback.' },
-      { title: 'Study Abroad Profile Evaluation', price: '₹2,500', unit: 'full report', desc: 'Comprehensive university tier mapping (Ambitious, Target, Safe) & scholarship fit.' }
+      { title: 'Personal Admission Manager', price: '₹25,000', unit: 'complete cycle', desc: 'Dedicated counsellor managing shortlisting, forms, deadlines & documentation checklists.' },
+      { title: 'SOP Drafting', price: '₹5,000', unit: 'per SOP', desc: 'Tailored Statement of Purpose aligned with Indian & global university selection criteria.' },
+      { title: 'LOR Drafting', price: '₹2,500', unit: 'per LOR', desc: 'Structured Letter of Recommendation outlines for academic or employer referees.' },
+      { title: 'Resume Building', price: '₹2,500', unit: 'complete CV', desc: 'ATS-readable academic & MBA/MS admissions CV highlighting projects & internships.' },
+      { title: 'Interview Preparation', price: '₹5,000', unit: 'per session', desc: '1-on-1 mock PI / GD sessions with structured feedback.' },
+      { title: 'Study Abroad Profile Evaluation', price: '₹2,500', unit: 'full report', desc: 'Shortlist tier mapping (Ambitious, Target, Safe), budget estimate & test requirements.' }
     ]
   },
 
   team: [
-    { name: 'Vishal Bhalla', role: 'Expert Counselor', bio: 'Strategic direction, university partnerships & senior admission mentorship.' },
-    { name: 'Manish', role: 'Expert Counselor', bio: 'Academic & career counseling for UG/PG engineering & management.' },
-    { name: 'Ravi Kumar Singh', role: 'Expert Counselor', bio: 'Day-to-day counselling operations & student seat allocation tracking.' },
-    { name: 'Shishir Chakravarti', role: 'Expert Counselor', bio: 'North region university alliances & campus institutional liaison.' },
-    { name: 'Pulkit Oberoi', role: 'Expert Counselor', bio: 'Personalized academic mapping, direct admissions & fee guidance.' },
-    { name: 'Priyanka Bhandari', role: 'Study Abroad Counselor', bio: 'International university shortlisting, SOP strategy & visa documentation.' },
-    { name: 'Sonal', role: 'Expert Counselor', bio: 'Student profile evaluation, CUET & private university applications.' },
-    { name: 'Dev Chitransh', role: 'Head of Content', bio: 'Exam cutoff analysis, counselling guides & verified admission alerts.' },
-    { name: 'Manjeet Singh Sodhi', role: 'Head of Development', bio: 'College discovery tools, NEET rank predictors & student portal engineering.' },
-    { name: 'Niharika', role: 'HR Head', bio: 'Counselor training, quality assurance & people operations across hubs.' },
-    { name: 'Mansi', role: 'Finance Head', bio: 'Transparent billing, scholarship verification & fee advisory operations.' }
+    { name: 'Vishal Bhalla', role: 'Senior Admission Counselor', bio: 'Strategic guidance, institutional partnerships & senior admission mentorship. (Detailed credentials pending profile update)' },
+    { name: 'Manish', role: 'Academic & Career Counselor', bio: 'UG/PG engineering & management course shortlisting. (Full surname & credentials pending profile update)' },
+    { name: 'Ravi Kumar Singh', role: 'Counselling Operations Lead', bio: 'Counselling workflow tracking & document verification readiness.' },
+    { name: 'Shishir Chakravarti', role: 'Institutional Liaison Advisor', bio: 'North India university coordination & campus admission updates.' },
+    { name: 'Pulkit Oberoi', role: 'Senior Admission Advisor', bio: 'Academic profile mapping, direct admissions & fee comparison support.' },
+    { name: 'Priyanka Bhandari', role: 'Study Abroad Counselor', bio: 'International university shortlisting, SOP strategy & visa checklist guidance.' },
+    { name: 'Sonal', role: 'UG Admissions Counselor', bio: 'CUET & private university application support. (Full surname & credentials pending profile update)' },
+    { name: 'Dev Chitransh', role: 'Head of Content & Editorial Research', bio: 'Exam cutoff analysis, counselling rule explainers & official notice verification.' },
+    { name: 'Manjeet Singh Sodhi', role: 'Head of Platform Development', bio: 'College comparison tools, NEET cutoff explorer & web architecture.' },
+    { name: 'Niharika', role: 'HR & Quality Lead', bio: 'Counsellor training & service quality standards. (Full surname & credentials pending profile update)' },
+    { name: 'Mansi', role: 'Finance & Transparency Lead', bio: 'Billing clarity, fee verification & refund desk operations. (Full surname & credentials pending profile update)' }
   ],
 
   testimonials: [
-    { name: 'Sneha Reddy', course: 'BCA · Shiv Nadar University', quote: 'Admission-360 helped me compare top private universities for BCA and guided me through every application deadline without stress.' },
-    { name: 'Arjun Mehta', course: 'M.Tech Data Science · Integral University', quote: 'The counselors gave honest clarity on fee structures, placement records, and helped me complete my PG admission smoothly.' },
-    { name: 'Ishita Gupta', course: 'B.Des Fashion Communication · NID', quote: 'From portfolio direction to interview prep, their personalized guidance kept me confident throughout the design entrance season.' },
-    { name: 'Aditya Singh', course: 'BCA · Galgotia University', quote: 'Getting clear information about eligibility and direct application timelines saved me weeks of confusion after Class 12.' },
-    { name: 'Kavya Nair', course: 'B.Tech Computer Science · GLA University', quote: 'Their JoSAA and private university backup plan made sure I never missed a seat in Computer Science.' },
-    { name: 'Rohan Das', course: 'B.Com (Hons) · SRCC Delhi', quote: 'DU CSAS preference ordering felt overwhelming until their team mapped my CUET score against realistic north-campus cutoffs.' }
+    { name: 'Sneha Reddy', course: 'BCA Admission Guidance', date: '2025 Cycle', quote: 'Admission-360 helped me compare private universities for BCA and keep track of application deadlines without guesswork.' },
+    { name: 'Arjun Mehta', course: 'M.Tech PG Guidance', date: '2025 Cycle', quote: 'The counsellors gave transparent clarity on tuition vs hostel fees and helped organize my PG admission documents smoothly.' },
+    { name: 'Ishita Gupta', course: 'B.Des & Design Entrance Prep', date: '2025 Cycle', quote: 'Portfolio feedback and clear timeline planning kept my preparation structured throughout the design admission season.' },
+    { name: 'Aditya Singh', course: 'Class 12 UG Guidance', date: '2025 Cycle', quote: 'Clear explanation of eligibility and parallel university deadlines saved weeks of confusion after board exams.' },
+    { name: 'Kavya Nair', course: 'B.Tech JoSAA & Backup Planning', date: '2025 Cycle', quote: 'Pairing JoSAA choice filling with a realistic private-university backup plan helped our family decide calmly.' },
+    { name: 'Rohan Das', course: 'CUET / DU CSAS Guidance', date: '2025 Cycle', quote: 'DU CSAS preference ordering felt overwhelming until the team helped organize courses by realistic score tiers.' }
   ],
 
   blogs: [
     {
-      id: 'cutoff-analysis',
-      cat: 'Cutoff Analysis',
-      title: 'Understanding Cutoff Analysis for Engineering Colleges',
-      date: 'Mar 1, 2026',
-      read: '8 min read',
-      img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop',
-      summary: 'How opening and closing ranks shift across JoSAA, CSAB, and AKTU rounds — and how to build a safe choice list.',
-      body: `<p>Every engineering aspirant faces the same challenge after JEE Main results: turning a percentile or CRL rank into a smart preference list. Looking only at Round 1 closing ranks often leads students to miss strong branches that open up in Round 4 or CSAB special rounds.</p><h4>1. Compare Opening vs. Final Round Ranks</h4><p>In JoSAA and state counsellings like UPTAC (AKTU) and MHT-CET, top branches settle early while core specializations see 15%–30% rank movement by the last round.</p><h4>2. Always Keep a Parallel Backup Track</h4><p>Pair central counselling with 2–3 verified private or autonomous universities whose application windows close in February–April so you hold a confirmed offer before peak summer rounds.</p>`
-    },
-    {
-      id: 'counselling-updates',
-      cat: 'Counselling Updates',
-      title: 'Latest Counselling Updates for JEE Main & NEET',
-      date: 'Feb 28, 2026',
+      slug: 'college-admission-after-12th-guide',
+      cat: 'Admission Guide',
+      title: 'Confused About College Admission After 12th? Start With These 5 Decisions',
+      date: 'March 5, 2026',
+      updated: 'December 2026',
       read: '6 min read',
-      img: 'https://images.unsplash.com/photo-1686624386665-4cd01b96d0f6?w=700&q=75&auto=format&fit=crop',
-      summary: 'Key document checklists, category certificate validity rules, and MCC/JoSAA registration timelines for 2026.',
-      body: `<p>Missing a category certificate date or uploading a blurry mark sheet is one of the most common reasons seats get cancelled during online verification in JoSAA and MCC NEET counselling.</p><h4>Essential Verification Checklist</h4><p>Keep your Class 10/12 marksheets, Aadhaar, valid OBC-NCL / EWS certificates issued on or after the authority cut-off date, and domicile proofs scanned and ready before registration opens.</p>`
+      author: 'Dev Chitransh',
+      img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop',
+      summary: 'A step-by-step framework for Class 12 students and parents: stream fit, UGC/AICTE recognition checks, total 4-year cost calculation, entrance vs merit tracks, and backup timelines.'
     },
     {
-      id: 'admission-deadlines',
-      cat: 'Admission Deadlines',
-      title: "Don't Miss These Admission Deadlines",
-      date: 'Feb 25, 2026',
+      slug: 'engineering-cutoff-analysis-josaa-uptac',
+      cat: 'Cutoff Analysis',
+      title: 'JoSAA, CSAB & UPTAC Cutoff Analysis: How Choice Filling Works Across Rounds',
+      date: 'March 1, 2026',
+      updated: 'December 2026',
       read: '7 min read',
+      author: 'Dev Chitransh',
+      img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=700&q=75&auto=format&fit=crop',
+      summary: 'Why Round 1 closing ranks mislead applicants, how Freeze/Float/Slide rules work, and how to balance aspirational vs safe branches.'
+    },
+    {
+      slug: 'jee-main-neet-counselling-documents-updates',
+      cat: 'Counselling Updates',
+      title: 'JEE Main & NEET Counselling Document Checklist: Avoid Verification Rejections',
+      date: 'February 28, 2026',
+      updated: 'December 2026',
+      read: '6 min read',
+      author: 'Dev Chitransh',
+      img: 'https://images.unsplash.com/photo-1686624386665-4cd01b96d0f6?w=700&q=75&auto=format&fit=crop',
+      summary: 'Exact document verification checklist for JoSAA, UPTAC, and MCC NEET UG — including category certificate cut-off rules, migration, gap affidavit, and scan specs.'
+    },
+    {
+      slug: 'college-application-forms-deadlines-guide',
+      cat: 'Admission Deadlines',
+      title: 'Private University Admission Forms & Early Scholarships: What to Verify Before Applying',
+      date: 'February 25, 2026',
+      updated: 'December 2026',
+      read: '5 min read',
+      author: 'Dev Chitransh',
       img: 'https://images.unsplash.com/photo-1758270705067-0d7edee57af0?w=700&q=75&auto=format&fit=crop',
-      summary: 'Calendar of live university application forms closing soon across Delhi NCR, Mumbai, Bangalore, and Hyderabad.',
-      body: `<p>Top private and deemed universities such as Bennett University, SRM AP, Woxsen, ATLAS SkillTech, and Pearl Academy run rolling early-decision cycles with merit scholarships tied to early applications.</p><h4>Track Deadlines Early</h4><p>Visit our Live Forms directory to review university application fees and deadlines in one place so you can apply before scholarship quotas fill up.</p>`
+      summary: 'How to track private university form windows alongside central exams without overpaying application fees or missing UGC refund timelines.'
     },
     {
-      id: 'university-comparison',
+      slug: 'how-to-compare-colleges-beyond-placements',
       cat: 'University Comparison',
-      title: 'Complete Guide to University Comparison',
-      date: 'Feb 20, 2026',
-      read: '10 min read',
+      title: 'Choosing a College? Compare Total Fees & Recognition, Not Just Highest Packages',
+      date: 'February 20, 2026',
+      updated: 'December 2026',
+      read: '7 min read',
+      author: 'Dev Chitransh',
       img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop',
-      summary: 'Evaluate UGC/AICTE recognition, median vs. highest CTC, hostel fees, and faculty ratios before paying fees.',
-      body: `<p>Choosing a college shouldn't rely solely on advertised highest salary packages. Look at median compensation, batch size, accreditation (NAAC/NBA), and total 4-year cost including hostel fees.</p><h4>Use Side-by-Side Comparison</h4><p>Our India Colleges directory lets you shortlist up to 3 institutions and inspect fees, accepted exams, and college type side by side.</p>`
+      summary: 'How Indian families should verify UGC/AICTE/NIRF disclosures, separate median from highest CTC, and calculate 4-year tuition + hostel + exam charges.'
     },
     {
-      id: 'neet-round-strategy',
-      cat: 'Round Strategy Blogs',
-      title: 'Strategic Planning for NEET Round Strategy',
-      date: 'Feb 15, 2026',
-      read: '9 min read',
+      slug: 'neet-ug-counselling-round-strategy-mcc-state',
+      cat: 'Round Strategy',
+      title: 'NEET UG Counselling Process: MCC 15% AIQ vs 85% State Quota & Security Deposit Rules',
+      date: 'February 15, 2026',
+      updated: 'December 2026',
+      read: '8 min read',
+      author: 'Dev Chitransh',
       img: 'https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=700&q=75&auto=format&fit=crop',
-      summary: 'Navigating MCC AIQ vs. State 85% Quota, Deemed University security deposits, and free-exit rules in Round 1.',
-      body: `<p>NEET UG counselling spans multiple overlapping portals — MCC for 15% AIQ, AIIMS, and Deemed universities, plus individual state DME portals for 85% state seats.</p><h4>Free Exit vs. Security Forfeiture</h4><p>Round 1 in MCC offers a free exit, whereas Round 2 upgrades and Round 3 seat allotments carry strict forfeiture and exit penalties. Plan your preference order carefully before locking choices.</p>`
+      summary: 'Clear walkthrough of MCC Round 1 free exit, Round 2 upgradation, Deemed vs State MBBS quotas, and how to avoid forfeiting security deposits.'
     }
   ],
 
+  officialPortals: [
+    { name: 'National Testing Agency (NTA)', scope: 'JEE Main, NEET UG, CUET UG/PG, CMAT bulletins', url: 'https://www.nta.ac.in/' },
+    { name: 'Medical Counselling Committee (MCC)', scope: '15% AIQ, AIIMS, JIPMER & Deemed MBBS/BDS rounds', url: 'https://mcc.nic.in/' },
+    { name: 'JoSAA Portal', scope: 'IITs, NITs, IIITs & GFTIs centralized seat allocation', url: 'https://josaa.nic.in/' },
+    { name: 'CSAB Portal', scope: 'Special rounds for vacant NIT+ engineering seats', url: 'https://csab.nic.in/' },
+    { name: 'UPTAC (AKTU Counselling)', scope: 'Uttar Pradesh B.Tech, MBA, MCA & B.Pharm counselling', url: 'https://uptac.admissions.nic.in/' },
+    { name: 'NIRF India Rankings', scope: 'Ministry of Education institutional rankings', url: 'https://www.nirfindia.org/' },
+    { name: 'UGC Approved Universities', scope: 'Verify Central, State, Private & Deemed university status', url: 'https://www.ugc.gov.in/' },
+    { name: 'UGC-DEB Online Entitlement', scope: 'Verify session-wise online degree approvals', url: 'https://deb.ugc.ac.in/' },
+    { name: 'AICTE Approved Institutes', scope: 'Verify Engineering & Management programme approvals', url: 'https://www.aicte-india.org/' }
+  ],
+
   faqs: [
-    { q: 'What does Admission-360 help students with?', a: 'Admission-360 is an Indian college discovery and admission guidance platform covering 10,000+ colleges, government counselling (JoSAA, CSAB, AKTU, CUET, DU CSAS, MCC/State NEET), direct university admissions, online degrees across 17 universities, and study abroad across 30+ countries.' },
-    { q: 'Is initial career counselling free?', a: 'Yes! Your initial 1-on-1 discovery call with our counsellor is completely free. Paid packages only apply if you opt for dedicated full-cycle Government Counselling management or Premium Services like SOP/LOR drafting or a Personal Admission Manager.' },
-    { q: 'How do I check NEET MBBS closing ranks and bond details?', a: 'Open our NEET Guidance page to filter 1,000+ records across All India (MCC) and State Counselling by quota (AIQ, DU, IPU, AFMC, Govt, MNG, NRI), category, round-wise closing ranks, fees, bond, and stipend.' },
-    { q: 'Are the Online Degree universities UGC-approved?', a: 'Yes, all 17 partner online universities — including NMIMS, MAHE, Jain University, Amity Online, Manipal Jaipur, LPU, and Chandigarh University — offer accredited online UG and PG degree programs.' },
-    { q: 'Where are Admission-360 offices located?', a: 'Our Head Office is at C-240, Golden I - Techzone IV, Noida Extension, UP - 201306, with regional counselling hubs in Patna, Kota, Indore, Dehradun, and Kolkata.' },
-    { q: 'How can I book a session directly with a counsellor?', a: 'Click "Free Consultation" anywhere on the site to request a callback within 2 hours, call +91 7500803666, email hello@admission-360.com, or book a slot on our Zoho Bookings calendar.' }
+    { q: 'What does Admission-360 actually help students and parents with?', a: 'Admission-360 provides structured college comparison, entrance exam timelines, MCC/State NEET & JoSAA/UPTAC counselling support, UGC-DEB online degree guidance, and study-abroad profile evaluation. We never promise guaranteed seats or ranks.' },
+    { q: 'Is the initial 1-on-1 counselling call free?', a: 'Yes. Your initial 15-minute discovery call is free. Optional paid counselling packages (₹2,500–₹30,000) apply only if you choose dedicated round management, SOP/LOR drafting, or personal admission management.' },
+    { q: 'How should students verify NEET UG cutoffs and counselling rules?', a: 'Use our NEET Guidance page for historical reference cutoffs across AIQ, DU, IPU, Govt, Management, and NRI seats, and always cross-check current-cycle bulletins directly on mcc.nic.in and your respective state DME portal.' },
+    { q: 'How do I check if an Online Degree university is officially entitled?', a: 'Always check the institution name, exact programme, and specific academic session on the official UGC Distance Education Bureau portal (deb.ugc.ac.in) before paying fees.' },
+    { q: 'Where is Admission-360 located?', a: 'Our Head Office is at C-240, Golden I - Techzone IV, Noida Extension, UP - 201306. Appointment-based counselling support is available across Patna, Kota, Indore, Dehradun, and Kolkata via +91 7500803666.' },
+    { q: 'How can I contact a counsellor right away?', a: 'Click "1-on-1 Counselling", chat via WhatsApp (+91 7500803666), email hello@admission-360.com, or book a slot on Zoho Bookings.' }
   ]
 };

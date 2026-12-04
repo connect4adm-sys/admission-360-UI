@@ -1,48 +1,59 @@
 /* ============================================================
-   ADMISSION-360 — PER-PAGE CONTROLLERS
+   ADMISSION-360 — INTERACTIVE PAGE CONTROLLERS
+   Progressive enhancement: upgrades static HTML views and
+   wires real filters, comparison trays, and honest form handoff.
    ============================================================ */
-(function(){
+(function () {
   const D = window.A360_DATA;
   const I = window.A360_ICONS;
   const page = document.body.dataset.page || 'home';
+  const BASE = document.body.dataset.base || '';
 
-  function renderCollegeCard(c, isChecked, showCompare){
+  function collegeDetailHref(c) {
+    return c.slug ? `${BASE}colleges/${c.slug}/` : `${BASE}colleges.html?search=${encodeURIComponent(c.name)}`;
+  }
+
+  function courseDetailHref(p) {
+    return p.slug ? `${BASE}courses/${p.slug}/` : `${BASE}courses.html?stream=${encodeURIComponent(p.stream || '')}&q=${encodeURIComponent(p.title)}`;
+  }
+
+  function renderCollegeCard(c, isChecked, showCompare) {
+    const detailUrl = collegeDetailHref(c);
     return `
       <article class="college-card">
         <div class="college-img">
-          <img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'">
+          <img src="${c.img}" alt="${c.name} campus" loading="lazy" onerror="this.style.display='none'">
           <span class="badge badge-sage">${c.type}</span>
         </div>
         <div class="college-body">
           <div class="college-title-row">
             <div class="college-logo">${c.short}</div>
             <div style="flex:1;min-width:0">
-              <div class="college-name">${c.name}</div>
+              <div class="college-name">${c.slug ? `<a href="${detailUrl}">${c.name}</a>` : c.name}</div>
               <div class="college-loc">${I.pin} ${c.city}, ${c.state}</div>
             </div>
           </div>
           <div class="college-tags"><span class="tag">${c.stream}</span><span class="tag">${c.courses}</span></div>
           <div class="college-facts">
-            <div class="fact"><label>Fees</label><span>${c.fees}</span></div>
+            <div class="fact"><label>Annual Tuition</label><span>${c.fees}</span></div>
             <div class="fact"><label>Exams</label><span class="muted">${c.exams}</span></div>
           </div>
           <div class="college-actions">
-            <button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${c.stream}">Enquire</button>
+            <button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${c.stream}" data-consult-note="${c.name}">Enquire</button>
             ${showCompare
               ? `<label class="compare-check ${isChecked ? 'checked' : ''}"><input type="checkbox" data-compare-id="${c.id}" ${isChecked ? 'checked' : ''}>Compare</label>`
-              : `<a href="colleges.html?search=${encodeURIComponent(c.name)}" class="btn btn-secondary btn-sm">Details<span class="sr-only"> for ${c.name}</span></a>`}
+              : `<a href="${detailUrl}" class="btn btn-secondary btn-sm">${c.slug ? 'Full Profile' : 'Details'}<span class="sr-only"> for ${c.name}</span></a>`}
           </div>
         </div>
       </article>`;
   }
 
-  /* ==================== 1. HOME (EXACT new-adm-page.html UI + REAL DATA) ==================== */
-  if(page === 'home'){
-    /* Programmes */
+  /* ==================== 1. HOME (EXACT 16-SECTION UI + REAL WORKFLOWS) ==================== */
+  if (page === 'home') {
     let progFilter = 'all';
-    function renderProgrammes(){
+    function renderProgrammes() {
       const grid = document.getElementById('programmeGrid');
-      if(!grid) return;
+      if (!grid) return;
       const items = D.programmes.filter(p => progFilter === 'all' || p.level === progFilter);
       grid.innerHTML = items.map(p => `
         <div class="programme-card">
@@ -54,13 +65,13 @@
             </div>
           </div>
           <div class="meta">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-          <a href="courses.html?q=${encodeURIComponent(p.title)}" class="link">Explore programme<span class="sr-only">: ${p.title}</span> ${I.arrow}</a>
+          <a href="${courseDetailHref(p)}" class="link">Explore programme<span class="sr-only">: ${p.title}</span> ${I.arrow}</a>
         </div>`).join('');
     }
     document.querySelectorAll('[data-prog-level]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-prog-level]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-prog-level]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
         progFilter = btn.dataset.progLevel;
         renderProgrammes();
       });
@@ -69,9 +80,9 @@
     /* Colleges & Compare Tray */
     let collegeFilter = 'all';
     const compareSelected = [];
-    function renderHomeColleges(){
+    function renderHomeColleges() {
       const grid = document.getElementById('collegeGrid');
-      if(!grid) return;
+      if (!grid) return;
       const items = collegeFilter === 'all'
         ? D.colleges.filter(c => c.featured).slice(0, 12)
         : D.colleges.filter(c => `${c.city} ${c.state}`.toLowerCase().includes(collegeFilter.toLowerCase()));
@@ -80,12 +91,12 @@
         cb.addEventListener('change', e => {
           const id = e.target.dataset.compareId;
           const lbl = e.target.closest('.compare-check');
-          if(e.target.checked){
-            if(compareSelected.length >= 3){ e.target.checked = false; window.showToast('Select up to 3 colleges to compare.'); return; }
+          if (e.target.checked) {
+            if (compareSelected.length >= 3) { e.target.checked = false; window.showToast('Select up to 3 colleges to compare.'); return; }
             compareSelected.push(id); lbl.classList.add('checked');
           } else {
             const pos = compareSelected.indexOf(id);
-            if(pos > -1) compareSelected.splice(pos, 1);
+            if (pos > -1) compareSelected.splice(pos, 1);
             lbl.classList.remove('checked');
           }
           updateCompareTray();
@@ -93,12 +104,12 @@
       });
     }
 
-    function updateCompareTray(){
+    function updateCompareTray() {
       const tray = document.getElementById('compareTray');
-      if(!tray) return;
+      if (!tray) return;
       tray.querySelectorAll('.compare-slot').forEach((slot, i) => {
         const c = D.colleges.find(x => x.id === compareSelected[i]);
-        if(c){
+        if (c) {
           slot.classList.add('filled');
           slot.innerHTML = `${c.short} · ${c.name}<button class="remove" data-remove-slot="${i}" aria-label="Remove">×</button>`;
         } else {
@@ -107,40 +118,45 @@
         }
       });
       tray.querySelectorAll('[data-remove-slot]').forEach(btn => {
-        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot,10), 1); updateCompareTray(); renderHomeColleges(); });
+        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot, 10), 1); updateCompareTray(); renderHomeColleges(); });
       });
       const hint = document.getElementById('compareHint');
-      if(hint){
+      if (hint) {
         hint.style.color = '';
         hint.textContent = compareSelected.length === 0
-          ? 'Tick "Compare" on any college card above to populate this tray.'
-          : `${compareSelected.length} of 3 selected. ${compareSelected.length >= 2 ? 'Click "Compare now" to see them side by side.' : 'Select at least 2 to compare.'}`;
+          ? 'Tick "Compare" on any college card above, or open our full Compare Colleges tool.'
+          : `${compareSelected.length} of 3 selected. ${compareSelected.length >= 2 ? 'Click "Compare now" to inspect fees and exams side by side.' : 'Select at least 2 to compare.'}`;
       }
     }
 
-    window.renderComparison = function(){
-      if(compareSelected.length < 2){
+    window.renderComparison = function () {
+      if (compareSelected.length < 2) {
         const hint = document.getElementById('compareHint');
-        if(hint){ hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
+        if (hint) { hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
         return;
       }
       const cols = compareSelected.map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
       const wrap = document.getElementById('compareTableWrap'), table = document.getElementById('compareTable');
-      if(!wrap || !table) return;
+      if (!wrap || !table) return;
       table.querySelector('thead').innerHTML = `<tr><th>Attribute</th>${cols.map(c => `<th>${c.short}</th>`).join('')}</tr>`;
       table.querySelector('tbody').innerHTML = [
-        ['Name', ...cols.map(c => c.name)], ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
-        ['Stream', ...cols.map(c => c.stream)], ['Type', ...cols.map(c => c.type)],
-        ['Fees', ...cols.map(c => c.fees)], ['Exams', ...cols.map(c => c.exams)]
+        ['Institution', ...cols.map(c => c.slug ? `<a href="colleges/${c.slug}/" style="color:var(--sapphire-deep);text-decoration:underline">${c.name}</a>` : c.name)],
+        ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
+        ['Stream & Ownership', ...cols.map(c => `${c.stream} (${c.type})`)],
+        ['Annual Tuition (Indicative)', ...cols.map(c => c.fees)],
+        ['Total Cost Note', ...cols.map(c => c.totalFee || '—')],
+        ['Accepted Exams', ...cols.map(c => c.exams)],
+        ['Recognition', ...cols.map(c => c.accreditation || '—')]
       ].map(row => `<tr><td>${row[0]}</td>${row.slice(1).map(v => `<td>${v || '—'}</td>`).join('')}</tr>`).join('');
       wrap.classList.add('show');
-      wrap.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      window.A360_TRACK?.('compare_run', { ids: compareSelected.join(',') });
     };
 
     document.querySelectorAll('[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-filter]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
         collegeFilter = btn.dataset.filter;
         renderHomeColleges();
       });
@@ -148,9 +164,9 @@
 
     /* Rankings */
     const rankStreamSel = document.getElementById('rankStream');
-    function renderRankings(){
+    function renderRankings() {
       const body = document.getElementById('rankingBody');
-      if(!body) return;
+      if (!body) return;
       const stream = rankStreamSel?.value || 'Engineering';
       const rows = D.rankingsByStream[stream] || D.rankingsByStream.Engineering;
       body.innerHTML = rows.map(r => `
@@ -165,14 +181,14 @@
     rankStreamSel?.addEventListener('change', renderRankings);
 
     /* Exams */
-    function renderExams(){
+    function renderExams() {
       const grid = document.getElementById('examGrid');
-      if(!grid) return;
-      grid.innerHTML = D.exams.map(e => `
+      if (!grid) return;
+      grid.innerHTML = D.exams.slice(0, 6).map(e => `
         <div class="exam-card">
           <div class="exam-head"><h3>${I[e.icon] || I.book}${e.name}</h3><span class="badge badge-neutral">${e.stream}</span></div>
           <p class="exam-detail"><strong>${e.full}</strong></p>
-          <div class="exam-footer"><span>${e.date}</span><a href="exams.html">View details<span class="sr-only"> for ${e.name}</span> ${I.arrow}</a></div>
+          <div class="exam-footer"><span>${e.date}</span><a href="exams.html#${e.id}">View details<span class="sr-only"> for ${e.name}</span> ${I.arrow}</a></div>
         </div>`).join('');
     }
 
@@ -180,75 +196,99 @@
     const searchInput = document.getElementById('searchInput'), suggestions = document.getElementById('suggestions');
     let activeSearchCat = 'all';
     const SEARCH_INDEX = [
-      ...D.programmes.map(p => ({ label:p.title, type:'Course', href:`courses.html?q=${encodeURIComponent(p.title)}` })),
-      ...D.colleges.map(c => ({ label:c.name, type:'College', href:`colleges.html?search=${encodeURIComponent(c.name)}` })),
-      ...D.exams.map(e => ({ label:e.name, type:'Exam', href:'exams.html' })),
-      { label:'Delhi NCR', type:'Location', href:'colleges.html?city=Delhi%20NCR' },
-      { label:'Bangalore', type:'Location', href:'colleges.html?city=Bangalore' },
-      { label:'Mumbai', type:'Location', href:'colleges.html?city=Mumbai' },
-      { label:'Pune', type:'Location', href:'colleges.html?city=Pune' },
-      { label:'Hyderabad', type:'Location', href:'colleges.html?city=Hyderabad' },
-      { label:'Chennai', type:'Location', href:'colleges.html?city=Chennai' }
+      ...D.programmes.map(p => ({ label: p.title, type: 'Course', href: courseDetailHref(p) })),
+      ...D.colleges.map(c => ({ label: c.name, type: 'College', href: collegeDetailHref(c) })),
+      ...D.exams.map(e => ({ label: e.name, type: 'Exam', href: `exams.html#${e.id}` })),
+      { label: 'Delhi NCR', type: 'Location', href: 'colleges.html?city=Delhi%20NCR' },
+      { label: 'Bangalore', type: 'Location', href: 'colleges.html?city=Bangalore' },
+      { label: 'Mumbai', type: 'Location', href: 'colleges.html?city=Mumbai' },
+      { label: 'Pune', type: 'Location', href: 'colleges.html?city=Pune' },
+      { label: 'Hyderabad', type: 'Location', href: 'colleges.html?city=Hyderabad' },
+      { label: 'Chennai', type: 'Location', href: 'colleges.html?city=Chennai' }
     ];
 
     document.querySelectorAll('.search-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.search-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('.search-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         activeSearchCat = tab.dataset.cat;
-        if(searchInput?.value.trim()) showSuggestions(searchInput.value);
+        if (searchInput?.value.trim()) showSuggestions(searchInput.value);
       });
     });
 
-    function showSuggestions(query){
-      if(!suggestions) return;
+    function showSuggestions(query) {
+      if (!suggestions) return;
       const q = query.toLowerCase().trim();
-      if(!q){ suggestions.classList.remove('open'); suggestions.innerHTML = ''; return; }
-      const catMap = { college:'College', course:'Course', exam:'Exam', location:'Location' };
+      if (!q) { suggestions.classList.remove('open'); suggestions.innerHTML = ''; return; }
+      const catMap = { college: 'College', course: 'Course', exam: 'Exam', location: 'Location' };
       const filtered = SEARCH_INDEX.filter(item => {
-        if(activeSearchCat !== 'all' && catMap[activeSearchCat] && item.type !== catMap[activeSearchCat]) return false;
+        if (activeSearchCat !== 'all' && catMap[activeSearchCat] && item.type !== catMap[activeSearchCat]) return false;
         return item.label.toLowerCase().includes(q);
       }).slice(0, 6);
-      if(!filtered.length){ suggestions.classList.remove('open'); return; }
+      if (!filtered.length) { suggestions.classList.remove('open'); return; }
       suggestions.innerHTML = filtered.map(item => `<a href="${item.href}" class="suggestion-item"><span class="type">${item.type}</span><span>${item.label}</span></a>`).join('');
       suggestions.classList.add('open');
     }
 
-    if(searchInput){
+    if (searchInput) {
       searchInput.addEventListener('input', e => showSuggestions(e.target.value));
-      searchInput.addEventListener('focus', e => { if(e.target.value.trim()) showSuggestions(e.target.value); });
-      searchInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); suggestions?.classList.remove('open'); window.handleSearch(); } });
-      document.addEventListener('click', e => { if(!e.target.closest('.search-shell')) suggestions?.classList.remove('open'); });
+      searchInput.addEventListener('focus', e => { if (e.target.value.trim()) showSuggestions(e.target.value); });
+      searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); suggestions?.classList.remove('open'); window.handleSearch(); } });
+      document.addEventListener('click', e => { if (!e.target.closest('.search-shell')) suggestions?.classList.remove('open'); });
     }
 
-    window.handleSearch = function(){
+    window.handleSearch = function () {
       const q = (searchInput?.value || '').trim();
       const goal = document.getElementById('goalSelect')?.value || '';
       const city = document.getElementById('citySelect')?.value || '';
-      if(!q && !goal && !city){ document.getElementById('colleges')?.scrollIntoView({behavior:'smooth'}); return; }
-      if(city && !q && !goal){
-        collegeFilter = city;
-        document.querySelectorAll('[data-filter]').forEach(b => { const m = b.dataset.filter === city; b.classList.toggle('active', m); b.setAttribute('aria-selected', m ? 'true' : 'false'); });
-        renderHomeColleges();
-        document.getElementById('colleges')?.scrollIntoView({behavior:'smooth'});
-        return;
-      }
+      if (!q && !goal && !city) { document.getElementById('colleges')?.scrollIntoView({ behavior: 'smooth' }); return; }
       const params = new URLSearchParams();
-      if(q) params.set('search', q);
-      if(goal) params.set('stream', goal);
-      if(city) params.set('city', city);
+      if (q) params.set('search', q);
+      if (goal) params.set('stream', goal);
+      if (city) params.set('city', city);
       window.location.href = 'colleges.html?' + params.toString();
     };
+
+    /* Honest Quick Admission Pathway Helper (replaces fake predictor) */
+    const predForm = document.getElementById('pathwayHelperForm');
+    predForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      const ex = document.getElementById('predExam')?.value || '';
+      const sc = (document.getElementById('predScore')?.value || '').trim();
+      const course = document.getElementById('predCourse')?.value || '';
+      const city = document.getElementById('predLocation')?.value || '';
+      const note = document.getElementById('predNote');
+      if (!note) return;
+
+      let targetHref = 'colleges.html';
+      let targetLabel = 'Browse Matching Colleges';
+      if (ex === 'NEET UG' || course === 'MBBS') {
+        targetHref = 'neet-guidance.html';
+        targetLabel = 'Open MCC & State NEET Cutoffs';
+      } else if (ex === 'JEE Main' || course === 'B.Tech') {
+        targetHref = 'engineering-counselling/';
+        targetLabel = 'Open JoSAA & UPTAC Guide';
+      } else if (ex === 'CAT' || course === 'MBA') {
+        targetHref = 'mba-admission-guidance/';
+        targetLabel = 'Open MBA & PGDM Shortlist Guide';
+      } else if (city && city !== 'Select location') {
+        targetHref = `colleges.html?city=${encodeURIComponent(city)}`;
+        targetLabel = `Filter Colleges in ${city}`;
+      }
+      const summary = [ex !== 'Select exam' ? ex : '', sc, course !== 'Select course' ? course : '', city !== 'Select location' ? city : ''].filter(Boolean).join(' · ');
+      note.innerHTML = `Guidance route ready${summary ? ` for <strong>${summary}</strong>` : ''}: <a href="${targetHref}" style="color:#fff;text-decoration:underline;font-weight:700">${targetLabel} →</a> or <button type="button" data-open-consult data-consult-topic="${ex !== 'Select exam' ? ex : course}" data-consult-note="${summary}" style="color:#A8C4EC;text-decoration:underline;font-weight:700">request a manual counsellor shortlist</button>.`;
+      window.A360_TRACK?.('pathway_helper_submit', { exam: ex, course, city });
+    });
 
     /* News Tabs */
     document.querySelectorAll('[data-news-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-news-tab]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-news-tab]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         const cat = tab.dataset.newsTab, grid = document.getElementById('newsGrid');
-        if(!grid) return;
+        if (!grid) return;
         const feature = grid.querySelector('.news-feature'), sideCards = grid.querySelectorAll('.news-small'), sideWrap = grid.querySelector('.news-side');
-        if(feature){
+        if (feature) {
           const cats = (feature.dataset.newsCat || '').split(' ');
           feature.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
         }
@@ -257,37 +297,69 @@
           const cats = (card.dataset.newsCat || '').split(' ');
           const show = cat === 'all' || cats.includes(cat);
           card.style.display = show ? '' : 'none';
-          if(show) visibleSide++;
+          if (show) visibleSide++;
         });
-        if(sideWrap) sideWrap.style.display = visibleSide ? '' : 'none';
+        if (sideWrap) sideWrap.style.display = visibleSide ? '' : 'none';
         grid.style.gridTemplateColumns = (feature && feature.style.display === 'none') || !visibleSide ? '1fr' : '';
       });
     });
 
-    /* Home Enquiry Form */
-    window.handleEnquiry = function(e){
+    /* Honest Home Enquiry & Newsletter Forms */
+    window.handleEnquiry = async function (e) {
       e.preventDefault();
-      const form = e.target, name = form.querySelector('#enqName'), email = form.querySelector('#enqEmail'), interest = form.querySelector('#enqInterest');
+      const form = e.target;
+      const name = form.querySelector('#enqName');
+      const email = form.querySelector('#enqEmail');
+      const phone = form.querySelector('#enqPhone');
+      const interest = form.querySelector('#enqInterest');
       let ok = true;
       [name, email, interest].forEach(f => {
         const wrap = f.closest('.form-field');
-        if(!f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value))){ wrap.classList.add('invalid'); ok = false; }
-        else { wrap.classList.remove('invalid'); }
+        const invalid = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+        wrap.classList.toggle('invalid', invalid);
+        if (invalid) ok = false;
       });
-      if(!ok) return;
-      const status = document.getElementById('enquiryStatus');
-      status.textContent = `Thanks, ${name.value.trim().split(' ')[0]} — an Admission-360 counselor will call you within 2 hours (${D.brand.phone}).`;
-      status.classList.add('show');
-      window.showToast('Counselling request received!');
-      form.reset();
+      if (!ok) return;
+      const statusEl = document.getElementById('enquiryStatus');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      await window.A360_SUBMIT_LEAD?.({
+        form,
+        kind: 'Home Enquiry',
+        payload: {
+          name: name.value.trim(),
+          email: email.value.trim(),
+          phone: (phone?.value || '').replace(/\D/g, '').slice(-10),
+          goal: interest.value
+        },
+        statusEl,
+        submitBtn
+      });
     };
+
+    document.getElementById('newsletterForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const form = e.target;
+      const emailEl = form.querySelector('input[type="email"]');
+      const statusEl = document.getElementById('newsletterStatus');
+      if (!emailEl || !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) {
+        window.showToast('Please enter a valid email address.');
+        return;
+      }
+      await window.A360_SUBMIT_LEAD?.({
+        form,
+        kind: 'Newsletter Alerts',
+        payload: { email: emailEl.value.trim(), goal: 'Weekly Exam & Admission Alerts' },
+        statusEl,
+        submitBtn: form.querySelector('button[type="submit"]')
+      });
+    });
 
     renderProgrammes(); renderHomeColleges(); renderRankings(); renderExams(); updateCompareTray();
     window.observeReveals();
   }
 
   /* ==================== 2. COLLEGES DIRECTORY & COMPARE ==================== */
-  if(page === 'colleges'){
+  if (page === 'colleges') {
     const params = new URLSearchParams(window.location.search);
     const fSearch = document.getElementById('colSearch');
     const fCity = document.getElementById('colCity');
@@ -296,54 +368,60 @@
     const fDegree = document.getElementById('colDegree');
     const fFee = document.getElementById('colMaxFee');
     const fFeeLabel = document.getElementById('colMaxFeeVal');
+    const fSort = document.getElementById('colSort');
     const grid = document.getElementById('collegeGrid');
     const countEl = document.getElementById('colCount');
     const compareSelected = [];
 
-    if(params.get('search') || params.get('q')) fSearch.value = params.get('search') || params.get('q');
-    if(params.get('city')) fCity.value = params.get('city');
-    if(params.get('stream')) fStream.value = params.get('stream');
-    if(params.get('type')) fType.value = params.get('type');
+    if (params.get('search') || params.get('q')) fSearch.value = params.get('search') || params.get('q');
+    if (params.get('city')) fCity.value = params.get('city');
+    if (params.get('stream')) fStream.value = params.get('stream');
+    if (params.get('type')) fType.value = params.get('type');
 
-    function updateFeeLabel(){
+    function updateFeeLabel() {
       const v = parseInt(fFee.value, 10);
-      fFeeLabel.textContent = v >= 2000000 ? 'Any (up to ₹20L)' : `Up to ₹${(v/100000).toFixed(1)}L`;
+      fFeeLabel.textContent = v >= 600000 ? 'Any (up to ₹6.0L+/yr)' : `Up to ₹${(v / 100000).toFixed(1)}L / yr`;
     }
 
-    function applyFilters(){
+    function applyFilters() {
       const q = fSearch.value.trim().toLowerCase();
       const city = fCity.value;
       const stream = fStream.value;
       const type = fType.value;
       const degree = fDegree.value;
       const maxFee = parseInt(fFee.value, 10);
+      const sortMode = fSort?.value || 'featured';
 
       const items = D.colleges.filter(c => {
-        if(q && !(`${c.name} ${c.city} ${c.state} ${c.stream} ${c.courses} ${c.exams}`.toLowerCase().includes(q))) return false;
-        if(city && !(`${c.city} ${c.state}`.toLowerCase().includes(city.toLowerCase()))) return false;
-        if(stream && !c.stream.toLowerCase().includes(stream.toLowerCase())) return false;
-        if(type && c.type !== type) return false;
-        if(degree && c.degree !== degree) return false;
-        if(c.feeNum > maxFee) return false;
+        if (q && !(`${c.name} ${c.city} ${c.state} ${c.stream} ${c.courses} ${c.exams}`.toLowerCase().includes(q))) return false;
+        if (city && !(`${c.city} ${c.state}`.toLowerCase().includes(city.toLowerCase()))) return false;
+        if (stream && !c.stream.toLowerCase().includes(stream.toLowerCase())) return false;
+        if (type && c.type !== type) return false;
+        if (degree && c.degree !== degree) return false;
+        if (maxFee < 600000 && c.feeNum > maxFee) return false;
         return true;
       });
 
-      countEl.textContent = `Showing ${items.length} of ${D.colleges.length} featured colleges (from 10,000+ indexed on Admission-360)`;
+      if (sortMode === 'fee-asc') items.sort((a, b) => a.feeNum - b.feeNum);
+      else if (sortMode === 'fee-desc') items.sort((a, b) => b.feeNum - a.feeNum);
+      else if (sortMode === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+
+      countEl.textContent = `Showing ${items.length} of ${D.colleges.length} curated institutions (verify latest prospectus fees on official college portals)`;
       grid.innerHTML = items.length
         ? items.map(c => renderCollegeCard(c, compareSelected.includes(c.id), true)).join('')
-        : `<div class="review-empty" style="grid-column:1/-1"><h3>No colleges match those filters</h3><p>Try resetting filters or broadening your fee budget.</p><button class="btn btn-primary" id="resetCollegesEmpty">Reset filters</button></div>`;
+        : `<div class="review-empty" style="grid-column:1/-1"><h3>No colleges match those filters</h3><p>Try resetting filters or broadening your annual tuition range.</p><button class="btn btn-primary" id="resetCollegesEmpty">Reset filters</button></div>`;
 
       document.getElementById('resetCollegesEmpty')?.addEventListener('click', resetAll);
       grid.querySelectorAll('[data-compare-id]').forEach(cb => {
         cb.addEventListener('change', e => {
           const id = e.target.dataset.compareId;
           const lbl = e.target.closest('.compare-check');
-          if(e.target.checked){
-            if(compareSelected.length >= 3){ e.target.checked = false; window.showToast('You can compare up to 3 colleges at once.'); return; }
+          if (e.target.checked) {
+            if (compareSelected.length >= 3) { e.target.checked = false; window.showToast('You can compare up to 3 colleges at once.'); return; }
             compareSelected.push(id); lbl.classList.add('checked');
           } else {
             const idx = compareSelected.indexOf(id);
-            if(idx > -1) compareSelected.splice(idx, 1);
+            if (idx > -1) compareSelected.splice(idx, 1);
             lbl.classList.remove('checked');
           }
           updateCompareTray();
@@ -352,12 +430,12 @@
       window.observeReveals(grid);
     }
 
-    function updateCompareTray(){
+    function updateCompareTray() {
       const tray = document.getElementById('compareTray');
-      if(!tray) return;
+      if (!tray) return;
       tray.querySelectorAll('.compare-slot').forEach((slot, i) => {
         const c = D.colleges.find(x => x.id === compareSelected[i]);
-        if(c){
+        if (c) {
           slot.classList.add('filled');
           slot.innerHTML = `${c.short} · ${c.name}<button class="remove" data-remove-slot="${i}" aria-label="Remove">×</button>`;
         } else {
@@ -366,120 +444,182 @@
         }
       });
       tray.querySelectorAll('[data-remove-slot]').forEach(btn => {
-        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot,10), 1); updateCompareTray(); applyFilters(); });
+        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot, 10), 1); updateCompareTray(); applyFilters(); });
       });
       const hint = document.getElementById('compareHint');
-      if(hint){
+      if (hint) {
         hint.style.color = '';
         hint.textContent = compareSelected.length === 0 ? 'Tick "Compare" on any college card above to populate this tray.' : `${compareSelected.length} of 3 selected. ${compareSelected.length >= 2 ? 'Click "Compare now" to view side by side.' : 'Select at least 2 to compare.'}`;
       }
     }
 
-    window.renderComparison = function(){
-      if(compareSelected.length < 2){
+    window.renderComparison = function () {
+      if (compareSelected.length < 2) {
         const hint = document.getElementById('compareHint');
-        if(hint){ hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
+        if (hint) { hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
         return;
       }
       const cols = compareSelected.map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
       const wrap = document.getElementById('compareTableWrap'), table = document.getElementById('compareTable');
       table.querySelector('thead').innerHTML = `<tr><th>Attribute</th>${cols.map(c => `<th>${c.short}</th>`).join('')}</tr>`;
       table.querySelector('tbody').innerHTML = [
-        ['Institution', ...cols.map(c => c.name)], ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
-        ['Stream', ...cols.map(c => c.stream)], ['Type', ...cols.map(c => c.type)],
-        ['Courses', ...cols.map(c => c.courses)], ['Fees', ...cols.map(c => c.fees)], ['Accepted Exams', ...cols.map(c => c.exams)]
+        ['Institution', ...cols.map(c => c.slug ? `<a href="colleges/${c.slug}/" style="color:var(--sapphire-deep);text-decoration:underline">${c.name}</a>` : c.name)],
+        ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
+        ['Stream & Ownership', ...cols.map(c => `${c.stream} (${c.type})`)],
+        ['Courses', ...cols.map(c => c.courses)],
+        ['Indicative Annual Fee', ...cols.map(c => c.fees)],
+        ['Total Cost Note', ...cols.map(c => c.totalFee || '—')],
+        ['Accepted Exams', ...cols.map(c => c.exams)],
+        ['Recognition', ...cols.map(c => c.accreditation || '—')]
       ].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
       wrap.classList.add('show');
-      wrap.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
-    function resetAll(){
-      fSearch.value = ''; fCity.value = ''; fStream.value = ''; fType.value = ''; fDegree.value = ''; fFee.value = 2000000;
+    function resetAll() {
+      fSearch.value = ''; fCity.value = ''; fStream.value = ''; fType.value = ''; fDegree.value = ''; fFee.value = 600000;
+      if (fSort) fSort.value = 'featured';
       updateFeeLabel(); applyFilters();
     }
 
-    [fSearch, fCity, fStream, fType, fDegree].forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', applyFilters));
+    [fSearch, fCity, fStream, fType, fDegree, fSort].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', applyFilters));
     fFee.addEventListener('input', () => { updateFeeLabel(); applyFilters(); });
     document.getElementById('resetColleges')?.addEventListener('click', resetAll);
     updateFeeLabel(); applyFilters(); updateCompareTray();
   }
 
+  /* ==================== 2B. DEDICATED COMPARE COLLEGES PAGE ==================== */
+  if (page === 'compare') {
+    const params = new URLSearchParams(window.location.search);
+    const s1 = document.getElementById('cmp1');
+    const s2 = document.getElementById('cmp2');
+    const s3 = document.getElementById('cmp3');
+    const table = document.getElementById('cmpFullTable');
+    const shareNote = document.getElementById('cmpShareUrl');
+
+    if (s1 && s2 && s3) {
+      const opts = '<option value="">Choose institution...</option>' + D.colleges.map(c => `<option value="${c.id}">${c.name} (${c.city})</option>`).join('');
+      [s1, s2, s3].forEach(sel => { sel.innerHTML = opts; });
+      const initIds = (params.get('ids') || 'abes,bennett,graphicera').split(',').filter(Boolean);
+      if (initIds[0]) s1.value = initIds[0];
+      if (initIds[1]) s2.value = initIds[1];
+      if (initIds[2]) s3.value = initIds[2];
+
+      function drawCompare() {
+        const picked = [s1.value, s2.value, s3.value].filter(Boolean).map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
+        if (picked.length < 2) {
+          table.querySelector('thead').innerHTML = '';
+          table.querySelector('tbody').innerHTML = '<tr><td colspan="4" style="padding:24px;text-align:center">Select at least 2 institutions above to compare side by side.</td></tr>';
+          return;
+        }
+        const idsStr = picked.map(c => c.id).join(',');
+        const newUrl = `${window.location.pathname}?ids=${idsStr}`;
+        history.replaceState(null, '', newUrl);
+        if (shareNote) shareNote.textContent = `Shareable link updated: ?ids=${idsStr}`;
+
+        table.querySelector('thead').innerHTML = `<tr><th>Comparison Parameter</th>${picked.map(c => `<th>${c.name}</th>`).join('')}</tr>`;
+        table.querySelector('tbody').innerHTML = [
+          ['Location', ...picked.map(c => `${c.city}, ${c.state}`)],
+          ['Institution Type', ...picked.map(c => c.type)],
+          ['Primary Stream', ...picked.map(c => c.stream)],
+          ['Programmes Offered', ...picked.map(c => c.courses)],
+          ['Indicative Annual Tuition', ...picked.map(c => `<strong>${c.fees}</strong>`)],
+          ['Total Cost Estimate', ...picked.map(c => c.totalFee || 'Confirm on official portal')],
+          ['Accepted Entrance Exams', ...picked.map(c => c.exams)],
+          ['Recognition / Affiliation', ...picked.map(c => c.accreditation || 'Verify on UGC/AICTE')],
+          ['Official Website', ...picked.map(c => `<a href="${c.officialUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">Visit Official Site</a>`)],
+          ['Counselling Action', ...picked.map(c => `<button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${c.stream}" data-consult-note="Compare: ${c.name}">Ask Counsellor</button>`)]
+        ].map(row => `<tr><td>${row[0]}</td>${row.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
+      }
+      [s1, s2, s3].forEach(sel => sel.addEventListener('change', drawCompare));
+      document.getElementById('cmpRunBtn')?.addEventListener('click', drawCompare);
+      drawCompare();
+    }
+  }
+
   /* ==================== 3. COURSES PAGE ==================== */
-  if(page === 'courses'){
+  if (page === 'courses') {
     const params = new URLSearchParams(window.location.search);
     const search = document.getElementById('crsSearch');
+    const streamSel = document.getElementById('crsStream');
     const goalSel = document.getElementById('crsGoal');
     const grid = document.getElementById('crsGrid');
-    const onlineGrid = document.getElementById('crsOnlineGrid');
     let level = params.get('level') || 'all';
 
-    if(params.get('q')) search.value = params.get('q');
-    if(params.get('goal')) goalSel.value = params.get('goal');
+    if (params.get('q') && search) search.value = params.get('q');
+    if (params.get('stream') && streamSel) streamSel.value = params.get('stream');
+    if (params.get('goal') && goalSel) {
+      const gParam = params.get('goal');
+      const hasGoalOpt = Array.from(goalSel.options).some(o => o.value === gParam);
+      if (hasGoalOpt) goalSel.value = gParam;
+      else if (streamSel) {
+        const hasStreamOpt = Array.from(streamSel.options).some(o => o.value.toLowerCase() === gParam.toLowerCase());
+        if (hasStreamOpt) streamSel.value = Array.from(streamSel.options).find(o => o.value.toLowerCase() === gParam.toLowerCase()).value;
+      }
+    }
 
     document.querySelectorAll('[data-crs-level]').forEach(t => {
       const active = t.dataset.crsLevel === level;
       t.classList.toggle('active', active);
       t.setAttribute('aria-selected', active ? 'true' : 'false');
       t.addEventListener('click', () => {
-        document.querySelectorAll('[data-crs-level]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-        t.classList.add('active'); t.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-crs-level]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        t.classList.add('active'); t.setAttribute('aria-selected', 'true');
         level = t.dataset.crsLevel;
         renderCourses();
       });
     });
 
-    function renderCourses(){
-      const q = search.value.trim().toLowerCase();
-      const goal = goalSel.value;
+    function renderCourses() {
+      if (!grid) return;
+      const q = (search?.value || '').trim().toLowerCase();
+      const st = streamSel?.value || '';
+      const goal = goalSel?.value || '';
       const items = D.programmes.filter(p => {
-        if(level !== 'all' && p.level !== level) return false;
-        if(goal && p.goal !== goal) return false;
-        if(q && !(`${p.title} ${p.tags.join(' ')} ${p.goal}`.toLowerCase().includes(q))) return false;
+        if (level !== 'all' && p.level !== level) return false;
+        if (st && p.stream.toLowerCase() !== st.toLowerCase()) return false;
+        if (goal && p.goal !== goal) return false;
+        if (q && !(`${p.title} ${p.stream} ${p.tags.join(' ')} ${p.exams} ${p.eligibility}`.toLowerCase().includes(q))) return false;
         return true;
       });
       grid.innerHTML = items.length ? items.map(p => `
         <div class="programme-card">
           <div class="pc-head">
             <span class="icon-box ${p.colorClass}">${I[p.icon] || I.book}</span>
-            <div style="flex:1;min-width:0"><h3>${p.title}</h3><span class="duration">${I.calendar} ${p.duration} · ${p.level}</span></div>
+            <div style="flex:1;min-width:0"><h3>${p.title}</h3><span class="duration">${I.calendar} ${p.duration} · ${p.level} · ${p.stream}</span></div>
           </div>
+          <p style="font-size:.82rem;color:var(--muted);line-height:1.5;margin:6px 0"><strong>Eligibility:</strong> ${p.eligibility}<br><strong>Exams:</strong> ${p.exams}<br><strong>Indicative Fee:</strong> ${p.feeRange}</p>
           <div class="meta">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}<span class="tag">${p.goal}</span></div>
-          <a href="colleges.html?search=${encodeURIComponent(p.title.split(' ')[0])}" class="link">Find colleges offering ${p.title} ${I.arrow}</a>
-        </div>`).join('') : `<div class="review-empty" style="grid-column:1/-1"><h3>No matching courses</h3><p>Try clearing the search or level filter.</p></div>`;
+          <a href="${courseDetailHref(p)}" class="link">${p.slug ? `Full ${p.title.split(' ')[0]} Guide` : `Find colleges offering ${p.title}`} ${I.arrow}</a>
+        </div>`).join('') : `<div class="review-empty" style="grid-column:1/-1"><h3>No matching courses</h3><p>Try clearing search, stream, or career goal filters.</p></div>`;
     }
 
-    if(onlineGrid){
-      onlineGrid.innerHTML = D.onlineUniversities.slice(0, 6).map(u => `
-        <article class="uni-partner-card reveal">
-          <div class="up-head"><div><h3>${u.name}</h3><p style="font-size:.78rem;color:var(--muted);margin-top:3px">${u.city}</p></div><span class="badge badge-sage">${u.level}</span></div>
-          <div class="up-meta"><span class="tag">${u.programs} Programs</span><span class="tag">${u.specs} Specializations</span>${u.courses.map(c => `<span class="tag">${c}</span>`).join('')}</div>
-          <div class="up-foot"><span class="up-fee">Reg. ${u.fee}</span><button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Online Degree">Enquire</button></div>
-        </article>`).join('');
-    }
-    search.addEventListener('input', renderCourses);
-    goalSel.addEventListener('change', renderCourses);
+    search?.addEventListener('input', renderCourses);
+    streamSel?.addEventListener('change', renderCourses);
+    goalSel?.addEventListener('change', renderCourses);
     renderCourses();
     window.observeReveals();
   }
 
   /* ==================== 4. EXAMS & NEET CUTOFFS ==================== */
-  if(page === 'exams' || page === 'neet'){
+  if (page === 'exams' || page === 'neet') {
     const examCardsEl = document.getElementById('examsListGrid');
-    if(examCardsEl){
+    if (examCardsEl) {
       let exStream = 'All';
-      function renderExamList(){
+      function renderExamList() {
         const list = D.exams.filter(e => exStream === 'All' || e.stream.toLowerCase().includes(exStream.toLowerCase()));
         examCardsEl.innerHTML = list.map(e => `
-          <div class="exam-card">
+          <div class="exam-card" id="${e.id}">
             <div class="exam-head"><h3>${I[e.icon] || I.book}${e.name}</h3><span class="badge badge-neutral">${e.stream}</span></div>
             <p class="exam-detail"><strong>${e.full}</strong></p>
-            <div class="exam-footer"><span>${e.date}</span><a href="#" data-open-consult data-consult-topic="${e.stream}" data-consult-note="${e.name}">Get exam help ${I.arrow}</a></div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.5"><strong>Eligibility:</strong> ${e.eligibility}<br><strong>Pattern:</strong> ${e.pattern}</p>
+            <div class="exam-footer"><span>${e.date}</span><div style="display:flex;gap:10px;align-items:center"><a href="${e.officialUrl}" target="_blank" rel="noopener noreferrer">Official Site</a><a href="${e.counsellingPath}">Counselling Guide ${I.arrow}</a></div></div>
           </div>`).join('');
       }
       document.querySelectorAll('[data-exam-stream]').forEach(tab => {
         tab.addEventListener('click', () => {
-          document.querySelectorAll('[data-exam-stream]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-          tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+          document.querySelectorAll('[data-exam-stream]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
           exStream = tab.dataset.examStream;
           renderExamList();
         });
@@ -488,7 +628,7 @@
     }
 
     const tbody = document.getElementById('neetBody');
-    if(tbody){
+    if (tbody) {
       let scope = 'All India';
       const nSearch = document.getElementById('neetSearch');
       const nQuota = document.getElementById('neetQuota');
@@ -497,47 +637,47 @@
 
       document.querySelectorAll('[data-neet-scope]').forEach(tab => {
         tab.addEventListener('click', () => {
-          document.querySelectorAll('[data-neet-scope]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-          tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+          document.querySelectorAll('[data-neet-scope]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
           scope = tab.dataset.neetScope;
           renderNeet();
         });
       });
 
-      function renderNeet(){
-        const q = nSearch.value.trim().toLowerCase();
-        const quota = nQuota.value;
-        const cat = nCat.value;
+      function renderNeet() {
+        const q = (nSearch?.value || '').trim().toLowerCase();
+        const quota = nQuota?.value || '';
+        const cat = nCat?.value || '';
         const rows = D.neetCutoffs.filter(r => {
-          if(scope !== 'All' && r.scope !== scope) return false;
-          if(q && !r.institute.toLowerCase().includes(q)) return false;
-          if(quota && r.quota !== quota) return false;
-          if(cat && r.category !== cat) return false;
+          if (scope !== 'All' && r.scope !== scope) return false;
+          if (q && !r.institute.toLowerCase().includes(q)) return false;
+          if (quota && r.quota !== quota) return false;
+          if (cat && r.category !== cat) return false;
           return true;
         });
-        nCount.textContent = `Showing ${rows.length} sample institute records (from 1,000+ MCC & State NEET database)`;
+        if (nCount) nCount.textContent = `Showing ${rows.length} of ${D.neetCutoffs.length} historical MBBS cutoff examples (verify current cycle cutoffs directly on mcc.nic.in and state DME portals)`;
         tbody.innerHTML = rows.length ? rows.map(r => `
           <tr>
             <td><strong>${r.institute}</strong></td><td>${r.est}</td><td><span class="badge badge-sage">${r.quota}</span></td>
             <td>${r.course}</td><td>${r.category}</td><td>${r.r1}</td><td>${r.r2}</td><td>${r.r3}</td>
             <td><strong>${r.fees}</strong></td><td>${r.bond}</td><td>${r.stipend}</td>
-          </tr>`).join('') : `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted)">No NEET cutoff records match your filter.</td></tr>`;
+          </tr>`).join('') : `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted)">No sample NEET records match your filter.</td></tr>`;
       }
 
-      [nSearch, nQuota, nCat].forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderNeet));
+      [nSearch, nQuota, nCat].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderNeet));
       renderNeet();
     }
   }
 
-  /* ==================== 5. ADMISSIONS & SERVICES ==================== */
-  if(page === 'admissions' || page === 'services'){
+  /* ==================== 5. ADMISSIONS HUB (CANONICAL) ==================== */
+  if (page === 'admissions' || page === 'services') {
     const govGrid = document.getElementById('govPricingGrid');
     const quotaGrid = document.getElementById('quotaGrid');
     const premGrid = document.getElementById('premiumPricingGrid');
     let govGroup = 'All';
 
-    function renderGov(){
-      if(!govGrid) return;
+    function renderGov() {
+      if (!govGrid) return;
       const items = D.services.govPricing.filter(g => govGroup === 'All' || g.group === govGroup);
       govGrid.innerHTML = items.map(g => `
         <article class="pricing-card reveal">
@@ -547,37 +687,37 @@
           </div>
           <h3>${g.title}</h3>
           <p>${g.desc}</p>
-          <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-topic="${g.group}" data-consult-note="${g.title}">Book Counselling Package</button>
+          <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-topic="${g.group}" data-consult-note="${g.title}">Enquire Package</button>
         </article>`).join('');
       window.observeReveals(govGrid);
     }
 
     document.querySelectorAll('[data-gov-group]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-gov-group]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-gov-group]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         govGroup = tab.dataset.govGroup;
         renderGov();
       });
     });
 
-    if(quotaGrid){
+    if (quotaGrid) {
       quotaGrid.innerHTML = D.services.quotaStreams.map(q => `
         <article class="process-card reveal">
-          <span class="badge badge-sky">${q.count}</span>
+          <span class="badge badge-sky">Institutional Guidance</span>
           <h3>${q.stream}</h3>
-          <p>Seat matrix check, transparent fee negotiation &amp; direct institution liaison.</p>
-          <button class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Management / NRI / LE Quota" data-consult-note="${q.stream} Quota">Check Quota Seats</button>
+          <p>${q.scope} — fee verification &amp; documented admission rules only.</p>
+          <button class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Management / NRI / LE Quota" data-consult-note="${q.stream} Guidance">Check Eligibility Rules</button>
         </article>`).join('');
     }
 
-    if(premGrid){
+    if (premGrid) {
       premGrid.innerHTML = D.services.premiumPricing.map(p => `
         <article class="pricing-card reveal">
           <div class="pricing-price">${p.price} <small>${p.unit}</small></div>
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
-          <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-topic="Premium Services" data-consult-note="${p.title}">Book ${p.title}</button>
+          <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-topic="Premium Services" data-consult-note="${p.title}">Request Scope Details</button>
         </article>`).join('');
     }
     renderGov();
@@ -585,43 +725,51 @@
   }
 
   /* ==================== 6. RANKINGS PAGE ==================== */
-  if(page === 'rankings'){
+  if (page === 'rankings') {
     const selStream = document.getElementById('rkStream');
     const body = document.getElementById('rkBody');
     const caption = document.getElementById('rkCaption');
-    function renderRk(){
-      const st = selStream.value;
-      const rows = D.rankingsByStream[st] || D.rankingsByStream.Engineering;
-      caption.textContent = `NIRF 2025 — ${st} Category Rankings (${rows.length} listed)`;
-      body.innerHTML = rows.map(r => `
+    let currentStream = selStream?.value || 'Engineering';
+
+    function renderRk(st) {
+      currentStream = st || currentStream;
+      if (selStream) selStream.value = currentStream;
+      const rows = D.rankingsByStream[currentStream] || D.rankingsByStream.Engineering;
+      if (caption) caption.textContent = `NIRF 2025 — ${currentStream} Rankings (${rows.length} top listed from nirfindia.org)`;
+      if (body) body.innerHTML = rows.map(r => `
         <tr>
           <td><span class="rank-num">#${r.rank}</span></td>
           <td><strong>${r.name}</strong></td>
           <td>${r.score.toFixed(2)}</td>
           <td>${r.loc}</td>
-          <td><span class="badge badge-sage">${I.check}NIRF 2025</span></td>
+          <td><a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="badge badge-sage" style="text-decoration:none">${I.check}NIRF 2025 ↗</a></td>
         </tr>`).join('');
     }
-    selStream.addEventListener('change', renderRk);
-    renderRk();
+    document.querySelectorAll('[data-rk-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-rk-tab]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+        renderRk(tab.dataset.rkTab);
+      });
+    });
+    selStream?.addEventListener('change', () => renderRk(selStream.value));
+    renderRk('Engineering');
   }
 
-  /* ==================== 7. REVIEWS PAGE ==================== */
-  if(page === 'reviews'){
+  /* ==================== 7. REVIEWS PAGE (HONEST SUBMISSION) ==================== */
+  if (page === 'reviews') {
     const grid = document.getElementById('reviewsGrid');
     let streamF = 'All';
-    const customReviews = [];
 
-    function renderReviews(){
-      const all = [...customReviews, ...D.testimonials];
-      const items = all.filter(t => streamF === 'All' || t.course.toLowerCase().includes(streamF.toLowerCase()));
+    function renderReviews() {
+      if (!grid) return;
+      const items = D.testimonials.filter(t => streamF === 'All' || t.course.toLowerCase().includes(streamF.toLowerCase()));
       grid.innerHTML = items.map(t => {
-        const ini = t.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+        const ini = t.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
         return `
           <article class="testimonial-card reveal">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="badge ${t.pending ? 'badge-sample' : 'badge-sage'}">${t.pending ? 'Submitted (Pending Verification)' : 'Verified Student'}</span>
+              <span class="badge badge-sage">${t.date || 'Verified Feedback'}</span>
             </div>
             <p class="t-quote">“${t.quote}”</p>
             <div class="t-author"><div class="t-avatar">${ini}</div><div><strong>${t.name}</strong><span>${t.course}</span></div></div>
@@ -632,194 +780,231 @@
 
     document.querySelectorAll('[data-rev-filter]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-rev-filter]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-rev-filter]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         streamF = tab.dataset.revFilter;
         renderReviews();
       });
     });
 
-    document.getElementById('reviewForm')?.addEventListener('submit', e => {
+    document.getElementById('reviewForm')?.addEventListener('submit', async e => {
       e.preventDefault();
+      const form = e.target;
       const name = document.getElementById('revName').value.trim();
       const course = document.getElementById('revCourse').value.trim();
       const quote = document.getElementById('revQuote').value.trim();
-      if(!name || !course || !quote){ window.showToast('Please fill your name, college/course, and review.'); return; }
-      customReviews.unshift({ name, course, quote, pending: true });
-      e.target.reset();
-      renderReviews();
-      window.showToast('Thank you! Your review is added below for verification.');
+      const statusEl = document.getElementById('reviewStatus');
+      if (!name || !course || !quote) { window.showToast('Please fill your name, programme, and honest experience.'); return; }
+      await window.A360_SUBMIT_LEAD?.({
+        form,
+        kind: 'review',
+        payload: { name, college: course, message: quote },
+        statusEl,
+        submitBtn: form.querySelector('button[type="submit"]')
+      });
     });
     renderReviews();
   }
 
-  /* ==================== 8. LIVE FORMS (28 UNIVERSITIES) ==================== */
-  if(page === 'live-forms'){
+  /* ==================== 8. LIVE FORMS DIRECTORY ==================== */
+  if (page === 'live-forms') {
     const search = document.getElementById('lfSearch'), feeFilter = document.getElementById('lfFee'), grid = document.getElementById('lfGrid'), count = document.getElementById('lfCount');
-    function renderForms(){
-      const q = search.value.trim().toLowerCase(), ff = feeFilter.value;
-      const items = D.liveForms.filter(u => (!q || `${u.name} ${u.city} ${u.streams}`.toLowerCase().includes(q)) && (ff !== 'priced' || u.feeVal > 0) && (ff !== 'under1500' || (u.feeVal > 0 && u.feeVal <= 1500)));
-      count.textContent = `Showing ${items.length} of ${D.liveForms.length} live partner university forms`;
-      grid.innerHTML = items.map(u => {
-        const initials = u.name.replace(/[^A-Z]/g,'').slice(0,3) || u.name.slice(0,2).toUpperCase();
-        return `
-          <article class="uni-partner-card reveal">
-            <div class="up-head"><div><h3>${u.name}</h3><p style="font-size:.78rem;color:var(--muted);margin-top:3px">${u.city}</p></div><div class="up-code">${initials}</div></div>
-            <div class="up-meta"><span class="badge badge-success">Form Live 2026</span><span class="tag">${u.streams}</span></div>
-            <div class="up-foot"><div><small style="display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase">Application Fee</small><span class="up-fee">${u.fee}</span></div><button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Private University Direct Admission" data-consult-note="${u.name}">Apply with Guidance</button></div>
-          </article>`;
-      }).join('');
-      window.observeReveals(grid);
+    function renderForms() {
+      const q = (search?.value || '').trim().toLowerCase(), ff = feeFilter?.value || '';
+      const items = D.liveForms.filter(u => (!q || `${u.name} ${u.city} ${u.streams} ${u.eligibility}`.toLowerCase().includes(q)) && (ff !== 'priced' || u.feeVal > 0) && (ff !== 'under1500' || (u.feeVal > 0 && u.feeVal <= 1500)));
+      if (count) count.textContent = `Showing ${items.length} of ${D.liveForms.length} university application portals (verify cycle closing date on official site before paying)`;
+      if (grid) {
+        grid.innerHTML = items.map(u => {
+          const initials = u.name.replace(/[^A-Z]/g, '').slice(0, 3) || u.name.slice(0, 2).toUpperCase();
+          return `
+            <article class="uni-partner-card reveal">
+              <div class="up-head"><div><h3>${u.name}</h3><p style="font-size:.78rem;color:var(--muted);margin-top:3px">${u.city}</p></div><div class="up-code">${initials}</div></div>
+              <div class="up-meta"><span class="badge badge-sage">${u.status}</span><span class="tag">${u.streams}</span></div>
+              <p style="font-size:.78rem;color:var(--muted);line-height:1.45;margin:4px 0"><strong>Eligibility:</strong> ${u.eligibility}</p>
+              <div class="up-foot">
+                <div><small style="display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase">Indicative App. Fee</small><span class="up-fee">${u.fee}</span></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <a href="${u.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Portal ↗</a>
+                  <button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Private University Direct Admission" data-consult-note="${u.name}">Guidance</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+        window.observeReveals(grid);
+      }
     }
-    search.addEventListener('input', renderForms); feeFilter.addEventListener('change', renderForms); renderForms();
+    search?.addEventListener('input', renderForms); feeFilter?.addEventListener('change', renderForms); renderForms();
   }
 
   /* ==================== 9. ONLINE DEGREES (17 UNIVERSITIES) ==================== */
-  if(page === 'online-degrees'){
-    const search = document.getElementById('odSearch'), level = document.getElementById('odLevel'), grid = document.getElementById('odGrid'), count = document.getElementById('odCount');
-    function renderOnline(){
-      const q = search.value.trim().toLowerCase(), lv = level.value;
-      const items = D.onlineUniversities.filter(u => (!q || `${u.name} ${u.city} ${u.courses.join(' ')}`.toLowerCase().includes(q)) && (!lv || u.level.includes(lv)));
-      count.textContent = `Showing ${items.length} of ${D.onlineUniversities.length} accredited online universities`;
-      grid.innerHTML = items.map(u => `
-        <article class="uni-partner-card reveal">
-          <div class="up-head"><div><h3>${u.name}</h3><p style="font-size:.78rem;color:var(--muted);margin-top:3px">${u.city} · UGC-DEB Accredited</p></div><span class="badge badge-sage">${u.level}</span></div>
-          <div class="up-meta"><span class="tag">${u.programs} Programs</span><span class="tag">${u.specs} Specializations</span>${u.courses.map(c => `<span class="tag">${c}</span>`).join('')}</div>
-          <div class="up-foot"><div><small style="display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase">Registration Fee</small><span class="up-fee">${u.fee}</span></div><button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Online Degree" data-consult-note="${u.name}">Enquire Now</button></div>
-        </article>`).join('');
-      window.observeReveals(grid);
+  if (page === 'online-degrees') {
+    const search = document.getElementById('odSearch'), level = document.getElementById('odLevel'), courseSel = document.getElementById('odCourse'), grid = document.getElementById('odGrid'), count = document.getElementById('odCount');
+    function renderOnline() {
+      const q = (search?.value || '').trim().toLowerCase(), lv = level?.value || '', crs = courseSel?.value || '';
+      const items = D.onlineUniversities.filter(u =>
+        (!q || `${u.name} ${u.city} ${u.courses.join(' ')}`.toLowerCase().includes(q)) &&
+        (!lv || u.level.includes(lv)) &&
+        (!crs || u.courses.some(c => c.toLowerCase().includes(crs.toLowerCase())))
+      );
+      if (count) count.textContent = `Showing ${items.length} of ${D.onlineUniversities.length} universities offering online degree tracks (verify session-wise entitlement on deb.ugc.ac.in)`;
+      if (grid) {
+        grid.innerHTML = items.map(u => `
+          <article class="uni-partner-card reveal">
+            <div class="up-head"><div><h3>${u.name}</h3><p style="font-size:.78rem;color:var(--muted);margin-top:3px">${u.city}</p></div><span class="badge badge-sage">${u.level}</span></div>
+            <div class="up-meta"><span class="tag">${u.programs} Programs</span><span class="tag">${u.specs} Specializations</span>${u.courses.map(c => `<span class="tag">${c}</span>`).join('')}</div>
+            <p style="font-size:.78rem;color:var(--muted);line-height:1.45;margin:4px 0"><strong>Tuition &amp; Mode:</strong> ${u.totalFeeNote} · ${u.examMode}</p>
+            <div class="up-foot">
+              <div><small style="display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase">Registration / Fees</small><span class="up-fee">${u.fee}</span></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <a href="${u.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Official Site ↗</a>
+                <button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Online Degree" data-consult-note="${u.name}">Enquire</button>
+              </div>
+            </div>
+          </article>`).join('');
+        window.observeReveals(grid);
+      }
     }
-    search.addEventListener('input', renderOnline); level.addEventListener('change', renderOnline); renderOnline();
+    search?.addEventListener('input', renderOnline); level?.addEventListener('change', renderOnline); courseSel?.addEventListener('change', renderOnline); renderOnline();
   }
 
-  /* ==================== 10. STUDY ABROAD (28 DESTINATIONS) ==================== */
-  if(page === 'study-abroad'){
+  /* ==================== 10. STUDY ABROAD HUB ==================== */
+  if (page === 'study-abroad') {
     const featGrid = document.getElementById('saFeaturedGrid'), allWrap = document.getElementById('saAllRegions');
     let activeRegion = 'All';
-    function renderAbroad(){
+    function renderAbroad() {
       const feat = D.studyAbroad.featured.filter(d => activeRegion === 'All' || d.region === activeRegion);
-      featGrid.innerHTML = (feat.length ? feat : D.studyAbroad.featured).map(d => `
-        <a href="#" class="dest-card reveal" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}">
-          <img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.style.display='none'">
-          <span class="badge badge-sky">${d.badge}</span>
-          <div class="overlay"><h3>${d.name}</h3><p>${d.univs} · ${d.programs}</p><p style="color:var(--sky);font-weight:600">${d.highlight}</p></div>
-        </a>`).join('');
+      if (featGrid) {
+        featGrid.innerHTML = (feat.length ? feat : D.studyAbroad.featured).map(d => {
+          const href = d.slug ? `${BASE}study-abroad/${d.slug}/` : '#';
+          const openAttr = d.slug ? '' : `data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}"`;
+          return `
+            <a href="${href}" class="dest-card reveal" ${openAttr}>
+              <img src="${d.img}" alt="Study in ${d.name} for Indian students" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge badge-sky">${d.badge}</span>
+              <div class="overlay"><h3>${d.name}</h3><p>${d.region}</p><p style="color:var(--sky);font-weight:600">${d.highlight}</p></div>
+            </a>`;
+        }).join('');
+      }
       const list = D.studyAbroad.allRegions.filter(d => activeRegion === 'All' || d.region === activeRegion);
-      allWrap.innerHTML = list.map(d => `<button class="country-chip" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}">${d.name} <small style="color:var(--muted);font-weight:500">· ${d.region}</small></button>`).join('');
+      if (allWrap) {
+        allWrap.innerHTML = list.map(d => `<button class="country-chip" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}">${d.name} <small style="color:var(--muted);font-weight:500">· ${d.region}</small></button>`).join('');
+      }
       window.observeReveals();
     }
     document.querySelectorAll('[data-sa-region]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-sa-region]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-sa-region]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         activeRegion = tab.dataset.saRegion; renderAbroad();
       });
     });
     renderAbroad();
   }
 
-  /* ==================== 11. RESOURCES & BLOG READER ==================== */
-  if(page === 'blog' || page === 'resources'){
-    const grid = document.getElementById('blogGrid'), search = document.getElementById('blogSearch'), modal = document.getElementById('articleModal');
-    let cat = 'All', lastBtn = null;
-    function renderBlogs(){
-      if(!grid) return;
+  /* ==================== 11. BLOG INDEX (STANDALONE ARTICLES) ==================== */
+  if (page === 'blog') {
+    const grid = document.getElementById('blogGrid'), search = document.getElementById('blogSearch');
+    let cat = 'All';
+    function renderBlogs() {
+      if (!grid) return;
       const q = (search?.value || '').trim().toLowerCase();
       const items = D.blogs.filter(b => (cat === 'All' || b.cat === cat) && (!q || `${b.title} ${b.summary} ${b.cat}`.toLowerCase().includes(q)));
       grid.innerHTML = items.length ? items.map(b => `
-        <article class="blog-card reveal" id="${b.id}">
+        <article class="blog-card reveal" id="${b.slug}">
           <img src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.style.display='none'">
           <div class="blog-body">
-            <div class="blog-meta"><span class="badge badge-sage">${b.cat}</span><span>${b.date}</span><span>·</span><span>${b.read}</span></div>
-            <h3>${b.title}</h3><p>${b.summary}</p>
-            <button class="btn btn-primary btn-sm" data-read-blog="${b.id}">Read Full Guide ${I.arrow}</button>
+            <div class="blog-meta"><span class="badge badge-sage">${b.cat}</span><span>Updated ${b.updated}</span><span>·</span><span>${b.read}</span></div>
+            <h3><a href="${BASE}blog/${b.slug}/">${b.title}</a></h3>
+            <p>${b.summary}</p>
+            <p style="font-size:.76rem;color:var(--muted);margin-bottom:10px">By <strong>${b.author}</strong> · Head of Content</p>
+            <a href="${BASE}blog/${b.slug}/" class="btn btn-primary btn-sm">Read Full Guide ${I.arrow}</a>
           </div>
         </article>`).join('') : `<div class="review-empty" style="grid-column:1/-1"><h3>No matching articles</h3><p>Try another category or clear your search.</p></div>`;
       window.observeReveals(grid);
     }
-    function openArticle(id){
-      const b = D.blogs.find(x => x.id === id);
-      if(!b || !modal) return;
-      lastBtn = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      modal.querySelector('#artCat').textContent = b.cat;
-      modal.querySelector('#artMeta').textContent = `${b.date} · ${b.read}`;
-      modal.querySelector('#artTitle').textContent = b.title;
-      modal.querySelector('#artBody').innerHTML = b.body;
-      modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
-      document.body.style.overflow = 'hidden';
-      modal.querySelector('[data-art-close]')?.focus();
-    }
-    function closeArticle(){
-      if(!modal) return;
-      if(modal.contains(document.activeElement)){ lastBtn?.focus(); if(modal.contains(document.activeElement)) document.activeElement?.blur?.(); }
-      modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow = '';
-    }
-    document.addEventListener('click', e => {
-      const btn = e.target.closest('[data-read-blog]'); if(btn) openArticle(btn.dataset.readBlog);
-      if(e.target.closest('[data-art-close]')) closeArticle();
-    });
-    document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal?.classList.contains('open')) closeArticle(); });
     document.querySelectorAll('[data-blog-cat]').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-blog-cat]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
-        tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('[data-blog-cat]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
         cat = tab.dataset.blogCat; renderBlogs();
       });
     });
     search?.addEventListener('input', renderBlogs);
     renderBlogs();
-    if(window.location.hash){
-      const hid = window.location.hash.slice(1);
-      if(D.blogs.some(b => b.id === hid)) openArticle(hid);
-    }
   }
 
-  /* ==================== 12. ABOUT, CONTACT & LEGAL ==================== */
-  if(page === 'about'){
-    const tGrid = document.getElementById('teamGrid'), oGrid = document.getElementById('officeGrid');
-    if(tGrid) tGrid.innerHTML = D.team.map(m => `<article class="team-card reveal"><div class="team-avatar">${m.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><h3>${m.name}</h3><div class="team-role">${m.role}</div><p>${m.bio}</p></article>`).join('');
-    if(oGrid) oGrid.innerHTML = D.brand.regionalOffices.map(o => `<article class="office-card reveal"><span class="badge badge-sage" style="width:fit-content">${o.badge}</span><h3>${o.city}</h3><p>${o.address}</p><p style="color:var(--sapphire-deep);font-weight:600;font-size:.8rem">${o.focus}</p></article>`).join('');
+  /* ==================== 12. RESOURCES, ABOUT, CONTACT & LEGAL ==================== */
+  if (page === 'resources') {
+    const portalGrid = document.getElementById('officialPortalsGrid');
+    if (portalGrid && D.officialPortals) {
+      portalGrid.innerHTML = D.officialPortals.map(p => `
+        <div class="portal-card">
+          <strong>${p.name}</strong>
+          <span>${p.scope}</span>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a>
+        </div>`).join('');
+    }
     window.observeReveals();
   }
 
-  if(page === 'contact'){
+  if (page === 'about') {
+    const tGrid = document.getElementById('teamGrid'), oGrid = document.getElementById('officeGrid');
+    if (tGrid) tGrid.innerHTML = D.team.map(m => `<article class="team-card reveal"><div class="team-avatar">${m.name.split(' ').map(w => w[0]).join('').slice(0, 2)}</div><h3>${m.name}</h3><div class="team-role">${m.role}</div><p>${m.bio}</p></article>`).join('');
+    if (oGrid) oGrid.innerHTML = D.brand.regionalOffices.map(o => `<article class="office-card reveal"><span class="badge badge-sage" style="width:fit-content">${o.badge}</span><h3>${o.city}</h3><p>${o.address}</p><p style="color:var(--sapphire-deep);font-weight:600;font-size:.8rem">${o.focus}</p></article>`).join('');
+    window.observeReveals();
+  }
+
+  if (page === 'contact') {
     const oGrid = document.getElementById('contactOffices'), faqWrap = document.getElementById('faqWrap');
-    if(oGrid) oGrid.innerHTML = D.brand.regionalOffices.map(o => `<article class="office-card reveal"><span class="badge badge-sage" style="width:fit-content">${o.badge}</span><h3>${o.city}</h3><p>${o.address}</p><p style="color:var(--sapphire-deep);font-weight:600;font-size:.8rem">${o.focus}</p></article>`).join('');
-    if(faqWrap){
+    if (oGrid) oGrid.innerHTML = D.brand.regionalOffices.map(o => `<article class="office-card reveal"><span class="badge badge-sage" style="width:fit-content">${o.badge}</span><h3>${o.city}</h3><p>${o.address}</p><p style="color:var(--sapphire-deep);font-weight:600;font-size:.8rem">${o.focus}</p></article>`).join('');
+    if (faqWrap && !faqWrap.children.length) {
       faqWrap.innerHTML = D.faqs.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false">${f.q}${I.chevDown}</button><div class="faq-a"><p>${f.a}</p></div></div>`).join('');
-      faqWrap.querySelectorAll('.faq-q').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = btn.closest('.faq-item'), open = item.classList.toggle('open');
-          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          item.querySelector('.faq-a').style.maxHeight = open ? item.querySelector('.faq-a').scrollHeight + 'px' : null;
-        });
-      });
     }
-    document.getElementById('contactForm')?.addEventListener('submit', e => {
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item'), open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        item.querySelector('.faq-a').style.maxHeight = open ? item.querySelector('.faq-a').scrollHeight + 'px' : null;
+      });
+    });
+    document.getElementById('contactForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const form = e.target, name = form.querySelector('#ctName'), phone = form.querySelector('#ctPhone'), email = form.querySelector('#ctEmail'), topic = form.querySelector('#ctTopic');
+      const form = e.target, name = form.querySelector('#ctName'), phone = form.querySelector('#ctPhone'), email = form.querySelector('#ctEmail'), topic = form.querySelector('#ctTopic'), msg = form.querySelector('#ctMsg');
       let ok = true;
       [name, phone, email, topic].forEach(f => {
         const wrap = f.closest('.form-field');
         const valid = f.id === 'ctEmail' ? /^\S+@\S+\.\S+$/.test(f.value) : (f.id === 'ctPhone' ? /^\d{10}$/.test(f.value.trim()) : !!f.value.trim());
-        wrap.classList.toggle('invalid', !valid); if(!valid) ok = false;
+        wrap.classList.toggle('invalid', !valid); if (!valid) ok = false;
       });
-      if(!ok) return;
-      const st = document.getElementById('contactStatus');
-      st.textContent = `Thanks, ${name.value.trim().split(' ')[0]}! Our Noida/regional counseling desk will reach out on +91 ${phone.value.trim()} within 2 hours.`;
-      st.classList.add('show'); window.showToast('Enquiry submitted — counselor callback queued!'); form.reset();
+      if (!ok) return;
+      await window.A360_SUBMIT_LEAD?.({
+        form,
+        kind: 'Contact Page Enquiry',
+        payload: {
+          name: name.value.trim(),
+          phone: phone.value.trim(),
+          email: email.value.trim(),
+          goal: topic.value,
+          message: (msg?.value || '').trim()
+        },
+        statusEl: document.getElementById('contactStatus'),
+        submitBtn: form.querySelector('button[type="submit"]')
+      });
     });
     window.observeReveals();
   }
 
-  if(page === 'legal'){
-    const tabs = document.querySelectorAll('[data-legal-tab]'), panels = document.querySelectorAll('[data-legal-panel]');
-    function activate(id){
+  if (page === 'legal') {
+    const tabs = document.querySelectorAll('[data-legal-tab]');
+    function activate(id) {
       tabs.forEach(t => { const m = t.dataset.legalTab === id; t.classList.toggle('active', m); t.setAttribute('aria-selected', m ? 'true' : 'false'); });
-      panels.forEach(p => { p.style.display = p.dataset.legalPanel === id ? '' : 'none'; });
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    tabs.forEach(t => t.addEventListener('click', () => { activate(t.dataset.legalTab); history.replaceState(null,'','#'+t.dataset.legalTab); }));
-    const hash = window.location.hash.replace('#','');
-    activate(['terms','privacy','cookies','disclaimer'].includes(hash) ? hash : 'terms');
+    tabs.forEach(t => t.addEventListener('click', () => { activate(t.dataset.legalTab); history.replaceState(null, '', '#' + t.dataset.legalTab); }));
+    const hash = window.location.hash.replace('#', '');
+    if (['terms', 'privacy', 'cookies', 'disclaimer', 'refund'].includes(hash)) {
+      tabs.forEach(t => { const m = t.dataset.legalTab === hash; t.classList.toggle('active', m); t.setAttribute('aria-selected', m ? 'true' : 'false'); });
+    }
   }
 })();

@@ -294,9 +294,21 @@
 .toast.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:640px){.toast{bottom:84px;right:16px}}
 
-.mobile-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:var(--white);border-top:1px solid var(--border);padding:10px 14px;box-shadow:0 -10px 30px rgba(38,43,64,.12);align-items:center;gap:12px}
-.mobile-cta-bar__copy{flex:1;min-width:0}
-.mobile-cta-bar__copy strong{display:block;font-size:.82rem;font-weight:800;color:var(--midnight);line-height:1.25}
-.mobile-cta-bar__copy small{display:block;font-size:.68rem;color:var(--muted);font-weight:600;margin-top:1px}
-.mobile-cta-bar .btn{padding:10px 16px;font-size:.82rem;flex-shrink:0}
-@media(max-width:640px){.mobile-cta-bar{display:flex}body{padding-bottom:70px}}
+.mobile-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:var(--white);border-top:1px solid var(--border);padding:10px 12px;box-shadow:0 -10px 30px rgba(38,43,64,.12);align-items:center;gap:8px}
+.mobile-cta-bar .btn{padding:10px 12px;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+@media(max-width:640px){.mobile-cta-bar{display:flex}body{padding-bottom:72px}}
+
+/* WhatsApp & Honest Lead Handoff Styles */
+.wa-icon-btn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#107C41;color:#fff;flex-shrink:0;transition:transform .2s,background .2s}
+.wa-icon-btn:hover{background:#0B6132;transform:translateY(-1px)}
+.wa-icon-btn .icon{width:18px;height:18px}
+.btn-wa{background:#107C41;color:#fff;border:1px solid #0B6132}
+.btn-wa:hover{background:#0B6132;color:#fff}
+.consult-consent{font-size:.72rem;color:var(--muted);margin-top:8px;text-align:center;line-height:1.45}
+.consult-consent a{color:var(--sapphire-deep);text-decoration:underline}
+.lead-handoff{padding:14px 16px;background:var(--surface);border:1.5px solid rgba(4,116,196,.28);border-radius:12px;text-align:left}
+.lead-handoff h4{font-size:.88rem;font-weight:800;color:var(--sapphire-deep);margin:0 0 6px}
+.lead-handoff p{font-size:.8rem;color:var(--midnight);line-height:1.5;margin:0 0 10px}
+.lead-handoff .handoff-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.lead-handoff small{display:block;font-size:.7rem;color:var(--muted);line-height:1.4}
+@media(max-width:960px){.wa-icon-btn{display:none}}
