@@ -136,7 +136,8 @@
       <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" id="mobileToggle">${ICONS.menu}</button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
     <details><summary>Colleges ${ICONS.chevDown}</summary><a href="${BASE}colleges.html">All India Colleges</a><a href="${BASE}compare-colleges/">Compare Colleges</a><a href="${BASE}colleges.html?stream=Engineering">Engineering</a><a href="${BASE}colleges.html?stream=Management%20%26%20MBA">Management</a><a href="${BASE}colleges.html?stream=Medical">Medical</a><a href="${BASE}colleges.html?stream=Law">Law</a><a href="${BASE}colleges.html?city=Delhi%20NCR">Delhi NCR</a><a href="${BASE}colleges.html?city=Bangalore">Bangalore</a></details>
     <details><summary>Courses ${ICONS.chevDown}</summary><a href="${BASE}courses.html">All Courses</a><a href="${BASE}courses/btech/">B.Tech Guide</a><a href="${BASE}courses/mba/">MBA Guide</a><a href="${BASE}courses/mbbs/">MBBS Guide</a><a href="${BASE}courses/bba-bca/">BBA &amp; BCA Guide</a><a href="${BASE}online-degrees.html">Online Degrees (17)</a></details>
     <details><summary>Exams &amp; Counselling ${ICONS.chevDown}</summary><a href="${BASE}exams.html">All Entrance Exams</a><a href="${BASE}neet-guidance.html">NEET UG Cutoffs &amp; MCC</a><a href="${BASE}private-medical-college-fees/">Private MBBS Fees</a><a href="${BASE}engineering-counselling/">JoSAA, CSAB &amp; UPTAC</a><a href="${BASE}mba-admission-guidance/">MBA Admission Guidance</a><a href="${BASE}exams.html#jee">JEE Main</a><a href="${BASE}exams.html#cat">CAT</a><a href="${BASE}exams.html#clat">CLAT</a></details>
@@ -150,8 +151,7 @@
     <a href="${BASE}contact.html" class="mobile-link"${isActive('contact')}>Contact &amp; Noida HQ</a>
     <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-block" data-track="whatsapp_click" style="margin-top:14px">${ICONS.wa} Chat on WhatsApp</a>
     <button class="btn btn-primary btn-block" data-open-consult>Book 1-on-1 Counselling</button>
-  </nav>
-</header>`;
+</nav>`;
   }
 
   /* 3. Render Shared Footer ONLY if not already statically pre-rendered */

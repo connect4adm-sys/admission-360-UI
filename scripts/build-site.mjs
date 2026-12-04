@@ -98,6 +98,19 @@ function renderExamCardHtml(e, base = '', includeId = false) {
 </article>`;
 }
 
+function replaceSsrRegion(html, openTag, closeTag, startMarker, endMarker, content) {
+  const s = html.indexOf(startMarker);
+  const e = html.lastIndexOf(endMarker);
+  if (s !== -1 && e !== -1 && e >= s) {
+    return html.slice(0, s) + `${startMarker}${content}${endMarker}` + html.slice(e + endMarker.length);
+  }
+  const emptyTarget = `${openTag}${closeTag}`;
+  if (html.includes(emptyTarget)) {
+    return html.replace(emptyTarget, `${openTag}${startMarker}${content}${endMarker}${closeTag}`);
+  }
+  throw new Error(`Missing SSR mount region ${openTag}...${closeTag}`);
+}
+
 /* ============================================================
    1. STATIC SSR HYDRATION OF index.html (16 SECTIONS UNCHANGED)
    ============================================================ */
@@ -105,11 +118,11 @@ function buildHomePage() {
   const indexPath = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
 
-  // Header replacement (idempotent)
+  // Header + sibling mobile-nav replacement (idempotent)
   if (html.includes('<div id="siteHeader"></div>')) {
     html = html.replace('<div id="siteHeader"></div>', renderHeader('', 'home'));
   } else {
-    html = html.replace(/<header class="site-header" id="header">[\s\S]*?<\/header>/, renderHeader('', 'home'));
+    html = html.replace(/<header class="site-header" id="header">[\s\S]*?<\/header>(?:\s*<nav class="mobile-nav" id="mobileNav"[\s\S]*?<\/nav>)?/, renderHeader('', 'home'));
   }
 
   // Footer replacement (idempotent)
@@ -119,17 +132,17 @@ function buildHomePage() {
     html = html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, renderFooter(''));
   }
 
-  const progInner = `<!--SSR_PROGS_START-->${DATA.programmes.filter(p => p.level === 'UG').slice(0, 8).map(p => renderProgrammeCardHtml(p, '')).join('')}<!--SSR_PROGS_END-->`;
-  html = html.replace(/(<div class="programme-grid" id="programmeGrid">)[\s\S]*?(<\/div>)/, `$1${progInner}$2`);
+  const progInner = DATA.programmes.filter(p => p.level === 'UG').slice(0, 8).map(p => renderProgrammeCardHtml(p, '')).join('');
+  html = replaceSsrRegion(html, '<div class="programme-grid" id="programmeGrid">', '</div>', '<!--SSR_PROGS_START-->', '<!--SSR_PROGS_END-->', progInner);
 
-  const colInner = `<!--SSR_COLS_START-->${DATA.colleges.filter(c => c.featured).slice(0, 6).map(c => renderCollegeCardHtml(c, '')).join('')}<!--SSR_COLS_END-->`;
-  html = html.replace(/(<div class="college-grid" id="collegeGrid">)[\s\S]*?(<\/div>)/, `$1${colInner}$2`);
+  const colInner = DATA.colleges.filter(c => c.featured).slice(0, 6).map(c => renderCollegeCardHtml(c, '')).join('');
+  html = replaceSsrRegion(html, '<div class="college-grid" id="collegeGrid">', '</div>', '<!--SSR_COLS_START-->', '<!--SSR_COLS_END-->', colInner);
 
-  const rkInner = `<!--SSR_RK_START-->${DATA.rankingsByStream.Engineering.map(r => renderRankingRowHtml(r, '')).join('')}<!--SSR_RK_END-->`;
-  html = html.replace(/(<tbody id="rankingBody">)[\s\S]*?(<\/tbody>)/, `$1${rkInner}$2`);
+  const rkInner = DATA.rankingsByStream.Engineering.map(r => renderRankingRowHtml(r, '')).join('');
+  html = replaceSsrRegion(html, '<tbody id="rankingBody">', '</tbody>', '<!--SSR_RK_START-->', '<!--SSR_RK_END-->', rkInner);
 
-  const exInner = `<!--SSR_EX_START-->${DATA.exams.slice(0, 6).map(e => renderExamCardHtml(e, '', false)).join('')}<!--SSR_EX_END-->`;
-  html = html.replace(/(<div class="exam-grid" id="examGrid">)[\s\S]*?(<\/div>)/, `$1${exInner}$2`);
+  const exInner = DATA.exams.slice(0, 6).map(e => renderExamCardHtml(e, '', false)).join('');
+  html = replaceSsrRegion(html, '<div class="exam-grid" id="examGrid">', '</div>', '<!--SSR_EX_START-->', '<!--SSR_EX_END-->', exInner);
 
   // Verify 16 sections remain intact before writing
   const sectionCount = (html.match(/<section\b/g) || []).length;

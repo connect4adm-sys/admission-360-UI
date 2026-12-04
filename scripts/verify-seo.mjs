@@ -70,12 +70,22 @@ for (const [rel, html] of htmlByRel.entries()) {
   const robots = robotsMatch ? robotsMatch[1] : '';
   const isIndexable = !robots.includes('noindex');
 
-  // Header & footer check
+  // Header, sibling mobileNav & footer check
   const headers = (html.match(/<header\b[^>]*id="header"/g) || []).length;
+  const mobileNavs = (html.match(/<nav\b[^>]*id="mobileNav"/g) || []).length;
   const footers = (html.match(/<footer\b[^>]*class="site-footer"/g) || []).length;
   if (!isStub) {
     if (headers !== 1) errors.push(`${rel}: expected 1 <header id="header">, found ${headers}`);
+    if (mobileNavs !== 1) errors.push(`${rel}: expected 1 <nav id="mobileNav">, found ${mobileNavs}`);
+    if (html.match(/<header\b[^>]*>[\s\S]*?<nav\b[^>]*id="mobileNav"[\s\S]*?<\/header>/)) {
+      errors.push(`${rel}: #mobileNav must be a sibling after </header>, not nested inside <header>`);
+    }
     if (footers !== 1) errors.push(`${rel}: expected 1 <footer class="site-footer">, found ${footers}`);
+    for (const tag of ['div', 'section', 'article', 'main', 'header', 'footer', 'nav', 'table', 'ul']) {
+      const opens = (html.match(new RegExp(`<${tag}(\\s|>)`, 'gi')) || []).length;
+      const closes = (html.match(new RegExp(`</${tag}>`, 'gi')) || []).length;
+      if (opens !== closes) errors.push(`${rel}: unbalanced <${tag}> tags (${opens} open / ${closes} close)`);
+    }
     const cfgIdx = html.indexOf('assets/js/config.js');
     const dataIdx = html.indexOf('assets/js/data.js');
     if (cfgIdx === -1) errors.push(`${rel}: missing config.js script`);

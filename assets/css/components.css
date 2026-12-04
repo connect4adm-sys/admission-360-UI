@@ -17,6 +17,7 @@
 
 .badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--radius-full);font-size:.75rem;font-weight:700;letter-spacing:.01em;line-height:1.4}
 .badge .icon{width:12px;height:12px}
+.badge-primary{background:var(--sapphire-deep);color:#fff}
 .badge-sage{background:var(--sapphire-soft);color:var(--sapphire-deep)}
 .badge-sky{background:var(--sky-soft);color:var(--sky-dark)}
 .badge-terra{background:var(--steel-soft);color:var(--steel-dark)}
@@ -84,8 +85,8 @@
 .mobile-nav .mobile-link[aria-current="page"]{color:var(--sapphire-deep)}
 .mobile-nav .btn{margin-top:20px}
 
-@media(max-width:1240px){.nav-inner{gap:10px}.nav-link{padding:8px 8px;font-size:.82rem}}
-@media(max-width:1120px){.main-nav{display:none}.mobile-toggle{display:grid}.mobile-nav{display:block}}
+@media(max-width:1280px){.nav-inner{gap:10px}.nav-link{padding:8px 8px;font-size:.82rem}}
+@media(max-width:1180px){.main-nav{display:none}.mobile-toggle{display:grid}.mobile-nav{display:block}.wa-icon-btn{display:none}}
 @media(max-width:640px){.nav-actions .btn span,.consult-cta span{display:none}.nav-actions .consult-cta{width:40px;height:40px;padding:0;border-radius:var(--radius-full)}}
 
 /* ============================================================
@@ -166,7 +167,7 @@
 /* ============================================================
    COMPARE SHELL
    ============================================================ */
-.compare-shell{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-sm);position:relative;z-index:1}
+.compare-shell{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-sm);position:relative;z-index:1;min-width:0}
 .compare-tray{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;min-height:52px;align-items:center}
 .compare-slot{flex:1;min-width:180px;border:2px dashed var(--border);border-radius:var(--radius-md);padding:12px 14px;font-size:.8125rem;color:var(--muted);display:flex;align-items:center;gap:8px;transition:all var(--transition)}
 .compare-slot.filled{border-style:solid;border-color:var(--sapphire);background:var(--sapphire-soft);color:var(--midnight);font-weight:600}
@@ -294,8 +295,9 @@
 .toast.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:640px){.toast{bottom:84px;right:16px}}
 
-.mobile-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:var(--white);border-top:1px solid var(--border);padding:10px 12px;box-shadow:0 -10px 30px rgba(38,43,64,.12);align-items:center;gap:8px}
-.mobile-cta-bar .btn{padding:10px 12px;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.mobile-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:var(--white);border-top:1px solid var(--border);padding:8px 10px;box-shadow:0 -10px 30px rgba(38,43,64,.12);align-items:center;gap:6px}
+.mobile-cta-bar .btn{flex:1;min-width:0;padding:9px 8px;font-size:.76rem;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+@media(max-width:380px){.mobile-cta-bar .btn{padding:8px 6px;font-size:.72rem;gap:4px}}
 @media(max-width:640px){.mobile-cta-bar{display:flex}body{padding-bottom:72px}}
 
 /* WhatsApp & Honest Lead Handoff Styles */
@@ -311,4 +313,3 @@
 .lead-handoff p{font-size:.8rem;color:var(--midnight);line-height:1.5;margin:0 0 10px}
 .lead-handoff .handoff-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .lead-handoff small{display:block;font-size:.7rem;color:var(--muted);line-height:1.4}
-@media(max-width:960px){.wa-icon-btn{display:none}}
