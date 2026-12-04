@@ -118,14 +118,12 @@ function buildHomePage() {
   const indexPath = path.join(ROOT, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
 
-  // Header + sibling mobile-nav replacement (idempotent)
   if (html.includes('<div id="siteHeader"></div>')) {
     html = html.replace('<div id="siteHeader"></div>', renderHeader('', 'home'));
   } else {
     html = html.replace(/<header class="site-header" id="header">[\s\S]*?<\/header>(?:\s*<nav class="mobile-nav" id="mobileNav"[\s\S]*?<\/nav>)?/, renderHeader('', 'home'));
   }
 
-  // Footer replacement (idempotent)
   if (html.includes('<div id="siteFooter"></div>')) {
     html = html.replace('<div id="siteFooter"></div>', renderFooter(''));
   } else {
@@ -144,7 +142,6 @@ function buildHomePage() {
   const exInner = DATA.exams.slice(0, 6).map(e => renderExamCardHtml(e, '', false)).join('');
   html = replaceSsrRegion(html, '<div class="exam-grid" id="examGrid">', '</div>', '<!--SSR_EX_START-->', '<!--SSR_EX_END-->', exInner);
 
-  // Verify 16 sections remain intact before writing
   const sectionCount = (html.match(/<section\b/g) || []).length;
   if (sectionCount !== 16) {
     throw new Error(`Homepage protection violation: expected 16 <section> blocks, found ${sectionCount}`);
@@ -155,27 +152,34 @@ function buildHomePage() {
 }
 
 /* ============================================================
-   2. ALL 15 CANONICAL ROOT PAGES
+   2. ALL 15 CANONICAL ROOT PAGES (DEEPENED AEO/GEO CONTENT)
    ============================================================ */
 function buildRootPages() {
   // 2.1 colleges.html
+  const colFaqs = [
+    { q: 'Why does Admission-360 separate annual tuition from multi-year total fees?', a: 'Colleges frequently advertise Year-1 tuition excluding hostel charges, refundable caution money, exam fees, and 5–10% annual fee escalation. Separating annual base fee from total cost notes helps families budget honestly.' },
+    { q: 'How do students verify whether a private college or university is officially approved?', a: 'Verify university recognition under Sections 2(f)/3 on ugc.gov.in, technical/management approvals on aicte-india.org, medical recognition on nmc.org.in, and institutional median placement PDFs on nirfindia.org.' },
+    { q: 'Does this directory list every college in India?', a: 'No — we focus on a curated, regularly reviewed set of 18 featured colleges and detailed institutional profiles so fee and exam figures stay clear and verifiable rather than auto-scraping thousands of empty placeholders.' },
+    { q: 'Can I compare up to 3 colleges side by side from here?', a: 'Yes — tick Compare on up to 3 cards below or open Compare Colleges to test preset comparisons and run our 4-Year Total Cost Calculator.' }
+  ];
   writeOut('colleges.html', renderPage({
     pageKey: 'colleges',
     slugPath: '/colleges.html',
     title: 'Colleges in India: Annual Fees, Exams & Compare | Admission-360',
-    description: 'Browse verified Indian universities & colleges with indicative annual tuition, accepted entrance exams, accreditation notes & 3-college comparison.',
+    description: 'Browse curated Indian colleges with indicative annual tuition, accepted exams, UGC/AICTE verification links & 3-college comparison.',
+    schemas: [faqJsonLd(colFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Colleges in India', href: 'colleges.html', url: '/colleges.html' }
     ],
     h1: 'Colleges & Universities in India: Fees, Exams & Approvals',
     heroLead: 'Filter institutions by city, stream, degree level, ownership type, and annual tuition — then compare up to 3 colleges side by side.',
-    heroPills: `<span class="ph-pill"><strong>18</strong> Verified Profiles &amp; Listings</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized Display</span><a href="compare-colleges/" class="ph-pill">3-College Compare Tool →</a>`,
+    heroPills: `<span class="ph-pill"><strong>18</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>How to Evaluate Colleges on This Directory</h2>
-        <p>Every tuition figure below shows <strong>indicative annual tuition (first-year base academic fee)</strong> separately from multi-year total outlay notes. Filter by exam accepted (JEE Main, NEET, CAT, CLAT, CUET) and check statutory approvals (UGC, AICTE, NMC, BCI) directly on institutional pages before paying deposits.</p>
-        <div class="aeo-meta"><span>Last verified: December 2026</span><a href="compare-colleges/">Open Full Comparison Tool →</a></div>
+        <p>Every figure below displays <strong>indicative Year-1/annual tuition</strong> separately from multi-year total outlay notes. Always confirm session-wise approvals directly on <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer">ugc.gov.in</a>, <a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">aicte-india.org</a>, or <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer">nirfindia.org</a> before paying seat deposits.</p>
+        <div class="aeo-meta"><span>Last verified: December 2026 (2026–27 indicative)</span><a href="compare-colleges/">Open Full Compare &amp; Cost Calculator →</a></div>
       </div>
       <div class="filter-panel">
         <div class="filter-group"><label for="colSearch">Search College / Exam</label><input type="text" id="colSearch" placeholder="e.g. ABES, Bennett, JEE, MBA..."></div>
@@ -186,7 +190,7 @@ function buildRootPages() {
         <div class="filter-group"><label for="colMaxFee">Max Annual Tuition: <strong id="colMaxFeeVal" style="color:var(--sapphire-deep)">Any</strong></label><input type="range" id="colMaxFee" min="50000" max="600000" step="25000" value="600000"></div>
         <div class="filter-group"><label for="colSort">Sort By</label><select id="colSort"><option value="featured">Featured First</option><option value="fee-asc">Annual Fee: Low to High</option><option value="fee-desc">Annual Fee: High to Low</option><option value="name">Name (A–Z)</option></select></div>
       </div>
-      <div class="results-bar"><span id="colCount">Showing all ${DATA.colleges.length} indexed colleges</span><button class="btn btn-secondary btn-sm" id="resetColleges">Reset Filters</button></div>
+      <div class="results-bar"><span id="colCount">Showing all ${DATA.colleges.length} curated institutions</span><button class="btn btn-secondary btn-sm" id="resetColleges">Reset Filters</button></div>
       <div class="college-grid" id="collegeGrid">${DATA.colleges.map(c => renderCollegeCardHtml(c, '')).join('')}</div>
       <div class="compare-shell" id="compare" style="margin-top:44px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
@@ -194,30 +198,63 @@ function buildRootPages() {
           <a href="compare-colleges/" class="btn btn-secondary btn-sm">Open Standalone Compare Page →</a>
         </div>
         <div class="compare-tray" id="compareTray"></div>
-        <div class="compare-table-wrap" id="compareTableWrap"><table class="compare-table" id="compareTable"></table></div>
+        <div class="compare-table-wrap" id="compareTableWrap"><table class="compare-table" id="compareTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+
+      <div style="margin-top:44px">
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">4 Statutory Checks Before Paying Any Admission Deposit</h2>
+        <div class="portal-grid" style="margin-bottom:32px">
+          <div class="portal-card"><strong>UGC Approval Directory</strong><span>Verify Central, State, Private &amp; Deemed degree powers</span><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer">Open ugc.gov.in ↗</a></div>
+          <div class="portal-card"><strong>AICTE Institute Search</strong><span>Confirm Engineering &amp; PGDM approvals &amp; seat intake</span><a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">Open aicte-india.org ↗</a></div>
+          <div class="portal-card"><strong>NIRF Institutional Data</strong><span>Read audited 3-year median salary &amp; graduation rates</span><a href="blog/how-to-compare-colleges-beyond-placements/">How to Read NIRF PDFs →</a></div>
+        </div>
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">College Discovery FAQs</h2>
+        ${renderFaqsHtml(colFaqs)}
       </div>
     </div></section>`
   }), { indexable: true, slugPath: '/colleges.html' });
 
   // 2.2 courses.html
+  const crsFaqs = [
+    { q: 'Which UG degrees allow non-Mathematics students after Class 12?', a: 'BA, B.Com (General), BBA, BA LLB / BBA LLB, B.Des, BHM, and select BCA colleges accept 10+2 graduates without Class 12 Maths — though B.Tech, Eco Hons, DU BMS/B.Com Hons, and NIMCET MCA typically expect Mathematics.' },
+    { q: 'How does the NEP 2020 4-Year Honours degree affect Indian admissions?', a: 'Under UGC curriculum reforms, Central and many State/Private universities now structure UG programmes with an option to exit after 3 years (standard degree) or complete 4 years (Honours / Honours with Research).' },
+    { q: 'Where should graduates explore UGC-approved Online MBA/BBA/BCA degrees?', a: 'Compare 17 providers and verify session-specific UGC-DEB entitlement on our dedicated Online Degrees page (online-degrees.html) so working-professional paths stay distinct from full-time campus courses.' },
+    { q: 'Can Class 10 students find diploma pathways here?', a: 'Yes — filter by Diploma above to inspect Polytechnic Engineering and hotel/allied diplomas leading cleanly into B.Tech Lateral Entry in Year 2.' }
+  ];
   writeOut('courses.html', renderPage({
     pageKey: 'courses',
     slugPath: '/courses.html',
     title: 'Courses After 12th & Graduation in India | Admission-360',
-    description: 'Explore 16 undergraduate, postgraduate, and diploma courses after Class 12 & graduation — eligibility, duration, entrance exams, and fee ranges.',
+    description: 'Explore 16 UG, PG & Diploma courses after Class 12 & graduation — use our Stream-to-Exam Matcher, NEP 4-year explainer & fee ranges.',
+    schemas: [faqJsonLd(crsFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Courses Directory', href: 'courses.html', url: '/courses.html' }
     ],
     h1: 'Courses After 12th & Graduation in India',
-    heroLead: 'Filter UG, PG, and Diploma programmes by stream, subject eligibility, and career goal — plus dedicated guides for B.Tech, MBA, MBBS, and BBA/BCA.',
+    heroLead: 'Match your Class 12 stream, Mathematics status, and career goal to verified UG/PG/Diploma programmes and deep course guides.',
     heroPills: `<a href="courses/btech/" class="ph-pill">B.Tech Guide →</a><a href="courses/mba/" class="ph-pill">MBA Guide →</a><a href="courses/mbbs/" class="ph-pill">MBBS Guide →</a><a href="courses/bba-bca/" class="ph-pill">BBA vs BCA →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>How to Shortlist Courses After Class 12 or Graduation</h2>
-        <p>Match each programme on three practical parameters before applying: <strong>Class 12 subject requirement</strong> (e.g., PCM for B.Tech, PCB for MBBS, Any Stream for BBA/LLB), <strong>accepted national or state exams</strong> (JEE Main, NEET UG, CUET, CAT, CLAT), and <strong>multi-year total tuition + career ROI</strong>.</p>
-        <div class="aeo-meta"><a href="online-degrees.html">Looking for Working-Professional Online Degrees? Visit UGC-DEB Online Hub →</a></div>
+        <p>Match every programme on three real constraints: <strong>(1) Class 12 subject rules</strong> (PCM for B.Tech, PCB for MBBS, Maths checks for B.Com Hons/BMS/BCA), <strong>(2) accepted entrance exams</strong> (JEE, NEET, <a href="cuet-ug-counselling/">CUET UG</a>, CAT, CLAT), and <strong>(3) multi-year total budget &amp; <a href="scholarships-education-loans/">scholarship options</a></strong>.</p>
+        <div class="aeo-meta"><a href="online-degrees.html">Looking for Working-Professional Online Degrees? Visit UGC-DEB Online Hub →</a><a href="blog/college-admission-after-12th-guide/">5 Decisions After Class 12 →</a></div>
       </div>
+
+      <div class="tool-card" style="margin-bottom:32px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0">Class 12 Stream-to-Exam Eligibility Matcher</h2>
+          <span class="badge badge-sage">Statutory Rules Check</span>
+        </div>
+        <form id="streamMatcherForm" class="calc-grid">
+          <div class="form-field"><label for="matchStream">Your Class 12 Stream</label><select id="matchStream"><option value="PCM">Science (PCM — Physics, Chem, Maths)</option><option value="PCB">Science (PCB — Physics, Chem, Biology)</option><option value="Commerce">Commerce (Accounts, BST, Eco)</option><option value="Arts">Humanities / Arts</option></select></div>
+          <div class="form-field"><label for="matchMaths">Studied Maths in Class 12?</label><select id="matchMaths"><option value="yes">Yes — Maths / Applied Maths</option><option value="no">No — Non-Maths Combination</option></select></div>
+          <div class="form-field"><label for="matchGoal">Primary Career Direction</label><select id="matchGoal"><option value="tech">Engineering / Software / Technology</option><option value="med">Medical / Healthcare</option><option value="mgmt">Business / Management / Finance</option><option value="law">Law / Policy</option><option value="govt">Central Universities / Govt Exams</option></select></div>
+        </form>
+        <div id="streamMatcherOut" class="portal-grid" style="margin-top:16px"></div>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Filter All 16 Programmes by Level &amp; Stream</h2>
       <div class="tabs" role="tablist" aria-label="Course level filter">
         <button class="tab active" data-crs-level="all">All Levels</button>
         <button class="tab" data-crs-level="UG">UG Degrees</button>
@@ -231,30 +268,50 @@ function buildRootPages() {
       </div>
       <div class="programme-grid" id="crsGrid">${DATA.programmes.map(p => renderProgrammeCardHtml(p, '')).join('')}</div>
       <div class="cta-banner" style="margin-top:44px">
-        <div><h2>Exploring Online BBA, BCA, MBA, or MCA?</h2><p>We maintain UGC-DEB approved online university comparisons, exam modes, and indicative total fees on our dedicated Online Degrees hub.</p></div>
+        <div><h2>Exploring Online BBA, BCA, MBA, or MCA?</h2><p>Compare 17 universities, online proctored exam formats, and verify official <a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer" style="color:var(--sky);text-decoration:underline">UGC-DEB approvals</a> on our dedicated Online Degrees hub.</p></div>
         <a href="online-degrees.html" class="btn btn-primary">Explore 17 Online Universities →</a>
       </div>
+
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Course Selection FAQs</h2>${renderFaqsHtml(crsFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/courses.html' });
 
   // 2.3 exams.html
+  const examFaqs = [
+    { q: 'Which 2027 national exam dates are already published on nta.ac.in?', a: 'NTA’s 2027 calendar lists JEE Main Session 1 (Jan 20–24 & Jan 28, 2027), JEE Main Session 2 (Apr 2–7, 2027), CMAT 2027 (Feb 7, 2027), and CUET PG 2027 (Mar 2–31, 2027). NEET UG 2027 and CUET UG 2027 exact schedules await official NTA Information Bulletins.' },
+    { q: 'Why do counselling portals run separately from entrance exams?', a: 'Conducting bodies like NTA only score exams and release ranks. Seat allocation happens afterward on independent portals such as JoSAA/CSAB (IITs/NITs), MCC/State DMEs (MBBS), UPTAC (AKTU), and DU CSAS (Central Universities).' },
+    { q: 'What causes most exam registration rejections in India?', a: 'Uploading blurred signatures, unverified Aadhaar spelling mismatches against Class 10 certificates, or picking CUET UG subjects you never studied in Class 12.' },
+    { q: 'Where should medical aspirants check historical NEET MBBS closing ranks?', a: 'All NEET UG historical closing ranks, AIQ vs State quota rules, and bond disclosures sit on our dedicated NEET Guidance explorer (neet-guidance.html).' }
+  ];
   writeOut('exams.html', renderPage({
     pageKey: 'exams',
     slugPath: '/exams.html',
-    title: 'Entrance Exams in India: JEE, NEET, CUET & CAT | Admission-360',
-    description: 'Explore 12 major Indian entrance exams — JEE Main, JEE Advanced, NEET UG, CUET UG/PG, CAT, XAT, CMAT, CLAT, GATE, UPTAC & MHT-CET with official portals.',
+    title: 'Entrance Exams in India 2026–27 & 2027–28 Dates | Admission-360',
+    description: 'Check official JEE Main 2027, CMAT 2027, CUET PG 2027 schedules, NEET UG, CUET UG, CAT, XAT, CLAT & GATE eligibility and official portals.',
+    schemas: [faqJsonLd(examFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Entrance Exams', href: 'exams.html', url: '/exams.html' }
     ],
-    h1: 'Indian Entrance Exams & Official Portals (2026–2027 Cycle)',
-    heroLead: 'Verify eligibility criteria, paper patterns, counselling authorities, and official NTA/IIM/Consortium links across Engineering, Medical, Management & Law.',
-    heroPills: `<a href="neet-guidance.html" class="ph-pill">NEET UG Cutoff Explorer →</a><a href="engineering-counselling/" class="ph-pill">JoSAA &amp; UPTAC Strategy →</a>`,
+    h1: 'Indian Entrance Exams, Official Schedules & Portals (2026–2027 Cycle)',
+    heroLead: 'Verify confirmed 2027 NTA calendar dates, pending bulletins, paper patterns, and post-exam counselling pathways in one place.',
+    heroPills: `<a href="neet-guidance.html" class="ph-pill">NEET UG Cutoff Explorer →</a><a href="cuet-ug-counselling/" class="ph-pill">CUET UG Counselling →</a><a href="engineering-counselling/" class="ph-pill">JoSAA &amp; UPTAC →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Always Verify Exam Windows on Official Bulletins</h2>
-        <p>Dates and eligibility clauses change each academic cycle. Click <strong>Official Portal ↗</strong> on any exam card below to verify registration dates and Information Bulletins on <code>nta.ac.in</code>, <code>iimcat.ac.in</code>, <code>consortiumofnlus.ac.in</code>, or state CET cells.</p>
+        <h2>Direct Summary: Official NTA 2027 Schedule &amp; Verification Rule</h2>
+        <p>Verified NTA notifications on <a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer">nta.ac.in</a> list <strong>JEE Main 2027 Session 1 (Jan 20–24 &amp; Jan 28, 2027)</strong>, <strong>CMAT 2027 (Feb 7, 2027)</strong>, <strong>CUET PG 2027 (Mar 2–31, 2027)</strong>, and <strong>JEE Main Session 2 (Apr 2–7, 2027)</strong>. Exact <strong>NEET UG 2027</strong> and <strong>CUET UG 2027</strong> dates await official Information Bulletins — always verify live notices before booking travel.</p>
       </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">2026–27 &amp; 2027–28 National Exam Calendar Overview</h2>
+      <div class="data-table-wrap" style="margin-bottom:34px"><table class="data-table"><thead><tr><th>Exam</th><th>Authority</th><th>Schedule / Bulletin Status (Verified Dec 2026)</th><th>Post-Exam Counselling Track</th></tr></thead><tbody>
+        <tr><td><strong>JEE Main 2027</strong></td><td>NTA (<a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">jeemain.nta.nic.in</a>)</td><td>Session 1: Jan 20–24 &amp; 28, 2027 · Session 2: Apr 2–7, 2027</td><td><a href="engineering-counselling/">JoSAA, CSAB &amp; UPTAC →</a></td></tr>
+        <tr><td><strong>CMAT 2027</strong></td><td>NTA</td><td>Feb 7, 2027 (NTA 2027 official calendar)</td><td><a href="mba-admission-guidance/">MBA CAP / AICTE B-Schools →</a></td></tr>
+        <tr><td><strong>CUET PG 2027</strong></td><td>NTA</td><td>Mar 2–31, 2027 (NTA multi-day window)</td><td>Central Univ PG Portals</td></tr>
+        <tr><td><strong>NEET UG 2027</strong></td><td>NTA (<a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer">neet.nta.nic.in</a>)</td><td><em>2027 exact exam date awaiting official NTA Bulletin</em></td><td><a href="neet-guidance.html">MCC 15% AIQ &amp; State DMEs →</a></td></tr>
+        <tr><td><strong>CUET UG 2027</strong></td><td>NTA (<a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener noreferrer">exams.nta.ac.in/CUET-UG</a>)</td><td><em>2027 exact exam date awaiting official NTA Bulletin</em></td><td><a href="cuet-ug-counselling/">DU CSAS, BHU &amp; Central Univs →</a></td></tr>
+      </tbody></table></div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">All 12 Indian Entrance Exams by Stream</h2>
       <div class="tabs" role="tablist" aria-label="Exam stream filter">
         <button class="tab active" data-exam-stream="All">All Exams (12)</button>
         <button class="tab" data-exam-stream="Engineering">Engineering</button>
@@ -267,6 +324,7 @@ function buildRootPages() {
         <div><h2>Need Historical NEET UG Closing Ranks &amp; MCC Rules?</h2><p>Compare illustrative AIQ and State Quota closing ranks, tuition ranges, and bond rules on our dedicated NEET UG Guidance page.</p></div>
         <a href="neet-guidance.html" class="btn btn-primary">Open NEET UG Cutoff Explorer →</a>
       </div>
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Entrance Exam FAQs</h2>${renderFaqsHtml(examFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/exams.html' });
 
@@ -274,13 +332,14 @@ function buildRootPages() {
   const neetFaqs = [
     { q: 'Does NEET UG rank guarantee a seat listed in the historical cutoff table?', a: 'No. Cutoff closing ranks fluctuate yearly based on paper difficulty, total candidates, seat additions, and category reservation rules. Treat all rows below as historical reference examples and verify live allotments on mcc.nic.in and state DME websites.' },
     { q: 'Which portal handles AIIMS, JIPMER, 15% AIQ, and Deemed MBBS seats?', a: 'The Medical Counselling Committee (mcc.nic.in) conducts centralized counselling for 15% All India Quota (AIQ) in state government colleges, 100% AIIMS/JIPMER seats, Central Universities, and 100% Deemed Universities.' },
-    { q: 'How do state service bonds and hidden charges affect MBBS budgeting?', a: 'Government colleges often carry low annual tuition (₹5,856–₹1,00,000/yr) but may include mandatory 1–2 year rural service bonds or penalty clauses. Private and Deemed medical colleges charge ₹8L–₹25L+/yr plus separate hostel, security, and caution fees.' }
+    { q: 'How do state service bonds and hidden charges affect MBBS budgeting?', a: 'Government colleges often carry low annual tuition (₹5,856–₹1,00,000/yr) but may include mandatory 1–2 year rural service bonds or penalty clauses. Private and Deemed medical colleges charge ₹8L–₹25L+/yr plus separate hostel, security, and caution fees.' },
+    { q: 'What happens if a candidate exits after MCC Round 2 or Round 3 allotment?', a: 'Verify the current MCC Information Bulletin each year — traditionally Round 1 permits Free Exit without penalty, whereas failing to join Round 2/3 or resigning post-joining risks forfeiting up to ₹2,00,000 Deemed security deposit and potential debarment.' }
   ];
   writeOut('neet-guidance.html', renderPage({
     pageKey: 'neet',
     slugPath: '/neet-guidance.html',
     title: 'NEET UG Counselling & Cutoffs: MCC 15% AIQ vs State | Admission-360',
-    description: 'Explore historical NEET UG MBBS closing rank examples across MCC 15% AIQ, AIIMS, Deemed & State quotas along with annual tuition, bond rules & MCC strategy.',
+    description: 'Explore historical NEET UG MBBS closing rank examples across MCC 15% AIQ, AIIMS, Deemed & State quotas along with MCC R1–R3 rules & bonds.',
     schemas: [faqJsonLd(neetFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
@@ -288,14 +347,22 @@ function buildRootPages() {
       { name: 'NEET UG Guidance', href: 'neet-guidance.html', url: '/neet-guidance.html' }
     ],
     h1: 'NEET UG Counselling, MCC Quotas & Historical MBBS Cutoff Examples',
-    heroLead: 'Compare MCC 15% All India Quota, AIIMS, Deemed, and 85% State Quota benchmarks alongside tuition, service bonds, and stipend notes.',
-    heroPills: `<a href="private-medical-college-fees/" class="ph-pill">Private MBBS Fees Guide →</a><a href="blog/neet-ug-counselling-round-strategy-mcc-state/" class="ph-pill">Round 1–3 Strategy →</a><a href="https://mcc.nic.in/" target="_blank" rel="noopener noreferrer" class="ph-pill">Official MCC Portal ↗</a>`,
+    heroLead: 'Compare MCC 15% All India Quota, AIIMS, Deemed, and 85% State Quota benchmarks alongside tuition, service bonds, and round rules.',
+    heroPills: `<a href="private-medical-college-fees/" class="ph-pill">Private MBBS Fees Guide →</a><a href="mbbs-abroad-vs-private-india/" class="ph-pill">MBBS Abroad Rules →</a><a href="https://mcc.nic.in/" target="_blank" rel="noopener noreferrer" class="ph-pill">Official MCC Portal ↗</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>Direct Answer: MCC 15% AIQ vs. 85% State Quota Counselling</h2>
-        <p><strong>MCC (<a href="https://mcc.nic.in/" target="_blank" rel="noopener noreferrer">mcc.nic.in</a>)</strong> conducts centralized online allocation for <strong>15% AIQ government seats, 100% AIIMS/JIPMER, Central Universities, ESIC, and 100% Deemed Universities</strong>. <strong>State DME counselling authorities</strong> (such as UPDGME, KEA, CET Cell Maharashtra, RUHS) manage the remaining <strong>85% State Govt and State Private medical college seats</strong>.</p>
-        <div class="aeo-meta"><span>Reference Examples Only — Not Official Current Cutoffs</span><a href="private-medical-college-fees/">Read Total Private MBBS Budget Guide →</a></div>
+        <p><strong>MCC (<a href="https://mcc.nic.in/" target="_blank" rel="noopener noreferrer">mcc.nic.in</a>)</strong> conducts centralized allocation for <strong>15% AIQ government seats, 100% AIIMS/JIPMER, Central Universities, ESIC, and 100% Deemed Universities</strong>. <strong>State DME counselling authorities</strong> (UPDGME, KEA, CET Cell Maharashtra, RUHS) manage the remaining <strong>85% State Govt and State Private medical college seats</strong>.</p>
+        <div class="aeo-meta"><span>Illustrative Historical Reference Examples — Verify Live Official Cutoffs on mcc.nic.in</span><a href="private-medical-college-fees/">Run 5.5-Year MBBS Total Cost Calculator →</a></div>
       </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Round-by-Round MCC Counselling Rules &amp; Forfeiture Risks</h2>
+      <div class="data-table-wrap" style="margin-bottom:32px"><table class="data-table"><thead><tr><th>MCC Stage</th><th>Key Action</th><th>Security Deposit &amp; Upgrade Status (Verify Current Bulletin)</th></tr></thead><tbody>
+        <tr><td><strong>Round 1</strong></td><td>Fresh registration, choice filling &amp; locking</td><td>Traditionally Free Exit if seat not joined; upgrading keeps options open</td></tr>
+        <tr><td><strong>Round 2</strong></td><td>Fresh choice locking (add ONLY genuinely affordable choices)</td><td>Joining mandatory if allotted; non-joining risks forfeiting AIQ / Deemed deposit</td></tr>
+        <tr><td><strong>Round 3 &amp; Stray</strong></td><td>Final vacant-seat allocation</td><td>Strict forfeiture &amp; next-round bar on non-joining — read <a href="blog/neet-ug-counselling-round-strategy-mcc-state/">Round Strategy Guide →</a></td></tr>
+      </tbody></table></div>
+
       <div class="tabs" role="tablist" aria-label="NEET quota scope">
         <button class="tab active" data-neet-scope="All">All Historical Examples (18)</button>
         <button class="tab" data-neet-scope="All India">MCC / All India</button>
@@ -306,7 +373,7 @@ function buildRootPages() {
         <div class="filter-group"><label for="neetQuota">Quota</label><select id="neetQuota"><option value="">All Quotas</option><option>AIQ</option><option>Deemed</option><option>State Govt</option><option>State Pvt</option></select></div>
         <div class="filter-group"><label for="neetCat">Category</label><select id="neetCat"><option value="">All Categories</option><option>General</option><option>OBC</option><option>SC</option><option>Open</option></select></div>
       </div>
-      <div class="results-bar"><span id="neetCount">Showing ${DATA.neetCutoffs.length} historical MBBS cutoff examples</span><span>Verify official seat matrices on mcc.nic.in</span></div>
+      <div class="results-bar"><span id="neetCount">Showing ${DATA.neetCutoffs.length} historical MBBS cutoff examples</span><span>Always cross-check <a href="https://www.nmc.org.in/" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">nmc.org.in</a> &amp; mcc.nic.in</span></div>
       <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Medical Institute</th><th>Scope</th><th>Est.</th><th>Quota</th><th>Cat</th><th>R1 Rank</th><th>R2 Rank</th><th>R3 Rank</th><th>Tuition / Yr</th><th>Bond / Stipend</th></tr></thead><tbody id="neetBody">${DATA.neetCutoffs.map(n => `<tr><td>${esc(n.institute)}</td><td><span class="badge badge-sage">${esc(n.scope)}</span></td><td>${n.est}</td><td>${esc(n.quota)}</td><td>${esc(n.category)}</td><td>${esc(n.r1)}</td><td>${esc(n.r2)}</td><td>${esc(n.r3)}</td><td><strong>${esc(n.fees)}</strong></td><td>${esc(n.bond)} · ${esc(n.stipend)}</td></tr>`).join('')}</tbody></table></div>
       <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">NEET UG Counselling FAQs</h2>${renderFaqsHtml(neetFaqs)}</div>
     </div></section>`
@@ -315,13 +382,15 @@ function buildRootPages() {
   // 2.5 admissions.html
   const admFaqs = [
     { q: 'Does Admission-360 guarantee government or private medical/engineering seats?', a: 'No. All seats are allotted strictly on entrance rank, eligibility, category rules, and institutional admission policies. Our role is structured shortlisting, choice-order optimization, form tracking, and documentation support.' },
-    { q: 'What are the counselling service fee ranges shown here?', a: 'Portal-focused counselling guidance lists indicative fees from ₹5,000 (UPTAC AKTU) and ₹15,000 (JoSAA) to ₹25,000–₹75,000 depending on exam track (NEET AIQ/State, MBA, Full Cycle Personal Admission Manager). Always confirm scope and written refund terms on legal.html before paying.' }
+    { q: 'What happens after booking an Admission-360 counselling consultation?', a: 'First, our desk conducts a free initial call/WhatsApp assessment covering your exam score/expected rank, Class 12 stream, domicile, and budget. Only if you opt into paid portal support do we share a written scope invoice and preference-sheet milestones.' },
+    { q: 'What are the counselling service fee ranges shown here?', a: 'Portal-focused counselling guidance lists indicative fees from ₹5,000 (UPTAC AKTU) and ₹15,000 (JoSAA) to ₹25,000–₹75,000 depending on exam track (NEET AIQ/State, MBA, Full Cycle Personal Admission Manager). Review our written Refund Policy (legal.html#refund) prior to payment.' },
+    { q: 'Should parents pay college tuition through consultants or portals?', a: 'Always transfer college fees and counselling security deposits directly into official university or .nic.in portals — never into personal accounts.' }
   ];
   writeOut('admissions.html', renderPage({
     pageKey: 'admissions',
     slugPath: '/admissions.html',
     title: 'Admission Counselling Services & Fee Structure | Admission-360',
-    description: 'Transparent college admission counselling packages for JoSAA, UPTAC, NEET MCC, CUET, CAT/MBA, and personal admission management — zero hidden guarantees.',
+    description: 'Transparent college admission counselling packages for JoSAA, UPTAC, NEET MCC, CUET, CAT/MBA, plus fraud prevention & written scope disclosures.',
     schemas: [faqJsonLd(admFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
@@ -329,11 +398,11 @@ function buildRootPages() {
     ],
     h1: 'Admission Counselling Services & Transparent Fee Guide',
     heroLead: 'Practical counselling support for Central/State portals, private university applications, and full-cycle shortlisting — without fake seat guarantees.',
-    heroPills: `<a href="engineering-counselling/" class="ph-pill">Engineering Track →</a><a href="private-medical-college-fees/" class="ph-pill">Medical Track →</a><a href="mba-admission-guidance/" class="ph-pill">MBA Track →</a>`,
+    heroPills: `<a href="engineering-counselling/" class="ph-pill">Engineering Track →</a><a href="private-medical-college-fees/" class="ph-pill">Medical Track →</a><a href="mba-admission-guidance/" class="ph-pill">MBA Track →</a><a href="cuet-ug-counselling/" class="ph-pill">CUET UG →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>What Our Counselling Desk Helps With (And What It Does Not)</h2>
-        <p>Admission-360 helps students and parents build rank-realistic college preference lists, track portal deadlines (JoSAA, CSAB, UPTAC, MCC, CUET, state CETs), compare multi-year fees, and verify original documents. <strong>We never claim backdoor seats, guaranteed cutoffs, or capitation guarantees.</strong> Review full refund disclosures on <a href="legal.html#refund">Refund Policy</a>.</p>
+        <p>Admission-360 helps students and parents build rank-realistic preference lists, track portal deadlines (JoSAA, CSAB, UPTAC, MCC, CUET, state CETs), compare multi-year fees, and verify original documents. <strong>We never sell backdoor seats, guaranteed cutoffs, or capitation promises.</strong> Review refund rules on <a href="legal.html#refund">Refund Policy</a> and read <a href="blog/avoid-admission-counselling-scams-india/">How to Spot Fake Agents</a>.</p>
       </div>
       <div class="section-header" id="gov-counselling"><div><p class="section-eyebrow">Portal Guidance</p><h2 class="section-title">Centralized &amp; State Counselling Support</h2></div></div>
       <div class="tabs" role="tablist" aria-label="Counselling track filter">
@@ -348,27 +417,46 @@ function buildRootPages() {
       <div class="section-header" id="premium-services" style="margin-top:52px"><div><p class="section-eyebrow">Full-Cycle Mentorship</p><h2 class="section-title">Application &amp; Dedicated Advisory Packages</h2></div></div>
       <div class="pricing-grid" id="premiumPricingGrid">${DATA.services.premiumPricing.map(p => `<article class="pricing-card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-primary">${esc(p.unit)}</span><span class="pricing-price">${esc(p.price)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><button class="btn btn-secondary btn-sm btn-block" data-open-consult data-consult-note="${esc(p.title)}">Book Consultation</button></article>`).join('')}</div>
 
-      <div class="section-header" id="quota-guidance" style="margin-top:52px"><div><p class="section-eyebrow">Institutional Pathways</p><h2 class="section-title">Direct &amp; Institutional Merit Advisory Streams</h2></div></div>
+      <div class="section-header" id="quota-guidance" style="margin-top:52px"><div><p class="section-eyebrow">Institutional &amp; Consumer Protection</p><h2 class="section-title">Direct Merit Streams, Loans &amp; Safety Resources</h2></div></div>
       <div class="portal-grid" id="quotaGrid">${DATA.services.quotaStreams.map(q => `<div class="portal-card"><strong>${esc(q.stream)}</strong><span>${esc(q.scope)}</span><a href="contact.html">Discuss Eligibility →</a></div>`).join('')}</div>
+      <div class="portal-grid" style="margin-top:18px">
+        <div class="portal-card"><strong>Student Counselling Feedback</strong><span>Read moderated experiences before booking</span><a href="reviews.html">Read Reviews →</a></div>
+        <div class="portal-card"><strong>Scholarships &amp; Education Loans</strong><span>Check NSP, TFWS &amp; loan EMI planning</span><a href="scholarships-education-loans/">Funding Guide →</a></div>
+        <div class="portal-card"><strong>Spot Fake Admission Scams</strong><span>8 red flags every parent should verify</span><a href="blog/avoid-admission-counselling-scams-india/">Read Anti-Scam Guide →</a></div>
+      </div>
 
       <div style="margin-top:48px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Counselling Service FAQs</h2>${renderFaqsHtml(admFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/admissions.html' });
 
   // 2.6 rankings.html
+  const rkFaqs = [
+    { q: 'When was NIRF India Rankings 2025 released and what about NIRF 2026?', a: 'The Ministry of Education officially released NIRF 2025 on September 4, 2025. NIRF 2026 submissions closed in early 2026 — always check nirfindia.org homepage for the latest published edition.' },
+    { q: 'What 5 parameters decide an institute’s NIRF score?', a: 'NIRF scores institutions across Teaching, Learning & Resources (TLR), Research & Professional Practice (RP), Graduation Outcomes (GO), Outreach & Inclusivity (OI), and Peer Perception (PR).' },
+    { q: 'Why shouldn’t families pick an MBA or Engineering college solely by Overall NIRF Rank?', a: 'Overall or Research rank rewards PhD volume and large research grants; undergraduate students benefit far more by reading the NIRF Institutional PDF’s Graduation Outcomes, Median Salary, and intake-to-faculty ratio.' },
+    { q: 'What is the difference between NIRF Rank and NAAC/NBA Accreditation?', a: 'NIRF is an annual comparative ranking framework; NAAC accredits overall university quality (Grades A++, A+, A, etc.) over 5-year cycles; NBA accredits specific B.Tech/MBA programmes individually.' }
+  ];
   writeOut('rankings.html', renderPage({
     pageKey: 'rankings',
     slugPath: '/rankings.html',
-    title: 'NIRF Rankings 2025 Reference: Engineering, MBA & Law | Admission-360',
-    description: 'Browse top NIRF 2025 ranked Indian institutes across Engineering, Management, Medical & Law with scores, cities, and direct verification links.',
+    title: 'NIRF Rankings 2025 Reference & Methodology | Admission-360',
+    description: 'Browse NIRF 2025 rankings across Engineering, Management, Medical & Law, learn how TLR/RP/GO weights work, and compare NIRF vs NAAC vs NBA.',
+    schemas: [faqJsonLd(rkFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'NIRF Rankings', href: 'rankings.html', url: '/rankings.html' }
     ],
-    h1: 'NIRF India Rankings Reference (Engineering, MBA, Medical & Law)',
-    heroLead: 'Review top institutions from the National Institutional Ranking Framework (NIRF) and cross-check official category scores on nirfindia.org.',
+    h1: 'NIRF India Rankings Reference & How to Interpret Scores Correctly',
+    heroLead: 'Review NIRF 2025 category benchmarks across Engineering, Management, Medical & Law alongside official methodology parameters.',
     heroPills: `<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="ph-pill">Verify on NIRF Official Site ↗</a><a href="compare-colleges/" class="ph-pill">Compare Colleges →</a>`,
     mainHtml: `<section class="section"><div class="container">
+      <div class="aeo-box">
+        <h2>Direct Answer: How to Use NIRF Rankings Safely in 2026–27</h2>
+        <p>The Ministry of Education released <strong>NIRF India Rankings 2025</strong> on September 4, 2025 (<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer">nirfindia.org</a>; check the official portal homepage for NIRF 2026 release notices). Never stop at rank numbers alone — open the institute’s official NIRF Data PDF to verify <strong>Median Salary</strong> and <strong>percentage placed</strong> before applying.</p>
+        <div class="aeo-meta"><a href="blog/how-to-compare-colleges-beyond-placements/">Step-by-Step: How to Read NIRF Placement PDFs →</a></div>
+      </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Category-Wise NIRF 2025 Reference Table</h2>
       <div class="tabs" role="tablist" aria-label="NIRF stream tabs">
         <button class="tab active" data-rk-tab="Engineering">Engineering</button>
         <button class="tab" data-rk-tab="Management">Management</button>
@@ -380,6 +468,16 @@ function buildRootPages() {
         <span id="rkCaption" style="font-size:.85rem;color:var(--muted);align-self:center">Showing NIRF 2025 Engineering Benchmarks (Verify latest on nirfindia.org)</span>
       </div>
       <div class="ranking-table-wrap"><table class="ranking-table"><thead><tr><th>Rank</th><th>Institute</th><th>NIRF Score</th><th>Location</th><th>Explore</th></tr></thead><tbody id="rkBody">${DATA.rankingsByStream.Engineering.map(r => renderRankingRowHtml(r, '')).join('')}</tbody></table></div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:44px 0 12px">The 5 Official NIRF Parameters &amp; Accreditation Differences</h2>
+      <div class="data-table-wrap" style="margin-bottom:32px"><table class="data-table"><thead><tr><th>Framework</th><th>Who Conducts It</th><th>What It Actually Measures</th><th>Student Takeaway</th></tr></thead><tbody>
+        <tr><td><strong>NIRF</strong> (<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer">nirfindia.org</a>)</td><td>Ministry of Education</td><td>TLR (Teaching/Resources), RP (Research/Patents), GO (Graduation/Placements), OI (Inclusivity), PR (Perception)</td><td>Annual relative rank + open placement/fee PDF data</td></tr>
+        <tr><td><strong>NAAC</strong></td><td>Autonomous UGC Body</td><td>7 institutional criteria graded A++ to C over multi-year cycles</td><td>Validates overall university governance &amp; academic systems</td></tr>
+        <tr><td><strong>NBA</strong></td><td>National Board of Accreditation</td><td>Outcome-based accreditation for SPECIFIC Engineering / MBA programmes</td><td>Important for Washington Accord international degree equivalence</td></tr>
+      </tbody></table></div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">NIRF Rankings FAQs</h2>
+      ${renderFaqsHtml(rkFaqs)}
     </div></section>`
   }), { indexable: true, slugPath: '/rankings.html' });
 
@@ -388,18 +486,18 @@ function buildRootPages() {
     pageKey: 'reviews',
     slugPath: '/reviews.html',
     title: 'Student Reviews & Counselling Feedback | Admission-360',
-    description: 'Read student experiences across B.Tech, BCA, B.Des, B.Com & M.Tech counselling and submit moderated campus or counselling feedback.',
+    description: 'Read curated student experiences across B.Tech, BCA, B.Des, B.Com & M.Tech counselling and submit moderated campus or counselling feedback.',
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Student Reviews', href: 'reviews.html', url: '/reviews.html' }
     ],
     h1: 'Student Experiences & Moderated Counselling Feedback',
     heroLead: 'Read feedback from students who navigated admissions, fee comparisons, and document verification — plus share your own campus experience.',
-    heroPills: `<span class="ph-pill">Zero Fake Star Rich Snippets</span><a href="about.html" class="ph-pill">Editorial Transparency →</a>`,
+    heroPills: `<span class="ph-pill">Zero Fake Star Rich Snippets</span><a href="about.html" class="ph-pill">Editorial Transparency →</a><a href="admissions.html" class="ph-pill">Counselling Scope →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Review Verification Policy</h2>
-        <p>Displayed student quotes are curated client/student feedback submissions. Newly submitted reviews are checked for authenticity before publishing — we do not fabricate third-party star ratings or unverified score snippets.</p>
+        <h2>Review Verification Policy &amp; Evaluation Rubric</h2>
+        <p>Displayed quotes represent submitted student feedback across Indian UG/PG programmes — we never publish fake third-party star scores or automated rating spam. Useful submissions cover four concrete points: <strong>(1) actual fee transparency vs. brochure</strong>, <strong>(2) academic/lab reality</strong>, <strong>(3) hostel/commute practicality</strong>, and <strong>(4) admission/counselling support clarity</strong>.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Filter reviews by course">
         <button class="tab active" data-rev-filter="All">All Courses</button>
@@ -411,7 +509,7 @@ function buildRootPages() {
       </div>
       <div class="testimonial-grid" id="reviewsGrid">${DATA.testimonials.map(t => `<article class="testimonial-card"><p class="t-quote">“${esc(t.quote)}”</p><div class="t-author"><div class="t-avatar">${esc(t.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</div><div><strong>${esc(t.name)}</strong><span>${esc(t.course)} · ${esc(t.date)}</span></div></div></article>`).join('')}</div>
       <div class="enquiry-band" id="write-review" style="margin-top:48px">
-        <div class="enquiry-copy"><h2>Share Your College or Counselling Review</h2><p>Tell future applicants what stood out about tuition clarity, lab facilities, hostel environment, or admission support.</p></div>
+        <div class="enquiry-copy"><h2>Share Your College or Counselling Review</h2><p>Help Class 12 &amp; PG applicants evaluate real fee clarity, faculty support, and campus infrastructure before enrolling.</p></div>
         <form class="enquiry-form" id="reviewForm">
           <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-field"><label for="revName">Your Name</label><input type="text" id="revName" required placeholder="e.g. Rohan Sharma"></div>
@@ -425,23 +523,40 @@ function buildRootPages() {
   }), { indexable: true, slugPath: '/reviews.html' });
 
   // 2.8 study-abroad.html
+  const saFaqs = [
+    { q: 'Which country currently offers lowest public university tuition for Indian STEM students?', a: 'Germany charges €0–€400/semester at most public universities (apart from Baden-Württemberg’s €1,500/sem and select tracks), though students must obtain APS India certification (~4–8 weeks) and fund a €11,904/year Blocked Account.' },
+    { q: 'What major changes affected Canadian study permits recently?', a: 'IRCC discontinued the Student Direct Stream (SDS), enforces Provincial Attestation Letters (PAL) on most UG/diploma applications, requires CLB 7 (degree) / CLB 5 (diploma) + eligible CIP field-of-study rules for non-degree PGWP, and requires a new study permit when changing DLIs.' },
+    { q: 'How much living proof is required for Australia Subclass 500?', a: 'The Department of Home Affairs sets 12-month living financial capacity at AUD 29,710 for single students (plus Year-1 tuition + return airfare, or parent annual income >= AUD 87,856).' },
+    { q: 'Do UK Graduate Route applicants need to show bank maintenance funds?', a: 'No. Confirmed on GOV.UK, only initial Student Visas require 28-day seasoned maintenance funds — the post-study Graduate Route requires no maintenance funds (only visa fee + IHS).' }
+  ];
   writeOut('study-abroad.html', renderPage({
     pageKey: 'study-abroad',
     slugPath: '/study-abroad.html',
     title: 'Study Abroad from India: USA, UK, Canada & Germany | Admission-360',
-    description: 'Plan international admissions from India across USA, UK, Canada, Germany, Australia & 28 countries — verify intakes, APS/visa rules & realistic living costs.',
+    description: 'Compare study abroad destinations from India — 2026–27 Germany Sperrkonto, Canada post-SDS/PGWP, Australia AUD 29,710, UK IHS/Graduate Route & USA F-1.',
+    schemas: [faqJsonLd(saFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Study Abroad', href: 'study-abroad.html', url: '/study-abroad.html' }
     ],
     h1: 'Study Abroad from India: Country Guides, Intakes & Visa Rules',
-    heroLead: 'Compare tuition ranges, Blocked Account / GIC financial proofs, post-study work rules, and official embassy portals across top study destinations.',
+    heroLead: 'Compare verified living-fund proofs, post-study work rules, 12-month timelines, and official embassy portals across top study destinations.',
     heroPills: `<a href="study-abroad/usa/" class="ph-pill">USA Guide →</a><a href="study-abroad/uk/" class="ph-pill">UK Guide →</a><a href="study-abroad/canada/" class="ph-pill">Canada Guide →</a><a href="study-abroad/germany/" class="ph-pill">Germany (APS) →</a><a href="study-abroad/australia/" class="ph-pill">Australia →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Verify Official Visa &amp; Post-Study Rules Before Applying</h2>
-        <p>Immigration caps, living-fund minimums (e.g., Germany Blocked Account, Canada GIC/PAL, UKVI Maintenance, Australia Subclass 500 GS rules) change regularly. Use our country guides below alongside official government links before finalizing applications.</p>
+        <h2>Direct Summary: Side-by-Side Comparison of Top 5 Destinations (2026–27 Rules)</h2>
+        <p>Immigration caps and statutory living thresholds change fast. Review our official-source comparison below and open individual country guides before shortlisting universities or paying consultancy deposits.</p>
+        <div class="aeo-meta"><a href="scholarships-education-loans/">Education Loans &amp; Funding Guide →</a><a href="resources.html#docChecklistApp">Abroad Visa Document Checklist →</a></div>
       </div>
+
+      <div class="data-table-wrap" style="margin-bottom:36px"><table class="data-table"><thead><tr><th>Country</th><th>Indicative Annual Tuition</th><th>Statutory Living Proof (Check Embassy)</th><th>Post-Study Work Pathway</th><th>Guide</th></tr></thead><tbody>
+        <tr><td><strong>USA</strong></td><td>$20,000–$55,000+</td><td>Form I-20 Year-1 liquid funds / loan</td><td>12-mo OPT + 24-mo STEM OPT</td><td><a href="study-abroad/usa/">USA Guide →</a></td></tr>
+        <tr><td><strong>United Kingdom</strong></td><td>£14,000–£35,000+</td><td>28-day UKVI Student funds + IHS</td><td>Graduate Route (no bank proof)</td><td><a href="study-abroad/uk/">UK Guide →</a></td></tr>
+        <tr><td><strong>Canada</strong></td><td>CAD 18,000–45,000</td><td>Year-1 tuition + GIC/IRCC proof (+ PAL)</td><td>PGWP (CLB 7/5 + field checks)</td><td><a href="study-abroad/canada/">Canada Guide →</a></td></tr>
+        <tr><td><strong>Germany</strong></td><td>€0–€400/sem public (BW €1,500)</td><td>€11,904/yr Blocked Account + APS India</td><td>18-mo Job-Seeker Residence Permit</td><td><a href="study-abroad/germany/">Germany Guide →</a></td></tr>
+        <tr><td><strong>Australia</strong></td><td>AUD 28,000–52,000</td><td>AUD 29,710 living + OSHC (+ GS check)</td><td>Subclass 485 (regional tiers apply)</td><td><a href="study-abroad/australia/">Australia Guide →</a></td></tr>
+      </tbody></table></div>
+
       <div class="tabs" role="tablist" aria-label="Study abroad region filter">
         <button class="tab active" data-sa-region="All">All Regions</button>
         <button class="tab" data-sa-region="North America">North America</button>
@@ -451,6 +566,8 @@ function buildRootPages() {
       <div class="dest-grid cols-5" id="saFeaturedGrid">${DATA.studyAbroad.featured.map(d => `<a href="${d.slug ? `study-abroad/${esc(d.slug)}/` : 'contact.html'}" class="dest-card"><img src="${esc(d.img)}" alt="Study in ${esc(d.name)} for Indian students" loading="lazy"><span class="badge badge-sky">${esc(d.badge)}</span><div class="overlay"><h3>${esc(d.name)}</h3><p>${esc(d.highlight)}</p><span>${d.slug ? 'Country Guide →' : 'Request Guidance →'}</span></div></a>`).join('')}</div>
       <div class="section-header" style="margin-top:48px"><div><p class="section-eyebrow">Global Coverage</p><h2 class="section-title">All 28 Supported International Destinations</h2></div></div>
       <div class="country-chips" id="saAllRegions">${DATA.studyAbroad.allRegions.map(c => `<a href="contact.html" class="country-chip">${esc(c.name)} <small style="color:var(--muted)">(${esc(c.region)})</small></a>`).join('')}</div>
+
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Study Abroad FAQs</h2>${renderFaqsHtml(saFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/study-abroad.html' });
 
@@ -459,7 +576,7 @@ function buildRootPages() {
     pageKey: 'blog',
     slugPath: '/blog.html',
     title: 'Admission Guides, Cutoff Strategy & Exam Blog | Admission-360',
-    description: 'Read structured editorial guides on Class 12 college selection, JoSAA vs UPTAC cutoffs, NEET MCC rounds, private MBBS fees & online degree verification.',
+    description: 'Read 7 in-depth guides for Indian students & parents: Class 12 selection, JoSAA vs UPTAC cutoffs, NEET MCC rules, private MBBS fees & fraud prevention.',
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Blog & Guides', href: 'blog.html', url: '/blog.html' }
@@ -467,7 +584,11 @@ function buildRootPages() {
     h1: 'Admission Guides, Counselling Strategy & Cutoff Explainers',
     heroLead: 'Searchable long-form guides authored for Indian students and parents — every article links directly to official statutory portals.',
     mainHtml: `<section class="section"><div class="container">
-      <div class="filter-panel" style="grid-template-columns:1fr"><div class="filter-group"><label for="blogSearch">Search Articles by Topic (e.g. JoSAA, NEET, Online MBA, Private MBBS)</label><input type="text" id="blogSearch" placeholder="Type keyword..."></div></div>
+      <div class="aeo-box">
+        <h2>Start Here by Admission Stage</h2>
+        <p><strong>Class 12 Explorers:</strong> <a href="blog/college-admission-after-12th-guide/">5 Decisions After 12th</a> · <strong>Engineering:</strong> <a href="blog/engineering-cutoff-analysis-josaa-uptac/">JoSAA &amp; UPTAC Cutoffs</a> · <strong>Medical Parents:</strong> <a href="blog/neet-ug-counselling-round-strategy-mcc-state/">MCC vs State NEET Rules</a> · <strong>Safety First:</strong> <a href="blog/avoid-admission-counselling-scams-india/">Spot Fake Agents</a>.</p>
+      </div>
+      <div class="filter-panel" style="grid-template-columns:1fr"><div class="filter-group"><label for="blogSearch">Search Articles by Topic (e.g. JoSAA, NEET, Online MBA, Private MBBS, Fraud)</label><input type="text" id="blogSearch" placeholder="Type keyword..."></div></div>
       <div class="tabs" role="tablist" aria-label="Article categories">
         <button class="tab active" data-blog-cat="All">All Guides (${DATA.blogs.length})</button>
         ${DATA.blogs.map(b => `<button class="tab" data-blog-cat="${esc(b.cat)}">${esc(b.cat)}</button>`).join('')}
@@ -477,83 +598,132 @@ function buildRootPages() {
   }), { indexable: true, slugPath: '/blog.html' });
 
   // 2.10 resources.html
+  const resFaqs = [
+    { q: 'Does the interactive document checklist save my progress?', a: 'Yes — your checked items save locally inside your browser (localStorage), never leave your device, and can be printed cleanly to PDF using the Print Checklist button.' },
+    { q: 'What is ABC / APAAR ID and when should Class 12 students generate it?', a: 'Academic Bank of Credits (ABC) / APAAR ID (abc.gov.in) links via DigiLocker for credit portability across UGC-recognized universities — create it early before physical reporting week.' },
+    { q: 'Are all links on Official Portals genuine government/regulatory sites?', a: 'Yes — every link opens official .gov.in, .nic.in, .ac.in, .org.in, or aps-india.de domains directly rather than third-party intermediaries.' }
+  ];
   writeOut('resources.html', renderPage({
     pageKey: 'resources',
     slugPath: '/resources.html',
     title: 'Admission Checklists, Documents & Official Portals | Admission-360',
-    description: 'Essential Class 12 & graduation document checklists, official Indian counselling portals (JoSAA, MCC, NTA, UGC-DEB, NIRF), and scholarship resources.',
+    description: 'Interactive printable admission document checklist for JoSAA, NEET MCC, CUET & Study Abroad, plus 13 verified government counselling portals.',
+    schemas: [faqJsonLd(resFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Resources & Checklists', href: 'resources.html', url: '/resources.html' }
     ],
     h1: 'Student Document Checklists, Verification Tools & Official Portals',
-    heroLead: 'Prepare verified certificates early and jump straight to authentic government counselling, recognition, and scholarship websites.',
-    heroPills: `<a href="#checklists" class="ph-pill">Document Checklists ↓</a><a href="compare-colleges/" class="ph-pill">College Compare Tool →</a><a href="online-degrees.html" class="ph-pill">UGC-DEB Online Check →</a>`,
+    heroLead: 'Prepare verified certificates early with our printable track checklist and jump straight to authentic government portals.',
+    heroPills: `<a href="#docChecklistApp" class="ph-pill">Interactive Checklist ↓</a><a href="compare-colleges/#cost-calculator" class="ph-pill">4-Year Cost Calculator →</a><a href="scholarships-education-loans/" class="ph-pill">Scholarships &amp; Loans →</a>`,
     mainHtml: `<section class="section" id="checklists"><div class="container">
-      <div class="section-header"><div><p class="section-eyebrow">Before You Apply</p><h2 class="section-title">Master Admission Document Checklists</h2><p class="section-sub">Keep clean digital PDFs + self-attested photocopies ready before Choice Locking begins.</p></div></div>
-      <div class="checklist-grid">
-        <div class="checklist-card"><h3>1. Common UG &amp; PG Admission Core</h3><ul><li>Class 10 &amp; Class 12 Original Marksheets &amp; Passing Certificates</li><li>Valid Government Photo ID (Aadhaar / Passport)</li><li>Transfer Certificate (TC) &amp; Migration Certificate</li><li>Character Certificate (issued within 6 months)</li><li>Passport-size Photographs (match exam admit card photo)</li></ul></div>
-        <div class="checklist-card"><h3>2. Category, Income &amp; EWS Verification</h3><ul><li>Central OBC-NCL Certificate (issued after Apr 1 of admission year)</li><li>EWS Income &amp; Asset Certificate in prescribed Central format</li><li>SC / ST Caste Certificate + Domicile (for 85% State Quota)</li><li>UDID / PwD Medical Board Certificate (MCC/JoSAA format)</li><li>Parent Income Certificate + IT Returns (for TFWS / scholarships)</li></ul></div>
-        <div class="checklist-card"><h3>3. Entrance, Gap &amp; Medical Fitness</h3><ul><li>Exam Admit Card &amp; Final Rank/Scorecard PDF</li><li>Registered Seat Allotment Letter &amp; Fee Payment Receipts</li><li>Medical Fitness Certificate (JoSAA/State DME format)</li><li>Notarized Gap Certificate (if passed 10+2 before current year)</li><li>Anti-Ragging Undertaking Reference (antiragging.in)</li></ul></div>
+      <div class="tool-card" id="docChecklistApp" style="margin-bottom:44px">
+        <div class="check-toolbar">
+          <div><h2 style="font-family:var(--font-display);font-size:1.35rem;margin:0">Interactive Track-Based Document Checklist</h2><small id="docProgressCount" style="color:var(--sapphire-deep);font-weight:700">Track progress saved in your browser</small></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary btn-sm" id="resetChecklistBtn">Reset Checks</button>
+            <button type="button" class="btn btn-primary btn-sm" id="printChecklistBtn">Print / Save PDF</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter documents by counselling track">
+          <button type="button" class="tab active" data-doc-track="all">All Tracks</button>
+          <button type="button" class="tab" data-doc-track="josaa">JoSAA / UPTAC</button>
+          <button type="button" class="tab" data-doc-track="neet">NEET MCC</button>
+          <button type="button" class="tab" data-doc-track="cuet">CUET / UG</button>
+          <button type="button" class="tab" data-doc-track="abroad">Study Abroad</button>
+        </div>
+        <div class="check-list" id="docChecklistItems"></div>
       </div>
 
-      <div class="section-header" style="margin-top:52px"><div><p class="section-eyebrow">Official Sources Only</p><h2 class="section-title">Verified Government &amp; Statutory Portals</h2><p class="section-sub">Always bookmark official domains rather than relying on third-party forwards.</p></div></div>
+      <div class="section-header"><div><p class="section-eyebrow">Before You Apply</p><h2 class="section-title">Master Admission Document Checklists</h2><p class="section-sub">Keep clean digital PDFs + self-attested photocopies ready before Choice Locking begins.</p></div></div>
+      <div class="checklist-grid">
+        <div class="checklist-card"><h3>1. Common UG &amp; PG Admission Core</h3><ul><li>Class 10 &amp; Class 12 Original Marksheets &amp; Passing Certificates</li><li>Valid Government Photo ID (Aadhaar / Passport matching Class 10 name)</li><li>Transfer Certificate (TC), Migration Certificate &amp; Character Certificate</li><li>DigiLocker &amp; Academic Bank of Credits (ABC / APAAR ID)</li></ul></div>
+        <div class="checklist-card"><h3>2. Category, Income, EWS &amp; Scholarships</h3><ul><li>Central OBC-NCL / EWS Certificate issued after bulletin cutoff date</li><li>SC / ST Caste Certificate + State Domicile (for 85% State Quota / TFWS)</li><li>UDID / PwD Designated Medical Board Certificate</li><li>Income Proof &amp; OTR ID for <a href="scholarships-education-loans/" style="color:var(--sapphire-deep);text-decoration:underline">National Scholarship Portal</a></li></ul></div>
+      </div>
+
+      <div class="section-header" style="margin-top:52px"><div><p class="section-eyebrow">Official Sources Only</p><h2 class="section-title">13 Verified Government &amp; Statutory Portals</h2><p class="section-sub">Always bookmark official domains rather than relying on third-party forwards.</p></div></div>
       <div class="portal-grid" id="officialPortalsGrid">${DATA.officialPortals.map(p => `<div class="portal-card"><strong>${esc(p.name)}</strong><span>${esc(p.scope)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open Official Site ↗</a></div>`).join('')}</div>
+
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Resources &amp; Documents FAQs</h2>${renderFaqsHtml(resFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/resources.html' });
 
   // 2.11 live-forms.html
+  const lfFaqs = [
+    { q: 'Why do private university form windows close before JEE or NEET results?', a: 'Many private institutions run phased early-bird admissions between December and May. Always submit only 2–3 well-matched backup forms rather than paying dozens of ₹1,500–₹2,500 non-refundable form fees.' },
+    { q: 'Are application form fees refundable if I cancel admission later?', a: 'Registration/form fees are normally non-refundable. Tuition & seat-blocking fees are protected by annual UGC Fee Refund rules — confirm written refund cutoff dates before paying an admission offer.' },
+    { q: 'Where should every online application fee be paid?', a: 'Pay exclusively via the Official Portal ↗ button linking to the university’s real .edu.in / .ac.in website — never pay individuals or unofficial websites.' }
+  ];
   writeOut('live-forms.html', renderPage({
     pageKey: 'live-forms',
     slugPath: '/live-forms.html',
     title: 'Private University Admission Forms & Portal Links | Admission-360',
-    description: 'Compare 27 Indian private university admission portals, eligible programmes, application fees, and direct official websites.',
+    description: 'Compare 27 Indian private university admission portals, application fee filters, admission season calendar & direct official application links.',
+    schemas: [faqJsonLd(lfFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Application Forms Directory', href: 'live-forms.html', url: '/live-forms.html' }
     ],
     h1: 'University Admission Forms Directory (With Official Portal Links)',
     heroLead: 'Review eligibility highlights and indicative application fees across 27 Indian institutions — always submit forms directly via official university websites.',
+    heroPills: `<a href="blog/college-application-forms-deadlines-guide/" class="ph-pill">Smart 3-Form Strategy →</a><a href="blog/avoid-admission-counselling-scams-india/" class="ph-pill">Payment Safety Rules →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Verify Live Application Deadlines Before Paying Any Form Fee</h2>
-        <p>University admission windows open and close in phases throughout the academic year. Always confirm exact closing dates and official fee payment gateways using the <strong>Official Site ↗</strong> link on each card.</p>
+        <h2>Verify Live Closing Dates &amp; Refund Rules Before Paying Any Form Fee</h2>
+        <p>University cycles typically follow three waves: <strong>Early Rounds (Dec–Feb)</strong>, <strong>Post-Board / Entrance Rounds (Mar–May)</strong>, and <strong>Vacant / Spot Rounds (Jun–Aug)</strong>. Click <strong>Official Portal ↗</strong> on any card to inspect live closing dates on the university’s real website.</p>
       </div>
       <div class="filter-panel">
         <div class="filter-group"><label for="lfSearch">Search University / Course</label><input type="text" id="lfSearch" placeholder="e.g. Bennett, SRM, B.Tech, MBA..."></div>
         <div class="filter-group"><label for="lfFee">Application Fee Filter</label><select id="lfFee"><option value="">All Application Fees</option><option value="priced">Paid Form Fee Listed</option><option value="under1500">₹1,500 or Less</option></select></div>
       </div>
-      <div class="results-bar"><span id="lfCount">Showing ${DATA.liveForms.length} university portals</span></div>
+      <div class="results-bar"><span id="lfCount">Showing ${DATA.liveForms.length} university portals</span><span>Verify 2026–27 closing dates directly on university portals</span></div>
       <div class="uni-partner-grid" id="lfGrid">${DATA.liveForms.map(f => `<article class="uni-partner-card"><div class="up-head"><h3>${esc(f.name)}</h3><span class="badge badge-sage">${esc(f.city)}</span></div><p style="font-size:.82rem;color:var(--muted)"><strong>Streams:</strong> ${esc(f.streams)}</p><p style="font-size:.78rem;color:var(--muted)"><strong>Status:</strong> ${esc(f.status)}</p><div class="up-foot"><span class="up-fee">Form: ${esc(f.fee)}</span><a href="${esc(f.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Official Portal ↗</a></div></article>`).join('')}</div>
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Application Forms FAQs</h2>${renderFaqsHtml(lfFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/live-forms.html' });
 
   // 2.12 online-degrees.html
+  const odFaqs = [
+    { q: 'What is mandatory UGC DEB-ID before taking admission in an Online Degree?', a: 'UGC-DEB requires prospective Online/ODL students to register their unique DEB-ID via deb.ugc.ac.in linked with ABC ID prior to university enrolment, confirming the HEI holds active session-wise entitlement.' },
+    { q: 'Are UGC-DEB Online MBA/BBA/BCA degrees equivalent to regular campus degrees?', a: 'Yes, under UGC (ODL & Online Programmes) Regulations, degrees awarded by UGC-DEB entitled universities carry equivalence for higher studies and eligible government jobs — unentitled private certificates do NOT.' },
+    { q: 'What is the difference between Online Programmes and ODL (Distance Learning)?', a: 'Online programmes run 100% digitally (LMS lectures, proctored online exams with minimal physical visit), whereas ODL relies partly on printed/self-learning material and regional study centres.' },
+    { q: 'Should I also ask about separate semester examination fees beyond advertised tuition?', a: 'Yes — several online universities bill ₹1,500–₹3,000 per semester in exam fees or registration charges separately from total tuition.' }
+  ];
   writeOut('online-degrees.html', renderPage({
     pageKey: 'online-degrees',
     slugPath: '/online-degrees.html',
     title: 'UGC-DEB Online Degrees & MBA/BCA Universities | Admission-360',
-    description: 'Compare 17 Indian universities offering Online MBA, BBA, BCA & MCA — check indicative total fees, exam modes, and verify recognition at deb.ugc.ac.in.',
+    description: 'Compare 17 universities for Online MBA, BBA, BCA & MCA — learn mandatory DEB-ID creation, Online vs ODL rules, and verify entitlement at deb.ugc.ac.in.',
+    schemas: [faqJsonLd(odFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Courses', href: 'courses.html', url: '/courses.html' },
       { name: 'Online Degrees', href: 'online-degrees.html', url: '/online-degrees.html' }
     ],
     h1: 'Online Degrees in India: MBA, BBA, BCA & MCA Comparison',
-    heroLead: 'For graduates and working professionals — evaluate indicative fees, online proctored exam formats, and official UGC-DEB verification steps.',
-    heroPills: `<a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer" class="ph-pill">Verify on UGC-DEB Official Portal ↗</a><a href="blog/how-to-compare-colleges-beyond-placements/" class="ph-pill">University Evaluation Guide →</a>`,
+    heroLead: 'For graduates and working professionals — evaluate indicative fees, online proctored exam formats, DEB-ID verification, and Online vs ODL rules.',
+    heroPills: `<a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer" class="ph-pill">Verify on UGC-DEB Portal ↗</a><a href="mba-admission-guidance/" class="ph-pill">Compare Full-Time vs Online MBA →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Must-Check Rule: Confirm Session-Specific UGC-DEB Entitlement</h2>
-        <p>Under UGC Distance &amp; Online regulations, online degrees from entitled HEIs are equivalent to conventional degrees for employment and higher study only when that university holds active <strong>UGC-DEB approval</strong> for the specific admission session. Check <a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer">deb.ugc.ac.in</a> before enrolling.</p>
+        <h2>3-Step Mandatory UGC-DEB Verification Before Enrolling</h2>
+        <p><strong>(1)</strong> Confirm the university and SPECIFIC programme appear on the active academic-session entitlement list at <a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer">deb.ugc.ac.in</a> (do not rely on blanket "UGC approved" marketing). <strong>(2)</strong> Generate your mandatory <strong>ABC / DEB-ID</strong> on the official DEB portal. <strong>(3)</strong> Confirm semester exam fees, EMI interest rates, and online vs centre-based proctoring before paying.</p>
       </div>
+
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Online Degree vs. ODL (Distance) vs. Regular Campus</h2>
+      <div class="data-table-wrap" style="margin-bottom:32px"><table class="data-table"><thead><tr><th>Format</th><th>Learning &amp; Exams</th><th>Career Best Fit</th><th>Mandatory Approval Check</th></tr></thead><tbody>
+        <tr><td><strong>UGC-DEB Online Degree</strong></td><td>Live/recorded LMS + AI/remote proctored online exams</td><td>Working professionals seeking flexible MBA/MCA/BBA/BCA</td><td>Session-specific UGC-DEB entitlement + DEB-ID</td></tr>
+        <tr><td><strong>UGC-DEB ODL (Distance)</strong></td><td>Self-learning modules + physical regional centre exams</td><td>Budget learners preferring offline test centres</td><td>Regional jurisdiction &amp; DEB-ID rules apply</td></tr>
+        <tr><td><strong>Regular On-Campus</strong></td><td>Daily classroom/labs + campus placements</td><td>Recent Class 12/Grad students building peer networks &amp; internships</td><td>UGC + AICTE/NMC/BCI as applicable</td></tr>
+      </tbody></table></div>
+
       <div class="filter-panel">
         <div class="filter-group"><label for="odSearch">Search University / Specialization</label><input type="text" id="odSearch" placeholder="e.g. Manipal, Amity, NMIMS, Analytics..."></div>
         <div class="filter-group"><label for="odLevel">Degree Level</label><select id="odLevel"><option value="">All Levels</option><option>UG</option><option>PG</option></select></div>
         <div class="filter-group"><label for="odCourse">Programme Focus</label><select id="odCourse"><option value="">All Online Programmes</option><option>MBA</option><option>BBA</option><option>BCA</option><option>MCA</option></select></div>
       </div>
-      <div class="results-bar"><span id="odCount">Showing ${DATA.onlineUniversities.length} online degree providers</span></div>
+      <div class="results-bar"><span id="odCount">Showing ${DATA.onlineUniversities.length} online degree providers</span><span>Verify active session entitlement on deb.ugc.ac.in</span></div>
       <div class="uni-partner-grid" id="odGrid">${DATA.onlineUniversities.map(u => `<article class="uni-partner-card"><div class="up-head"><h3>${esc(u.name)}</h3><span class="badge badge-sage">${esc(u.city)}</span></div><p style="font-size:.82rem;color:var(--muted)"><strong>Programmes:</strong> ${esc(u.programs)}</p><p style="font-size:.78rem;color:var(--muted)"><strong>Exam Mode:</strong> ${esc(u.examMode)}</p><div class="up-foot"><span class="up-fee">${esc(u.fee)}</span><a href="${esc(u.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Official Site ↗</a></div></article>`).join('')}</div>
+      <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Online Degrees FAQs</h2>${renderFaqsHtml(odFaqs)}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/online-degrees.html' });
 
@@ -561,20 +731,22 @@ function buildRootPages() {
   writeOut('about.html', renderPage({
     pageKey: 'about',
     slugPath: '/about.html',
-    title: 'About Admission-360: Counselling Team, Noida HQ & Ethics',
-    description: 'Meet the Admission-360 team, verify our Noida Extension Head Office address, regional appointment hubs, and independent editorial methodology.',
+    title: 'About Admission-360: Editorial Methodology, Team & Noida HQ',
+    description: 'Read Admission-360’s fact-checking methodology, correction policy, Noida Extension Head Office details, and counselling leadership directory.',
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'About Us', href: 'about.html', url: '/about.html' }
     ],
     h1: 'About Admission-360: Student-First Educational Guidance',
-    heroLead: 'Helping Indian students and parents make informed, budget-clear admission choices without misleading seat guarantees or aggressive sales pressure.',
+    heroLead: 'Helping Indian students and parents make informed, budget-clear admission choices backed by official portal sources and transparent disclosures.',
+    heroPills: `<a href="reviews.html" class="ph-pill">Student Reviews →</a><a href="legal.html" class="ph-pill">Policies &amp; Refund Rules →</a><a href="contact.html" class="ph-pill">Contact Noida HQ →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
-        <h2>Editorial Methodology &amp; Counselling Ethics</h2>
-        <p>Admission-360 operates independently from Noida Extension (Techzone IV). Tuition figures separate Year-1/annual academic fees from hostel and security deposits; cutoff tables cite historical reference benchmarks rather than future guarantees; and every official exam/portal link points directly to statutory websites.</p>
+        <h2>Editorial Methodology, Source Hierarchy &amp; Correction Policy</h2>
+        <p>Every guide on Admission-360 prioritises statutory sources first (<a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer">NTA</a>, <a href="https://mcc.nic.in/" target="_blank" rel="noopener noreferrer">MCC</a>, <a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">JoSAA</a>, <a href="https://www.ugc.gov.in/" target="_blank" rel="noopener noreferrer">UGC</a>, <a href="https://www.aicte-india.org/" target="_blank" rel="noopener noreferrer">AICTE</a>, <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer">NIRF</a>, official university websites &amp; foreign embassies). Spot an outdated fee or date? Report corrections anytime at <a href="mailto:hello@admission-360.com">hello@admission-360.com</a>.</p>
+        <div class="aeo-meta"><a href="reviews.html">Read Moderated Student Feedback →</a><a href="blog/avoid-admission-counselling-scams-india/">Our Zero-Seat-Guarantee Ethics →</a></div>
       </div>
-      <div class="section-header"><div><p class="section-eyebrow">People Behind Guidance</p><h2 class="section-title">Counselling &amp; Operations Team</h2></div></div>
+      <div class="section-header"><div><p class="section-eyebrow">People Behind Guidance</p><h2 class="section-title">Counselling &amp; Operations Team</h2><p class="section-sub">Verified individual academic credentials &amp; years-of-experience biographies are published strictly once confirmed internally.</p></div></div>
       <div class="team-grid" id="teamGrid">${DATA.team.map(m => `<article class="team-card"><div class="team-avatar">${esc(m.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</div><h3>${esc(m.name)}</h3><div class="team-role">${esc(m.role)}</div><p>${esc(m.bio)}</p></article>`).join('')}</div>
       <div class="section-header" style="margin-top:52px"><div><p class="section-eyebrow">Locations</p><h2 class="section-title">Verified Head Office &amp; Regional Support Hubs</h2></div></div>
       <div class="office-grid" id="officeGrid">${DATA.brand.regionalOffices.map(o => `<article class="office-card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>${esc(o.city)}</h3><span class="badge badge-sage">${esc(o.badge)}</span></div><p><strong>Location:</strong> ${esc(o.address)}</p><p>${esc(o.focus)}</p></article>`).join('')}</div>
@@ -614,7 +786,7 @@ function buildRootPages() {
       <div class="enquiry-band">
         <div class="enquiry-copy">
           <h2>Reach Our Counselling Helpline Directly</h2>
-          <p>Visit our Noida Extension office or connect via WhatsApp and phone before submitting college applications or locking counselling choices.</p>
+          <p>Before calling or visiting Noida Extension HQ, keep 4 details handy: <strong>(1) Class 12 stream &amp; %, (2) exam score/percentile, (3) state domicile/category, and (4) comfortable multi-year budget</strong>. Confirm visiting hours by phone before travelling.</p>
           <ul class="trust-list">
             <li><span class="tick">${ICONS.check}</span><span><strong>Phone:</strong> <a href="${esc(DATA.brand.phoneHref)}">${esc(DATA.brand.phone)}</a></span></li>
             <li><span class="tick">${ICONS.check}</span><span><strong>Email:</strong> <a href="${esc(DATA.brand.emailHref)}">${esc(DATA.brand.email)}</a></span></li>
@@ -644,12 +816,12 @@ function buildRootPages() {
     </div></section>`
   }), { indexable: true, slugPath: '/contact.html' });
 
-  // 2.15 legal.html (all 5 panels visible statically so crawlers index all disclosures)
+  // 2.15 legal.html
   writeOut('legal.html', renderPage({
     pageKey: 'legal',
     slugPath: '/legal.html',
     title: 'Privacy, Terms, Refund Policy & Disclaimer | Admission-360',
-    description: 'Read Admission-360 Privacy Policy, Terms of Use, Counselling Fee Refund Policy, Cookie Disclosures, and Educational Guidance Disclaimer.',
+    description: 'Read Admission-360 Privacy Policy, Terms of Use, Counselling Fee Refund Policy, Grievance Contact & Educational Guidance Disclaimer.',
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Legal & Policies', href: 'legal.html', url: '/legal.html' }
@@ -665,10 +837,10 @@ function buildRootPages() {
         <button class="tab" data-legal-tab="disclaimer">Disclaimer</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:22px">
-        <article class="compare-shell" id="privacy"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">1. Privacy Policy</h2><p style="margin-bottom:10px">Admission-360 collects name, mobile number, email, academic scores, and preferred study streams strictly to respond to your counselling or shortlisting request.</p><p>We do not sell student contact records to unrelated commercial spammers. To request deletion or correction of shared details, write to <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a>.</p></article>
+        <article class="compare-shell" id="privacy"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">1. Privacy Policy &amp; Data Rights</h2><p style="margin-bottom:10px">Admission-360 collects name, mobile number, email, academic scores, and preferred study streams strictly to respond to your counselling or shortlisting request. We do not sell student contact records to unrelated commercial callers.</p><p>Under applicable Indian data-protection principles, you may request access, correction, or erasure of submitted enquiry details anytime at <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a>. (Formal Grievance Officer designation &amp; data-retention schedule subject to final business legal sign-off.)</p></article>
         <article class="compare-shell" id="terms"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">2. Terms of Use</h2><p style="margin-bottom:10px">Admission-360 is an independent educational guidance platform headquartered at C-240, Golden I - Techzone IV, Noida Extension, UP - 201306.</p><p>Final admission eligibility, cutoffs, scholarships, and seat allotments are determined exclusively by respective universities and statutory bodies (NTA, MCC, JoSAA, State CETs).</p></article>
-        <article class="compare-shell" id="refund"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">3. Counselling Fee Refund &amp; Cancellation Policy</h2><p style="margin-bottom:10px">Written scope and payment invoices are shared prior to any paid counselling onboarding. Initial discovery consultations carry zero fee.</p><p>Any paid portal-assistance fee covers advisory hours, preference list preparation, and tracking work actually rendered. Written cancellation/refund timelines, non-refundable components once counselling choice work commences, and bank-transfer processing terms are provided on the client invoice prior to payment.</p></article>
-        <article class="compare-shell" id="cookies"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">4. Cookies &amp; Local Browser Storage</h2><p>This site uses minimal browser session/local storage solely for interactive compare-college state and consultation modal preferences. Optional analytics runs only when configured via runtime config.</p></article>
+        <article class="compare-shell" id="refund"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">3. Counselling Fee Refund &amp; Cancellation Policy</h2><p style="margin-bottom:10px">Written scope and payment invoices are shared prior to any paid counselling onboarding. Initial discovery consultations carry zero fee.</p><p>Any paid portal-assistance fee covers advisory hours, preference list preparation, and tracking work actually rendered. Specific cancellation/refund turnaround timelines and deductions once preference work begins are provided in writing on each client invoice (standard written legal schedule pending final company sign-off).</p></article>
+        <article class="compare-shell" id="cookies"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">4. Cookies &amp; Local Browser Storage</h2><p>This site uses minimal browser storage (localStorage / session state) solely for interactive document checklist ticks and compare-college state. Optional analytics runs only when configured via runtime config.</p></article>
         <article class="compare-shell" id="disclaimer"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">5. Educational Guidance &amp; Official Portal Disclaimer</h2><p>Admission-360 is NOT affiliated with NTA, MCC, JoSAA, CSAB, UGC, AICTE, NMC, or NIRF. Historical NEET/JEE cutoffs and tuition tables are compiled for guidance only; verify current Information Bulletins and university fee structures directly before submitting fees.</p></article>
       </div>
     </div></section>`
@@ -678,10 +850,10 @@ function buildRootPages() {
 }
 
 /* ============================================================
-   3. GENERATE ALL 25 CLEAN-URL SUBPAGES
+   3. GENERATE ALL 30 CLEAN-URL SUBPAGES
    ============================================================ */
 function buildCleanSubpages() {
-  // 3.1 4 Vertical Hubs (<dir>/index.html)
+  // 3.1 8 Vertical Hubs (<dir>/index.html)
   for (const h of VERTICAL_HUBS) {
     const schemas = h.faqs ? [faqJsonLd(h.faqs)] : [];
     writeOut(`${h.dir}/index.html`, renderPage({
@@ -701,7 +873,7 @@ function buildCleanSubpages() {
 
   // 3.2 6 Deep College Profile Pages (colleges/<slug>/index.html)
   for (const slug of COLLEGE_DETAIL_SLUGS) {
-    const { college: c, title, description } = getCollegeDetailMeta(slug);
+    const { college: c, profile: p, title, description } = getCollegeDetailMeta(slug);
     const collegeSchema = {
       '@context': 'https://schema.org',
       '@type': 'CollegeOrUniversity',
@@ -714,8 +886,9 @@ function buildCleanSubpages() {
         addressCountry: 'IN'
       }
     };
-    const otherCompare = DATA.colleges.filter(x => x.slug && x.slug !== c.slug).slice(0, 2).map(x => x.id);
-    const compareIds = [c.id, ...otherCompare].join(',');
+    const otherCompare = p.peerSlugs.map(ps => DATA.colleges.find(x => x.slug === ps)).filter(Boolean);
+    const compareIds = [c.id, ...otherCompare.slice(0, 2).map(x => x.id)].join(',');
+
     writeOut(`colleges/${slug}/index.html`, renderPage({
       base: '../../',
       pageKey: 'college-detail',
@@ -723,40 +896,56 @@ function buildCleanSubpages() {
       title,
       description,
       ogImage: c.img,
-      schemas: [collegeSchema],
+      schemas: [collegeSchema, faqJsonLd(p.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },
         { name: 'Colleges', href: '../../colleges.html', url: '/colleges.html' },
         { name: c.name, href: './', url: `/colleges/${slug}/` }
       ],
-      h1: `${c.name}, ${c.city}: Fees, Exams & Admission Overview`,
-      heroLead: `${c.type} institution in ${c.city}, ${c.state} offering ${c.courses} via ${c.exams}.`,
-      heroPills: `<span class="ph-pill">Annual Tuition: <strong>${esc(c.fees)}</strong></span><a href="../../compare-colleges/?ids=${esc(compareIds)}" class="ph-pill">Compare Side by Side →</a><a href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Website ↗</a>`,
+      h1: `${c.name}, ${c.city}: Fees, Courses, Exams & Admission Guide`,
+      heroLead: `${c.type} institution in ${c.city}, ${c.state} covering ${c.courses} via ${c.exams}.`,
+      heroPills: `<span class="ph-pill">Annual Tuition: <strong>${esc(c.fees)}</strong></span><a href="../../compare-colleges/?ids=${esc(compareIds)}" class="ph-pill">Compare Peers →</a><a href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Website ↗</a>`,
       mainHtml: `<section class="section"><div class="container">
         <div class="aeo-box">
-          <h2>Quick Facts: ${esc(c.name)}</h2>
-          <p><strong>${esc(c.name)}</strong> (${esc(c.city)}, ${esc(c.state)}) is a <strong>${esc(c.type)}</strong> institution covering <strong>${esc(c.courses)}</strong>. Indicative annual tuition starts around <strong>${esc(c.fees)}</strong> (${esc(c.totalFee)}). Admissions primarily consider <strong>${esc(c.exams)}</strong>.</p>
-          <div class="aeo-meta"><span>Last verified: ${esc(c.lastVerified)}</span><a href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Site ↗</a></div>
+          <h2>Quick Facts &amp; Key Distinction: ${esc(c.name)}</h2>
+          <p>${esc(p.overview)}</p>
+          <p style="margin-top:8px"><strong>Important Note:</strong> ${esc(p.distinction)}</p>
+          <div class="aeo-meta"><span>Last verified: ${esc(c.lastVerified)}</span><a href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer">Official University Portal ↗</a><a href="../../compare-colleges/#cost-calculator">Run 4-Year Total Cost Calculator →</a></div>
         </div>
+
         <div class="detail-facts">
           <div class="detail-fact-card"><label>Location</label><strong>${esc(c.city)}, ${esc(c.state)}</strong></div>
           <div class="detail-fact-card"><label>Institution Type</label><strong>${esc(c.type)} (${esc(c.degree)})</strong></div>
           <div class="detail-fact-card"><label>Indicative Annual Tuition</label><strong>${esc(c.fees)}</strong></div>
-          <div class="detail-fact-card"><label>Exams Accepted</label><strong>${esc(c.exams)}</strong></div>
+          <div class="detail-fact-card"><label>Approvals</label><strong>${esc(c.accreditation)}</strong></div>
         </div>
-        <div class="compare-shell" style="margin-top:26px">
-          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:12px">Fee Structure, Recognition &amp; Admission Checklist</h2>
-          <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Parameter</th><th>Verified Note</th></tr></thead><tbody>
-            <tr><td>Programmes Highlighted</td><td>${esc(c.courses)}</td></tr>
-            <tr><td>Multi-Year Total Cost Context</td><td>${esc(c.totalFee)}</td></tr>
-            <tr><td>Accreditation / Approvals</td><td>${esc(c.accreditation)}</td></tr>
-            <tr><td>Official Admissions Portal</td><td><a href="${esc(c.officialUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">${esc(c.officialUrl)} ↗</a></td></tr>
-          </tbody></table></div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:28px 0 12px">Courses Offered, Eligibility &amp; Accepted Exams</h2>
+        <div class="data-table-wrap" style="margin-bottom:30px"><table class="data-table"><thead><tr><th>Programme Focus</th><th>Duration</th><th>Indicative Eligibility (Verify Official Prospectus)</th><th>Primary Entrance Routes</th></tr></thead><tbody>
+          ${p.programmes.map(row => `<tr><td><strong>${esc(row[0])}</strong></td><td>${esc(row[1])}</td><td>${esc(row[2])}</td><td>${esc(row[3])}</td></tr>`).join('')}
+        </tbody></table></div>
+
+        <div class="compare-shell" style="margin-bottom:28px">
+          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:10px">Fee Structure, Hostel &amp; Scholarships</h2>
+          <p style="font-size:.92rem;line-height:1.7;margin-bottom:10px"><strong>Annual vs. Multi-Year Tuition &amp; Hostel:</strong> ${esc(p.feeAndHostelNote)}</p>
+          <p style="font-size:.92rem;line-height:1.7;margin-bottom:16px"><strong>Scholarships &amp; Aid:</strong> ${esc(p.scholarshipNote)}</p>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;color:var(--sapphire-deep)">Step-by-Step Admission Process</h3>
+          <ol style="margin:0 0 18px 18px;line-height:1.7;font-size:.9rem;color:var(--midnight)">${p.admissionSteps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;color:var(--sapphire-deep)">Things to Verify Before Paying Any Seat Deposit</h3>
+          <ul style="margin:0 0 18px 18px;line-height:1.7;font-size:.9rem;color:var(--midnight)">${p.verificationChecks.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
             <button class="btn btn-primary" data-open-consult data-consult-topic="${esc(c.stream)}" data-consult-note="Enquiry for ${esc(c.name)}">Book 1-on-1 Guidance for ${esc(c.short)}</button>
-            <a href="../../compare-colleges/?ids=${esc(compareIds)}" class="btn btn-secondary">Compare ${esc(c.short)} with Peers →</a>
+            <a href="../../compare-colleges/?ids=${esc(compareIds)}" class="btn btn-secondary">Compare ${esc(c.short)} Side by Side →</a>
+            <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Verify on NIRF ↗</a>
           </div>
         </div>
+
+        <div class="portal-grid" style="margin-bottom:36px">
+          ${p.relatedLinks.map(([href, label]) => `<div class="portal-card"><strong>${esc(label)}</strong><span>Related guidance &amp; comparison cluster</span><a href="${esc(href)}">Explore →</a></div>`).join('')}
+        </div>
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">${esc(c.short)} Frequently Asked Questions</h2>
+        ${renderFaqsHtml(p.faqs)}
       </div></section>`
     }), { indexable: true, slugPath: `/colleges/${slug}/` });
   }
@@ -777,7 +966,7 @@ function buildCleanSubpages() {
       slugPath: `/courses/${ch.slug}/`,
       title: ch.title,
       description: ch.description,
-      schemas: [courseSchema],
+      schemas: [courseSchema, faqJsonLd(ch.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },
         { name: 'Courses', href: '../../courses.html', url: '/courses.html' },
@@ -785,12 +974,12 @@ function buildCleanSubpages() {
       ],
       h1: ch.h1,
       heroLead: ch.heroLead,
-      heroPills: `<a href="../../${esc(ch.relatedGuide.replace(/^\.\.\//, ''))}" class="ph-pill">Counselling Strategy →</a><a href="../../colleges.html?stream=${encodeURIComponent(ch.collegesFilter)}" class="ph-pill">Browse Matching Colleges →</a>`,
+      heroPills: `<a href="../../${esc(ch.relatedGuide.replace(/^\.\.\//, ''))}" class="ph-pill">Counselling Strategy →</a><a href="../../colleges.html?stream=${encodeURIComponent(ch.collegesFilter)}" class="ph-pill">Browse Colleges →</a><a href="../../scholarships-education-loans/" class="ph-pill">Scholarships &amp; Loans →</a>`,
       mainHtml: `<section class="section"><div class="container">
         <div class="aeo-box">
           <h2>Direct Answer</h2>
           <p>${esc(ch.directAnswer)}</p>
-          <div class="aeo-meta"><span>Last updated: December 2026</span><a href="../../${esc(ch.relatedGuide.replace(/^\.\.\//, ''))}">Read Related Counselling Guide →</a></div>
+          <div class="aeo-meta"><span>Last updated: December 2026</span><a href="../../${esc(ch.relatedGuide.replace(/^\.\.\//, ''))}">Read Related Counselling Guide →</a><a href="../../resources.html#docChecklistApp">Document Checklist →</a></div>
         </div>
         <div class="detail-facts">
           <div class="detail-fact-card"><label>Minimum Eligibility</label><strong>${esc(ch.eligibility)}</strong></div>
@@ -798,11 +987,27 @@ function buildCleanSubpages() {
           <div class="detail-fact-card"><label>Key Entrance Exams</label><strong>${esc(ch.exams)}</strong></div>
           <div class="detail-fact-card"><label>Indicative Annual Tuition</label><strong>${esc(ch.feeRange)}</strong></div>
         </div>
-        <div class="compare-shell" style="margin-top:24px">
-          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:10px">Popular Specializations &amp; Pathways</h2>
-          <ul style="display:grid;gap:8px;padding-left:18px;color:var(--midnight)">${ch.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:28px 0 12px">Degree &amp; Track Comparison Matrix</h2>
+        <div class="data-table-wrap" style="margin-bottom:30px"><table class="data-table"><thead><tr>${ch.comparisonTable.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
+          ${ch.comparisonTable.rows.map(r => `<tr>${r.map((cell, idx) => idx === 0 ? `<td><strong>${esc(cell)}</strong></td>` : `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}
+        </tbody></table></div>
+
+        <div class="checklist-grid" style="margin-bottom:32px">
+          <div class="checklist-card"><h3>Curriculum &amp; Academic Progression</h3><ul>${ch.curriculumPhases.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+          <div class="checklist-card"><h3>Specializations &amp; Mistakes to Avoid</h3><ul>${ch.specs.map(s => `<li><strong>Track:</strong> ${esc(s)}</li>`).join('')}${ch.mistakesToAvoid.map(m => `<li><strong>Avoid:</strong> ${esc(m)}</li>`).join('')}</ul></div>
         </div>
-        ${matchingCols.length ? `<div class="section-header" style="margin-top:44px"><div><p class="section-eyebrow">Explore Colleges</p><h2 class="section-title">Featured Institutions to Compare</h2></div></div><div class="college-grid">${matchingCols.map(c => renderCollegeCardHtml(c, '../../')).join('')}</div>` : ''}
+
+        <div class="compare-shell" style="margin-bottom:36px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:8px">Career Opportunities &amp; Further Study</h2>
+          <p style="font-size:.92rem;line-height:1.65;margin-bottom:14px">${esc(ch.careerPaths)}</p>
+          <div class="portal-grid">${ch.officialSources.map(([lbl, u]) => `<div class="portal-card"><strong>${esc(lbl)}</strong><span>Official statutory source</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Verify Rules ↗</a></div>`).join('')}</div>
+        </div>
+
+        ${matchingCols.length ? `<div class="section-header"><div><p class="section-eyebrow">Explore Colleges</p><h2 class="section-title">Featured Institutions to Compare</h2></div></div><div class="college-grid" style="margin-bottom:44px">${matchingCols.map(c => renderCollegeCardHtml(c, '../../')).join('')}</div>` : ''}
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Course FAQs</h2>
+        ${renderFaqsHtml(ch.faqs)}
       </div></section>`
     }), { indexable: true, slugPath: `/courses/${ch.slug}/` });
   }
@@ -815,6 +1020,7 @@ function buildCleanSubpages() {
       slugPath: `/study-abroad/${sa.slug}/`,
       title: sa.title,
       description: sa.description,
+      schemas: [faqJsonLd(sa.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },
         { name: 'Study Abroad', href: '../../study-abroad.html', url: '/study-abroad.html' },
@@ -822,29 +1028,43 @@ function buildCleanSubpages() {
       ],
       h1: sa.h1,
       heroLead: sa.heroLead,
-      heroPills: `<a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Visa Source ↗</a><button class="ph-pill" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(sa.name)}">Book Abroad Session</button>`,
+      heroPills: `<a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Visa Source ↗</a><a href="../../scholarships-education-loans/" class="ph-pill">Loans &amp; Forex Proof →</a><button class="ph-pill" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(sa.name)}">Book Abroad Session</button>`,
       mainHtml: `<section class="section"><div class="container">
         <div class="aeo-box">
-          <h2>Direct Summary for Indian Applicants</h2>
+          <h2>Direct Summary for Indian Applicants (2026–27 Rules)</h2>
           <p>${esc(sa.directAnswer)}</p>
-          <div class="aeo-meta"><span>Verify visa caps on official embassy site</span><a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer">Official Immigration Portal ↗</a></div>
+          <div class="aeo-meta"><span>Verified Dec 2026 — Re-verify current thresholds on official portal</span><a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer">Official Immigration Portal ↗</a></div>
         </div>
-        <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Planning Factor</th><th>Guidance Range / Rule</th></tr></thead><tbody>
+        <div class="data-table-wrap" style="margin-bottom:32px"><table class="data-table"><thead><tr><th>Planning Factor</th><th>Verified Guidance / Threshold</th></tr></thead><tbody>
           <tr><td>Indicative Annual Tuition</td><td>${esc(sa.tuition)}</td></tr>
-          <tr><td>Living &amp; Statutory Proof</td><td>${esc(sa.living)}</td></tr>
+          <tr><td>Living &amp; Statutory Financial Proof</td><td>${esc(sa.living)}</td></tr>
+          <tr><td>Visa, Insurance &amp; Extra Fees</td><td>${esc(sa.visaCostNote)}</td></tr>
           <tr><td>Language &amp; Entrance Tests</td><td>${esc(sa.tests)}</td></tr>
           <tr><td>Primary Intakes</td><td>${esc(sa.intakes)}</td></tr>
-          <tr><td>Post-Study Work Note</td><td>${esc(sa.workNote)}</td></tr>
+          <tr><td>Part-Time &amp; Post-Study Work Rules</td><td>${esc(sa.workNote)}</td></tr>
         </tbody></table></div>
-        <div class="cta-banner" style="margin-top:36px">
-          <div><h2>Need University Shortlisting &amp; SOP Checklist for ${esc(sa.name)}?</h2><p>Connect with our counselling desk to verify realistic university tiers, intake deadlines, and official financial document lists.</p></div>
+
+        <div class="checklist-grid" style="margin-bottom:32px">
+          <div class="checklist-card"><h3>Education System &amp; Key Challenges</h3><p style="font-size:.88rem;line-height:1.65;color:var(--midnight)">${esc(sa.educationSystem)}</p><p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Common Challenges:</strong> ${esc(sa.challenges)}</p><p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Funding &amp; Work Context:</strong> ${esc(sa.scholarshipsAndWork)}</p></div>
+          <div class="checklist-card"><h3>12-Month Step-by-Step Timeline</h3><ul>${sa.timeline12m.map(step => `<li>${esc(step)}</li>`).join('')}</ul></div>
+        </div>
+
+        <div class="portal-grid" style="margin-bottom:36px">
+          ${sa.officialSources.map(([lbl, u]) => `<div class="portal-card"><strong>${esc(lbl)}</strong><span>Official government / university directory</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open Official Site ↗</a></div>`).join('')}
+        </div>
+
+        <div class="cta-banner" style="margin-bottom:36px">
+          <div><h2>Need University Shortlisting &amp; SOP Checklist for ${esc(sa.name)}?</h2><p>Compare peer destinations (${sa.peers.map(p => `<a href="../${esc(p)}/" style="color:var(--sky);text-decoration:underline">${esc(p.toUpperCase())}</a>`).join(' · ')}) or speak with a counsellor on document lists.</p></div>
           <button class="btn btn-primary" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Shortlist ${esc(sa.name)}">Request ${esc(sa.name)} Consultation</button>
         </div>
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Study in ${esc(sa.name)} FAQs</h2>
+        ${renderFaqsHtml(sa.faqs)}
       </div></section>`
     }), { indexable: true, slugPath: `/study-abroad/${sa.slug}/` });
   }
 
-  // 3.5 6 Standalone Blog Articles (blog/<slug>/index.html)
+  // 3.5 7 Standalone Blog Articles (blog/<slug>/index.html)
   for (const b of BLOG_PAGES) {
     const blogMeta = DATA.blogs.find(x => x.slug === b.slug);
     const articleSchema = {
@@ -872,7 +1092,7 @@ function buildCleanSubpages() {
           </div>
           <div class="author-card">
             <div class="author-avatar">DC</div>
-            <div><strong>Written &amp; Maintained by Dev Chitransh</strong><p>Counselling &amp; Editorial Operations Lead, Admission-360 · Updated ${esc(b.updated)} · <a href="../../about.html" style="color:var(--sapphire-deep);text-decoration:underline">Meet Our Team →</a></p></div>
+            <div><strong>Written &amp; Maintained by Dev Chitransh</strong><p>Counselling &amp; Editorial Operations Lead, Admission-360 · Updated ${esc(b.updated)} · Report corrections to <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a> · <a href="../../about.html" style="color:var(--sapphire-deep);text-decoration:underline">Editorial Policy →</a></p></div>
           </div>
           <div class="section-header" style="margin-top:40px"><div><h2 class="section-title" style="font-size:1.45rem">Related Admission Guides</h2></div></div>
           <div class="portal-grid">${related.map(r => `<div class="portal-card"><strong>${esc(r.title)}</strong><span>${esc(r.cat)} · ${esc(r.read)}</span><a href="../${esc(r.slug)}/">Read Guide →</a></div>`).join('')}</div>
@@ -913,7 +1133,7 @@ function buildCleanSubpages() {
     }), { indexable: true, slugPath: `/blog/${b.slug}/` });
   }
 
-  console.log('✓ 25 clean-URL subpages built');
+  console.log('✓ 30 clean-URL subpages built');
 }
 
 /* ============================================================
@@ -935,8 +1155,8 @@ function buildInfraFiles() {
         <div class="portal-card"><strong>Homepage</strong><span>Return to Admission-360 search &amp; overview</span><a href="/index.html">Go to Homepage →</a></div>
         <div class="portal-card"><strong>Colleges Directory</strong><span>Filter 18 colleges &amp; compare fees</span><a href="/colleges.html">Browse Colleges →</a></div>
         <div class="portal-card"><strong>Courses After 12th</strong><span>B.Tech, MBA, MBBS, BBA/BCA guides</span><a href="/courses.html">Explore Courses →</a></div>
-        <div class="portal-card"><strong>Counselling &amp; Pricing</strong><span>JoSAA, UPTAC &amp; NEET MCC guidance</span><a href="/admissions.html">View Admissions →</a></div>
-        <div class="portal-card"><strong>Admission Blog</strong><span>Cutoff, online degree &amp; round guides</span><a href="/blog.html">Read Guides →</a></div>
+        <div class="portal-card"><strong>Counselling &amp; Pricing</strong><span>JoSAA, UPTAC, CUET &amp; NEET guidance</span><a href="/admissions.html">View Admissions →</a></div>
+        <div class="portal-card"><strong>Admission Blog</strong><span>Cutoff, fraud-safety &amp; round guides</span><a href="/blog.html">Read Guides →</a></div>
         <div class="portal-card"><strong>Contact Noida HQ</strong><span>Call +91 7500803666 or message Desk</span><a href="/contact.html">Contact Us →</a></div>
       </div>
     </div></section>`

@@ -176,11 +176,26 @@ for (const [rel, html] of htmlByRel.entries()) {
       errors.push(`${rel}: broken local target "${raw}" -> resolved "${targetRel}"`);
       continue;
     }
-    if (frag && htmlByRel.has(targetRel)) {
+      if (frag && htmlByRel.has(targetRel)) {
       const targetHtml = htmlByRel.get(targetRel);
       if (!targetHtml.includes(`id="${frag}"`)) {
         errors.push(`${rel}: broken cross-page anchor "${raw}" -> target "${targetRel}" lacks id="${frag}"`);
       }
+    }
+  }
+
+  // Content depth guard on indexable pages (at least 1 H2 + 300+ main words)
+  if (isIndexable) {
+    const mainTxt = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const wc = mainTxt ? mainTxt.split(' ').length : 0;
+    const h2Count = (html.match(/<h2\b/gi) || []).length;
+    if (h2Count < 1) errors.push(`${rel}: missing <h2> subheading inside indexable page`);
+    if ((rel.startsWith('colleges/') || rel.startsWith('courses/') || rel.startsWith('study-abroad/') || rel.startsWith('blog/')) && wc < 400) {
+      errors.push(`${rel}: thin content (${wc} main words < 400 minimum)`);
     }
   }
 }

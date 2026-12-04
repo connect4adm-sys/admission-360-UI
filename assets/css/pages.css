@@ -442,3 +442,30 @@
 .seo-faq-item{background:var(--white);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:16px 20px}
 .seo-faq-item h3{font-size:.95rem;font-weight:800;color:var(--midnight);margin:0 0 6px}
 .seo-faq-item p{font-size:.875rem;color:var(--muted);line-height:1.6;margin:0}
+
+.tool-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-sm);min-width:0}
+.tool-card h3{font-family:var(--font-display);font-size:1.3rem;color:var(--midnight)}
+.preset-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.calc-grid .form-field{margin:0}
+@media(max-width:860px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
+.calc-output{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--border-soft)}
+@media(max-width:860px){.calc-output{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.calc-output{grid-template-columns:minmax(0,1fr)}}
+.calc-stat{background:var(--bg);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:14px}
+.calc-stat.highlight{background:var(--sapphire-soft);border-color:var(--sapphire)}
+.calc-stat small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.calc-stat strong{font-size:1.08rem;color:var(--midnight);font-weight:800}
+.calc-stat.highlight strong{color:var(--sapphire-deep)}
+
+.check-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:768px){.check-list{grid-template-columns:minmax(0,1fr)}}
+.check-item{display:flex;align-items:flex-start;gap:10px;background:var(--bg);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:14px;cursor:pointer;transition:border-color var(--transition),background var(--transition)}
+.check-item:hover{border-color:var(--sapphire)}
+.check-item.done{background:var(--success-soft);border-color:var(--success)}
+.check-item input,.doc-check-input{width:17px;height:17px;accent-color:var(--sapphire);margin-top:3px;flex-shrink:0;cursor:pointer}
+.check-item strong{display:block;font-size:.88rem;color:var(--midnight);line-height:1.35}
+.check-item small{display:block;font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.45}
+@media print{.site-header,.site-footer,.mobile-cta-bar,.page-hero,.check-toolbar button,.tabs{display:none!important}body{background:#fff}}

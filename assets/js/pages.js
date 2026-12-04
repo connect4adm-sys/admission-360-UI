@@ -533,6 +533,16 @@
       }
       [s1, s2, s3].forEach(sel => sel.addEventListener('change', drawCompare));
       document.getElementById('cmpRunBtn')?.addEventListener('click', drawCompare);
+      document.querySelectorAll('[data-preset-ids]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ids = (btn.dataset.presetIds || '').split(',');
+          s1.value = ids[0] || '';
+          s2.value = ids[1] || '';
+          s3.value = ids[2] || '';
+          drawCompare();
+          table.closest('.compare-table-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
       drawCompare();
     }
   }
@@ -1006,5 +1016,134 @@
     if (['terms', 'privacy', 'cookies', 'disclaimer', 'refund'].includes(hash)) {
       tabs.forEach(t => { const m = t.dataset.legalTab === hash; t.classList.toggle('active', m); t.setAttribute('aria-selected', m ? 'true' : 'false'); });
     }
+  }
+
+  /* ==================== 13. SHARED MULTI-YEAR COST CALCULATOR ==================== */
+  const costForm = document.getElementById('costCalcForm');
+  const calcOut = document.getElementById('calcOut');
+  if (costForm && calcOut) {
+    const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    function runCostCalc() {
+      const tuition = Math.max(0, parseFloat(document.getElementById('calcTuition')?.value || '0') || 0);
+      const years = Math.min(8, Math.max(1, parseFloat(document.getElementById('calcYears')?.value || '4') || 4));
+      const escPct = Math.min(25, Math.max(0, parseFloat(document.getElementById('calcEsc')?.value || '0') || 0)) / 100;
+      const hostel = Math.max(0, parseFloat(document.getElementById('calcHostel')?.value || '0') || 0);
+      const caution = Math.max(0, parseFloat(document.getElementById('calcCaution')?.value || '0') || 0);
+
+      let totalTuition = 0;
+      const wholeYears = Math.floor(years);
+      const remFrac = years - wholeYears;
+      for (let i = 0; i < wholeYears; i++) {
+        totalTuition += tuition * Math.pow(1 + escPct, i);
+      }
+      if (remFrac > 0) {
+        totalTuition += tuition * Math.pow(1 + escPct, wholeYears) * remFrac;
+      }
+      const hostelYears = Math.ceil(years);
+      const totalHostel = hostel * hostelYears;
+      const grandTotal = totalTuition + totalHostel + caution;
+
+      calcOut.innerHTML = `
+        <div class="calc-stat"><small>${years}-Yr Academic Tuition Total</small><strong>${fmtINR(totalTuition)}</strong></div>
+        <div class="calc-stat"><small>${hostelYears}-Yr Hostel + Mess + Misc</small><strong>${fmtINR(totalHostel)}</strong></div>
+        <div class="calc-stat"><small>One-Time Reg / Caution</small><strong>${fmtINR(caution)}</strong></div>
+        <div class="calc-stat highlight"><small>Estimated Full Programme Outlay</small><strong>${fmtINR(grandTotal)}</strong></div>
+      `;
+    }
+    costForm.addEventListener('submit', e => { e.preventDefault(); runCostCalc(); });
+    costForm.querySelectorAll('input').forEach(inp => inp.addEventListener('input', runCostCalc));
+    runCostCalc();
+  }
+
+  /* ==================== 14. STREAM-TO-EXAM ELIGIBILITY MATCHER (COURSES) ==================== */
+  const matcherForm = document.getElementById('streamMatcherForm');
+  const matcherOut = document.getElementById('streamMatcherOut');
+  if (matcherForm && matcherOut) {
+    function runMatcher() {
+      const st = document.getElementById('matchStream')?.value || 'PCM';
+      const maths = document.getElementById('matchMaths')?.value || 'yes';
+      const goal = document.getElementById('matchGoal')?.value || 'tech';
+      const cards = [];
+      if (st === 'PCM') {
+        cards.push({ title: 'B.Tech / B.E. Engineering', desc: 'Eligible for JEE Main (JoSAA / CSAB), UPTAC, MHT-CET, COMEDK & SRMJEEE.', href: `${BASE}courses/btech/`, label: 'B.Tech Guide →' });
+        cards.push({ title: 'BCA / B.Sc CS / Data Science', desc: 'Strong coding/CS degrees accepted by CUET UG (CSAS) and NIMCET (with Maths).', href: `${BASE}courses/bba-bca/`, label: 'BBA vs BCA →' });
+      }
+      if (st === 'PCB') {
+        cards.push({ title: 'MBBS / BDS / AYUSH', desc: 'Requires qualifying NEET UG (`neet.nta.nic.in`) + MCC / State DME counselling.', href: `${BASE}courses/mbbs/`, label: 'MBBS Guide →' });
+        cards.push({ title: 'NEET UG Counselling & Fees', desc: 'Check AIQ/State closing ranks and private/Deemed 5.5-year total cost.', href: `${BASE}neet-guidance.html`, label: 'NEET Explorer →' });
+      }
+      if (st === 'Commerce' || st === 'Arts' || goal === 'mgmt' || goal === 'law') {
+        cards.push({ title: 'BBA / B.Com / BMS via CUET & IPMAT', desc: maths === 'yes' ? 'Having Class 12 Mathematics keeps BMS/BBA (FIA), B.Com Hons & Eco Hons open at DU CSAS.' : 'Without Class 12 Maths, focus on general BBA, BA Hons, Journalism & Management universities.', href: `${BASE}cuet-ug-counselling/`, label: 'CUET UG Guide →' });
+        cards.push({ title: '5-Year Integrated Law (BA LLB / BBA LLB)', desc: 'Eligible from ANY stream with 45%+ aggregate via CLAT, AILET & MH-CET Law.', href: `${BASE}exams.html#clat`, label: 'CLAT Exam Info →' });
+      }
+      if (goal === 'govt') {
+        cards.push({ title: 'Central Universities & Scholarships', desc: 'Verify UGC-recognized Central/State degrees and National Scholarship Portal (`scholarships.gov.in`) eligibility.', href: `${BASE}scholarships-education-loans/`, label: 'Scholarships Guide →' });
+      }
+      if (!cards.length) {
+        cards.push({ title: 'Explore All 16 Courses & Degrees', desc: 'Filter UG and PG pathways matching your academic stream.', href: `${BASE}courses.html`, label: 'Browse Courses →' });
+      }
+      matcherOut.innerHTML = cards.slice(0, 3).map(c => `<div class="portal-card"><strong>${c.title}</strong><span>${c.desc}</span><a href="${c.href}">${c.label}</a></div>`).join('');
+    }
+    matcherForm.addEventListener('submit', e => { e.preventDefault(); runMatcher(); });
+    matcherForm.querySelectorAll('select').forEach(s => s.addEventListener('change', runMatcher));
+    runMatcher();
+  }
+
+  /* ==================== 15. INTERACTIVE TRACK CHECKLIST (RESOURCES) ==================== */
+  const docApp = document.getElementById('docChecklistApp');
+  if (docApp) {
+    const CHECK_KEY = 'a360_doc_checks_v1';
+    const DOC_ITEMS = [
+      { id: 'nta-score', track: 'josaa neet cuet', title: 'NTA Admit Card & Final Rank/Scorecard PDF', note: 'Save multi-copy official PDF from jeemain/neet/cuet.nta.nic.in' },
+      { id: 'class10', track: 'josaa neet cuet abroad', title: 'Class 10 Marksheet & Passing Certificate (DOB Proof)', note: 'Check exact spelling match with Aadhaar & passport' },
+      { id: 'class12', track: 'josaa neet cuet abroad', title: 'Class 12 Marksheet, Passing Cert, TC & Migration', note: 'Originals collected during physical reporting (keep scanned PDFs under size limits)' },
+      { id: 'abc-id', track: 'josaa neet cuet', title: 'ABC / APAAR ID created on DigiLocker (abc.gov.in)', note: 'Recommended across UGC-recognized universities prior to semester enrolment' },
+      { id: 'cat-cert', track: 'josaa neet cuet', title: 'Central OBC-NCL / EWS / SC-ST Certificate (Current Cycle)', note: 'Verify April 1 issue-date cutoff in latest Information Bulletin' },
+      { id: 'med-fit', track: 'josaa neet', title: 'Medical Fitness Certificate (Prescribed Bulletin Format)', note: 'Signed by registered medical practitioner / civil surgeon per annexure' },
+      { id: 'domicile', track: 'josaa neet', title: 'State Domicile & Income Certificate (for 85% State Quota / TFWS)', note: 'Crucial for State Govt MBBS, UPTAC TFWS & state scholarships' },
+      { id: 'gap-aff', track: 'josaa neet cuet', title: 'Notarized Gap Affidavit (if 12th passed prior to current year)', note: 'Verify exact Rs.10/Rs.100 stamp paper format from reporting college' },
+      { id: 'abroad-pass', track: 'abroad', title: 'Valid Passport (12+ months remaining validity) + LORs + SOP', note: 'Start Germany APS India (~4–8 weeks) or US I-20 / UK CAS early' },
+      { id: 'abroad-fin', track: 'abroad', title: 'Statutory Financial Proof (Sperrkonto / GIC / 28-Day Funds / Loan Sanction)', note: 'Match current embassy currency threshold prior to visa booking' }
+    ];
+    let activeTrack = 'all';
+    let checked = {};
+    try { checked = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch { checked = {}; }
+    const listEl = document.getElementById('docChecklistItems');
+    const progEl = document.getElementById('docProgressCount');
+
+    function renderDocList() {
+      const visible = DOC_ITEMS.filter(it => activeTrack === 'all' || it.track.split(' ').includes(activeTrack));
+      const doneCount = visible.filter(it => checked[it.id]).length;
+      if (progEl) progEl.textContent = `${doneCount} of ${visible.length} ready in current view`;
+      if (listEl) {
+        listEl.innerHTML = visible.map(it => `
+          <label class="check-item ${checked[it.id] ? 'done' : ''}">
+            <input type="checkbox" class="doc-check-input" data-doc-id="${it.id}" ${checked[it.id] ? 'checked' : ''}>
+            <span><strong>${it.title}</strong><small>${it.note}</small></span>
+          </label>`).join('');
+        listEl.querySelectorAll('.doc-check-input').forEach(cb => {
+          cb.addEventListener('change', () => {
+            checked[cb.dataset.docId] = cb.checked;
+            try { localStorage.setItem(CHECK_KEY, JSON.stringify(checked)); } catch { }
+            renderDocList();
+          });
+        });
+      }
+    }
+    docApp.querySelectorAll('[data-doc-track]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        docApp.querySelectorAll('[data-doc-track]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active'); tab.setAttribute('aria-selected', 'true');
+        activeTrack = tab.dataset.docTrack;
+        renderDocList();
+      });
+    });
+    document.getElementById('printChecklistBtn')?.addEventListener('click', () => window.print());
+    document.getElementById('resetChecklistBtn')?.addEventListener('click', () => {
+      checked = {};
+      try { localStorage.removeItem(CHECK_KEY); } catch { }
+      renderDocList();
+    });
+    renderDocList();
   }
 })();

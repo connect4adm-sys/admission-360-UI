@@ -47,7 +47,7 @@ window.A360_DATA = {
       city: 'Navi Mumbai', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.E. / M.E. Engineering', fees: '₹1,15,000 / yr', totalFee: 'Approx. ₹4,60,000 (4 yrs tuition; verify current FRA fee)',
       feeNum: 115000, exams: 'JEE Main, MHT-CET', accreditation: 'University of Mumbai affiliated · AICTE approved',
-      officialUrl: 'https://www.acpce.org/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.acpce.org/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -55,7 +55,7 @@ window.A360_DATA = {
       city: 'Thane', state: 'Mumbai', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.E. / B.Tech Engineering', fees: '₹1,02,876 / yr (avg.)', totalFee: '₹4,11,504 approx. 4 yrs (check Maharashtra FRA notice)',
       feeNum: 102876, exams: 'JEE Main, MHT-CET', accreditation: 'University of Mumbai affiliated · AICTE approved',
-      officialUrl: 'https://www.apsit.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.apsit.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -63,7 +63,7 @@ window.A360_DATA = {
       city: 'Mangalore', state: 'Karnataka', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
       courses: 'MBA', fees: '₹1,45,000 / yr', totalFee: 'Approx. ₹2,90,000 (2 yrs; confirm PGCET/Management split)',
       feeNum: 145000, exams: 'KMAT, Karnataka PGCET, MAT', accreditation: 'Mangalore University affiliated · AICTE approved',
-      officialUrl: 'https://www.ajim.ac.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.ajim.ac.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -71,7 +71,7 @@ window.A360_DATA = {
       city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.Tech, MCA, MBA', fees: '₹1,22,400 / yr (indicative tuition)', totalFee: 'Approx. ₹4.9L–₹5.5L tuition + hostel (verify on AKTU/ABES portal)',
       feeNum: 122400, exams: 'JEE Main, UPTAC (AKTU)', accreditation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU) affiliated · AICTE approved',
-      officialUrl: 'https://www.abes.ac.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.abes.ac.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -79,7 +79,7 @@ window.A360_DATA = {
       city: 'Ghaziabad', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.Tech, MCA', fees: '₹1,18,000 / yr (indicative tuition)', totalFee: 'Approx. ₹4.7L+ tuition (verify latest AKTU fee order)',
       feeNum: 118000, exams: 'JEE Main, UPTAC (AKTU)', accreditation: 'AKTU affiliated · AICTE approved',
-      officialUrl: 'https://www.abesit.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.abesit.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -87,7 +87,7 @@ window.A360_DATA = {
       city: 'Hyderabad', state: 'Telangana', stream: 'Engineering', degree: 'UG Degree', type: 'Autonomous',
       courses: 'B.Tech Engineering', fees: '₹1,10,000 / yr (indicative)', totalFee: '₹4,40,000 approx. 4 yrs (check TS AFRC fee order)',
       feeNum: 110000, exams: 'TG EAPCET, JEE Main', accreditation: 'JNTUH Autonomous · AICTE approved',
-      officialUrl: 'https://www.aceec.ac.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.aceec.ac.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -95,7 +95,7 @@ window.A360_DATA = {
       city: 'Greater Noida', state: 'Delhi NCR', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.Tech, BBA, MBA, BA LLB', fees: '₹3,95,000 / yr (indicative base tuition)', totalFee: 'Approx. ₹15.8L+ tuition over 4 yrs (excl. hostel/mess)',
       feeNum: 395000, exams: 'JEE Main, CUET, CLAT, Personal Interview', accreditation: 'UP State Private University (Times Group) · UGC recognized',
-      officialUrl: 'https://www.bennett.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.bennett.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1680084521738-87a53d7a50d8?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -103,7 +103,7 @@ window.A360_DATA = {
       city: 'Hyderabad', state: 'Telangana', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
       courses: 'MBA, BBA, B.Des, B.Tech, B.Arch', fees: '₹4,20,000 / yr (programme-dependent)', totalFee: 'Varies by UG vs MBA residential package; verify official schedule',
       feeNum: 420000, exams: 'CAT, NMAT, GMAT, WAT', accreditation: 'Telangana State Private University · UGC listed',
-      officialUrl: 'https://woxsen.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://woxsen.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1754531976828-69e42ce4e0d9?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -111,7 +111,7 @@ window.A360_DATA = {
       city: 'Chennai', state: 'Tamil Nadu', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed',
       courses: 'B.Tech, M.Tech, MBA, MBBS', fees: '₹2,75,000 / yr (varies by branch)', totalFee: '₹11L–₹19L approx. 4 yrs B.Tech depending on specialization',
       feeNum: 275000, exams: 'SRMJEEE, JEE Main, NEET UG (for MBBS)', accreditation: 'Deemed-to-be University (Sec. 3 UGC Act)',
-      officialUrl: 'https://www.srmist.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.srmist.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -119,7 +119,7 @@ window.A360_DATA = {
       city: 'Pune', state: 'Maharashtra', stream: 'Management & MBA', degree: 'UG Degree', type: 'Deemed',
       courses: 'MBBS, B.Tech, BBA, MBA, Online Degrees', fees: '₹2,60,000 / yr (varies widely by course)', totalFee: 'Verify separate fee structure for MBBS vs Management vs Tech',
       feeNum: 260000, exams: 'NEET UG, MHT-CET, CAT', accreditation: 'Deemed-to-be University · UGC-DEB listed for online programmes',
-      officialUrl: 'https://dpu.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://dpu.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -127,7 +127,7 @@ window.A360_DATA = {
       city: 'Bangalore', state: 'Karnataka', stream: 'Law', degree: 'UG Degree', type: 'Private',
       courses: 'BA LLB, BBA LLB, LLB, MBA, B.Tech', fees: '₹3,25,000 / yr (programme-dependent)', totalFee: 'Approx. ₹15L+ for 5-yr Law (confirm latest official prospectus)',
       feeNum: 325000, exams: 'CLAT, LSAT, AUSAT, CAT', accreditation: 'Karnataka State Private University · BCI approved Law',
-      officialUrl: 'https://www.alliance.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.alliance.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -135,7 +135,7 @@ window.A360_DATA = {
       city: 'Chennai', state: 'Tamil Nadu', stream: 'Medical', degree: 'UG Degree', type: 'Government',
       courses: 'MBBS, MD, MS, B.Pharm', fees: '₹18,073 / yr (subsidized govt tuition)', totalFee: 'Govt subsidized MBBS tuition; hostel/mess separate',
       feeNum: 18073, exams: 'NEET UG (MCC 15% AIQ & TN 85% State)', accreditation: 'State Government Medical College · NMC recognized',
-      officialUrl: 'https://www.mmc.ac.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.mmc.ac.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: true
     },
     {
@@ -143,7 +143,7 @@ window.A360_DATA = {
       city: 'Amaravati', state: 'Andhra Pradesh', stream: 'Engineering', degree: 'UG Degree', type: 'Private',
       courses: 'B.Tech, B.Sc, BBA, MBA', fees: '₹3,60,000 / yr', totalFee: 'Approx. ₹14.4L tuition (merit scholarships available)',
       feeNum: 360000, exams: 'SRMJEEE, JEE Main', accreditation: 'AP State Private University · UGC recognized',
-      officialUrl: 'https://srmap.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://srmap.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop'
     },
     {
@@ -151,7 +151,7 @@ window.A360_DATA = {
       city: 'Phagwara', state: 'Punjab', stream: 'Computer Applications', degree: 'UG Degree', type: 'Private',
       courses: 'B.Tech, BCA, MCA, B.Pharm, MBA', fees: '₹2,40,000 / yr (varies by stream)', totalFee: 'Scholarship tiers reduce fee via LPUNEST/board percentage',
       feeNum: 240000, exams: 'LPUNEST, JEE Main, CUET', accreditation: 'Punjab State Private University · UGC recognized',
-      officialUrl: 'https://www.lpu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.lpu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop'
     },
     {
@@ -159,7 +159,7 @@ window.A360_DATA = {
       city: 'Chandigarh', state: 'Punjab', stream: 'Pharmacy', degree: 'UG Degree', type: 'Private',
       courses: 'B.Pharm, B.Tech, B.Arch, MBA', fees: '₹2,10,000 / yr', totalFee: 'Varies by 3-yr / 4-yr degree; verify official brochure',
       feeNum: 210000, exams: 'JEE Main, GPAT, CAT', accreditation: 'Punjab/HP State Private University · PCI/AICTE approved',
-      officialUrl: 'https://www.chitkara.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.chitkara.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop'
     },
     {
@@ -167,7 +167,7 @@ window.A360_DATA = {
       city: 'Greater Noida', state: 'Delhi NCR', stream: 'Computer Applications', degree: 'UG Degree', type: 'Deemed',
       courses: 'B.Tech, BMS, B.Sc, B.Des', fees: '₹4,00,000 / yr (indicative)', totalFee: 'Approx. ₹16L+ tuition + residential living',
       feeNum: 400000, exams: 'SNUSAT, JEE Main, SAT', accreditation: 'Institution of Eminence (Deemed) · UGC recognized',
-      officialUrl: 'https://snu.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://snu.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=700&q=75&auto=format&fit=crop'
     },
     {
@@ -175,7 +175,7 @@ window.A360_DATA = {
       city: 'Dehradun', state: 'Uttarakhand', stream: 'Engineering', degree: 'UG Degree', type: 'Deemed',
       courses: 'B.Tech, BCA, BBA, MBA, BHM', fees: '₹2,50,000 / yr (branch-dependent)', totalFee: 'Approx. ₹10L+ B.Tech tuition (merit waivers available)',
       feeNum: 250000, exams: 'JEE Main, CUET, CAT', accreditation: 'Deemed-to-be University · UGC recognized',
-      officialUrl: 'https://geu.ac.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://geu.ac.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=700&q=75&auto=format&fit=crop'
     },
     {
@@ -183,7 +183,7 @@ window.A360_DATA = {
       city: 'Gurugram', state: 'Delhi NCR', stream: 'Management & MBA', degree: 'PG Degree', type: 'Private',
       courses: 'MBA, BBA, B.Tech, BA LLB', fees: '₹5,20,000 / yr (indicative MBA)', totalFee: 'Approx. ₹10.4L+ MBA / ₹14L+ B.Tech tuition',
       feeNum: 520000, exams: 'CAT, GMAT, NMAT, JEE', accreditation: 'Haryana State Private University · UGC recognized',
-      officialUrl: 'https://www.bmu.edu.in/', lastVerified: 'December 2026',
+      officialUrl: 'https://www.bmu.edu.in/', lastVerified: 'December 2026 (2026–27 indicative)',
       img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop'
     }
   ],
@@ -246,18 +246,18 @@ window.A360_DATA = {
   },
 
   exams: [
-    { id: 'jee', name: 'JEE Main', full: 'Joint Entrance Examination (NTA)', stream: 'Engineering', date: 'Check nta.ac.in / jeemain.nta.nic.in for 2027 Session 1 & 2 bulletins', eligibility: 'Class 12 PCM (2025, 2026, or appearing 2027)', pattern: 'CBT · 75 Qs (PCM) · 300 marks (+4 / -1)', officialUrl: 'https://jeemain.nta.nic.in/', counsellingPath: 'engineering-counselling/', icon: 'cog' },
+    { id: 'jee', name: 'JEE Main', full: 'Joint Entrance Examination (NTA)', stream: 'Engineering', date: 'Session 1: Jan 20–24 & Jan 28, 2027 · Session 2: Apr 2–7, 2027 (verify live buffer days at jeemain.nta.nic.in)', eligibility: 'Class 12 PCM (2025, 2026, or appearing 2027)', pattern: 'CBT · 75 Qs (PCM) · 300 marks (+4 / -1)', officialUrl: 'https://jeemain.nta.nic.in/', counsellingPath: 'engineering-counselling/', icon: 'cog' },
     { id: 'jee-adv', name: 'JEE Advanced', full: 'IIT Entrance Examination', stream: 'Engineering', date: 'Conducted May/June post JEE Main results (verify jeeadv.ac.in)', eligibility: 'Top 2,50,000 qualifiers of JEE Main Paper 1', pattern: 'Paper 1 & Paper 2 CBT (3 hrs each)', officialUrl: 'https://jeeadv.ac.in/', counsellingPath: 'engineering-counselling/', icon: 'cog' },
-    { id: 'neet', name: 'NEET UG', full: 'National Eligibility cum Entrance Test (NTA / MCC)', stream: 'Medical', date: 'Typically held in May; verify latest bulletin at neet.nta.nic.in', eligibility: '10+2 PCB + English, min age 17 yrs', pattern: 'Pen & Paper · 180 compulsory Qs · 720 marks', officialUrl: 'https://neet.nta.nic.in/', counsellingPath: 'neet-guidance.html', icon: 'steth' },
-    { id: 'cuet-ug', name: 'CUET UG', full: 'Common University Entrance Test (DU, BHU, Central Univs)', stream: 'UG Central & Private', date: 'Tentative May–June window; check exams.nta.ac.in/CUET-UG', eligibility: '10+2 pass or appearing', pattern: 'CBT · Languages + Domain Subjects + General Test', officialUrl: 'https://exams.nta.ac.in/CUET-UG/', counsellingPath: 'admissions.html#gov-counselling', icon: 'gradCap' },
-    { id: 'cuet-pg', name: 'CUET PG', full: 'Central University PG Admissions', stream: 'PG & Management', date: 'Verify current notification at exams.nta.ac.in/CUET-PG', eligibility: 'Bachelor degree in relevant discipline', pattern: 'CBT · 75 domain/general Qs · 300 marks', officialUrl: 'https://exams.nta.ac.in/CUET-PG/', counsellingPath: 'admissions.html', icon: 'gradCap' },
+    { id: 'neet', name: 'NEET UG', full: 'National Eligibility cum Entrance Test (NTA / MCC)', stream: 'Medical', date: '2027 exact exam dates awaiting official NTA Information Bulletin (verify at neet.nta.nic.in)', eligibility: '10+2 PCB + English, min age 17 yrs', pattern: 'Pen & Paper · 180 compulsory Qs · 720 marks', officialUrl: 'https://neet.nta.nic.in/', counsellingPath: 'neet-guidance.html', icon: 'steth' },
+    { id: 'cuet-ug', name: 'CUET UG', full: 'Common University Entrance Test (DU, BHU, Central Univs)', stream: 'UG Central & Private', date: '2027 exact exam dates awaiting official NTA Information Bulletin (verify at cuet.nta.nic.in)', eligibility: '10+2 pass or appearing', pattern: 'CBT · Languages + Domain Subjects + General Test', officialUrl: 'https://exams.nta.ac.in/CUET-UG/', counsellingPath: 'cuet-ug-counselling/', icon: 'gradCap' },
+    { id: 'cuet-pg', name: 'CUET PG', full: 'Central University PG Admissions', stream: 'PG & Management', date: 'Mar 2–31, 2027 (NTA 2027 calendar; verify final admit bulletin at nta.ac.in)', eligibility: 'Bachelor degree in relevant discipline', pattern: 'CBT · 75 domain/general Qs · 300 marks', officialUrl: 'https://exams.nta.ac.in/CUET-PG/', counsellingPath: 'admissions.html', icon: 'gradCap' },
     { id: 'cat', name: 'CAT', full: 'Common Admission Test (IIMs & Top B-Schools)', stream: 'Management', date: 'Conducted annually in late Nov (verify iimcat.ac.in)', eligibility: 'Bachelor degree (50% Gen / 45% reserved)', pattern: 'CBT 120 mins · VARC, DILR, QA', officialUrl: 'https://iimcat.ac.in/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
     { id: 'xat', name: 'XAT', full: 'Xavier Aptitude Test (XLRI & 250+ B-Schools)', stream: 'Management', date: 'Typically 1st Sunday of January (verify xatonline.in)', eligibility: 'Recognized Bachelor degree (3 yrs min)', pattern: 'VALR, Decision Making, QADI + GK', officialUrl: 'https://xatonline.in/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
-    { id: 'cmat', name: 'CMAT', full: 'Common Management Admission Test (NTA)', stream: 'Management', date: 'Verify NTA notification at exams.nta.ac.in/CMAT', eligibility: 'Graduate in any discipline', pattern: '100 Qs (QT, LR, Language, GK, Innovation)', officialUrl: 'https://exams.nta.ac.in/CMAT/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
+    { id: 'cmat', name: 'CMAT', full: 'Common Management Admission Test (NTA)', stream: 'Management', date: 'Feb 7, 2027 (NTA 2027 calendar; verify bulletin at nta.ac.in)', eligibility: 'Graduate in any discipline', pattern: '100 Qs (QT, LR, Language, GK, Innovation)', officialUrl: 'https://exams.nta.ac.in/CMAT/', counsellingPath: 'mba-admission-guidance/', icon: 'chart' },
     { id: 'clat', name: 'CLAT', full: 'Common Law Admission Test (24 NLUs)', stream: 'Law', date: 'Conducted annually in Dec (verify consortiumofnlus.ac.in)', eligibility: '10+2 (45% UR / 40% SC-ST) for UG; LLB for LLM', pattern: '120 Qs comprehension-based · +1 / -0.25', officialUrl: 'https://consortiumofnlus.ac.in/', counsellingPath: 'admissions.html', icon: 'scale' },
     { id: 'gate', name: 'GATE', full: 'Graduate Aptitude Test in Engineering (M.Tech / PSUs)', stream: 'Engineering PG', date: 'Conducted annually in Feb (verify organizing IIT portal)', eligibility: '3rd-year or completed B.Tech / B.E. / M.Sc', pattern: '65 Qs · 100 marks (GA + Subject)', officialUrl: 'https://gate2026.iitg.ac.in/', counsellingPath: 'courses.html?level=PG', icon: 'cog' },
     { id: 'uptac', name: 'UPTAC (AKTU)', full: 'UP Technical Admission Counselling (via JEE Main / CUET)', stream: 'Engineering State', date: 'Post JEE Main results (~June–Aug; check uptac.admissions.nic.in)', eligibility: 'JEE Main rank / 10+2 PCM + UP/Open eligibility', pattern: 'Centralized online counselling for UP Govt & Private colleges', officialUrl: 'https://uptac.admissions.nic.in/', counsellingPath: 'engineering-counselling/', icon: 'building' },
-    { id: 'mht-cet', name: 'MHT-CET', full: 'Maharashtra State Common Entrance Test (Engineering / Pharm)', stream: 'Engineering State', date: 'Typically Apr–May (verify cetcell.mahacet.org)', eligibility: '10+2 PCM/PCB', pattern: 'CBT · 80% Class 12 + 20% Class 11 syllabus (Maharashtra board)', officialUrl: 'https://cetcell.mahacet.org/', counsellingPath: 'engineering-counselling/', icon: 'cog' }
+    { id: 'mht-cet', name: 'MHT-CET', full: 'Maharashtra State Common Entrance Test (Engineering / Pharm)', stream: 'Engineering State', date: 'Typically Apr–May (verify cetcell.mahacet.org)', eligibility: '10+2 PCM/PCB', pattern: 'CBT · 80% Class 12 + 20% Class 11 syllabus (Maharashtra board)', officialUrl: 'https://cetcell.mahacet.org/', counsellingPath: 'state-engineering-counselling/', icon: 'cog' }
   ],
 
   liveForms: [
@@ -489,19 +489,34 @@ window.A360_DATA = {
       author: 'Dev Chitransh',
       img: 'https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=700&q=75&auto=format&fit=crop',
       summary: 'Clear walkthrough of MCC Round 1 free exit, Round 2 upgradation, Deemed vs State MBBS quotas, and how to avoid forfeiting security deposits.'
+    },
+    {
+      slug: 'avoid-admission-counselling-scams-india',
+      cat: 'Fraud Prevention',
+      title: 'How to Spot Fake Admission Agents & Protect Yourself From Seat-Guarantee Scams',
+      date: 'December 4, 2026',
+      updated: 'December 2026',
+      read: '6 min read',
+      author: 'Dev Chitransh',
+      img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=75&auto=format&fit=crop',
+      summary: 'Eight concrete red flags of fraudulent college agents, how to verify official portals vs lookalike domains, and how families should verify payments and UGC refund rules.'
     }
   ],
 
   officialPortals: [
     { name: 'National Testing Agency (NTA)', scope: 'JEE Main, NEET UG, CUET UG/PG, CMAT bulletins', url: 'https://www.nta.ac.in/' },
     { name: 'Medical Counselling Committee (MCC)', scope: '15% AIQ, AIIMS, JIPMER & Deemed MBBS/BDS rounds', url: 'https://mcc.nic.in/' },
+    { name: 'National Medical Commission (NMC)', scope: 'Indian medical college approvals & FMGL 2021 MBBS-abroad rules', url: 'https://www.nmc.org.in/' },
     { name: 'JoSAA Portal', scope: 'IITs, NITs, IIITs & GFTIs centralized seat allocation', url: 'https://josaa.nic.in/' },
     { name: 'CSAB Portal', scope: 'Special rounds for vacant NIT+ engineering seats', url: 'https://csab.nic.in/' },
     { name: 'UPTAC (AKTU Counselling)', scope: 'Uttar Pradesh B.Tech, MBA, MCA & B.Pharm counselling', url: 'https://uptac.admissions.nic.in/' },
-    { name: 'NIRF India Rankings', scope: 'Ministry of Education institutional rankings', url: 'https://www.nirfindia.org/' },
+    { name: 'CUET UG Official Portal', scope: 'DU, BHU & Central University domain-subject UG exams', url: 'https://exams.nta.ac.in/CUET-UG/' },
+    { name: 'National Scholarship Portal (NSP)', scope: 'Central & State post-matric and merit scholarship applications', url: 'https://scholarships.gov.in/' },
+    { name: 'NIRF India Rankings', scope: 'Ministry of Education institutional rankings & PDF data', url: 'https://www.nirfindia.org/' },
     { name: 'UGC Approved Universities', scope: 'Verify Central, State, Private & Deemed university status', url: 'https://www.ugc.gov.in/' },
-    { name: 'UGC-DEB Online Entitlement', scope: 'Verify session-wise online degree approvals', url: 'https://deb.ugc.ac.in/' },
-    { name: 'AICTE Approved Institutes', scope: 'Verify Engineering & Management programme approvals', url: 'https://www.aicte-india.org/' }
+    { name: 'UGC-DEB Online Entitlement', scope: 'Verify session-wise online degree approvals & DEB-ID', url: 'https://deb.ugc.ac.in/' },
+    { name: 'AICTE Approved Institutes', scope: 'Verify Engineering & Management programme approvals', url: 'https://www.aicte-india.org/' },
+    { name: 'APS India (Germany)', scope: 'Mandatory academic document verification for Indian applicants to Germany', url: 'https://aps-india.de/' }
   ],
 
   faqs: [
