@@ -39,7 +39,7 @@
   window.A360_ICONS = ICONS;
 
   const isActive = (key) => page === key ? ' aria-current="page"' : '';
-  const waHref = D.brand?.whatsappHref || `https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(C.whatsappDefaultText || 'Hi Admission-360, I need admission guidance.')}`;
+  const waHref = D.brand?.whatsappHref || `https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(C.whatsappDefaultText || 'Hi Admission-360, I visited your website and need admission & counselling guidance.')}`;
   const phoneHref = D.brand?.phoneHref || 'tel:+917500803666';
   const phoneDisplay = D.brand?.phone || '+91 7500803666';
 
@@ -545,5 +545,35 @@
         submitBtn
       });
     });
+  }
+
+  /* 6. Ensure Every Website WhatsApp Link Has an Automatic Pre-Filled Message */
+  function ensureWhatsappPrefill() {
+    const num = (C.whatsappNumber || '917500803666').replace(/[^\d]/g, '');
+    const rawTopic = (document.body?.dataset?.entityLabel || document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const shortTopic = rawTopic.length > 90 ? `${rawTopic.slice(0, 87)}...` : rawTopic;
+    const contextualMsg = (page && page !== 'home' && shortTopic)
+      ? `Hi Admission-360, I visited your website (${shortTopic}) and need admission & counselling guidance.`
+      : (C.whatsappDefaultText || 'Hi Admission-360, I visited your website and need admission & counselling guidance.');
+
+    document.querySelectorAll('a[href*="wa.me/"], a[href*="api.whatsapp.com"]').forEach(link => {
+      if (link.hasAttribute('data-track-handoff')) return;
+      try {
+        const u = new URL(link.getAttribute('href'), window.location.origin);
+        const curText = (u.searchParams.get('text') || '').trim();
+        const isGenericDefault = !curText || /^Hi Admission-360, I (?:need|visited your website and need) admission/i.test(curText);
+        if (isGenericDefault) {
+          if (u.hostname === 'wa.me' && (!u.pathname || u.pathname === '/')) u.pathname = `/${num}`;
+          u.searchParams.set('text', contextualMsg);
+          link.setAttribute('href', u.toString());
+        }
+      } catch { }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureWhatsappPrefill);
+  } else {
+    ensureWhatsappPrefill();
   }
 })();

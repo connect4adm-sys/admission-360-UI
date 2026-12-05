@@ -74,7 +74,7 @@ function relImg(p, base = '') {
 }
 
 function absImg(p) {
-  if (!p) return `${SITE_URL}/assets/img/hero/india-campus-hero.jpg`;
+  if (!p) return `${SITE_URL}/assets/img/og-admission-360.jpg`;
   return /^https?:\/\//i.test(p) ? p : `${SITE_URL}/${p.replace(/^\/+/, '')}`;
 }
 

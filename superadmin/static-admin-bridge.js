@@ -94,7 +94,7 @@
         email: b.email || 'hello@admission-360.com',
         emailHref: `mailto:${b.email || 'hello@admission-360.com'}`,
         whatsappLabel: 'WhatsApp Desk',
-        whatsappHref: b.whatsappHref || 'https://wa.me/917500803666',
+        whatsappHref: b.whatsappHref || 'https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20visited%20your%20website%20and%20need%20admission%20%26%20counselling%20guidance.',
         address: b.address || 'Noida Extension (Greater Noida West), UP 201306',
         showPhone: true,
         showEmail: true,

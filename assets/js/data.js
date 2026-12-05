@@ -11,7 +11,7 @@ window.A360_DATA = {
     "subtitle": "Compare Indian & global colleges, understand official exam & counselling rules, check fee disclosures, and speak with a counsellor.",
     "phone": "+91 7500803666",
     "phoneHref": "tel:+917500803666",
-    "whatsappHref": "https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20need%20admission%20%26%20counselling%20guidance.",
+    "whatsappHref": "https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20visited%20your%20website%20and%20need%20admission%20%26%20counselling%20guidance.",
     "email": "hello@admission-360.com",
     "emailHref": "mailto:hello@admission-360.com",
     "hq": "C-240, Golden I - Techzone IV, Noida Extension, Uttar Pradesh - 201306",

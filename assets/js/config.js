@@ -11,7 +11,7 @@ window.A360_CONFIG = {
   ga4MeasurementId: 'G-093G8G6Q7J',
   metaPixelId: '1489738782964292',
   whatsappNumber: '917500803666',
-  whatsappDefaultText: 'Hi Admission-360, I need verified admission & counselling guidance.'
+  whatsappDefaultText: 'Hi Admission-360, I visited your website and need admission & counselling guidance.'
 };
 
 window.dataLayer = window.dataLayer || [];

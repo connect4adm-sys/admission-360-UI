@@ -251,7 +251,7 @@ export function renderPage({
   title,
   description,
   robots = 'index, follow',
-  ogImage = `${SITE_URL}/assets/img/hero/india-campus-hero.jpg`,
+  ogImage = `${SITE_URL}/assets/img/og-admission-360.jpg`,
   ogType = 'website',
   schemas = [],
   breadcrumbs = [],
@@ -265,6 +265,12 @@ export function renderPage({
 }) {
   const canonicalUrl = `${SITE_URL}${slugPath}`;
   const fullOgImage = /^https?:\/\//i.test(ogImage) ? ogImage : `${SITE_URL}/${String(ogImage || '').replace(/^\/+/, '')}`;
+  const isDefaultOg = /\/assets\/img\/og-admission-360\.jpg$/i.test(fullOgImage);
+  const ogImageType = /\.avif(?:$|\?)/i.test(fullOgImage) ? 'image/avif' : (/\.png(?:$|\?)/i.test(fullOgImage) ? 'image/png' : 'image/jpeg');
+  const ogImageAlt = isDefaultOg ? 'Admission-360 — Your Complete Admission & Career Guidance Partner' : title;
+  const ogDimTags = isDefaultOg
+    ? `\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="675">`
+    : (/\/assets\/img\/(?:colleges|blog)\//i.test(fullOgImage) ? `\n  <meta property="og:image:width" content="880">\n  <meta property="og:image:height" content="550">` : '');
   const fullSchemas = breadcrumbs.length ? [breadcrumbJsonLd(breadcrumbs), ...schemas] : schemas;
   const schemaScripts = fullSchemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n  ');
   const bcHtml = breadcrumbs.map((b, i) => i < breadcrumbs.length - 1
@@ -295,7 +301,14 @@ export function renderPage({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${fullOgImage}">
+  <meta property="og:image:secure_url" content="${fullOgImage}">
+  <meta property="og:image:type" content="${ogImageType}">${ogDimTags}
+  <meta property="og:image:alt" content="${esc(ogImageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${fullOgImage}">
+  <meta name="twitter:image:alt" content="${esc(ogImageAlt)}">
   <link rel="icon" type="image/jpeg" href="${base}assets/img/admission-360-logo.jpg">
   <link rel="apple-touch-icon" href="${base}assets/img/admission-360-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">

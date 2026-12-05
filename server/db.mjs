@@ -28,7 +28,7 @@ function defaultFooterConfig() {
       email: B.email || 'hello@admission-360.com',
       emailHref: B.emailHref || 'mailto:hello@admission-360.com',
       whatsappLabel: 'WhatsApp Counselling Desk',
-      whatsappHref: B.whatsappHref || 'https://wa.me/917500803666',
+      whatsappHref: B.whatsappHref || 'https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20visited%20your%20website%20and%20need%20admission%20%26%20counselling%20guidance.',
       address: B.hq || 'C-240, Golden I - Techzone IV, Noida Extension, Uttar Pradesh - 201306',
       showPhone: true,
       showEmail: true,
@@ -125,7 +125,7 @@ function seedBlogPostsIfEmpty(db) {
     const readMin = Math.max(1, Math.round(words / 200));
     const pubTs = Date.parse(`${b.updated || b.date || '2026-12-05'}T10:00:00+05:30`) || Date.now();
     const crtTs = Date.parse(`${b.date || '2026-03-05'}T10:00:00+05:30`) || pubTs;
-    const img = meta.img || 'assets/img/hero/india-campus-hero.jpg';
+    const img = meta.img || 'assets/img/og-admission-360.jpg';
     const canonical = `${ENV.PUBLIC_SITE_URL}/blog/${b.slug}/`;
     const tocArr = Array.isArray(b.toc) ? b.toc : [];
     const srcArr = Array.isArray(b.sources) ? b.sources : [];
