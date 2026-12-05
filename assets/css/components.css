@@ -561,6 +561,9 @@
 }
 
 @media(max-width:1180px) {
+   .site-header {
+      overflow-x: clip
+   }
    .main-nav {
       display: none
    }
@@ -1109,7 +1112,10 @@
    box-shadow: var(--shadow-sm);
    position: relative;
    z-index: 1;
-   min-width: 0
+   width: 100%;
+   min-width: 0;
+   max-width: 100%;
+   overflow: hidden
 }
 
 .compare-tray {
@@ -1162,6 +1168,7 @@
 
 .compare-table-wrap {
    overflow-x: auto;
+   max-width: 100%;
    border: 1px solid var(--border-soft);
    border-radius: var(--radius-md);
    display: none
@@ -1243,7 +1250,10 @@
    FORMS
    ============================================================ */
 .form-field {
-   margin-bottom: 14px
+   margin-bottom: 14px;
+   min-width: 0;
+   max-width: 100%;
+   overflow: hidden
 }
 
 .form-field label {
@@ -1264,6 +1274,9 @@
 .form-field select,
 .form-field textarea {
    width: 100%;
+   max-width: 100%;
+   min-width: 0;
+   text-overflow: ellipsis;
    padding: 12px 14px;
    border: 1px solid var(--border);
    border-radius: var(--radius-sm);
@@ -2031,7 +2044,7 @@
    z-index: 900;
    background: var(--white);
    border-top: 1px solid var(--border);
-   padding: 8px 10px;
+   padding: 8px max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
    box-shadow: 0 -10px 30px rgba(38, 43, 64, .12);
    align-items: center;
    gap: 6px
@@ -2063,7 +2076,7 @@
    }
 
    body {
-      padding-bottom: 72px
+      padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px))
    }
 }
 
@@ -2444,6 +2457,7 @@
    align-items: center;
    justify-content: space-between;
    gap: 8px;
+   flex-shrink: 0;
    padding: 11px 13px;
    background: linear-gradient(135deg, var(--midnight) 0%, var(--sapphire-deep) 100%);
    color: var(--white)
@@ -2793,6 +2807,7 @@
 .a360-quick-chips {
    display: flex;
    flex-wrap: wrap;
+   flex-shrink: 0;
    gap: 6px;
    padding: 8px 13px 4px;
    background: var(--white);
@@ -2904,6 +2919,7 @@
 
 .a360-chat-form {
    display: flex;
+   flex-shrink: 0;
    gap: 6px;
    padding: 9px 11px;
    background: var(--white);
@@ -3072,12 +3088,6 @@
 }
 
 @media(max-width:768px) {
-   .a360-companion {
-      right: 12px;
-      left: auto;
-      bottom: 74px
-   }
-
    .a360-mascot-btn,
    .a360-mascot-video {
       width: 74px;
@@ -3087,7 +3097,7 @@
    .a360-chat-drawer {
       right: 12px;
       left: 12px;
-      bottom: 74px;
+      bottom: 18px;
       width: auto;
       max-height: min(560px, calc(100dvh - 104px))
    }
@@ -3100,6 +3110,18 @@
 
    .a360-cb-grid {
       grid-template-columns: 1fr
+   }
+}
+
+@media(max-width:640px) {
+   .a360-companion {
+      right: 12px;
+      left: auto;
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px))
+   }
+
+   .a360-chat-drawer {
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px))
    }
 }
 
@@ -3121,10 +3143,12 @@
 .a360-consent-bar{position:fixed;left:18px;bottom:18px;z-index:930;max-width:min(420px,calc(100vw - 36px));background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.76rem;line-height:1.4;color:var(--midnight)}
 .a360-consent-bar a{color:var(--sapphire-deep);text-decoration:underline;font-weight:700}
 .a360-consent-actions{display:flex;gap:6px;flex-shrink:0}
-@media(max-width:768px){.a360-consent-bar{left:12px;right:12px;bottom:154px;max-width:none;flex-direction:column;align-items:stretch}}
+@media(max-width:768px){.a360-consent-bar{left:12px;right:12px;bottom:18px;max-width:none;flex-direction:column;align-items:stretch}}
+@media(max-width:640px){.a360-consent-bar{bottom:calc(154px + env(safe-area-inset-bottom, 0px))}}
 
 /* Global Floating Comparison Dock (Bottom-Left; stays clear of Ollie mascot on Bottom-Right) */
 .a360-compare-dock{position:fixed;left:18px;bottom:18px;z-index:925;width:min(360px,calc(100vw - 140px));background:var(--white);border:1.5px solid var(--sapphire);border-radius:14px;box-shadow:var(--shadow-lg);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.a360-compare-dock[hidden]{display:none}
 .a360-dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--midnight)}
 .a360-dock-clear{background:none;border:none;color:var(--muted);font-size:.73rem;font-weight:700;text-decoration:underline;cursor:pointer}
 .a360-dock-clear:hover{color:var(--midnight)}
@@ -3134,9 +3158,285 @@
 .a360-dock-actions .btn{width:100%}
 [data-compare-toggle].is-compared{background:var(--sapphire-soft);border-color:var(--sapphire);color:var(--sapphire-deep)}
 body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
-@media(max-width:768px){
-  .a360-compare-dock{left:12px;right:98px;bottom:74px;width:auto;padding:10px 11px}
+@media(max-width:640px){
+  .a360-compare-dock{left:12px;right:98px;bottom:calc(74px + env(safe-area-inset-bottom, 0px));width:auto;padding:10px 11px}
   body:has(#a360CompareDock:not([hidden])) .a360-speech{display:none}
   body:has(#a360CompareDock:not([hidden])) .toast{bottom:192px;left:12px;right:12px;max-width:none}
 }
+
+/* ============================================================
+   MULTI-DEVICE RESPONSIVE COVERAGE (240px JioPhone 2 -> 1280px Nest Hub Max)
+   ============================================================ */
+@media (pointer: coarse) and (min-width: 340px) {
+  .mobile-toggle,
+  .nav-actions .consult-cta,
+  .a360-mic-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tab,
+  .filter-chip,
+  .cmp-pill,
+  .cmp-prio-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1050px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-brand p,
+  .footer-disclaimer {
+    max-width: none;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1050px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .compare-shell {
+    padding: 18px 14px;
+  }
+  .compare-table {
+    min-width: 420px;
+  }
+  .compare-table td:first-child {
+    position: static;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 10px 9px;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .a360-mascot-btn,
+  .a360-mascot-video {
+    width: 64px;
+    height: 64px;
+  }
+  .a360-compare-dock {
+    left: 10px;
+    right: 10px;
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .logo {
+    font-size: .98rem;
+    gap: 7px;
+  }
+  .logo-img {
+    width: 32px;
+    height: 32px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .a360-chat-drawer {
+    left: 6px;
+    right: 6px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
+    border-radius: 14px;
+  }
+  .a360-chat-head {
+    flex-wrap: wrap;
+    padding: 9px 10px;
+  }
+  .a360-head-avatar,
+  .a360-head-video {
+    width: 34px;
+    height: 34px;
+  }
+  .a360-chat-form {
+    padding: 7px 8px;
+    gap: 4px;
+  }
+  .a360-mic-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .a360-send-btn {
+    padding: 8px 10px;
+    font-size: .74rem;
+  }
+  .mobile-cta-bar .btn {
+    font-size: .7rem;
+    padding: 8px 5px;
+  }
+}
+
+@media (max-width: 280px), (max-height: 440px) {
+  .nav-inner {
+    gap: 4px;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .logo {
+    font-size: .82rem;
+    gap: 5px;
+    min-width: 0;
+  }
+  .logo-img {
+    width: 24px;
+    height: 24px;
+  }
+  .search-trigger,
+  .nav-actions .consult-cta,
+  .mobile-toggle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  .search-trigger .icon,
+  .nav-actions .consult-cta .icon,
+  .mobile-toggle .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .mobile-cta-bar {
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .mobile-cta-bar .btn {
+    font-size: .64rem;
+    padding: 6px 3px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .mobile-cta-bar .btn .icon {
+    display: none;
+  }
+  .a360-companion {
+    right: 6px;
+    bottom: 56px;
+  }
+  .a360-mascot-btn,
+  .a360-mascot-video {
+    width: 50px;
+    height: 50px;
+  }
+  .a360-speech {
+    max-width: calc(100vw - 16px);
+    font-size: .72rem;
+    padding: 6px 8px;
+  }
+  .a360-chat-drawer {
+    z-index: 1050;
+    inset: 4px;
+    width: auto;
+    max-height: calc(100dvh - 8px);
+    border-radius: 10px;
+  }
+  .a360-chat-head {
+    padding: 6px 8px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .a360-chat-title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .a360-state-line {
+    display: none;
+  }
+  .a360-head-avatar,
+  .a360-head-video {
+    width: 26px;
+    height: 26px;
+  }
+  .a360-chat-title strong {
+    font-size: .78rem;
+  }
+  .a360-chat-head-actions {
+    flex: 1 0 100%;
+    gap: 3px;
+    justify-content: space-between;
+  }
+  .a360-head-btn {
+    height: 23px;
+    padding: 0 6px;
+    font-size: .63rem;
+  }
+  .a360-chat-notice {
+    display: none;
+  }
+  .a360-chat-msgs {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .a360-msg {
+    max-width: 96%;
+    padding: 6px 8px;
+    font-size: .74rem;
+    line-height: 1.38;
+  }
+  .a360-quick-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px 8px;
+  }
+  .a360-quick-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .a360-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: .68rem;
+    padding: 4px 8px;
+  }
+  .a360-lang-btn {
+    padding: 5px 6px;
+    font-size: .64rem;
+  }
+  .a360-chat-form input {
+    padding: 6px 8px;
+    font-size: .75rem;
+  }
+  .consult-dialog {
+    max-height: calc(100dvh - 12px);
+    border-radius: 12px;
+  }
+  .btn {
+    padding: 8px 11px;
+    font-size: .78rem;
+  }
+}
+
+@media (max-width: 280px) {
+  .a360-speech,
+  .a360-restore-pill {
+    display: none !important;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1024px) {
+  .a360-chat-drawer {
+    max-height: min(560px, calc(100dvh - 86px));
+  }
+}
+
 @media print{.a360-compare-dock,.a360-consent-bar,.a360-companion,.a360-chat-drawer{display:none!important}}
