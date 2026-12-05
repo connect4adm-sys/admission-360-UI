@@ -9,12 +9,43 @@
   const page = document.body.dataset.page || 'home';
   const BASE = document.body.dataset.base || '';
 
+  function normalizePhoneDigits(v) {
+    return String(v || '').replace(/[^\d]/g, '');
+  }
+
   function collegeDetailHref(c) {
     return c.slug ? `${BASE}colleges/${c.slug}/` : `${BASE}colleges.html?search=${encodeURIComponent(c.name)}`;
   }
 
   function courseDetailHref(p) {
-    return p.slug ? `${BASE}courses/${p.slug}/` : `${BASE}courses.html?stream=${encodeURIComponent(p.stream || '')}&q=${encodeURIComponent(p.title)}`;
+    if (p.slug) return `${BASE}courses/${p.slug}/`;
+    const streamMap = {
+      Engineering: 'Engineering',
+      Medical: 'Medical',
+      Management: 'Management & MBA',
+      IT: 'Computer Applications',
+      Law: 'Law',
+      Pharmacy: 'Pharmacy',
+      Design: 'Design & Arts',
+      Architecture: 'Engineering',
+      Agriculture: 'Agriculture'
+    };
+    const mapped = streamMap[p.stream] || '';
+    return mapped ? `${BASE}colleges.html?stream=${encodeURIComponent(mapped)}` : `${BASE}colleges.html?search=${encodeURIComponent(p.title.split(' ')[0])}`;
+  }
+
+  function matchesCityCluster(col, filterCity) {
+    if (!filterCity) return true;
+    const f = filterCity.toLowerCase();
+    const hay = `${col.city} ${col.state} ${col.regionCluster || ''}`.toLowerCase();
+    if (f === 'delhi ncr') return /delhi|noida|greater noida|ghaziabad|gurugram|faridabad/.test(hay);
+    if (f === 'mumbai') return /mumbai|navi mumbai|thane/.test(hay);
+    if (f === 'bangalore') return /bangalore|bengaluru/.test(hay);
+    return hay.includes(f);
+  }
+
+  function normalizePhoneDigits(val) {
+    return String(val || '').replace(/[^\d]/g, '');
   }
 
   function renderCollegeCard(c, isChecked, showCompare) {
@@ -85,7 +116,7 @@
       if (!grid) return;
       const items = collegeFilter === 'all'
         ? D.colleges.filter(c => c.featured).slice(0, 12)
-        : D.colleges.filter(c => `${c.city} ${c.state}`.toLowerCase().includes(collegeFilter.toLowerCase()));
+        : D.colleges.filter(c => matchesCityCluster(c, collegeFilter));
       grid.innerHTML = items.map(c => renderCollegeCard(c, compareSelected.includes(c.id), true)).join('');
       grid.querySelectorAll('[data-compare-id]').forEach(cb => {
         cb.addEventListener('change', e => {
@@ -319,6 +350,14 @@
         wrap.classList.toggle('invalid', invalid);
         if (invalid) ok = false;
       });
+      const phoneDigits = normalizePhoneDigits(phone?.value || '');
+      if (phone && phone.value.trim()) {
+        const invalidPhone = phoneDigits.length < 10 || phoneDigits.length > 15;
+        phone.closest('.form-field')?.classList.toggle('invalid', invalidPhone);
+        if (invalidPhone) ok = false;
+      } else {
+        phone?.closest('.form-field')?.classList.remove('invalid');
+      }
       if (!ok) return;
       const statusEl = document.getElementById('enquiryStatus');
       const submitBtn = form.querySelector('button[type="submit"]');
@@ -328,7 +367,7 @@
         payload: {
           name: name.value.trim(),
           email: email.value.trim(),
-          phone: (phone?.value || '').replace(/\D/g, '').slice(-10),
+          phone: phoneDigits,
           goal: interest.value,
           sourceTopic: `Homepage Direct Enquiry: ${interest.value || 'General'}`,
           sourceCategory: 'Homepage Enquiry'
@@ -395,8 +434,8 @@
       const sortMode = fSort?.value || 'featured';
 
       const items = D.colleges.filter(c => {
-        if (q && !(`${c.name} ${c.city} ${c.state} ${c.stream} ${c.courses} ${c.exams}`.toLowerCase().includes(q))) return false;
-        if (city && !(`${c.city} ${c.state}`.toLowerCase().includes(city.toLowerCase()))) return false;
+        if (q && !(`${c.name} ${c.city} ${c.state} ${c.regionCluster || ''} ${c.stream} ${c.courses} ${c.exams}`.toLowerCase().includes(q))) return false;
+        if (!matchesCityCluster(c, city)) return false;
         if (stream && !c.stream.toLowerCase().includes(stream.toLowerCase())) return false;
         if (type && c.type !== type) return false;
         if (degree && c.degree !== degree) return false;
@@ -521,15 +560,17 @@
 
         table.querySelector('thead').innerHTML = `<tr><th>Comparison Parameter</th>${picked.map(c => `<th>${c.name}</th>`).join('')}</tr>`;
         table.querySelector('tbody').innerHTML = [
-          ['Location', ...picked.map(c => `${c.city}, ${c.state}`)],
+          ['City / State', ...picked.map(c => `${c.city}, ${c.state}`)],
           ['Institution Type', ...picked.map(c => c.type)],
           ['Primary Stream', ...picked.map(c => c.stream)],
           ['Programmes Offered', ...picked.map(c => c.courses)],
           ['Indicative Annual Tuition', ...picked.map(c => `<strong>${c.fees}</strong>`)],
-          ['Total Cost Estimate', ...picked.map(c => c.totalFee || 'Confirm on official portal')],
+          ['Total Cost Estimate', ...picked.map(c => c.totalFee || 'Not published — confirm on official portal')],
           ['Accepted Entrance Exams', ...picked.map(c => c.exams)],
+          ['NIRF 2025 Status', ...picked.map(c => c.nirf2025 || 'Not published / See nirfindia.org')],
           ['Recognition / Affiliation', ...picked.map(c => c.accreditation || 'Verify on UGC/AICTE')],
-          ['Official Website', ...picked.map(c => `<a href="${c.officialUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">Visit Official Site</a>`)],
+          ['Data Verification Status', ...picked.map(c => `${c.verificationStatus || 'Verify official portal'} (${c.lastVerified || '2026'})`)],
+          ['Official Website', ...picked.map(c => `<a href="${c.officialUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">Visit Official Site ↗</a>`)],
           ['Counselling Action', ...picked.map(c => `<button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${c.stream}" data-consult-note="Compare: ${c.name}">Ask Counsellor</button>`)]
         ].map(row => `<tr><td>${row[0]}</td>${row.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
       }
@@ -641,7 +682,7 @@
 
     const tbody = document.getElementById('neetBody');
     if (tbody) {
-      let scope = 'All India';
+      let scope = 'All';
       const nSearch = document.getElementById('neetSearch');
       const nQuota = document.getElementById('neetQuota');
       const nCat = document.getElementById('neetCat');
@@ -670,10 +711,10 @@
         if (nCount) nCount.textContent = `Showing ${rows.length} of ${D.neetCutoffs.length} historical MBBS cutoff examples (verify current cycle cutoffs directly on mcc.nic.in and state DME portals)`;
         tbody.innerHTML = rows.length ? rows.map(r => `
           <tr>
-            <td><strong>${r.institute}</strong></td><td>${r.est}</td><td><span class="badge badge-sage">${r.quota}</span></td>
-            <td>${r.course}</td><td>${r.category}</td><td>${r.r1}</td><td>${r.r2}</td><td>${r.r3}</td>
-            <td><strong>${r.fees}</strong></td><td>${r.bond}</td><td>${r.stipend}</td>
-          </tr>`).join('') : `<tr><td colspan="11" style="text-align:center;padding:28px;color:var(--muted)">No sample NEET records match your filter.</td></tr>`;
+            <td><strong>${r.institute}</strong></td><td><span class="badge badge-sage">${r.scope}</span></td><td>${r.est}</td>
+            <td>${r.quota}</td><td>${r.category}</td><td>${r.r1}</td><td>${r.r2}</td><td>${r.r3}</td>
+            <td><strong>${r.fees}</strong></td><td>${r.bond} · ${r.stipend}</td>
+          </tr>`).join('') : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted)">No sample NEET records match your filter.</td></tr>`;
       }
 
       [nSearch, nQuota, nCat].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderNeet));
@@ -715,11 +756,10 @@
 
     if (quotaGrid) {
       quotaGrid.innerHTML = D.services.quotaStreams.map(q => `
-        <article class="process-card reveal">
-          <span class="badge badge-sky">Institutional Guidance</span>
-          <h3>${q.stream}</h3>
-          <p>${q.scope} — fee verification &amp; documented admission rules only.</p>
-          <button class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Management / NRI / LE Quota" data-consult-note="${q.stream} Guidance">Check Eligibility Rules</button>
+        <article class="portal-card reveal">
+          <strong>${q.stream}</strong>
+          <span>${q.scope} — fee verification &amp; documented admission rules only.</span>
+          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px" data-open-consult data-consult-topic="Management / NRI / LE Quota" data-consult-note="${q.stream} Guidance">Check Eligibility Rules</button>
         </article>`).join('');
     }
 
@@ -746,16 +786,28 @@
     function renderRk(st) {
       currentStream = st || currentStream;
       if (selStream) selStream.value = currentStream;
-      const rows = D.rankingsByStream[currentStream] || D.rankingsByStream.Engineering;
-      if (caption) caption.textContent = `NIRF 2025 — ${currentStream} Rankings (${rows.length} top listed from nirfindia.org)`;
-      if (body) body.innerHTML = rows.map(r => `
+      document.querySelectorAll('[data-rk-tab]').forEach(t => {
+        const active = t.dataset.rkTab === currentStream;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const rows = D.rankingsByStream[currentStream] || D.rankingsByStream.Engineering || [];
+      if (caption) caption.textContent = `NIRF 2025 — ${currentStream} Rankings (${rows.length} listed from nirfindia.org)`;
+      if (body) body.innerHTML = rows.map(r => {
+        const scoreStr = typeof r.score === 'number' ? r.score.toFixed(2) : (r.scoreText || 'See NIRF 2025 PDF');
+        const colMatch = r.id ? (D.colleges || []).find(c => c.id === r.id && c.slug) : null;
+        const linkHtml = colMatch
+          ? `<a href="${BASE}colleges/${colMatch.slug}/" class="badge badge-sage" style="text-decoration:none">Profile →</a>`
+          : `<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="badge badge-sage" style="text-decoration:none">${I.check}NIRF 2025 ↗</a>`;
+        return `
         <tr>
           <td><span class="rank-num">#${r.rank}</span></td>
           <td><strong>${r.name}</strong></td>
-          <td>${r.score.toFixed(2)}</td>
+          <td>${scoreStr}</td>
           <td>${r.loc}</td>
-          <td><a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="badge badge-sage" style="text-decoration:none">${I.check}NIRF 2025 ↗</a></td>
-        </tr>`).join('');
+          <td>${linkHtml}</td>
+        </tr>`;
+      }).join('');
     }
     document.querySelectorAll('[data-rk-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -1010,7 +1062,8 @@
       let ok = true;
       [name, phone, topic].forEach(f => {
         const wrap = f.closest('.form-field');
-        const valid = f.id === 'ctPhone' ? /^\d{10}$/.test(f.value.trim()) : !!f.value.trim();
+        const d = f.id === 'ctPhone' ? normalizePhoneDigits(f.value) : '';
+        const valid = f.id === 'ctPhone' ? (d.length >= 10 && d.length <= 15) : !!f.value.trim();
         wrap.classList.toggle('invalid', !valid); if (!valid) ok = false;
       });
       if (email && email.value.trim()) {
@@ -1049,7 +1102,8 @@
       const intake = document.getElementById('saIntake');
       const countryTopic = (document.getElementById('saSourceTopic')?.value || document.body?.dataset?.entityLabel || 'Study Abroad Enquiry').trim();
       if (!name?.value.trim()) { name?.focus(); window.showToast('Please enter your name.'); return; }
-      if (!/^\d{10}$/.test((phone?.value || '').trim())) { phone?.focus(); window.showToast('Please enter a valid 10-digit WhatsApp/mobile number.'); return; }
+      const saDigits = normalizePhoneDigits(phone?.value);
+      if (saDigits.length < 10 || saDigits.length > 15) { phone?.focus(); window.showToast('Please enter a valid 10–15 digit WhatsApp/mobile number (country code allowed).'); return; }
       await window.A360_SUBMIT_LEAD?.({
         form: saInlineForm,
         kind: 'Country Counselling Enquiry',
@@ -1118,32 +1172,110 @@
     runCostCalc();
   }
 
+  /* ==================== 13B. STUDY ABROAD TOTAL COST CALCULATOR (INR) ==================== */
+  const saCostForm = document.getElementById('saCostCalcForm');
+  const saCostOut = document.getElementById('saCostOut');
+  if (saCostForm && saCostOut) {
+    const SA_PRESETS = {
+      usa: { currency: 'USD', fx: 85, tuition: 32000, living: 16000, years: 2, extra: 3000 },
+      uk: { currency: 'GBP', fx: 108, tuition: 22000, living: 13500, years: 1, extra: 2200 },
+      canada: { currency: 'CAD', fx: 62, tuition: 26000, living: 22895, years: 2, extra: 2500 },
+      germany: { currency: 'EUR', fx: 92, tuition: 800, living: 11904, years: 2, extra: 1800 },
+      australia: { currency: 'AUD', fx: 56, tuition: 36000, living: 29710, years: 2, extra: 3200 },
+      ireland: { currency: 'EUR', fx: 92, tuition: 18000, living: 12000, years: 1, extra: 1800 },
+      custom: null
+    };
+    const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    const cSel = document.getElementById('saCalcCountry');
+    const tInp = document.getElementById('saCalcTuition');
+    const lInp = document.getElementById('saCalcLiving');
+    const yInp = document.getElementById('saCalcYears');
+    const fxInp = document.getElementById('saCalcFx');
+    const curBadge = document.getElementById('saCalcCurBadge');
+
+    function applySaPreset() {
+      const preset = SA_PRESETS[cSel?.value || 'germany'];
+      if (!preset) return;
+      if (tInp) tInp.value = String(preset.tuition);
+      if (lInp) lInp.value = String(preset.living);
+      if (yInp) yInp.value = String(preset.years);
+      if (fxInp) fxInp.value = String(preset.fx);
+      if (curBadge) curBadge.textContent = `Currency: ${preset.currency}`;
+      runSaCostCalc();
+    }
+
+    function runSaCostCalc() {
+      const preset = SA_PRESETS[cSel?.value || 'germany'];
+      const extraFx = preset ? preset.extra : 2000;
+      const currency = preset ? preset.currency : 'FX';
+      const tuition = Math.max(0, parseFloat(tInp?.value || '0') || 0);
+      const living = Math.max(0, parseFloat(lInp?.value || '0') || 0);
+      const years = Math.min(6, Math.max(1, parseFloat(yInp?.value || '2') || 2));
+      const fx = Math.max(1, parseFloat(fxInp?.value || '85') || 85);
+
+      const annualOutlayINR = (tuition + living) * fx;
+      const fullTuitionINR = tuition * years * fx;
+      const fullLivingBufferINR = (living * years + extraFx) * fx;
+      const grandTotalINR = fullTuitionINR + fullLivingBufferINR;
+
+      saCostOut.innerHTML = `
+        <div class="calc-stat"><small>Annual Outlay (Year 1 Estimate)</small><strong>${fmtINR(annualOutlayINR)}</strong></div>
+        <div class="calc-stat"><small>${years}-Yr Tuition (${currency} → INR)</small><strong>${fmtINR(fullTuitionINR)}</strong></div>
+        <div class="calc-stat"><small>${years}-Yr Living + Visa/Insurance Buffer</small><strong>${fmtINR(fullLivingBufferINR)}</strong></div>
+        <div class="calc-stat highlight"><small>Estimated Total Budget (INR)</small><strong>${fmtINR(grandTotalINR)}</strong></div>
+      `;
+    }
+
+    cSel?.addEventListener('change', () => {
+      if (cSel.value !== 'custom') applySaPreset();
+      else { if (curBadge) curBadge.textContent = 'Custom FX'; runSaCostCalc(); }
+    });
+    saCostForm.addEventListener('submit', e => { e.preventDefault(); runSaCostCalc(); });
+    [tInp, lInp, yInp, fxInp].filter(Boolean).forEach(el => el.addEventListener('input', runSaCostCalc));
+    applySaPreset();
+  }
+
   /* ==================== 14. STREAM-TO-EXAM ELIGIBILITY MATCHER (COURSES) ==================== */
   const matcherForm = document.getElementById('streamMatcherForm');
   const matcherOut = document.getElementById('streamMatcherOut');
   if (matcherForm && matcherOut) {
     function runMatcher() {
+      const stage = document.getElementById('matchStage')?.value || '12';
       const st = document.getElementById('matchStream')?.value || 'PCM';
       const maths = document.getElementById('matchMaths')?.value || 'yes';
       const goal = document.getElementById('matchGoal')?.value || 'tech';
       const cards = [];
-      if (st === 'PCM') {
-        cards.push({ title: 'B.Tech / B.E. Engineering', desc: 'Eligible for JEE Main (JoSAA / CSAB), UPTAC, MHT-CET, COMEDK & SRMJEEE.', href: `${BASE}courses/btech/`, label: 'B.Tech Guide →' });
-        cards.push({ title: 'BCA / B.Sc CS / Data Science', desc: 'Strong coding/CS degrees accepted by CUET UG (CSAS) and NIMCET (with Maths).', href: `${BASE}courses/bba-bca/`, label: 'BBA vs BCA →' });
+
+      if (stage === '10') {
+        cards.push({ title: 'After Class 10 Stream Decision Guide', desc: 'Compare Science (PCM/PCB), Commerce with Maths, Humanities & vocational tracks before Class 11.', href: `${BASE}blog/after-10th-stream-selection-polytechnic-guide/`, label: 'Class 10 Stream Guide →' });
+        cards.push({ title: '3-Year Polytechnic Engineering Diploma', desc: 'Direct entry after Class 10 via JEECUP / state polytechnic tests; enables B.Tech Lateral Entry into Year 2.', href: `${BASE}courses/polytechnic-after-10th/`, label: 'Polytechnic Guide →' });
+        cards.push({ title: '5-Year Integrated & CUET Planning', desc: maths === 'yes' ? 'Keeping Class 11–12 Mathematics unlocks B.Tech, BMS/BBA (FIA), B.Com Hons & Architecture.' : 'Without Class 11–12 Maths, Biology enables NEET UG while any stream qualifies for CLAT Law.', href: `${BASE}courses/law-clat/`, label: 'Explore CLAT & UG Paths →' });
+      } else {
+        if ((st === 'PCM' || st === 'PCMB') && maths === 'yes') {
+          cards.push({ title: 'B.Tech / B.E. Engineering', desc: 'Eligible for JEE Main (JoSAA / CSAB), UPTAC, MHT-CET, COMEDK & SRMJEEE.', href: `${BASE}courses/btech/`, label: 'B.Tech Guide →' });
+          cards.push({ title: 'BCA / B.Sc CS / Data Science', desc: 'Strong coding/CS degrees accepted by CUET UG (CSAS) and NIMCET (with Maths).', href: `${BASE}courses/bba-bca/`, label: 'BBA vs BCA →' });
+        } else if (st === 'PCM' && maths === 'no') {
+          cards.push({ title: 'Check Subject Rules Carefully', desc: 'B.Tech and B.Arch strictly require Class 12 Mathematics (and Physics). Review Commerce/Law/Management options.', href: `${BASE}courses/law-clat/`, label: 'Explore Law (CLAT) →' });
+        }
+        if (st === 'PCB' || st === 'PCMB') {
+          cards.push({ title: 'MBBS / BDS / AYUSH (NEET UG)', desc: 'Requires qualifying NEET UG (neet.nta.nic.in) + MCC / State DME counselling.', href: `${BASE}courses/mbbs/`, label: 'MBBS Guide →' });
+          if (maths === 'no' && st === 'PCB') {
+            cards.push({ title: 'Allied Health / B.Pharm / Biotech (No Maths Needed)', desc: 'Without Class 12 Maths, B.Tech & NIMCET MCA stay closed — compare MBBS, B.Pharm & Design/Law.', href: `${BASE}neet-guidance.html`, label: 'NEET & Medical Explorer →' });
+          }
+        }
+        if (st === 'Commerce' || st === 'Arts' || goal === 'mgmt') {
+          cards.push({ title: 'B.Com / BBA / BMS via CUET & IPMAT', desc: maths === 'yes' ? 'Class 12 Mathematics keeps DU BMS/BBA (FIA), B.Com Hons & Eco Hons open alongside B.Com Programme.' : 'Without Class 12 Maths, focus on Accountancy-based B.Com Hons (check DU CSAS), general BBA, BA Hons & Journalism.', href: `${BASE}courses/bcom-commerce/`, label: 'B.Com & Commerce Hub →' });
+        }
+        if (goal === 'law' || st === 'Arts' || cards.length < 2) {
+          cards.push({ title: '5-Year Integrated Law (BA LLB / BBA LLB)', desc: 'Eligible from ANY stream with 45%+ aggregate via CLAT, AILET & SLAT.', href: `${BASE}courses/law-clat/`, label: 'CLAT Law Guide →' });
+        }
+        if (goal === 'govt') {
+          cards.push({ title: 'Central Universities & Scholarships', desc: 'Verify UGC-recognized Central/State degrees and National Scholarship Portal (scholarships.gov.in) eligibility.', href: `${BASE}scholarships-education-loans/`, label: 'Scholarships Guide →' });
+        }
       }
-      if (st === 'PCB') {
-        cards.push({ title: 'MBBS / BDS / AYUSH', desc: 'Requires qualifying NEET UG (`neet.nta.nic.in`) + MCC / State DME counselling.', href: `${BASE}courses/mbbs/`, label: 'MBBS Guide →' });
-        cards.push({ title: 'NEET UG Counselling & Fees', desc: 'Check AIQ/State closing ranks and private/Deemed 5.5-year total cost.', href: `${BASE}neet-guidance.html`, label: 'NEET Explorer →' });
-      }
-      if (st === 'Commerce' || st === 'Arts' || goal === 'mgmt' || goal === 'law') {
-        cards.push({ title: 'BBA / B.Com / BMS via CUET & IPMAT', desc: maths === 'yes' ? 'Having Class 12 Mathematics keeps BMS/BBA (FIA), B.Com Hons & Eco Hons open at DU CSAS.' : 'Without Class 12 Maths, focus on general BBA, BA Hons, Journalism & Management universities.', href: `${BASE}cuet-ug-counselling/`, label: 'CUET UG Guide →' });
-        cards.push({ title: '5-Year Integrated Law (BA LLB / BBA LLB)', desc: 'Eligible from ANY stream with 45%+ aggregate via CLAT, AILET & MH-CET Law.', href: `${BASE}exams.html#clat`, label: 'CLAT Exam Info →' });
-      }
-      if (goal === 'govt') {
-        cards.push({ title: 'Central Universities & Scholarships', desc: 'Verify UGC-recognized Central/State degrees and National Scholarship Portal (`scholarships.gov.in`) eligibility.', href: `${BASE}scholarships-education-loans/`, label: 'Scholarships Guide →' });
-      }
+
       if (!cards.length) {
-        cards.push({ title: 'Explore All 16 Courses & Degrees', desc: 'Filter UG and PG pathways matching your academic stream.', href: `${BASE}courses.html`, label: 'Browse Courses →' });
+        cards.push({ title: `Explore All ${D.programmes.length} Courses & Degrees`, desc: 'Filter UG, PG and Diploma pathways matching your academic stream.', href: `${BASE}courses.html`, label: 'Browse Courses →' });
       }
       matcherOut.innerHTML = cards.slice(0, 3).map(c => `<div class="portal-card"><strong>${c.title}</strong><span>${c.desc}</span><a href="${c.href}">${c.label}</a></div>`).join('');
     }
@@ -1158,15 +1290,16 @@
     const CHECK_KEY = 'a360_doc_checks_v1';
     const DOC_ITEMS = [
       { id: 'nta-score', track: 'josaa neet cuet', title: 'NTA Admit Card & Final Rank/Scorecard PDF', note: 'Save multi-copy official PDF from jeemain/neet/cuet.nta.nic.in' },
-      { id: 'class10', track: 'josaa neet cuet abroad', title: 'Class 10 Marksheet & Passing Certificate (DOB Proof)', note: 'Check exact spelling match with Aadhaar & passport' },
-      { id: 'class12', track: 'josaa neet cuet abroad', title: 'Class 12 Marksheet, Passing Cert, TC & Migration', note: 'Originals collected during physical reporting (keep scanned PDFs under size limits)' },
-      { id: 'abc-id', track: 'josaa neet cuet', title: 'ABC / APAAR ID created on DigiLocker (abc.gov.in)', note: 'Recommended across UGC-recognized universities prior to semester enrolment' },
-      { id: 'cat-cert', track: 'josaa neet cuet', title: 'Central OBC-NCL / EWS / SC-ST Certificate (Current Cycle)', note: 'Verify April 1 issue-date cutoff in latest Information Bulletin' },
+      { id: 'clat-score', track: 'law', title: 'CLAT / AILET Scorecard, Admit Card & NLU Preference Printout', note: 'Keep consortiumofnlus.ac.in allotment & fee-freeze receipt ready' },
+      { id: 'class10', track: 'josaa neet cuet law abroad', title: 'Class 10 Marksheet & Passing Certificate (DOB Proof)', note: 'Check exact spelling match with Aadhaar & passport' },
+      { id: 'class12', track: 'josaa neet cuet law abroad', title: 'Class 12 Marksheet, Passing Cert, TC & Migration', note: 'Originals collected during physical reporting (keep scanned PDFs under size limits)' },
+      { id: 'abc-id', track: 'josaa neet cuet law', title: 'ABC / APAAR ID created on DigiLocker (abc.gov.in)', note: 'Recommended across UGC-recognized universities prior to semester enrolment' },
+      { id: 'cat-cert', track: 'josaa neet cuet law', title: 'Central OBC-NCL / EWS / SC-ST Certificate (Current Cycle)', note: 'Verify April 1 issue-date cutoff in latest Information Bulletin' },
       { id: 'med-fit', track: 'josaa neet', title: 'Medical Fitness Certificate (Prescribed Bulletin Format)', note: 'Signed by registered medical practitioner / civil surgeon per annexure' },
       { id: 'domicile', track: 'josaa neet', title: 'State Domicile & Income Certificate (for 85% State Quota / TFWS)', note: 'Crucial for State Govt MBBS, UPTAC TFWS & state scholarships' },
-      { id: 'gap-aff', track: 'josaa neet cuet', title: 'Notarized Gap Affidavit (if 12th passed prior to current year)', note: 'Verify exact Rs.10/Rs.100 stamp paper format from reporting college' },
+      { id: 'gap-aff', track: 'josaa neet cuet law', title: 'Notarized Gap Affidavit (if 12th passed prior to current year)', note: 'Verify exact Rs.10/Rs.100 stamp paper format from reporting college' },
       { id: 'abroad-pass', track: 'abroad', title: 'Valid Passport (12+ months remaining validity) + LORs + SOP', note: 'Start Germany APS India (~4–8 weeks) or US I-20 / UK CAS early' },
-      { id: 'abroad-fin', track: 'abroad', title: 'Statutory Financial Proof (Sperrkonto / GIC / 28-Day Funds / Loan Sanction)', note: 'Match current embassy currency threshold prior to visa booking' }
+      { id: 'abroad-fin', track: 'abroad', title: 'Statutory Financial Proof (Sperrkonto €11,904 / GIC CAD 22,895 / AUD 29,710)', note: 'Match current embassy currency threshold prior to visa booking' }
     ];
     let activeTrack = 'all';
     let checked = {};

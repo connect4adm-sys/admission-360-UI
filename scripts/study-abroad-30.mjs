@@ -77,7 +77,7 @@ const ENRICHMENTS = {
       ['KHDA Dubai Higher Education Directory', 'https://web.khda.gov.ae/en/'],
       ['UAE Ministry of Education (CAA Accreditation)', 'https://www.moe.gov.ae/en/']
     ],
-    peers: ['singapore', 'uk', 'malaysia', 'australia'],
+    peers: ['singapore', 'uk', 'malaysia', 'mauritius'],
     faqs: [
       { q: 'Can Indian students earn a British or Australian degree in Dubai and transfer later?', a: 'Yes — licensed branch campuses in Dubai (such as Heriot-Watt, Middlesex, Birmingham, or UOWD) award the exact home-country parchment and often support structured intra-campus transfers to UK or Australia.' },
       { q: 'Who sponsors the Student Residence Visa in the UAE?', a: 'Your accredited UAE university typically handles and sponsors your 1-year renewable Student Residence Visa (unless already under parents’ UAE family residency).' },
@@ -110,7 +110,7 @@ const ENRICHMENTS = {
       ['France-Visas Official Portal', 'https://france-visas.gouv.fr/'],
       ['Campus France Scholarships Catalog', 'https://campusbourses.campusfrance.org/']
     ],
-    peers: ['germany', 'netherlands', 'switzerland', 'spain'],
+    peers: ['germany', 'netherlands', 'switzerland', 'europe'],
     faqs: [
       { q: 'Is Campus France (Etudes en France) mandatory for Indian students?', a: 'Yes — virtually all Indian applicants seeking a French Long-Stay Student Visa (VLS-TS) for over 90 days must pass the Campus France academic verification & interview before booking VFS.' },
       { q: 'What is CAF housing support in France?', a: 'Caisse d’Allocations Familiales (CAF) provides non-repayable monthly rent subsidies (~€100–€250/mo) even to international students holding a VLS-TS visa and legal lease.' },
@@ -308,7 +308,7 @@ const ENRICHMENTS = {
       ['Ministry of Education — Tuition Grant Scheme', 'https://www.moe.gov.sg/financial-assistance/tuition-grant-scheme'],
       ['SkillsFuture EduTrust Register (Private Institutes)', 'https://www.tpgateway.gov.sg/']
     ],
-    peers: ['malaysia', 'australia', 'uk', 'uae'],
+    peers: ['malaysia', 'australia', 'asia', 'uae'],
     faqs: [
       { q: 'Can Indian students at private institutes in Singapore work part-time?', a: 'No — MOM restricts part-time term-time work (16 hrs/week) largely to students at approved public Autonomous Universities & Polytechnics; private EduTrust students generally cannot work part-time.' },
       { q: 'What is the Singapore MOE Tuition Grant bond?', a: 'International students who opt for the MOE subsidy at NUS, NTU, SMU, or Polytechnics pay drastically lower tuition in return for signing a legal bond to work for a Singapore-registered employer for 3 years after graduation.' },
@@ -737,7 +737,7 @@ const ENRICHMENTS = {
       ['Malaysia Immigration — Student Pass Portal', 'https://www.imi.gov.my/index.php/en/main-services/pass/student-pass/'],
       ['MQA Malaysian Qualifications Register', 'https://www2.mqa.gov.my/mqr/']
     ],
-    peers: ['singapore', 'uae', 'australia', 'uk'],
+    peers: ['singapore', 'asia', 'mauritius', 'new-zealand'],
     faqs: [
       { q: 'Are degrees from Monash Malaysia or Nottingham Malaysia identical to Australia/UK?', a: 'Yes — fully accredited branch campuses in Malaysia issue the same parent university degree certificate as Melbourne or Nottingham at substantially lower annual fees and living expenses.' },
       { q: 'How long does the EMGS Visa Approval Letter (eVAL) take?', a: 'Typically 4–8 weeks once full documents, photos, and health declaration are verified cleanly via EMGS — apply well before semester orientation.' },
@@ -868,13 +868,17 @@ function buildUnifiedCountry(raw) {
     tag: raw.tag || (core ? 'Top Guide' : ''),
     stats: {
       universities: raw.stats?.universities || 'Accredited',
-      permit: raw.stats?.permit || 'Post-Study'
+      permit: raw.slug === 'uk' ? '18 Mo (2027+) / 2 Yrs' : (raw.stats?.permit || 'Post-Study')
     },
     tagline: fallbackTagline(raw),
     description: raw.description,
     reasons: raw.reasons || [],
     requirements: raw.requirements || [],
-    topUniversities: raw.topUniversities || [],
+    topUniversities: raw.slug === 'europe'
+      ? ['ETH Zurich (Switzerland)', 'Technical University of Munich (Germany)', 'University of Oxford (United Kingdom)', 'Politecnico di Milano (Italy)']
+      : raw.slug === 'asia'
+        ? ['National University of Singapore (NUS)', 'University of Tokyo (Japan)', 'KAIST (South Korea)', 'Universiti Malaya (Malaysia)']
+        : (raw.topUniversities || []),
     livingInfo: raw.livingInfo || [],
     studentLife: raw.studentLife || [],
     title: (core?.title || enrich.title || `Study in ${raw.name} from India: Costs & Visa | Admission-360`),

@@ -61,14 +61,16 @@ export function renderHeader(BASE, page) {
               <a href="${BASE}colleges.html?city=Hyderabad">${ICONS.pin}Hyderabad</a>
               <a href="${BASE}colleges.html?city=Chennai">${ICONS.pin}Chennai</a>
             </div>
-            <div class="mega-col"><h4>Tools &amp; Profiles</h4>
+            <div class="mega-col"><h4>Tools &amp; Top Profiles</h4>
               <a href="${BASE}compare-colleges/">${ICONS.chart}Compare Colleges</a>
-              <a href="${BASE}rankings.html">${ICONS.trophy}NIRF Rankings</a>
+              <a href="${BASE}rankings.html">${ICONS.trophy}NIRF Rankings (11 Categories)</a>
+              <a href="${BASE}colleges/iit-madras/">${ICONS.building}IIT Madras (NIRF #1)</a>
+              <a href="${BASE}colleges/aiims-new-delhi/">${ICONS.steth}AIIMS New Delhi</a>
               <a href="${BASE}colleges/abes-engineering-college/">${ICONS.building}ABES Engineering College</a>
               <a href="${BASE}colleges/bennett-university/">${ICONS.building}Bennett University</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=240&q=75&auto=format&fit=crop" alt="Indian university campus" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=240&q=75&auto=format&fit=crop" alt="Indian university campus" width="72" height="54" loading="lazy">
               <div><strong>How to verify UGC &amp; AICTE recognition</strong><p>Check annual vs. total fees, approvals, and accepted exams before applying.</p></div>
             </div>
           </div>
@@ -83,6 +85,9 @@ export function renderHeader(BASE, page) {
               <a href="${BASE}courses/mba/">${ICONS.chart}MBA &amp; PGDM Guide</a>
               <a href="${BASE}courses/mbbs/">${ICONS.steth}MBBS Guide</a>
               <a href="${BASE}courses/bba-bca/">${ICONS.briefcase}BBA &amp; BCA Guide</a>
+              <a href="${BASE}courses/law-clat/">${ICONS.scale}Law &amp; CLAT Guide</a>
+              <a href="${BASE}courses/bcom-commerce/">${ICONS.book}B.Com &amp; Commerce</a>
+              <a href="${BASE}courses/polytechnic-after-10th/">${ICONS.cog}After 10th / Polytechnic</a>
             </div>
             <div class="mega-col"><h4>By Level</h4>
               <a href="${BASE}courses.html?level=UG">${ICONS.book}Undergraduate</a>
@@ -123,13 +128,25 @@ export function renderHeader(BASE, page) {
               <a href="${BASE}engineering-counselling/">${ICONS.cog}JoSAA &amp; CSAB Strategy</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" width="72" height="54" loading="lazy">
               <div><strong>2026–27 &amp; 2027–28 Official Exam Calendar</strong><p>View confirmed NTA JEE Main, CMAT, CUET PG dates, eligibility &amp; counselling links.</p></div>
             </div>
           </div>
         </div>
       </div>
-      <div class="nav-item"><a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions</a></div>
+      <div class="nav-item">
+        <a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions ${ICONS.chev}</a>
+        <div class="mega mega-sm">
+          <div class="mega-grid">
+            <div class="mega-col"><h4>Counselling &amp; Funding</h4>
+              <a href="${BASE}admissions.html">${ICONS.check}Admissions &amp; Pricing</a>
+              <a href="${BASE}scholarships-education-loans/">${ICONS.trophy}Scholarships &amp; Education Loans</a>
+              <a href="${BASE}live-forms.html">${ICONS.calendar}Application Forms (27)</a>
+              <a href="${BASE}blog/avoid-admission-counselling-scams-india/">${ICONS.scale}Spot Admission Scams</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="nav-item"><a href="${BASE}rankings.html" class="nav-link"${isActive('rankings')}>Rankings</a></div>
       <div class="nav-item"><a href="${BASE}reviews.html" class="nav-link"${isActive('reviews')}>Reviews</a></div>
       <div class="nav-item"><a href="${BASE}study-abroad.html" class="nav-link"${isActive('study-abroad')}>Study Abroad</a></div>
@@ -147,7 +164,7 @@ export function renderHeader(BASE, page) {
 </header>
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
     <details><summary>Colleges ${ICONS.chevDown}</summary><a href="${BASE}colleges.html">All India Colleges</a><a href="${BASE}compare-colleges/">Compare Colleges</a><a href="${BASE}colleges.html?stream=Engineering">Engineering</a><a href="${BASE}colleges.html?stream=Management%20%26%20MBA">Management</a><a href="${BASE}colleges.html?stream=Medical">Medical</a><a href="${BASE}colleges.html?stream=Law">Law</a><a href="${BASE}colleges.html?city=Delhi%20NCR">Delhi NCR</a><a href="${BASE}colleges.html?city=Bangalore">Bangalore</a></details>
-    <details><summary>Courses ${ICONS.chevDown}</summary><a href="${BASE}courses.html">All Courses</a><a href="${BASE}courses/btech/">B.Tech Guide</a><a href="${BASE}courses/mba/">MBA Guide</a><a href="${BASE}courses/mbbs/">MBBS Guide</a><a href="${BASE}courses/bba-bca/">BBA &amp; BCA Guide</a><a href="${BASE}online-degrees.html">Online Degrees (17)</a></details>
+    <details><summary>Courses ${ICONS.chevDown}</summary><a href="${BASE}courses.html">All Courses</a><a href="${BASE}courses/btech/">B.Tech Guide</a><a href="${BASE}courses/mba/">MBA Guide</a><a href="${BASE}courses/mbbs/">MBBS Guide</a><a href="${BASE}courses/bba-bca/">BBA &amp; BCA Guide</a><a href="${BASE}courses/law-clat/">Law &amp; CLAT Guide</a><a href="${BASE}courses/bcom-commerce/">B.Com &amp; Commerce</a><a href="${BASE}courses/polytechnic-after-10th/">After 10th / Polytechnic</a><a href="${BASE}online-degrees.html">Online Degrees (17)</a></details>
     <details><summary>Exams &amp; Counselling ${ICONS.chevDown}</summary><a href="${BASE}exams.html">All Entrance Exams</a><a href="${BASE}neet-guidance.html">NEET UG Cutoffs &amp; MCC</a><a href="${BASE}private-medical-college-fees/">Private MBBS Fees</a><a href="${BASE}mbbs-abroad-vs-private-india/">MBBS Abroad vs Private</a><a href="${BASE}engineering-counselling/">JoSAA, CSAB &amp; UPTAC</a><a href="${BASE}state-engineering-counselling/">MHT-CET, KCET &amp; WBJEE</a><a href="${BASE}cuet-ug-counselling/">CUET UG Counselling</a><a href="${BASE}mba-admission-guidance/">MBA Admission Guidance</a></details>
     <details><summary>Admissions &amp; Forms ${ICONS.chevDown}</summary><a href="${BASE}admissions.html">Admissions &amp; Pricing</a><a href="${BASE}live-forms.html">Live Application Forms</a><a href="${BASE}scholarships-education-loans/">Scholarships &amp; Loans</a></details>
     <a href="${BASE}rankings.html" class="mobile-link"${isActive('rankings')}>Rankings (NIRF)</a>
@@ -302,6 +319,7 @@ export function renderPage({
   <script src="${base}assets/js/data.js"></script>
   <script src="${base}assets/js/layout.js"></script>
   <script src="${base}assets/js/pages.js"></script>
+  <script src="${base}assets/js/companion.js" defer></script>
 </body>
 </html>
 `;

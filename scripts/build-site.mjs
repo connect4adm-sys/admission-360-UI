@@ -18,7 +18,7 @@ import {
 } from './content-entities.mjs';
 import { ALL_COUNTRIES_30 } from './study-abroad-30.mjs';
 
-const TODAY = '2026-12-04';
+const TODAY = '2026-12-05';
 const canonicalUrls = [];
 
 function writeOut(relPath, html, { indexable = true, slugPath = null } = {}) {
@@ -35,8 +35,30 @@ function getIcon(name) {
 }
 
 function renderProgrammeCardHtml(p, base = '') {
-  const detailMap = { btech: 'courses/btech/', mba: 'courses/mba/', mbbs: 'courses/mbbs/', bba: 'courses/bba-bca/', bca: 'courses/bba-bca/' };
-  const href = detailMap[p.slug] ? `${base}${detailMap[p.slug]}` : `${base}courses.html?stream=${encodeURIComponent(p.stream)}`;
+  const detailMap = {
+    btech: 'courses/btech/',
+    mba: 'courses/mba/',
+    mbbs: 'courses/mbbs/',
+    bba: 'courses/bba-bca/',
+    bca: 'courses/bba-bca/',
+    law: 'courses/law-clat/',
+    bcom: 'courses/bcom-commerce/',
+    polytechnic: 'courses/polytechnic-after-10th/'
+  };
+  const colStreamMap = {
+    Engineering: 'Engineering',
+    Medical: 'Medical',
+    Management: 'Management & MBA',
+    IT: 'Computer Applications',
+    Law: 'Law',
+    Pharmacy: 'Pharmacy',
+    Design: 'Design & Arts'
+  };
+  const href = detailMap[p.slug]
+    ? `${base}${detailMap[p.slug]}`
+    : (colStreamMap[p.stream]
+      ? `${base}colleges.html?stream=${encodeURIComponent(colStreamMap[p.stream])}`
+      : `${base}colleges.html?search=${encodeURIComponent(p.title.split(' ')[0])}`);
   return `<article class="programme-card">
   <div class="pc-head"><div class="icon-box ${esc(p.colorClass)}">${getIcon(p.icon)}</div><h3>${esc(p.title)}</h3></div>
   <div class="duration">${ICONS.calendar} ${esc(p.duration)} · ${esc(p.level)}</div>
@@ -77,8 +99,12 @@ function renderCollegeCardHtml(c, base = '') {
 }
 
 function renderRankingRowHtml(r, base = '') {
-  const act = r.id ? `<a href="${base}compare-colleges/?ids=${esc(r.id)}" class="badge badge-sage">Compare →</a>` : `<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="badge badge-sage">Official NIRF ↗</a>`;
-  return `<tr><td class="rank-num">#${r.rank}</td><td><strong>${esc(r.name)}</strong></td><td>${r.score}</td><td>${esc(r.loc)}</td><td>${act}</td></tr>`;
+  const colMatch = r.id ? DATA.colleges.find(c => c.id === r.id && c.slug) : null;
+  const act = colMatch
+    ? `<a href="${base}colleges/${colMatch.slug}/" class="badge badge-sage">Profile →</a>`
+    : (r.id ? `<a href="${base}compare-colleges/?ids=${esc(r.id)}" class="badge badge-sage">Compare →</a>` : `<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="badge badge-sage">Official NIRF ↗</a>`);
+  const scoreDisplay = typeof r.score === 'number' ? r.score.toFixed(2) : esc(r.scoreText || 'See NIRF 2025 PDF');
+  return `<tr><td class="rank-num">#${r.rank}</td><td><strong>${esc(r.name)}</strong></td><td>${scoreDisplay}</td><td>${esc(r.loc)}</td><td>${act}</td></tr>`;
 }
 
 function renderExamCardHtml(e, base = '', includeId = false) {
@@ -185,7 +211,7 @@ function buildRootPages() {
       </div>
       <div class="filter-panel">
         <div class="filter-group"><label for="colSearch">Search College / Exam</label><input type="text" id="colSearch" placeholder="e.g. ABES, Bennett, JEE, MBA..."></div>
-        <div class="filter-group"><label for="colCity">City / Region</label><select id="colCity"><option value="">All Cities</option>${[...new Set(DATA.colleges.map(c => c.city))].sort().map(ct => `<option>${esc(ct)}</option>`).join('')}</select></div>
+        <div class="filter-group"><label for="colCity">City / Region</label><select id="colCity"><option value="">All Cities</option><option value="Delhi NCR">Delhi NCR (Noida / GGN / GZB / Delhi)</option><option value="Mumbai">Mumbai Region (Mumbai / Thane / Navi Mumbai)</option>${[...new Set(DATA.colleges.map(c => c.city))].sort().map(ct => `<option>${esc(ct)}</option>`).join('')}</select></div>
         <div class="filter-group"><label for="colStream">Stream</label><select id="colStream"><option value="">All Streams</option><option>Engineering</option><option>Medical</option><option>Management &amp; MBA</option><option>Computer Applications</option><option>Law</option><option>Pharmacy</option><option>Design &amp; Arts</option></select></div>
         <div class="filter-group"><label for="colType">College Type</label><select id="colType"><option value="">All Types</option><option>Private</option><option>Autonomous</option><option>Deemed</option><option>Government</option></select></div>
         <div class="filter-group"><label for="colDegree">Degree Level</label><select id="colDegree"><option value="">All Levels</option><option>UG Degree</option><option>PG Degree</option></select></div>
@@ -199,7 +225,12 @@ function buildRootPages() {
           <div><h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--midnight)">Side-by-Side Comparison Tray</h2><p id="compareHint" style="font-size:.82rem;color:var(--muted)">Select up to 3 colleges using the "Compare" checkboxes above.</p></div>
           <a href="compare-colleges/" class="btn btn-secondary btn-sm">Open Standalone Compare Page →</a>
         </div>
-        <div class="compare-tray" id="compareTray"></div>
+        <div class="compare-tray" id="compareTray">
+          <div class="compare-slot" data-slot="0">${ICONS.plus} Select a college above</div>
+          <div class="compare-slot" data-slot="1">${ICONS.plus} Select a college above</div>
+          <div class="compare-slot" data-slot="2">${ICONS.plus} Select a college above</div>
+          <button type="button" class="btn btn-primary" onclick="renderComparison()">Compare now</button>
+        </div>
         <div class="compare-table-wrap" id="compareTableWrap"><table class="compare-table" id="compareTable"><thead></thead><tbody></tbody></table></div>
       </div>
 
@@ -229,15 +260,15 @@ function buildRootPages() {
     entityType: 'Courses',
     entityLabel: 'Courses After 12th & Graduation',
     title: 'Courses After 12th & Graduation in India | Admission-360',
-    description: 'Explore 16 UG, PG & Diploma courses after Class 12 & graduation — use our Stream-to-Exam Matcher, NEP 4-year explainer & fee ranges.',
+    description: `Explore ${DATA.programmes.length} UG, PG & Diploma courses after Class 10 & 12 — use our Stream-to-Exam Matcher, NEP 4-year explainer & fee ranges.`,
     schemas: [faqJsonLd(crsFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Courses Directory', href: 'courses.html', url: '/courses.html' }
     ],
     h1: 'Courses After 12th & Graduation in India',
-    heroLead: 'Match your Class 12 stream, Mathematics status, and career goal to verified UG/PG/Diploma programmes and deep course guides.',
-    heroPills: `<a href="courses/btech/" class="ph-pill">B.Tech Guide →</a><a href="courses/mba/" class="ph-pill">MBA Guide →</a><a href="courses/mbbs/" class="ph-pill">MBBS Guide →</a><a href="courses/bba-bca/" class="ph-pill">BBA vs BCA →</a>`,
+    heroLead: 'Match your Class 10/12 stream, Mathematics status, and career goal to verified UG/PG/Diploma programmes and deep course guides.',
+    heroPills: `<a href="courses/btech/" class="ph-pill">B.Tech Guide →</a><a href="courses/mba/" class="ph-pill">MBA Guide →</a><a href="courses/mbbs/" class="ph-pill">MBBS Guide →</a><a href="courses/law-clat/" class="ph-pill">Law / CLAT →</a><a href="courses/polytechnic-after-10th/" class="ph-pill">After 10th / Polytechnic →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>How to Shortlist Courses After Class 12 or Graduation</h2>
@@ -251,14 +282,15 @@ function buildRootPages() {
           <span class="badge badge-sage">Statutory Rules Check</span>
         </div>
         <form id="streamMatcherForm" class="calc-grid">
-          <div class="form-field"><label for="matchStream">Your Class 12 Stream</label><select id="matchStream"><option value="PCM">Science (PCM — Physics, Chem, Maths)</option><option value="PCB">Science (PCB — Physics, Chem, Biology)</option><option value="Commerce">Commerce (Accounts, BST, Eco)</option><option value="Arts">Humanities / Arts</option></select></div>
-          <div class="form-field"><label for="matchMaths">Studied Maths in Class 12?</label><select id="matchMaths"><option value="yes">Yes — Maths / Applied Maths</option><option value="no">No — Non-Maths Combination</option></select></div>
+          <div class="form-field"><label for="matchStage">Current Academic Stage</label><select id="matchStage"><option value="12">Class 12 / Pass-out</option><option value="10">Class 10 / Stream Planning</option></select></div>
+          <div class="form-field"><label for="matchStream">Your Stream Combination</label><select id="matchStream"><option value="PCM">Science (PCM — Physics, Chem, Maths)</option><option value="PCB">Science (PCB — Physics, Chem, Biology)</option><option value="PCMB">Science (PCMB — Physics, Chem, Maths &amp; Bio)</option><option value="Commerce">Commerce (Accounts, BST, Eco)</option><option value="Arts">Humanities / Arts</option></select></div>
+          <div class="form-field"><label for="matchMaths">Maths / Applied Maths Included?</label><select id="matchMaths"><option value="yes">Yes — Maths / Applied Maths</option><option value="no">No — Non-Maths Combination</option></select></div>
           <div class="form-field"><label for="matchGoal">Primary Career Direction</label><select id="matchGoal"><option value="tech">Engineering / Software / Technology</option><option value="med">Medical / Healthcare</option><option value="mgmt">Business / Management / Finance</option><option value="law">Law / Policy</option><option value="govt">Central Universities / Govt Exams</option></select></div>
         </form>
         <div id="streamMatcherOut" class="portal-grid" style="margin-top:16px"></div>
       </div>
 
-      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Filter All 16 Programmes by Level &amp; Stream</h2>
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Filter All ${DATA.programmes.length} Programmes by Level &amp; Stream</h2>
       <div class="tabs" role="tablist" aria-label="Course level filter">
         <button class="tab active" data-crs-level="all">All Levels</button>
         <button class="tab" data-crs-level="UG">UG Degrees</button>
@@ -282,7 +314,7 @@ function buildRootPages() {
 
   // 2.3 exams.html
   const examFaqs = [
-    { q: 'Which 2027 national exam dates are already published on nta.ac.in?', a: 'NTA’s 2027 calendar lists JEE Main Session 1 (Jan 20–24 & Jan 28, 2027), JEE Main Session 2 (Apr 2–7, 2027), CMAT 2027 (Feb 7, 2027), and CUET PG 2027 (Mar 2–31, 2027). NEET UG 2027 and CUET UG 2027 exact schedules await official NTA Information Bulletins.' },
+    { q: 'Which 2027 national exam dates are already published on nta.ac.in?', a: 'NTA’s 2027 notices list JEE Main Session 1 (Jan 20–24 & Jan 28, 2027; initial calendar also noted Jan 22–30 / Jan 31 buffer), JEE Main Session 2 (Apr 2–7, 2027), CMAT 2027 (Feb 7, 2027), and CUET PG 2027 (Mar 1–25, 2027, buffer Mar 30–31). NEET UG 2027 and CUET UG 2027 exact schedules await official NTA bulletins.' },
     { q: 'Why do counselling portals run separately from entrance exams?', a: 'Conducting bodies like NTA only score exams and release ranks. Seat allocation happens afterward on independent portals such as JoSAA/CSAB (IITs/NITs), MCC/State DMEs (MBBS), UPTAC (AKTU), and DU CSAS (Central Universities).' },
     { q: 'What causes most exam registration rejections in India?', a: 'Uploading blurred signatures, unverified Aadhaar spelling mismatches against Class 10 certificates, or picking CUET UG subjects you never studied in Class 12.' },
     { q: 'Where should medical aspirants check historical NEET MBBS closing ranks?', a: 'All NEET UG historical closing ranks, AIQ vs State quota rules, and bond disclosures sit on our dedicated NEET Guidance explorer (neet-guidance.html).' }
@@ -305,25 +337,26 @@ function buildRootPages() {
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>Direct Summary: Official NTA 2027 Schedule &amp; Verification Rule</h2>
-        <p>Verified NTA notifications on <a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer">nta.ac.in</a> list <strong>JEE Main 2027 Session 1 (Jan 20–24 &amp; Jan 28, 2027)</strong>, <strong>CMAT 2027 (Feb 7, 2027)</strong>, <strong>CUET PG 2027 (Mar 2–31, 2027)</strong>, and <strong>JEE Main Session 2 (Apr 2–7, 2027)</strong>. Exact <strong>NEET UG 2027</strong> and <strong>CUET UG 2027</strong> dates await official Information Bulletins — always verify live notices before booking travel.</p>
+        <p>Verified NTA notifications on <a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer">nta.ac.in</a> list <strong>JEE Main 2027 Session 1 (Jan 20–24 &amp; Jan 28, 2027; initial calendar also showed Jan 22–30 / Jan 31 buffer)</strong>, <strong>CMAT 2027 (Feb 7, 2027)</strong>, <strong>CUET PG 2027 (Mar 1–25, 2027; buffer Mar 30–31)</strong>, and <strong>JEE Main Session 2 (Apr 2–7, 2027)</strong>. Verify admit-card shifts on official portals before booking travel.</p>
       </div>
 
       <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">2026–27 &amp; 2027–28 National Exam Calendar Overview</h2>
       <div class="data-table-wrap" style="margin-bottom:34px"><table class="data-table"><thead><tr><th>Exam</th><th>Authority</th><th>Schedule / Bulletin Status (Verified Dec 2026)</th><th>Post-Exam Counselling Track</th></tr></thead><tbody>
-        <tr><td><strong>JEE Main 2027</strong></td><td>NTA (<a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">jeemain.nta.nic.in</a>)</td><td>Session 1: Jan 20–24 &amp; 28, 2027 · Session 2: Apr 2–7, 2027</td><td><a href="engineering-counselling/">JoSAA, CSAB &amp; UPTAC →</a></td></tr>
+        <tr><td><strong>JEE Main 2027</strong></td><td>NTA (<a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">jeemain.nta.nic.in</a>)</td><td>Session 1: Jan 20–24 &amp; 28, 2027 (initial calendar Jan 22–30) · Session 2: Apr 2–7, 2027</td><td><a href="engineering-counselling/">JoSAA, CSAB &amp; UPTAC →</a></td></tr>
         <tr><td><strong>CMAT 2027</strong></td><td>NTA</td><td>Feb 7, 2027 (NTA 2027 official calendar)</td><td><a href="mba-admission-guidance/">MBA CAP / AICTE B-Schools →</a></td></tr>
-        <tr><td><strong>CUET PG 2027</strong></td><td>NTA</td><td>Mar 2–31, 2027 (NTA multi-day window)</td><td>Central Univ PG Portals</td></tr>
+        <tr><td><strong>CUET PG 2027</strong></td><td>NTA</td><td>Mar 1–25, 2027 (buffer Mar 30–31)</td><td>Central Univ PG Portals</td></tr>
         <tr><td><strong>NEET UG 2027</strong></td><td>NTA (<a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer">neet.nta.nic.in</a>)</td><td><em>2027 exact exam date awaiting official NTA Bulletin</em></td><td><a href="neet-guidance.html">MCC 15% AIQ &amp; State DMEs →</a></td></tr>
-        <tr><td><strong>CUET UG 2027</strong></td><td>NTA (<a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener noreferrer">exams.nta.ac.in/CUET-UG</a>)</td><td><em>2027 exact exam date awaiting official NTA Bulletin</em></td><td><a href="cuet-ug-counselling/">DU CSAS, BHU &amp; Central Univs →</a></td></tr>
+        <tr><td><strong>CUET UG 2027</strong></td><td>NTA (<a href="https://exams.nta.ac.in/CUET-UG/" target="_blank" rel="noopener noreferrer">exams.nta.ac.in/CUET-UG</a>)</td><td><em>Dec 1 notice: registration window Dec 10–Jan 31; test dates per bulletin</em></td><td><a href="cuet-ug-counselling/">DU CSAS, BHU &amp; Central Univs →</a></td></tr>
       </tbody></table></div>
 
-      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">All 12 Indian Entrance Exams by Stream</h2>
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">All ${DATA.exams.length} Indian Entrance Exams by Stream</h2>
       <div class="tabs" role="tablist" aria-label="Exam stream filter">
-        <button class="tab active" data-exam-stream="All">All Exams (12)</button>
+        <button class="tab active" data-exam-stream="All">All Exams (${DATA.exams.length})</button>
         <button class="tab" data-exam-stream="Engineering">Engineering</button>
         <button class="tab" data-exam-stream="Medical">Medical</button>
         <button class="tab" data-exam-stream="Management">Management</button>
         <button class="tab" data-exam-stream="Law">Law</button>
+        <button class="tab" data-exam-stream="Design">Design</button>
       </div>
       <div class="exam-grid" id="examsListGrid">${DATA.exams.map(e => renderExamCardHtml(e, '', true)).join('')}</div>
       <div class="cta-banner" style="margin-top:44px">
@@ -452,14 +485,14 @@ function buildRootPages() {
     entityType: 'Rankings',
     entityLabel: 'NIRF Rankings 2025 Explorer',
     title: 'NIRF Rankings 2025 Reference & Methodology | Admission-360',
-    description: 'Browse NIRF 2025 rankings across Engineering, Management, Medical & Law, learn how TLR/RP/GO weights work, and compare NIRF vs NAAC vs NBA.',
+    description: `Browse NIRF 2025 rankings across ${Object.keys(DATA.rankingsByStream).length} official categories including Engineering, Management, Medical & Law, plus TLR/RP/GO weights.`,
     schemas: [faqJsonLd(rkFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'NIRF Rankings', href: 'rankings.html', url: '/rankings.html' }
     ],
     h1: 'NIRF India Rankings Reference & How to Interpret Scores Correctly',
-    heroLead: 'Review NIRF 2025 category benchmarks across Engineering, Management, Medical & Law alongside official methodology parameters.',
+    heroLead: `Review NIRF 2025 category benchmarks across ${Object.keys(DATA.rankingsByStream).length} official NIRF India Rankings categories alongside TLR/RP/GO methodology parameters.`,
     heroPills: `<a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="ph-pill">Verify on NIRF Official Site ↗</a><a href="compare-colleges/" class="ph-pill">Compare Colleges →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -468,15 +501,12 @@ function buildRootPages() {
         <div class="aeo-meta"><a href="blog/how-to-compare-colleges-beyond-placements/">Step-by-Step: How to Read NIRF Placement PDFs →</a></div>
       </div>
 
-      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Category-Wise NIRF 2025 Reference Table</h2>
+      <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:14px">Category-Wise NIRF 2025 Reference Table (${Object.keys(DATA.rankingsByStream).length} Categories)</h2>
       <div class="tabs" role="tablist" aria-label="NIRF stream tabs">
-        <button class="tab active" data-rk-tab="Engineering">Engineering</button>
-        <button class="tab" data-rk-tab="Management">Management</button>
-        <button class="tab" data-rk-tab="Medical">Medical</button>
-        <button class="tab" data-rk-tab="Law">Law</button>
+        ${Object.keys(DATA.rankingsByStream).map(cat => `<button class="tab${cat === 'Engineering' ? ' active' : ''}" data-rk-tab="${esc(cat)}">${esc(cat)}</button>`).join('')}
       </div>
       <div class="ranking-controls">
-        <select id="rkStream" aria-label="Choose NIRF category"><option value="Engineering">Engineering</option><option value="Management">Management</option><option value="Medical">Medical</option><option value="Law">Law</option></select>
+        <select id="rkStream" aria-label="Choose NIRF category">${Object.keys(DATA.rankingsByStream).map(cat => `<option value="${esc(cat)}"${cat === 'Engineering' ? ' selected' : ''}>${esc(cat)}</option>`).join('')}</select>
         <span id="rkCaption" style="font-size:.85rem;color:var(--muted);align-self:center">Showing NIRF 2025 Engineering Benchmarks (Verify latest on nirfindia.org)</span>
       </div>
       <div class="ranking-table-wrap"><table class="ranking-table"><thead><tr><th>Rank</th><th>Institute</th><th>NIRF Score</th><th>Location</th><th>Explore</th></tr></thead><tbody id="rkBody">${DATA.rankingsByStream.Engineering.map(r => renderRankingRowHtml(r, '')).join('')}</tbody></table></div>
@@ -565,11 +595,27 @@ function buildRootPages() {
 
       <div class="data-table-wrap" style="margin-bottom:36px"><table class="data-table"><thead><tr><th>Country</th><th>Indicative Annual Tuition</th><th>Statutory Living Proof (Check Embassy)</th><th>Post-Study Work Pathway</th><th>Guide</th></tr></thead><tbody>
         <tr><td><strong>USA</strong></td><td>$20,000–$55,000+</td><td>Form I-20 Year-1 liquid funds / loan</td><td>12-mo OPT + 24-mo STEM OPT</td><td><a href="study-abroad/usa/">USA Guide →</a></td></tr>
-        <tr><td><strong>United Kingdom</strong></td><td>£14,000–£35,000+</td><td>28-day UKVI Student funds + IHS</td><td>Graduate Route (no bank proof)</td><td><a href="study-abroad/uk/">UK Guide →</a></td></tr>
-        <tr><td><strong>Canada</strong></td><td>CAD 18,000–45,000</td><td>Year-1 tuition + GIC/IRCC proof (+ PAL)</td><td>PGWP (CLB 7/5 + field checks)</td><td><a href="study-abroad/canada/">Canada Guide →</a></td></tr>
+        <tr><td><strong>United Kingdom</strong></td><td>£14,000–£35,000+</td><td>28-day UKVI Student funds + IHS</td><td>Graduate Route: 18 Mo (Jan 2027+) / 2 Yrs (till Dec 2026)</td><td><a href="study-abroad/uk/">UK Guide →</a></td></tr>
+        <tr><td><strong>Canada</strong></td><td>CAD 18,000–45,000</td><td>Year-1 tuition + CAD 22,895 IRCC proof (+ PAL)</td><td>PGWP (CLB 7/5 + field checks)</td><td><a href="study-abroad/canada/">Canada Guide →</a></td></tr>
         <tr><td><strong>Germany</strong></td><td>€0–€400/sem public (BW €1,500)</td><td>€11,904/yr Blocked Account + APS India</td><td>18-mo Job-Seeker Residence Permit</td><td><a href="study-abroad/germany/">Germany Guide →</a></td></tr>
         <tr><td><strong>Australia</strong></td><td>AUD 28,000–52,000</td><td>AUD 29,710 living + OSHC (+ GS check)</td><td>Subclass 485 (regional tiers apply)</td><td><a href="study-abroad/australia/">Australia Guide →</a></td></tr>
       </tbody></table></div>
+
+      <div class="tool-card" id="sa-cost-calculator" style="margin-bottom:36px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0">Study Abroad Total Cost Calculator (INR Planning Estimator)</h2>
+          <span class="badge badge-sky" id="saCalcCurBadge">Currency: EUR</span>
+        </div>
+        <p style="font-size:.86rem;color:var(--muted);margin-bottom:14px">Pre-loads verified embassy living-cost minimums (e.g. Germany €11,904, Canada CAD 22,895, Australia AUD 29,710). Exchange rates fluctuate daily — use this as a non-binding planning estimate before sanctioning loans.</p>
+        <form id="saCostCalcForm" class="calc-grid">
+          <div class="form-field"><label for="saCalcCountry">Destination Preset</label><select id="saCalcCountry"><option value="germany" selected>Germany (EUR · Blocked Account)</option><option value="usa">USA (USD)</option><option value="uk">United Kingdom (GBP)</option><option value="canada">Canada (CAD · IRCC 22,895)</option><option value="australia">Australia (AUD · 29,710)</option><option value="ireland">Ireland (EUR)</option><option value="custom">Custom Country / FX</option></select></div>
+          <div class="form-field"><label for="saCalcTuition">Annual Tuition (Foreign Currency)</label><input type="number" id="saCalcTuition" min="0" step="100" value="800"></div>
+          <div class="form-field"><label for="saCalcLiving">Annual Living / Blocked Proof</label><input type="number" id="saCalcLiving" min="0" step="100" value="11904"></div>
+          <div class="form-field"><label for="saCalcYears">Programme Duration (Years)</label><input type="number" id="saCalcYears" min="1" max="6" step="1" value="2"></div>
+          <div class="form-field"><label for="saCalcFx">Indicative INR per 1 Unit FX</label><input type="number" id="saCalcFx" min="1" step="0.5" value="92"></div>
+        </form>
+        <div class="calc-output" id="saCostOut"></div>
+      </div>
 
       <div class="filter-panel" style="grid-template-columns:1fr"><div class="filter-group"><label for="saSearch">Search All 30 Study Destinations (e.g. Germany, Japan, Ireland, Netherlands, Dubai, Italy)</label><input type="text" id="saSearch" placeholder="Type country name, region, or highlight..."></div></div>
       <div class="tabs" role="tablist" aria-label="Study abroad region filter">
@@ -594,7 +640,7 @@ function buildRootPages() {
     pageKey: 'blog',
     slugPath: '/blog.html',
     title: 'Admission Guides, Cutoff Strategy & Exam Blog | Admission-360',
-    description: 'Read 7 in-depth guides for Indian students & parents: Class 12 selection, JoSAA vs UPTAC cutoffs, NEET MCC rules, private MBBS fees & fraud prevention.',
+    description: `Read ${DATA.blogs.length} in-depth guides for Indian students & parents: Class 10/12 paths, JoSAA cutoffs, NEET MCC, Govt vs Private fees & scam safety.`,
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Blog & Guides', href: 'blog.html', url: '/blog.html' }
@@ -609,7 +655,7 @@ function buildRootPages() {
       <div class="filter-panel" style="grid-template-columns:1fr"><div class="filter-group"><label for="blogSearch">Search Articles by Topic (e.g. JoSAA, NEET, Online MBA, Private MBBS, Fraud)</label><input type="text" id="blogSearch" placeholder="Type keyword..."></div></div>
       <div class="tabs" role="tablist" aria-label="Article categories">
         <button class="tab active" data-blog-cat="All">All Guides (${DATA.blogs.length})</button>
-        ${DATA.blogs.map(b => `<button class="tab" data-blog-cat="${esc(b.cat)}">${esc(b.cat)}</button>`).join('')}
+        ${[...new Set(DATA.blogs.map(b => b.cat))].map(cat => `<button class="tab" data-blog-cat="${esc(cat)}">${esc(cat)}</button>`).join('')}
       </div>
       <div class="blog-grid" id="blogGrid">${DATA.blogs.map(b => `<article class="blog-card"><img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy"><div class="blog-body"><div class="blog-meta"><span class="badge badge-sage">${esc(b.cat)}</span><span>${esc(b.read)}</span><span>Updated ${esc(b.updated)}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.summary)}</p><a href="blog/${esc(b.slug)}/" class="btn btn-primary btn-sm">Read Full Guide →</a></div></article>`).join('')}</div>
     </div></section>`
@@ -648,6 +694,7 @@ function buildRootPages() {
           <button type="button" class="tab" data-doc-track="josaa">JoSAA / UPTAC</button>
           <button type="button" class="tab" data-doc-track="neet">NEET MCC</button>
           <button type="button" class="tab" data-doc-track="cuet">CUET / UG</button>
+          <button type="button" class="tab" data-doc-track="law">CLAT Law</button>
           <button type="button" class="tab" data-doc-track="abroad">Study Abroad</button>
         </div>
         <div class="check-list" id="docChecklistItems"></div>
@@ -860,9 +907,9 @@ function buildRootPages() {
         <button class="tab" data-legal-tab="disclaimer">Disclaimer</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:22px">
-        <article class="compare-shell" id="privacy"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">1. Privacy Policy &amp; Data Rights</h2><p style="margin-bottom:10px">Admission-360 collects name, mobile number, email, academic scores, and preferred study streams strictly to respond to your counselling or shortlisting request. We do not sell student contact records to unrelated commercial callers.</p><p>Under applicable Indian data-protection principles, you may request access, correction, or erasure of submitted enquiry details anytime at <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a>. (Formal Grievance Officer designation &amp; data-retention schedule subject to final business legal sign-off.)</p></article>
+        <article class="compare-shell" id="privacy"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">1. Privacy Policy &amp; Data Rights</h2><p style="margin-bottom:10px">Admission-360 collects name, mobile number, email, academic scores, and preferred study streams strictly to respond to your counselling or shortlisting request. We do not sell student contact records to unrelated commercial callers.</p><p>Under applicable Indian data-protection principles, you may request access, correction, or erasure of submitted enquiry details anytime by writing to our Noida HQ Grievance &amp; Privacy Desk at <a href="mailto:hello@admission-360.com" style="color:var(--sapphire-deep);text-decoration:underline">hello@admission-360.com</a>.</p></article>
         <article class="compare-shell" id="terms"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">2. Terms of Use</h2><p style="margin-bottom:10px">Admission-360 is an independent educational guidance platform headquartered at C-240, Golden I - Techzone IV, Noida Extension, UP - 201306.</p><p>Final admission eligibility, cutoffs, scholarships, and seat allotments are determined exclusively by respective universities and statutory bodies (NTA, MCC, JoSAA, State CETs).</p></article>
-        <article class="compare-shell" id="refund"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">3. Counselling Fee Refund &amp; Cancellation Policy</h2><p style="margin-bottom:10px">Written scope and payment invoices are shared prior to any paid counselling onboarding. Initial discovery consultations carry zero fee.</p><p>Any paid portal-assistance fee covers advisory hours, preference list preparation, and tracking work actually rendered. Specific cancellation/refund turnaround timelines and deductions once preference work begins are provided in writing on each client invoice (standard written legal schedule pending final company sign-off).</p></article>
+        <article class="compare-shell" id="refund"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">3. Counselling Fee Refund &amp; Cancellation Policy</h2><p style="margin-bottom:10px">Written scope and payment invoices are shared prior to any paid counselling onboarding. Initial discovery consultations carry zero fee.</p><p>Any paid portal-assistance fee covers advisory hours, preference list preparation, and tracking work actually rendered. Specific cancellation/refund turnaround timelines and itemized deductions once preference work begins are stated in writing on every client invoice prior to payment.</p></article>
         <article class="compare-shell" id="cookies"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">4. Cookies &amp; Local Browser Storage</h2><p>This site uses minimal browser storage (localStorage / session state) solely for interactive document checklist ticks and compare-college state. Optional analytics runs only when configured via runtime config.</p></article>
         <article class="compare-shell" id="disclaimer"><h2 style="font-family:var(--font-display);margin-bottom:10px;color:var(--midnight)">5. Educational Guidance &amp; Official Portal Disclaimer</h2><p>Admission-360 is NOT affiliated with NTA, MCC, JoSAA, CSAB, UGC, AICTE, NMC, or NIRF. Historical NEET/JEE cutoffs and tuition tables are compiled for guidance only; verify current Information Bulletins and university fee structures directly before submitting fees.</p></article>
       </div>
@@ -1246,7 +1293,8 @@ function buildCleanSubpages() {
     }), { indexable: true, slugPath: `/blog/${b.slug}/` });
   }
 
-  console.log('✓ 55 clean-URL subpages built');
+  const subCount = VERTICAL_HUBS.length + COLLEGE_DETAIL_SLUGS.length + COURSE_HUBS.length + ALL_COUNTRIES_30.length + BLOG_PAGES.length;
+  console.log(`✓ ${subCount} clean-URL subpages built`);
 }
 
 /* ============================================================
@@ -1266,12 +1314,13 @@ function buildInfraFiles() {
     mainHtml: `<section class="section"><div class="container">
       <div class="portal-grid">
         <div class="portal-card"><strong>Homepage</strong><span>Return to Admission-360 search &amp; overview</span><a href="/index.html">Go to Homepage →</a></div>
-        <div class="portal-card"><strong>Colleges Directory</strong><span>Filter 18 colleges &amp; compare fees</span><a href="/colleges.html">Browse Colleges →</a></div>
-        <div class="portal-card"><strong>Courses After 12th</strong><span>B.Tech, MBA, MBBS, BBA/BCA guides</span><a href="/courses.html">Explore Courses →</a></div>
+        <div class="portal-card"><strong>Colleges Directory</strong><span>Filter ${DATA.colleges.length} colleges &amp; compare fees</span><a href="/colleges.html">Browse Colleges →</a></div>
+        <div class="portal-card"><strong>Courses After 12th</strong><span>B.Tech, MBA, MBBS, Law &amp; BBA/BCA guides</span><a href="/courses.html">Explore Courses →</a></div>
         <div class="portal-card"><strong>Counselling &amp; Pricing</strong><span>JoSAA, UPTAC, CUET &amp; NEET guidance</span><a href="/admissions.html">View Admissions →</a></div>
         <div class="portal-card"><strong>Admission Blog</strong><span>Cutoff, fraud-safety &amp; round guides</span><a href="/blog.html">Read Guides →</a></div>
         <div class="portal-card"><strong>Contact Noida HQ</strong><span>Call +91 7500803666 or message Desk</span><a href="/contact.html">Contact Us →</a></div>
       </div>
+      <script>(function(){if(location.pathname.indexOf('/admission-360-UI/')===0){var p='/admission-360-UI';document.querySelectorAll('link[href^="/"],a[href^="/"]').forEach(function(el){var h=el.getAttribute('href');if(h&&h.indexOf(p)!==0)el.setAttribute('href',p+h);});document.querySelectorAll('img[src^="/"],script[src^="/"]').forEach(function(el){var s=el.getAttribute('src');if(s&&s.indexOf(p)!==0)el.setAttribute('src',p+s);});}})();</script>
     </div></section>`
   }), { indexable: false });
 

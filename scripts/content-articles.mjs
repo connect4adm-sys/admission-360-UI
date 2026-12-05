@@ -401,10 +401,101 @@ export const BLOG_PAGES = [
 
       <h2 id="payment-safety">Official Domain &amp; Approval Checklist Before Any Payment</h2>
       <ul>
-        <li>Cross-verify the portal URL against our <a href="../../resources.html">13 Verified Government &amp; Statutory Portals</a> list.</li>
+        <li>Cross-verify the portal URL against our <a href="../../resources.html">Official Government &amp; Statutory Portals</a> list.</li>
         <li>Cross-check online degrees specifically on <a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer">deb.ugc.ac.in</a> before trusting "UGC approved" badges.</li>
         <li>Inspect our <a href="../../admissions.html">Admissions &amp; Counselling Ethics</a> and <a href="../../legal.html#disclaimer">Guidance Disclaimer</a> to see what ethical advisory includes.</li>
       </ul>`
+  },
+  {
+    slug: 'government-vs-private-college-total-cost-india',
+    cat: 'Cost & Comparison',
+    title: 'Govt vs Private College: Total 4-Yr Cost & Fees | Admission-360',
+    description: 'Compare 4-year B.Tech and 5.5-year MBBS costs between government INIs, state colleges & private universities — hidden fees, hostels & loans.',
+    h1: 'Government vs. Private Engineering & Medical Colleges: Real Multi-Year Cost Comparison',
+    heroLead: 'How Indian families should compare total degree outlay across IITs/NITs, State Govt universities, and private/deemed campuses beyond Year-1 tuition.',
+    date: 'December 5, 2026',
+    updated: 'December 2026',
+    read: '6 min read',
+    toc: [
+      ['#direct-answer', 'Direct Total-Cost Comparison'],
+      ['#engineering-split', '4-Year B.Tech Comparison'],
+      ['#medical-split', '5.5-Year MBBS Comparison'],
+      ['#faqs', 'Cost & Loan FAQs']
+    ],
+    sources: [
+      { label: 'IIT Madras Official Fee Portal', url: 'https://fees.iitm.ac.in/' },
+      { label: 'AIIMS New Delhi Official Website', url: 'https://www.aiims.edu/' },
+      { label: 'Vidya Lakshmi Education Loan Portal', url: 'https://www.vidyalakshmi.co.in/' }
+    ],
+    faqs: [
+      { q: 'Are NIT and IIT fees completely free for General-category students?', a: 'No — General/OBC B.Tech fees typically sit around ₹1.3L–₹2.5L/year depending on IIT vs NIT plus hostel/mess, though Central Govt income waivers waive 100% tuition below ₹1L family income and two-thirds between ₹1L–₹5L (check JoSAA institute portals).' },
+      { q: 'Which state engineering universities offer nominal tuition?', a: 'Public institutions such as Jadavpur University (~₹2.4k–₹10k/yr regular B.E.), Anna University CEG regular seats, and state government medical colleges (AIIMS New Delhi ~₹5,856; JIPMER ~₹6,770 Yr-1) keep tuition dramatically below private fees.' },
+      { q: 'What expenses do private university brochures frequently exclude from "Annual Tuition"?', a: 'Hostel + mess fees (₹1.0L–₹2.2L/yr), annual 5%–10% tuition escalation clauses, examination fees, one-time admission/caution deposits, and CGPA cutoffs required to keep Year-1 merit scholarships.' },
+      { q: 'Where can families calculate a realistic 4-year or 5.5-year total budget?', a: 'Use our standalone Total Cost Calculator inside Compare Colleges for Engineering or Private Medical College Fees for MBBS.' }
+    ],
+    body: `
+      <div class="aeo-box" id="direct-answer">
+        <h2>Direct Answer: Compare Multi-Year Total Outlay, Not Year-1 Tuition Alone</h2>
+        <p><strong>A realistic college comparison adds (Tuition × Years) + Hostel &amp; Mess + Exam/Caution Fees + Annual Escalation.</strong> Subsidized central/state universities (e.g., <a href="../../colleges/aiims-new-delhi/">AIIMS New Delhi</a>, <a href="../../colleges/iit-madras/">IIT Madras</a>, Jadavpur University) dramatically lower loan stress compared with private campuses — even when both show good placements.</p>
+        <div class="aeo-meta"><span>Last updated: December 2026</span><span>Author: Dev Chitransh</span><a href="../../compare-colleges/#cost-calculator">Open 4-Yr Total Cost Calculator →</a></div>
+      </div>
+
+      <h2 id="engineering-split">4-Year B.Tech Cost Spectrum (Public vs. Private Indicative)</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Institution Category</th><th>Typical Annual Tuition</th><th>Hostel + Mess / Yr</th><th>Key Financial Factor</th></tr></thead><tbody>
+        <tr><td>State Public Hubs (e.g., Jadavpur Univ / State Govt)</td><td>₹2,400–₹1,20,000</td><td>₹45,000–₹90,000</td><td>State domicile / CET rank; minimal debt</td></tr>
+        <tr><td>IITs / NITs (<a href="../../colleges/iit-delhi/">IIT Delhi</a>, NIT Trichy)</td><td>₹1.35L–₹2.50L (excl. income/SC-ST waivers)</td><td>₹70,000–₹1,10,000</td><td>Family income &lt; ₹1L–₹5L fee remission rules</td></tr>
+        <tr><td>AKTU / State Pvt (e.g., <a href="../../colleges/abes-engineering-college/">ABES Ghaziabad</a>)</td><td>₹1.10L–₹1.60L</td><td>₹1.00L–₹1.40L</td><td>UPTAC TFWS seats &amp; UP Post-Matric scholarships</td></tr>
+        <tr><td>Deemed / Tier-1 Pvt (<a href="../../colleges/bennett-university/">Bennett</a>, <a href="../../colleges/srm-ist-chennai/">SRM IST</a>, IIIT-H)</td><td>₹2.75L–₹5.00L</td><td>₹1.40L–₹2.20L</td><td>Check scholarship CGPA renewal clause carefully</td></tr>
+      </tbody></table></div>
+
+      <h2 id="medical-split">5.5-Year MBBS: Govt vs. Private Reality</h2>
+      <p>Central medical institutes (<a href="../../colleges/aiims-new-delhi/">AIIMS New Delhi</a> ~₹5,856 total initial dues; JIPMER ~₹6,770 Year-1) and State Govt colleges keep 5.5-year education nearly debt-free, whereas Indian Deemed/Private medical seats commonly total ₹45L–₹1.25 Cr+. Compare exact multi-year outlays on our <a href="../../private-medical-college-fees/">Private MBBS Cost Calculator</a> and <a href="../../scholarships-education-loans/">Education Loans Guide</a>.</p>`
+  },
+  {
+    slug: 'after-10th-stream-selection-polytechnic-guide',
+    cat: 'After 10th Guide',
+    title: 'After Class 10 in India: Stream Selection & Polytechnic | Admission-360',
+    description: 'Decide after Class 10 board results — Class 11–12 Science (PCM/PCB), Commerce, Humanities or 3-year Polytechnic Diploma & Lateral B.Tech.',
+    h1: 'After Class 10 in India: Science, Commerce, Arts or Polytechnic Diploma?',
+    heroLead: 'A calm, pressure-free guide for Class 10 students and parents weighing 10+2 stream rules against 3-year AICTE Polytechnic tracks.',
+    date: 'December 5, 2026',
+    updated: 'December 2026',
+    read: '6 min read',
+    toc: [
+      ['#direct-answer', 'Direct Comparison After 10th'],
+      ['#streams-table', 'What Each 10+2 Stream Keeps Open'],
+      ['#polytechnic-note', 'When Polytechnic Makes Sense'],
+      ['#faqs', 'Class 10 Decision FAQs']
+    ],
+    sources: [
+      { label: 'AICTE Official Diploma Approvals', url: 'https://www.aicte-india.org/' },
+      { label: 'JEECUP Polytechnic Portal', url: 'https://jeecup.admissions.nic.in/' },
+      { label: 'NTA Official Portals', url: 'https://www.nta.ac.in/' }
+    ],
+    faqs: [
+      { q: 'Should I take PCM if I dislike Physics and Maths just for career safety?', a: 'Never pick PCM purely from peer or family pressure if core Math/Physics causes burnout — Commerce with Applied Maths or Humanities with Economics/Law/Design still opens high-growth careers (IIM IPM, CLAT Law, CA/CFA, NID/NIFT Design, DU CUET).' },
+      { q: 'What does dropping Mathematics after Class 10 actually close?', a: 'Dropping Class 11–12 Mathematics closes B.Tech/B.E., B.Arch (NATA/JEE P2), commercial aviation, DU B.A. (Hons) Economics, and DU BMS — whereas BBA, BA LLB (CLAT), B.Des, B.Com Hons (Accountancy option at DU), and MBBS (if PCB) remain open.' },
+      { q: 'Can Polytechnic students join IITs or NITs through Lateral Entry?', a: 'No — 3-year Polytechnic graduates can enter 2nd-year B.Tech via Lateral Entry at State & Private technical universities (e.g., AKTU UPTAC, State CETs), while IITs/NITs via JoSAA require Class 12 PCM into Year 1.' },
+      { q: 'How can I explore courses matching my interest right now?', a: 'Use our Stream-to-Exam Eligibility Matcher on the Courses page (supporting both Class 10 and Class 12 decisions) or chat calmly with our Student Companion.' }
+    ],
+    body: `
+      <div class="aeo-box" id="direct-answer">
+        <h2>Direct Answer: Pick Class 11–12 Subjects by What Keeps Your Real Strengths Open</h2>
+        <p><strong>Class 10 marks do not lock your entire career — subject choices do.</strong> Before selecting Science (PCM/PCB/PCMB), Commerce, Humanities/Arts, or a <a href="../../courses/polytechnic-after-10th/">3-Year Polytechnic Diploma</a>, check which degrees mandate Class 12 Mathematics or Biology so neither interest nor eligibility gets blocked accidentally.</p>
+        <div class="aeo-meta"><span>Last updated: December 2026</span><span>Author: Dev Chitransh</span><a href="../../courses.html#streamMatcherForm">Try Class 10 / 12 Stream Matcher →</a></div>
+      </div>
+
+      <h2 id="streams-table">What Each Class 10 Choice Unlocks at Graduation</h2>
+      <div class="data-table-wrap"><table class="data-table"><thead><tr><th>Pathway After Class 10</th><th>Core Subjects</th><th>Major Degrees &amp; Careers Unlocked</th></tr></thead><tbody>
+        <tr><td><strong>Science (PCM / PCMB)</strong></td><td>Physics, Chem, Maths (+ Bio if PCMB)</td><td>B.Tech/B.E. (JEE), B.Arch (NATA), NDA, Aviation, B.Des/B.Com/BA LLB (+ MBBS if PCMB)</td></tr>
+        <tr><td><strong>Science (PCB)</strong></td><td>Physics, Chem, Biology</td><td>MBBS, BDS, BAMS/BHMS (NEET UG), Nursing, Pharmacy, Allied Health, Biotech, Law, BBA/Design</td></tr>
+        <tr><td><strong>Commerce (+ / − Maths)</strong></td><td>Accounts, BST, Eco (+ Maths ideal)</td><td>B.Com Hons (DU CUET), CA/CS/CMA, Finance, IPMAT/BBA, CLAT Law; Maths unlocks BMS &amp; Eco Hons</td></tr>
+        <tr><td><strong>Humanities / Arts</strong></td><td>History, Pol Sci, Psych, Eco, Soc</td><td>BA Hons (DU/JNU/CUET), <a href="../../courses/law-clat/">CLAT 5-Yr Law</a>, Journalism, Civil Services, UI/UX &amp; NIFT/NID Design</td></tr>
+        <tr><td><strong>3-Yr Polytechnic Diploma</strong></td><td>Applied Trade Engg (Govt/Pvt)</td><td>SSC JE / RRB JE Tech roles after 3 yrs OR direct Year-2 B.Tech Lateral Entry (State/Pvt)</td></tr>
+      </tbody></table></div>
+
+      <h2 id="polytechnic-note">When Polytechnic Makes Practical Sense</h2>
+      <p>Choose an AICTE-approved <a href="../../courses/polytechnic-after-10th/">Polytechnic Diploma</a> only if you enjoy hands-on mechanical, electrical, civil, or computer shop work and prefer low govt tuition (₹10k–₹35k/yr) leading to early technician/JE jobs — remember IITs/NITs do not offer 2nd-year Lateral Entry.</p>`
   }
 ];
 
@@ -501,7 +592,7 @@ export const VERTICAL_HUBS = [
         <tr><td><strong>XAT</strong></td><td>XLRI Jamshedpur</td><td>Early January annually (<a href="https://xatonline.in/" target="_blank" rel="noopener noreferrer">xatonline.in</a>)</td><td>XLRI, XIMB, IMT, GIM, TAPMI, Woxsen</td></tr>
         <tr><td><strong>CMAT 2027</strong></td><td>NTA</td><td><strong>Feb 7, 2027</strong> (NTA official calendar)</td><td>JBIMS (All-India), SIMSREE, Welingkar, KJ Somaiya, Tier-2 AICTE PGDMs</td></tr>
         <tr><td><strong>NMAT / SNAP</strong></td><td>GMAC / Symbiosis</td><td>Oct–Dec annually</td><td>NMIMS campuses (NMAT); SIBM Pune, SCMHRD (SNAP)</td></tr>
-        <tr><td><strong>CUET PG</strong></td><td>NTA</td><td><strong>Mar 2–31, 2027</strong> (NTA official calendar)</td><td>TISS, BHU MBA, DU/Central University Management Tracks</td></tr>
+        <tr><td><strong>CUET PG</strong></td><td>NTA</td><td><strong>Mar 1–25, 2027</strong> (buffer Mar 30–31 — NTA calendar)</td><td>TISS, BHU MBA, DU/Central University Management Tracks</td></tr>
       </tbody></table></div>
 
       <div class="section-header"><div><p class="section-eyebrow">Compare &amp; Explore</p><h2 class="section-title">Featured Management Profiles &amp; Guides</h2></div></div>
@@ -597,9 +688,10 @@ export const VERTICAL_HUBS = [
       <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:10px">Interactive 3-College Matrix</h2>
       <div class="preset-row" style="margin-bottom:16px">
         <span style="font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Quick Presets:</span>
-        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="abes,bennett,srm">B.Tech: ABES vs Bennett vs SRM</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="woxsen,alliance,bennett">Private Univ: Woxsen vs Alliance vs Bennett</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="abes,graphicera,bennett">North India Tech: ABES vs GEU vs Bennett</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="iitm,iitd,iitb">IITs: Madras vs Delhi vs Bombay</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="aiimsd,jipmer,cmc">Medical: AIIMS vs JIPMER vs CMC</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="nlsiu,alliance,bennett">Law: NLSIU vs Alliance vs Bennett</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="abes,bennett,srmchennai">Private B.Tech: ABES vs Bennett vs SRM</button>
       </div>
       <div class="compare-shell">
         <div class="compare-select-bar">

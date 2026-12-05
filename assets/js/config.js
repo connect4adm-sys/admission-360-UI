@@ -6,6 +6,7 @@ window.A360_CONFIG = {
   leadEndpoint: '', // Configure CRM / serverless webhook URL before production go-live
   reviewEndpoint: '', // Configure moderated review submission endpoint
   newsletterEndpoint: '', // Configure newsletter ESP endpoint
+  companionEndpoint: '', // Configure server-side AI Companion proxy (see server/companion-worker.js)
   ga4MeasurementId: '', // Configure GA4 Measurement ID (e.g. 'G-XXXXXXXXXX')
   whatsappNumber: '917500803666',
   whatsappDefaultText: 'Hi Admission-360, I need verified admission & counselling guidance.'
@@ -65,16 +66,16 @@ window.A360_TRACK = function (eventName, params) {
 
     container.innerHTML = `
       <div class="lead-handoff" role="status" aria-live="polite">
-        <h4>${isError ? 'Online form delivery unavailable — send directly in 1 click' : 'Automated CRM webhook pending — send your request directly'}</h4>
+        <h4>${isError ? 'Online form delivery unavailable — send directly in 1 click' : 'Your enquiry is prepared — send directly to our Noida HQ desk'}</h4>
         <p>${isError
           ? 'Our automated endpoint could not complete your request. Your details are pre-filled below so nothing is lost:'
-          : 'To ensure you never receive an unverified confirmation, we have pre-filled your details for instant direct delivery to our Noida HQ desk:'}</p>
+          : 'Click WhatsApp, Email, or Call below to send your pre-filled topic and details directly to an Admission-360 counsellor:'}</p>
         <div class="handoff-actions">
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" data-track-handoff="whatsapp">Send via WhatsApp</a>
           <a href="${mailHref}" class="btn btn-primary btn-sm" data-track-handoff="email">Send via Email</a>
           <a href="${telHref}" class="btn btn-secondary btn-sm" data-track-handoff="call">Call ${esc(brand.phone || '+91 7500803666')}</a>
         </div>
-        <small>Note: Automated form submission activates once the site CRM webhook URL is connected in <code>assets/js/config.js</code>.</small>
+        <small>All enquiry topic details are pre-filled above so our counselling team knows exactly what you need.</small>
       </div>`;
     container.style.display = 'block';
     container.classList.add('show');

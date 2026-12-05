@@ -83,14 +83,16 @@
               <a href="${BASE}colleges.html?city=Hyderabad">${ICONS.pin}Hyderabad</a>
               <a href="${BASE}colleges.html?city=Chennai">${ICONS.pin}Chennai</a>
             </div>
-            <div class="mega-col"><h4>Tools &amp; Profiles</h4>
+            <div class="mega-col"><h4>Tools &amp; Top Profiles</h4>
               <a href="${BASE}compare-colleges/">${ICONS.chart}Compare Colleges</a>
-              <a href="${BASE}rankings.html">${ICONS.trophy}NIRF Rankings</a>
+              <a href="${BASE}rankings.html">${ICONS.trophy}NIRF Rankings (11 Categories)</a>
+              <a href="${BASE}colleges/iit-madras/">${ICONS.building}IIT Madras (NIRF #1)</a>
+              <a href="${BASE}colleges/aiims-new-delhi/">${ICONS.steth}AIIMS New Delhi</a>
               <a href="${BASE}colleges/abes-engineering-college/">${ICONS.building}ABES Engineering College</a>
               <a href="${BASE}colleges/bennett-university/">${ICONS.building}Bennett University</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=240&q=75&auto=format&fit=crop" alt="Indian university campus">
+              <img src="https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=240&q=75&auto=format&fit=crop" alt="Indian university campus" width="72" height="54" loading="lazy">
               <div><strong>How to verify UGC &amp; AICTE recognition</strong><p>Check annual vs. total fees, approvals, and accepted exams before applying.</p></div>
             </div>
           </div>
@@ -105,6 +107,9 @@
               <a href="${BASE}courses/mba/">${ICONS.chart}MBA &amp; PGDM Guide</a>
               <a href="${BASE}courses/mbbs/">${ICONS.steth}MBBS Guide</a>
               <a href="${BASE}courses/bba-bca/">${ICONS.briefcase}BBA &amp; BCA Guide</a>
+              <a href="${BASE}courses/law-clat/">${ICONS.scale}Law &amp; CLAT Guide</a>
+              <a href="${BASE}courses/bcom-commerce/">${ICONS.book}B.Com &amp; Commerce</a>
+              <a href="${BASE}courses/polytechnic-after-10th/">${ICONS.cog}After 10th / Polytechnic</a>
             </div>
             <div class="mega-col"><h4>By Level</h4>
               <a href="${BASE}courses.html?level=UG">${ICONS.book}Undergraduate</a>
@@ -145,13 +150,25 @@
               <a href="${BASE}engineering-counselling/">${ICONS.cog}JoSAA &amp; CSAB Strategy</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" width="72" height="54" loading="lazy">
               <div><strong>2026–27 &amp; 2027–28 Official Exam Calendar</strong><p>View confirmed NTA JEE Main, CMAT, CUET PG dates, eligibility &amp; counselling links.</p></div>
             </div>
           </div>
         </div>
       </div>
-      <div class="nav-item"><a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions</a></div>
+      <div class="nav-item">
+        <a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions ${ICONS.chev}</a>
+        <div class="mega mega-sm">
+          <div class="mega-grid">
+            <div class="mega-col"><h4>Counselling &amp; Funding</h4>
+              <a href="${BASE}admissions.html">${ICONS.check}Admissions &amp; Pricing</a>
+              <a href="${BASE}scholarships-education-loans/">${ICONS.trophy}Scholarships &amp; Education Loans</a>
+              <a href="${BASE}live-forms.html">${ICONS.calendar}Application Forms (27)</a>
+              <a href="${BASE}blog/avoid-admission-counselling-scams-india/">${ICONS.scale}Spot Admission Scams</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="nav-item"><a href="${BASE}rankings.html" class="nav-link"${isActive('rankings')}>Rankings</a></div>
       <div class="nav-item"><a href="${BASE}reviews.html" class="nav-link"${isActive('reviews')}>Reviews</a></div>
       <div class="nav-item"><a href="${BASE}study-abroad.html" class="nav-link"${isActive('study-abroad')}>Study Abroad</a></div>
@@ -230,7 +247,7 @@
   <div class="consult-dialog">
     <button class="consult-close" data-close aria-label="Close">×</button>
     <div class="consult-media">
-      <img src="${BASE}assets/img/counsellor-portrait.jpg" alt="Admission-360 Indian education counsellor" loading="eager">
+      <img src="${BASE}assets/img/counsellor-portrait.jpg" alt="Admission-360 Indian education counsellor" width="380" height="480" loading="lazy" decoding="async">
       <div class="consult-live"><span class="live-dot"></span><span>Counsellors Available</span></div>
       <div class="consult-media-caption">
         <h3>Your Personal Admission Roadmap</h3>
@@ -469,8 +486,9 @@
       const submitBtn = form.querySelector('button[type="submit"]');
       const name = nameEl.value.trim();
       const phone = phoneEl.value.trim();
+      const phoneDigits = phone.replace(/[^\d]/g, '');
       if (!name) { nameEl.focus(); window.showToast('Please enter your name.'); return; }
-      if (!/^\d{10}$/.test(phone)) { phoneEl.focus(); window.showToast('Please enter a valid 10-digit mobile number.'); return; }
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) { phoneEl.focus(); window.showToast('Please enter a valid 10–15 digit WhatsApp/mobile number.'); return; }
       const sourceTopic = (sourceInput?.value || document.body?.dataset?.entityLabel || goalEl?.value || 'Direct Enquiry').trim();
       const sourceCategory = consultModal.dataset.sourceCategory || document.body?.dataset?.entityType || 'General Admission';
       await window.A360_SUBMIT_LEAD?.({

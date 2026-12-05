@@ -6,7 +6,13 @@ export const COLLEGE_DETAIL_SLUGS = [
   'graphic-era-university',
   'woxsen-university',
   'srm-ist-chennai',
-  'alliance-university'
+  'alliance-university',
+  'iit-madras',
+  'iit-delhi',
+  'aiims-new-delhi',
+  'iim-ahmedabad',
+  'nlsiu-bengaluru',
+  'nift-delhi'
 ];
 
 export const COLLEGE_PROFILES = {
@@ -226,6 +232,224 @@ export const COLLEGE_PROFILES = {
       { q: 'Does Alliance accept KCET and COMEDK for B.Tech?', a: 'Yes, Karnataka domicile students often apply via KCET while non-Karnataka/All-India applicants use JEE Main, COMEDK, or AUEET. Check seat-quota rules directly on alliance.edu.in.' },
       { q: 'Can I apply to Alliance MBA without CAT?', a: 'Yes — Alliance accepts XAT, NMAT, CMAT, MAT, GMAT, and KMAT in addition to its own Alliance Management Aptitude Test (AMAT) + Personal Interview.' }
     ]
+  },
+
+  'iit-madras': {
+    overview: 'Indian Institute of Technology Madras (established 1959, Chennai, Tamil Nadu) is an Institute of National Importance governed under the Institutes of Technology Act, 1961. In NIRF India Rankings 2025, IIT Madras ranked #1 Overall, #1 Engineering, and #2 among Research Institutions.',
+    distinction: 'Key verification point: Full-time on-campus B.Tech admission requires qualifying BOTH JEE Main and JEE Advanced followed by centralized JoSAA counselling, whereas IIT Madras’s BS in Data Science & Applications runs independently via study.iitm.ac.in with an open qualifier track.',
+    programmes: [
+      ['B.Tech / Dual Degree (CSE, EE, Mech, Aero, Chem, Metallurgy, Naval)', '4–5 Years', '10+2 PCM + Top 20%ile / 75% criteria per JoSAA + JEE Advanced rank', 'JEE Main → JEE Advanced (JoSAA)'],
+      ['BS in Data Science & Applications (Online Mode)', '3–4 Years', 'Class 12 / equivalent + Qualifier Exam (flexible exits)', 'study.iitm.ac.in Qualifier Track'],
+      ['M.Tech / MBA (DoMS) / MS by Research', '2–3 Years', 'B.Tech / Graduate degree with valid test cutoff', 'GATE (COAP) / CAT (MBA) / Research Interview']
+    ],
+    admissionSteps: [
+      'Qualify JEE Main Paper 1 (top 2,50,000 candidates) and clear JEE Advanced cutoffs.',
+      'Submit branch preference order cleanly on josaa.nic.in using verified IITM closing rank history.',
+      'Complete online seat acceptance, JoSAA fee payment, and document upload before physical reporting in Chennai.',
+      'For Online BS Data Science or Research/M.Tech admissions, apply directly via study.iitm.ac.in or research.iitm.ac.in.'
+    ],
+    feeAndHostelNote: 'General-category UG/B.Tech semester fees sit near ₹1.41 lakh per semester including academic and institutional dues, while SC/ST/PwD students and eligible low-income families receive statutory central government tuition waivers (confirm current semester schedule directly at fees.iitm.ac.in).',
+    scholarshipNote: 'Central Govt Merit-cum-Means (MCM) scholarships, SC/ST free-mess/tuition exemptions, and Institute Free Studentships cover eligible students once income certificates are verified.',
+    verificationChecks: [
+      'Confirm JoSAA category & annual income certificate issue date rules (post April 1) prior to upload.',
+      'Distinguish campus B.Tech/Dual Degree seats (via JEE Advanced) from the flexible Online BS Degree track (via study.iitm.ac.in).',
+      'Review official branch-wise Career & Placement statistics directly on placements.iitm.ac.in / nirfindia.org.'
+    ],
+    peerSlugs: ['iit-delhi', 'iim-ahmedabad', 'srm-ist-chennai'],
+    relatedLinks: [
+      ['../../engineering-counselling/', 'JoSAA, CSAB & UPTAC Counselling Guide'],
+      ['../../courses/btech/', 'B.Tech Admission & Fee Guide'],
+      ['../../rankings.html', 'Full NIRF 2025 Rankings (11 Categories)'],
+      ['../../compare-colleges/?ids=iitm,iitd,iitb', 'Compare IIT Madras vs IIT Delhi vs IIT Bombay']
+    ],
+    faqs: [
+      { q: 'What is IIT Madras’s NIRF 2025 rank across categories?', a: 'Per official NIRF India Rankings 2025 (nirfindia.org), IIT Madras ranked #1 in Overall, #1 in Engineering, and #2 among Research Institutions.' },
+      { q: 'Can students join IIT Madras without JEE Advanced?', a: 'Full-time B.Tech requires JEE Advanced via JoSAA. However, IIT Madras offers its recognized BS in Data Science & Applications through an independent qualifier process on study.iitm.ac.in without requiring JEE rank.' },
+      { q: 'Are IIT Madras tuition fee waivers available for middle-income families?', a: 'Yes — under Ministry of Education guidelines applied across IITs, SC/ST/PwD students and students with annual family income below ₹1 lakh receive 100% tuition remission, while ₹1L–₹5L income bands qualify for a 2/3 tuition remission (verify exact terms at fees.iitm.ac.in).' },
+      { q: 'Where are official IIT Madras semester fee circulars published?', a: 'Official tuition, institute dues, and hostel fee circulars are published exclusively on fees.iitm.ac.in and iitm.ac.in.' }
+    ]
+  },
+
+  'iit-delhi': {
+    overview: 'Indian Institute of Technology Delhi (established 1961, Hauz Khas, New Delhi) is an Institute of National Importance and Institution of Eminence. In NIRF 2025, IIT Delhi ranked #2 Engineering, #3 Overall, #3 Research Institutions, and #5 Management (DMS).',
+    distinction: 'Key distinction: While engineering B.Tech admissions route through JEE Advanced (JoSAA), IIT Delhi’s B.Des degree admits via UCEED, and its flagship MBA (Department of Management Studies) admits via CAT scores.',
+    programmes: [
+      ['B.Tech / Dual Degree (CSE, Maths & Computing, EE, Mech, Biotech, Textile)', '4–5 Years', '10+2 PCM + JoSAA eligibility + JEE Advanced', 'JEE Advanced (JoSAA)'],
+      ['B.Des (Bachelor of Design)', '4 Years', '10+2 pass + valid UCEED score', 'UCEED Entrance & Counselling'],
+      ['MBA / MBA Telecom (DMS IIT Delhi)', '2 Years', 'Bachelor degree + valid CAT percentile & PI', 'CAT Score (Direct Shortlisting at DMS)'],
+      ['M.Tech / M.Sc / PhD', '2–5 Years', 'Relevant Bachelor degree + national score', 'GATE (COAP) / IIT JAM']
+    ],
+    admissionSteps: [
+      'Clear JEE Main and qualify JEE Advanced (or sit UCEED for B.Des / CAT for MBA / GATE for M.Tech).',
+      'Lock IIT Delhi branch choices carefully inside JoSAA choice filling based on historical closing ranks.',
+      'Complete seat confirmation on ecampus.iitd.ac.in/scorner and arrange Board of Hostel Management (BHM) dues on bhm.iitd.ac.in.',
+      'Complete original document verification in Hauz Khas, New Delhi.'
+    ],
+    feeAndHostelNote: 'New-entrant General/OBC UG tuition and institutional dues sit around ₹1.12+ lakh per semester (~₹2.25L/yr), excluding separate BHM hostel & mess advances (SC/ST/PwD and <₹1L family income receive full tuition waivers; verify current fee circular at ecampus.iitd.ac.in/scorner).',
+    scholarshipNote: 'IIT Delhi provides MCM scholarships, donor awards, and Central Sector SC/ST fee remissions managed via the Student Corner ERP.',
+    verificationChecks: [
+      'Confirm separate IIT Delhi admissions portal URLs by degree (JoSAA for B.Tech vs uceed.iitb.ac.in for B.Des vs dms.iitd.ac.in for MBA).',
+      'Check annual hostel/mess seat allotment circulars on bhm.iitd.ac.in separately from tuition.',
+      'Cross-check NIRF 2025 Institutional Data PDFs for median salary across UG vs PG tracks.'
+    ],
+    peerSlugs: ['iit-madras', 'iim-ahmedabad', 'bennett-university'],
+    relatedLinks: [
+      ['../../engineering-counselling/', 'JoSAA & Engineering Counselling Strategy'],
+      ['../../courses/btech/', 'B.Tech Eligibility & Fees Guide'],
+      ['../../compare-colleges/?ids=iitd,iitm,dtu', 'Compare IIT Delhi vs IIT Madras vs DTU'],
+      ['../../scholarships-education-loans/', 'Central Scholarships & Education Loans']
+    ],
+    faqs: [
+      { q: 'Does IIT Delhi offer an MBA programme?', a: 'Yes — IIT Delhi’s Department of Management Studies (DMS) offers a flagship MBA ranked #5 in NIRF 2025 Management, admitting students via CAT followed by personal interviews.' },
+      { q: 'Which exam grants admission to IIT Delhi B.Des?', a: 'B.Des admissions at IIT Delhi are strictly via UCEED (conducted by IIT Bombay), not JEE Advanced.' },
+      { q: 'How much is IIT Delhi’s B.Tech semester tuition?', a: 'Standard General/OBC UG fees run roughly ₹1.12+ lakh per semester excluding hostel/mess, subject to income-based and SC/ST/PwD statutory tuition waivers on ecampus.iitd.ac.in.' },
+      { q: 'What was IIT Delhi’s NIRF 2025 Engineering & Management rank?', a: 'IIT Delhi ranked #2 in Engineering, #3 Overall, #3 Research, and #5 in Management in NIRF India Rankings 2025.' }
+    ]
+  },
+
+  'aiims-new-delhi': {
+    overview: 'All India Institute of Medical Sciences (AIIMS New Delhi, established 1956, Ansari Nagar, New Delhi) is an autonomous Institute of National Importance under the Ministry of Health & Family Welfare. Ranked #1 in Medical in NIRF India Rankings 2025, it sets India’s benchmark for subsidized public medical education and tertiary care.',
+    distinction: 'Key parent check: AIIMS New Delhi does NOT run a separate MBBS entrance test — all AIIMS MBBS seats (100% Open All India Quota with zero state domicile lock) allocate strictly via NEET UG rank on MCC (mcc.nic.in). Conversely, PG MD/MS runs through INI-CET at aiimsexams.ac.in.',
+    programmes: [
+      ['MBBS (Bachelor of Medicine & Bachelor of Surgery)', '5.5 Years (incl. 1-yr CRMI)', '10+2 PCB + English (min 60% Gen/OBC; 50% SC/ST) + NEET UG top rank', 'NEET UG via MCC 100% AIIMS Quota'],
+      ['B.Sc (Hons) Nursing / Allied Paramedical', '3–4 Years', '10+2 PCB (AIIMS Nursing criteria — women-only for Hons Nursing at AIIMS Delhi)', 'AIIMS B.Sc Entrance (aiimsexams.ac.in)'],
+      ['MD / MS / DM / M.Ch', '3 Years', 'MBBS + internship + INI-CET rank', 'INI-CET (aiimsexams.ac.in)']
+    ],
+    admissionSteps: [
+      'Register and score competitively in NTA NEET UG (neet.nta.nic.in).',
+      'Register for MCC Centralized Counselling (mcc.nic.in) under the 100% AIIMS / Central Institutions quota track.',
+      'Place AIIMS New Delhi MBBS at the top of MCC choice filling (note historical R1 closing rank sits near AIR ~47 UR).',
+      'Report to Ansari Nagar, New Delhi with originals, medical fitness verification, and nominal fee receipt.'
+    ],
+    feeAndHostelNote: 'AIIMS New Delhi charges nominal statutory MBBS fees of roughly ₹5,856 in total initial charges (~₹1,628 academic/institutional fees + ~₹4,228 initial hostel & caution dues per official prospectus — confirm latest MCC bulletin).',
+    scholarshipNote: 'Due to deep central funding (~₹5,856 MBBS total outlay plus ~₹26,300/month statutory internship stipend — verify latest circular), tuition burden is negligible compared to private MBBS.',
+    verificationChecks: [
+      'Confirm AIIMS MBBS eligibility marks in Class 12 PCB+English (historically 60% Gen/EWS/OBC, 50% SC/ST) separately from generic 50% NEET eligibility.',
+      'Use ONLY mcc.nic.in for MBBS counselling and aiimsexams.ac.in for AIIMS Nursing/Paramedical/INI-CET notices.',
+      'Verify latest internship stipend & hostel rules directly during MCC allotment reporting.'
+    ],
+    peerSlugs: ['iit-delhi', 'srm-ist-chennai', 'iit-madras'],
+    relatedLinks: [
+      ['../../neet-guidance.html', 'NEET UG Cutoffs & MCC 15% AIQ Explorer'],
+      ['../../courses/mbbs/', 'MBBS Eligibility & Total Cost Guide'],
+      ['../../private-medical-college-fees/', 'Compare Govt vs Private 5.5-Yr MBBS Cost'],
+      ['../../compare-colleges/?ids=aiimsd,jipmer,cmc', 'Compare AIIMS vs JIPMER vs CMC Vellore']
+    ],
+    faqs: [
+      { q: 'Does AIIMS New Delhi conduct a separate entrance exam for MBBS?', a: 'No — since the NMC/NT A unified test reform, MBBS admissions across all AIIMS campuses run strictly through NEET UG ranks allotted by MCC (mcc.nic.in).' },
+      { q: 'Why are AIIMS New Delhi MBBS fees only ₹5,856?', a: 'AIIMS campuses are funded directly by the Ministry of Health & Family Welfare as Institutes of National Importance to subsidize public healthcare education and service.' },
+      { q: 'Is there any Delhi State domicile reservation in AIIMS New Delhi MBBS?', a: 'No — all AIIMS MBBS seats are open 100% All India (subject to Central Govt OBC-NCL, EWS, SC, ST, and PwBD statutory quotas).' },
+      { q: 'What exam grants admission to AIIMS MD/MS postgraduate residency?', a: 'Postgraduate MD/MS seats at AIIMS New Delhi, JIPMER, and PGIMER allocate via INI-CET conducted by AIIMS Exams (aiimsexams.ac.in), separate from NEET PG.' }
+    ]
+  },
+
+  'iim-ahmedabad': {
+    overview: 'Indian Institute of Management Ahmedabad (established 1961, Vastrapur, Ahmedabad, Gujarat) is an Institute of National Importance under the IIM Act, 2017 and EQUIS-accredited management school. It holds #1 Rank in Management in NIRF India Rankings 2025.',
+    distinction: 'Key applicant clarity: IIM Ahmedabad’s flagship 2-year MBA (PGP) admits domestic candidates strictly via CAT + Analytical Writing Test (AWT) & Personal Interview (PI) weighting Class 10, Class 12, graduation diversity, work experience, and composite score — CAT score alone never guarantees an interview call.',
+    programmes: [
+      ['MBA (Post Graduate Programme in Management — PGP)', '2 Years Full-Time', 'Bachelor degree (min 50% Gen / 45% reserved) + CAT percentile + academic diversity/work criteria', 'CAT (Domestic) / GMAT (Overseas Indians)'],
+      ['MBA-FABM (Food & Agri-Business Management)', '2 Years Full-Time', 'Bachelor degree in Agriculture/Allied OR any discipline with strong FABM interest', 'CAT + FABM AWT-PI'],
+      ['MBA-PGPX (1-Year Executive MBA)', '1 Year Full-Time', 'Bachelor degree + min 4 yrs full-time work experience + valid GMAT/GRE', 'GMAT / GRE Direct (iima.ac.in)'],
+      ['B.Tech+MBA? (Note: UG not offered — PG & PhD only)', 'Verify Portal', 'No 5-year BBA+MBA IPM at IIMA', 'Postgraduate Only']
+    ],
+    admissionSteps: [
+      'Select IIM Ahmedabad PGP / MBA-FABM directly while registering for CAT (iimcat.ac.in).',
+      'Meet overall + sectional CAT percentile cutoffs and Academic Rating (AR) composite thresholds.',
+      'Attend Analytical Writing Test (AWT) + Personal Interview (PI) rounds across shortlist centres.',
+      'Verify official fee circular and apply for IIMA Need-Based Financial Assistance / education loan schemes.'
+    ],
+    feeAndHostelNote: 'The published 2-year Post Graduate Programme (PGP) total fee sits around ₹27.50 lakh covering tuition, academic material, and standard dorm accommodation (verify current batch schedule at iima.ac.in; PGPX 1-yr executive sits ~₹36.2L–₹38.3L).',
+    scholarshipNote: 'IIM Ahmedabad administers substantial Need-Based Financial Assistance Scholarships scaled strictly to audited family income + assets so no admitted student drops out due to finances.',
+    verificationChecks: [
+      'Read current batch Shortlisting Criteria PDF directly on iima.ac.in (weights vary across AC-1 to AC-6 academic categories).',
+      'Distinguish audited IIMA Placement Reports (Indian Placement Reporting Standards — IPRS) from unverified coaching claims.',
+      'Apply early for Need-Based Financial Assistance and compare PSU/bank education loan interest concessions.'
+    ],
+    peerSlugs: ['woxsen-university', 'iit-delhi', 'bennett-university'],
+    relatedLinks: [
+      ['../../mba-admission-guidance/', 'MBA & PGDM Admission Strategy (CAT / XAT / CMAT)'],
+      ['../../courses/mba/', 'MBA vs PGDM Eligibility & Fees Guide'],
+      ['../../rankings.html', 'NIRF 2025 Management Rankings'],
+      ['../../compare-colleges/?ids=iima,bml,woxsen', 'Compare IIMA vs Private MBA Campuses']
+    ],
+    faqs: [
+      { q: 'What is the 2-year MBA fee at IIM Ahmedabad?', a: 'The published flagship 2-year PGP fee is approximately ₹27.50 lakhs inclusive of tuition, academic support, and standard campus housing (confirm exact batch circular on iima.ac.in).' },
+      { q: 'Does IIM Ahmedabad offer an integrated BBA+MBA (IPM) programme after Class 12?', a: 'No — IIM Ahmedabad focuses strictly on Postgraduate (MBA, MBA-FABM, PGPX) and Doctoral programmes; Class 12 IPM programmes are offered at other IIMs such as Indore and Rohtak.' },
+      { q: 'Why do candidates with 99+ percentile sometimes miss IIMA interview calls?', a: 'IIMA’s stage-1 shortlisting combines CAT score with Class 10, Class 12, Bachelor’s degree marks across discipline-normalized academic categories (AC-1 to AC-6) and work experience — check iima.ac.in criteria PDF.' },
+      { q: 'Are scholarships available against IIMA’s ₹27.50L fee?', a: 'Yes — IIMA offers structured Need-Based Financial Assistance (in addition to SC/ST/Minority government fellowships) evaluated transparently on family income and financial standing.' }
+    ]
+  },
+
+  'nlsiu-bengaluru': {
+    overview: 'National Law School of India University (established 1986, Nagarbhavi, Bengaluru, Karnataka) is India’s pioneer statutory National Law University and holds Rank #1 in Law in NIRF India Rankings 2025, recognized by UGC and Bar Council of India (BCI).',
+    distinction: 'Key exam distinction: The 5-year B.A. LL.B. (Hons) and LL.M. admit strictly via CLAT (consortiumofnlus.ac.in), whereas NLSIU’s 3-Year LL.B. (Hons) for graduates and Master of Public Policy (MPP) admit via NLSIU’s own NLSAT test (admissions.nls.ac.in).',
+    programmes: [
+      ['B.A. LL.B. (Hons) — 5-Yr Integrated', '5 Years', '10+2 pass (45% Gen / 40% SC-ST) + CLAT UG rank', 'CLAT UG (Consortium of NLUs)'],
+      ['3-Year LL.B. (Hons) — Graduate Entry', '3 Years', 'Bachelor degree any stream (45% Gen / 40% reserved) + NLSAT', 'NLSAT-LLB (Part A + Written Part B + PI)'],
+      ['LL.M. / Master of Public Policy (MPP)', '1–2 Years', 'LL.B. (for LLM via CLAT PG) / Graduation (for MPP via NLSAT)', 'CLAT PG / NLSAT-MPP']
+    ],
+    admissionSteps: [
+      'Register for CLAT UG (typically held in early December — e.g. Dec 6, 2026 for 2027 intake) via consortiumofnlus.ac.in.',
+      'Select NLSIU Bengaluru at the top of Consortium counselling preference list; verify state domicile / horizontal reservations cleanly.',
+      'For the 3-Year LL.B. (Hons) graduate pathway, register separately on nlsatadmissions.nls.ac.in.',
+      'Verify annual tuition + mandatory residential charges and apply for NLSIU financial aid if family income qualifies.'
+    ],
+    feeAndHostelNote: 'Annual published fees (tuition, facilities, and mandatory campus accommodation/meals) range roughly between ₹4.51 lakh and ₹5.38 lakh per year depending on degree programme (verify exact academic-year schedule on nls.ac.in).',
+    scholarshipNote: 'NLSIU administers a transparent Financial Aid Policy (fee waivers, loans & stipends) ensuring admitted students with demonstrated financial need receive support regardless of family budget.',
+    verificationChecks: [
+      'Confirm whether targeting 5-yr BA LLB (CLAT) vs 3-yr LLB (NLSAT) — deadlines fall in different months.',
+      'Factor compulsory campus residential charges (~₹4.5L–₹5.38L combined/yr) into 5-year total planning.',
+      'Confirm active BCI standing & NIRF Law data on nls.ac.in and nirfindia.org.'
+    ],
+    peerSlugs: ['alliance-university', 'iim-ahmedabad', 'iit-madras'],
+    relatedLinks: [
+      ['../../courses/law-clat/', 'Law & CLAT Career Guide (BA LLB vs 3-Yr LLB)'],
+      ['../../exams.html#clat', 'CLAT 2027 Official Exam Schedule & Pattern'],
+      ['../../rankings.html', 'NIRF 2025 Law Rankings Top 5'],
+      ['../../compare-colleges/?ids=nlsiu,alliance,bennett', 'Compare NLSIU vs Alliance vs Bennett Law']
+    ],
+    faqs: [
+      { q: 'Does NLSIU Bengaluru require CLAT for its 3-Year LL.B. course?', a: 'No — the 5-year B.A. LL.B. (Hons) admits via CLAT, whereas the 3-year LL.B. (Hons) for graduates admits via NLSIU’s separate NLSAT exam on nls.ac.in.' },
+      { q: 'What is the annual cost of studying BA LLB at NLSIU?', a: 'Annual combined charges including tuition, academic facilities, and residential housing/mess sit roughly around ₹4.51L–₹5.38L per year depending on year/programme — confirm current circular at nls.ac.in.' },
+      { q: 'Is NLSIU Bengaluru ranked #1 in Law by NIRF 2025?', a: 'Yes — NLSIU Bengaluru holds Rank #1 in Law in NIRF India Rankings 2025.' },
+      { q: 'Does NLSIU provide need-based scholarships?', a: 'Yes — NLSIU operates an established Financial Aid Policy combining fee concessions and partnered loan support for admitted students demonstrating financial need.' }
+    ]
+  },
+
+  'nift-delhi': {
+    overview: 'National Institute of Fashion Technology (NIFT Delhi, established 1986, Hauz Khas, New Delhi) is a statutory institute governed under the NIFT Act, 2006 (Ministry of Textiles, Government of India) and India’s flagship campus among NIFT’s multi-city network.',
+    distinction: 'Key regulatory distinction: NIFT awards statutory degrees empowered directly under the NIFT Act, 2006 (so it is NOT ranked in NIRF, which currently has no Fashion/Design category), and its admissions test now runs in coordination with NTA (exams.nta.ac.in / nift.ac.in).',
+    programmes: [
+      ['B.Des (Fashion, Accessory, Leather, Knitwear, Textile, Fashion Comm)', '4 Years', '10+2 pass from any recognized board + NIFT Entrance', 'NIFT GAT + CAT + Situation Test'],
+      ['B.FTech (Apparel Production)', '4 Years', '10+2 pass strictly with Physics, Chemistry & Mathematics (PCM)', 'NIFT GAT (no drawing CAT/Situation Test)'],
+      ['M.Des / MFM / M.FTech', '2 Years', 'Bachelor degree (B.E./B.Tech for M.FTech) + Entrance + PI', 'NIFT Entrance + Personal Interview']
+    ],
+    admissionSteps: [
+      'Verify whether applying to B.Des (any 10+2 stream) or B.FTech (10+2 PCM mandatory).',
+      'Register on the NTA/NIFT portal (typically Jan exam — e.g. Jan 10, 2027 per NTA 2027 calendar).',
+      'Shortlist for Stage-2 Situation Test (model making for B.Des) or Personal Interview (PG).',
+      'Participate in centralized NIFT seat allotment across 18+ campuses prioritizing NIFT Delhi / Mumbai / Bengaluru by rank.'
+    ],
+    feeAndHostelNote: 'Non-NRI tuition and semester institutional dues sit roughly around ₹2.8 lakh–₹3.3 lakh per year (escalation applies annually across semesters; confirm exact 2026–27 fee schedule and hostel/mess charges directly on nift.ac.in).',
+    scholarshipNote: 'NIFT’s SARTHAK financial assistance scheme provides 25% to 100% tuition fee subsidies scaled strictly to audited parental income brackets.',
+    verificationChecks: [
+      'Confirm non-NRI vs NRI/Foreign seat fee structures separately — NRI seat tuition is substantially higher.',
+      'Check Stage-2 Situation Test material handling rules before buying external coaching kits.',
+      'Evaluate total 4-year fees incl. design consumables/materials + Hauz Khas PG/hostel rent.'
+    ],
+    peerSlugs: ['iit-delhi', 'woxsen-university', 'bennett-university'],
+    relatedLinks: [
+      ['../../courses.html?stream=Design', 'Design Courses After Class 12'],
+      ['../../exams.html#nift', 'NIFT 2027 Exam Dates & Pattern'],
+      ['../../scholarships-education-loans/', 'SARTHAK & Govt Education Loans'],
+      ['../../compare-colleges/?ids=niftd,nida,iitd', 'Compare NIFT Delhi vs NID vs IITD B.Des']
+    ],
+    faqs: [
+      { q: 'Why does NIFT Delhi not appear in NIRF Rankings?', a: 'NIRF does not currently publish a dedicated Fashion/Design ranking category; NIFT operates independently under its own Act of Parliament (NIFT Act, 2006) empowering statutory degrees.' },
+      { q: 'Can Non-PCM (Arts or Commerce) students apply to NIFT Delhi?', a: 'Yes — Arts, Commerce, and Science students can all apply to NIFT’s 4-year B.Des programmes; only B.FTech (Apparel Production) mandates 10+2 PCM.' },
+      { q: 'When is NIFT 2027 scheduled according to NTA?', a: 'Per NTA’s 2027 examination calendar, the NIFT Entrance Examination is scheduled for January 10, 2027 (verify live admit notices on nift.ac.in and nta.ac.in).' },
+      { q: 'Does NIFT offer need-based fee concessions?', a: 'Yes — NIFT’s SARTHAK Financial Assistance scheme grants tuition fee subsidies (up to 100% in low-income tiers) subject to annual verification.' }
+    ]
   }
 };
 
@@ -238,13 +462,19 @@ export function getCollegeDetailMeta(slug) {
     'graphic-era-university': 'Graphic Era University: Fees & Admission Guide | Admission-360',
     'woxsen-university': 'Woxsen University: Courses, Fees & Exams | Admission-360',
     'srm-ist-chennai': 'SRM IST Chennai: B.Tech Fees, SRMJEEE & Exams | Admission-360',
-    'alliance-university': 'Alliance University Bangalore: Law, MBA & Fees | Admission-360'
+    'alliance-university': 'Alliance University Bangalore: Law, MBA & Fees | Admission-360',
+    'iit-madras': 'IIT Madras: B.Tech Fees, NIRF #1 Rank & JEE | Admission-360',
+    'iit-delhi': 'IIT Delhi: B.Tech Fees, NIRF Rank & Admissions | Admission-360',
+    'aiims-new-delhi': 'AIIMS New Delhi: MBBS Fees & NEET MCC Cutoff | Admission-360',
+    'iim-ahmedabad': 'IIM Ahmedabad: MBA Fees, CAT Cutoff & Process | Admission-360',
+    'nlsiu-bengaluru': 'NLSIU Bengaluru: CLAT, NLSAT & Fees Guide | Admission-360',
+    'nift-delhi': 'NIFT Delhi: B.Des Fees, Entrance & Process | Admission-360'
   };
   return {
     college: c,
     profile: COLLEGE_PROFILES[slug],
     title: titleMap[slug],
-    description: `${c.name} (${c.city}): annual tuition ${c.fees}, accepted exams, total fee notes & official admission links.`
+    description: `${c.name} (${c.city}): annual tuition fees, accepted entrance exams, accreditation & counselling guide.`
   };
 }
 
@@ -433,6 +663,142 @@ export const COURSE_HUBS = [
       { q: 'Is BBA mandatory before doing an MBA?', a: 'No. MBA admissions accept graduates from all streams — B.Tech, B.Com, BA, B.Sc, and BCA graduates all compete on equal footing in CAT/XAT/CMAT.' },
       { q: 'Can working students pursue Online BBA or Online BCA?', a: 'Yes, provided the university holds active session-wise UGC-DEB approval on deb.ugc.ac.in and you register your mandatory DEB-ID before enrolment.' }
     ]
+  },
+  {
+    slug: 'law-clat',
+    title: 'Law After 12th & Graduation: CLAT, AILET & LLB | Admission-360',
+    description: 'Compare 5-year BA LLB/BBA LLB via CLAT & AILET vs 3-year LLB after graduation — Bar Council (BCI) rules, NLU fees & career scope.',
+    h1: 'Law Admissions in India: 5-Year BA LLB (CLAT) vs. 3-Year LL.B.',
+    heroLead: 'Understand CLAT 2027, AILET, BCI minimum percentage rules, NLU fee ranges, and state law counselling from Class 12 or graduation.',
+    directAnswer: 'Students entering law right after Class 12 pursue a 5-year integrated BA LLB / BBA LLB / B.Com LLB (via CLAT for 24+ NLUs, AILET for NLU Delhi, or MH-CET Law), while graduates from any discipline take a 3-year LL.B. (via NLSAT-LLB, CUET PG DU/BHU, or MH-CET Law). All practice-eligible degrees require Bar Council of India (BCI) recognition.',
+    eligibility: '10+2 any stream (min 45% Gen / 40% SC-ST per BCI) for 5-Yr Integrated; Bachelor degree (min 45%) for 3-Yr LLB',
+    duration: '5 Years (Integrated UG) · 3 Years (Post-Grad LLB)',
+    exams: 'CLAT 2027, AILET 2027, NLSAT-LLB, CUET PG Law, MH-CET Law, SLAT',
+    feeRange: '₹10k–₹60k/yr Central Law faculties (DU/BHU) · ₹2.5L–₹5.38L/yr NLUs incl. hostel · Private variable',
+    specs: ['BA LLB (Hons) — Arts & Humanities focus', 'BBA LLB (Hons) — Corporate & Commercial Law', 'B.Com LLB / B.Sc LLB', '3-Year LL.B. (Graduates) & 1-Yr LL.M.'],
+    collegesFilter: 'Law',
+    relatedGuide: '../colleges/nlsiu-bengaluru/',
+    comparisonTable: {
+      headers: ['Dimension', '5-Year Integrated LLB (BA / BBA LLB)', '3-Year LL.B. (Graduate Entry)'],
+      rows: [
+        ['Entry Qualification', 'Class 12 from any stream (45%+ Gen / 40% SC-ST)', 'Graduation from any recognized university (45%+)'],
+        ['Primary National Exams', 'CLAT UG (24+ NLUs), AILET (NLU Delhi), SLAT, MH-CET 5-Yr', 'CUET PG (DU/BHU Law), NLSAT-LLB (NLSIU), MH-CET 3-Yr'],
+        ['Total Duration to Bar', '5 Years directly after Class 12 (saves 1 full year)', '3 yrs Graduation + 3 yrs LLB = 6 Years total'],
+        ['Statutory Enrolment', 'Clear AIBE (All India Bar Exam) after BCI-approved degree', 'Identical AIBE eligibility & court/corporate bar rights']
+      ]
+    },
+    curriculumPhases: [
+      'Years 1–2 (5-Yr Integrated): Constitutional History, Economics/Business Mgmt, Legal Methods, Torts & Contracts.',
+      'Years 3–5 (Core & Clinicals): Constitutional Law, Criminal Justice (BNS/BNSS/BSA), Corporate Law, IP, Arbitration & Moot Courts.',
+      'Mandatory Practical Training: 20+ weeks BCI-mandated internships across law firms, High Court/Supreme Court chambers, and legal aid clinics.'
+    ],
+    careerPaths: 'Corporate Law Firms (M&A, Banking, Tech Policy), Judicial Services (PCS-J), Litigation (High Court / Supreme Court after AIBE), In-House Legal Counsel, JAG (Armed Forces Legal), PSU Legal Officer & Policy Think Tanks.',
+    mistakesToAvoid: [
+      'Joining any private law college without checking current Bar Council of India (BCI) approval letter (Graduates lose AIBE exam rights cleanly!).',
+      'Overlooking state/central low-fee 3-year & 5-year options like DU Faculty of Law, BHU, ILC Pune, or GLC Mumbai alongside expensive NLUs/private schools.',
+      'Neglecting reading speed in CLAT’s 120 passage-based comprehension format.'
+    ],
+    officialSources: [
+      ['Consortium of NLUs (CLAT Official)', 'https://consortiumofnlus.ac.in/'],
+      ['Bar Council of India (Approved Law Centres)', 'https://www.barcouncilofindia.org/'],
+      ['NLSIU Bengaluru Admissions', 'https://www.nls.ac.in/']
+    ],
+    faqs: [
+      { q: 'Do I need Commerce or Arts in Class 12 to take CLAT for BA LLB?', a: 'No — Science (PCM/PCB), Commerce, and Humanities/Arts students are all equally eligible for CLAT 5-year integrated Law with minimum 45% (40% SC/ST) in Class 12.' },
+      { q: 'Why verify Bar Council of India (BCI) approval separately from UGC?', a: 'Even if a university has UGC recognition, a specific law faculty MUST hold active BCI inspection approval on barcouncilofindia.org for graduates to sit the All India Bar Examination (AIBE) and practice in Indian courts.' },
+      { q: 'Is there any upper age limit for CLAT or 3-year LL.B.?', a: 'Currently the Consortium of NLUs enforces no upper age limit on CLAT UG/PG candidates (verify latest annual BCI/court notices before applying).' },
+      { q: 'Which top 3-year LL.B. options compete with 5-year NLUs?', a: 'NLSIU Bengaluru (3-Year LL.B. via NLSAT), Delhi University Faculty of Law (via CUET PG), BHU Faculty of Law, and GLC Mumbai remain premier pathways for graduates.' }
+    ]
+  },
+  {
+    slug: 'bcom-commerce',
+    title: 'B.Com & Commerce Pathways: CUET, DU CSAS & CA | Admission-360',
+    description: 'Plan B.Com (Hons), B.Com Program, Economics & Finance after Class 12 — CUET UG DU CSAS Maths rules, BHU, CA/CS/CMA pairing & fee ranges.',
+    h1: 'B.Com & Commerce Degrees After 12th: CUET UG, Maths Rules & CA Pairing',
+    heroLead: 'Clarify B.Com (Hons) vs B.Com General vs BMS/Eco Hons subject eligibility on DU CSAS and how students balance CA, CS, or CMA alongside graduation.',
+    directAnswer: 'B.Com (Hons) and B.Com (Program) are 3-year (or 4-year Honours under NEP 2020) undergraduate commerce degrees. Under Delhi University’s CSAS rules, B.Com (Hons) uniquely permits choosing EITHER Accountancy OR Mathematics/Applied Mathematics in CUET UG — whereas B.A. (Hons) Economics and BMS strictly require Mathematics in Class 12.',
+    eligibility: '10+2 pass (CUET subjects must match subjects actually studied and passed in Class 12 for DU CSAS)',
+    duration: '3 Years (or 4 Years Honours with Research under NEP)',
+    exams: 'CUET UG (DU CSAS, BHU, Central Univs), State University Merit, NMIMS NPAT / Christ ET',
+    feeRange: '₹12k–₹45k/yr Central Universities (DU/BHU) · ₹60k–₹2.5L/yr private',
+    specs: ['B.Com (Hons) Accounting & Finance', 'B.Com Corporate / Banking & FinTech', 'Paired with CA (ICAI) / CS (ICSI) / CMA (ICMAI) / CFA'],
+    collegesFilter: 'Commerce',
+    relatedGuide: '../cuet-ug-counselling/',
+    comparisonTable: {
+      headers: ['Course', 'DU CSAS Class 12 / CUET Maths Rule', 'Core Fit & Career Progression'],
+      rows: [
+        ['B.Com (Hons)', 'Accountancy OR Mathematics / Applied Maths accepted', 'Finance, Audit, Big-4, CA/CMA pairing & MBA prep'],
+        ['B.Com (Program)', 'No strict Maths/Accountancy compulsion in select combinations', 'Broad commerce foundation + Banking / Govt SSC / PG'],
+        ['B.A. (Hons) Economics / BMS', 'Mathematics / Applied Mathematics STRICTLY mandatory', 'Quantitative Finance, Consulting, Data & Economics']
+      ]
+    },
+    curriculumPhases: [
+      'Year 1: Financial Accounting, Business Laws, Microeconomics, Corporate Accounting & Cost Accounting.',
+      'Years 2–3: Income Tax Law & Practice, Auditing, Corporate Finance, Financial Markets & Goods and Services Tax (GST).',
+      'Optional Year 4 (NEP Honours with Research): Quantitative research dissertation, advanced corporate valuation & credit portability via ABC/APAAR.'
+    ],
+    careerPaths: 'Chartered Accountancy (CA), Company Secretary (CS), Cost & Management Accountant (CMA), Financial Analyst, Tax/Audit Associate (Big 4), Banking Probationary Exams, and MBA Finance (IIMs via CAT).',
+    mistakesToAvoid: [
+      'Writing CUET UG in a subject you never studied in Class 12 — Delhi University disqualifies subjects missing from your Class 12 marksheet.',
+      'Joining a non-flexible full-time B.Com with strict attendance while attempting full-time CA Articleship without checking ICAI NOC/timing rules.',
+      'Confusing UGC-DEB Online B.Com with regular campus placement degrees if targeting campus society internships.'
+    ],
+    officialSources: [
+      ['University of Delhi Admissions (CSAS)', 'https://admission.uod.ac.in/'],
+      ['NTA CUET UG Portal', 'https://exams.nta.ac.in/CUET-UG/'],
+      ['ICAI (CA Regulations)', 'https://www.icai.org/']
+    ],
+    faqs: [
+      { q: 'Can non-Maths Commerce students get B.Com (Hons) at Delhi University?', a: 'Yes — under DU CSAS rules, candidates can qualify for B.Com (Hons) with Accountancy/Book Keeping instead of Mathematics, provided they took Accountancy in Class 12 and CUET UG (verify current DU Bulletin annually).' },
+      { q: 'Does DU allow picking General/Accountancy for B.A. Economics (Hons) or BMS?', a: 'No — both B.A. (Hons) Economics and BMS/BBA (FIA) at DU mandate Mathematics or Applied Mathematics in Class 12 and CUET.' },
+      { q: 'Can I pursue CA alongside B.Com cleanly?', a: 'Yes — most CA aspirants complete B.Com from DU, State Colleges, or UGC-DEB permitted flexible modes while clearing CA Foundation/Intermediate and complying with ICAI attendance/articleship timing rules.' },
+      { q: 'How long is B.Com now under NEP 2020?', a: 'Standard exit at 3 years earns B.Com/B.Com Hons, while completing the optional 4th year at participating Central/State universities awards a 4-Year Honours with Research degree.' }
+    ]
+  },
+  {
+    slug: 'polytechnic-after-10th',
+    title: 'Polytechnic After 10th: Diploma, Lateral B.Tech & Govt | Admission-360',
+    description: 'Explore Polytechnic Diploma in Engineering after Class 10 — JEECUP, Delhi CET, 2nd-year B.Tech Lateral Entry, SSC JE jobs & fees.',
+    h1: 'Polytechnic Diploma After 10th: Trades, B.Tech Lateral Entry & Fees',
+    heroLead: 'Understand AICTE-approved 3-year Engineering Diplomas directly after Class 10, direct admission into B.Tech 2nd Year, and Junior Engineer pathways.',
+    directAnswer: 'Students who want practical technical skills or an earlier career start after Class 10 can join a 3-year AICTE-approved Polytechnic Diploma in Engineering (via state tests like JEECUP UP or DSEU/State Polytechnics). Graduates can either take SSC/PSU Junior Engineer jobs or enter directly into Year 2 (Semester 3) of B.Tech via State Lateral Entry tests.',
+    eligibility: 'Class 10 pass (Science & Maths typically min 35%–50% depending on state council)',
+    duration: '3 Years (6 Semesters) + Option for 3-Yr Lateral Entry B.Tech (Semesters 3–8)',
+    exams: 'JEECUP (Uttar Pradesh), Bihar DCECE, DSEU/Delhi CET, Haryana DET, Maharashtra CAP Post-SSC',
+    feeRange: '₹10k–₹35k/yr Govt Polytechnics · ₹35k–₹85k/yr Private AICTE Polytechnics',
+    specs: ['Computer Science & Engineering', 'Mechanical & Automobile Engineering', 'Civil Engineering', 'Electrical & Electronics Engineering'],
+    collegesFilter: 'Engineering',
+    relatedGuide: '../engineering-counselling/',
+    comparisonTable: {
+      headers: ['Pathway After Class 10', 'Time to Degree / Work', 'Key Advantage & Constraint'],
+      rows: [
+        ['Class 11–12 PCM → 4-Yr B.Tech', '2 + 4 = 6 Years to B.Tech', 'Broad eligibility (IITs NITs via JEE, AIIMS/CUET if PCMB); stays general until 12th'],
+        ['3-Yr Polytechnic → Work / Govt JE', '3 Years to Employment', 'Low govt fees (~₹12k/yr) + early technical jobs in Railways/SSC JE/State PWDs'],
+        ['3-Yr Polytechnic → B.Tech Lateral Entry', '3 + 3 = 6 Years to B.Tech', 'Skips Class 12 & B.Tech Year 1; note IITs/NITs via JoSAA do NOT accept Lateral Entry into 2nd year']
+      ]
+    },
+    curriculumPhases: [
+      'Year 1: Applied Maths, Applied Physics/Chem, Engineering Drawing, Workshop Practice & Computing Fundamentals.',
+      'Year 2: Core Diploma Branch Labs (Surveying, Thermal/CAD, Electrical Machines, OS/Networking).',
+      'Year 3: Industrial Apprenticeship/Project Training + State Polytechnic placements OR Lateral Entry prep (LEET / CUET Lateral).'
+    ],
+    careerPaths: 'Junior Engineer (JE) in SSC JE, Railways (RRB JE), State PWD/Electricity Boards, Industrial Technician/Supervisor roles, OR Lateral Entry directly into 2nd-year B.Tech at state/private technical universities (AKTU UPTAC Lateral, State CETs).',
+    mistakesToAvoid: [
+      'Assuming a 3-year Polytechnic lets you enter 2nd-year B.Tech at IITs or NITs — JoSAA admits only Class 12 PCM graduates into Year 1; Lateral Entry applies mainly to State & Private engineering universities.',
+      'Enrolling in unapproved private diploma centres lacking AICTE and State Technical Education Board (BTE) affiliation — degrees fail SSC JE verification.',
+      'Confusing ITI (1–2 yr NCVT trade skill) with Polytechnic (3-yr Junior Engineer level Diploma).'
+    ],
+    officialSources: [
+      ['AICTE Approved Institutions & Diplomas', 'https://www.aicte-india.org/'],
+      ['JEECUP UP Polytechnic Portal', 'https://jeecup.admissions.nic.in/'],
+      ['All India Trade / Apprenticeship Portal', 'https://www.apprenticeshipindia.gov.in/']
+    ],
+    faqs: [
+      { q: 'Can a Polytechnic Diploma holder get into B.Tech 2nd year directly?', a: 'Yes — under AICTE Lateral Entry norms, holders of an AICTE-approved 3-year Diploma qualify for direct entry into Semester 3 (2nd Year) of B.Tech at State & Private universities (e.g., via UPTAC Lateral, DTE Maharashtra, Haryana LEET). However, IITs and NITs do not offer 2nd-year Lateral Entry.' },
+      { q: 'What is the difference between ITI and Polytechnic after 10th?', a: 'ITI runs 1–2 years (NCVT trades like Electrician/Fitter for craftsman jobs), whereas Polytechnic runs 3 years (State Board of Technical Education Diploma) leading to Junior Engineer roles and B.Tech Lateral Entry.' },
+      { q: 'Are Government Polytechnics affordable compared to Class 11–12 coaching?', a: 'Yes — State Government Polytechnics typically charge ₹10,000–₹35,000 per year across UP, Bihar, Maharashtra, and Delhi.' },
+      { q: 'Can Class 12 (PCM or Vocational) students join Polytechnic directly in Year 2?', a: 'Many state technical boards allow 10+2 (PCM/Vocational) or 10th + 2-yr ITI candidates direct Lateral Entry into Year 2 of Diploma Engineering — verify current state brochure (e.g. JEECUP Group K).' }
+    ]
   }
 ];
 
@@ -466,7 +832,7 @@ export const STUDY_ABROAD_COUNTRIES = [
       ['DHS Study in the States (SEVIS & OPT)', 'https://studyinthestates.dhs.gov/'],
       ['USCIS Optional Practical Training (OPT)', 'https://www.uscis.gov/']
     ],
-    peers: ['canada', 'uk', 'germany'],
+    peers: ['canada', 'uk', 'germany', 'europe'],
     faqs: [
       { q: 'How much bank balance do Indian students need to show for a US I-20 and F-1 visa?', a: 'You must demonstrate liquid financial capability (personal/sponsor savings or sanctioned education loan letters) covering at least Year-1 estimated Cost of Attendance printed on your official Form I-20, plus a believable multi-year funding plan.' },
       { q: 'Is GRE mandatory for MS in the USA?', a: 'No — many US Computer Science, Data, and Engineering MS departments are test-optional or waived GRE permanently, though strong GRE scores still help borderline GPAs or merit scholarships.' },
@@ -488,7 +854,7 @@ export const STUDY_ABROAD_COUNTRIES = [
     intakes: 'September (main across all courses) · January (select postgraduate programmes)',
     visaUrl: 'https://www.gov.uk/student-visa',
     visaCostNote: 'Student Visa application fee + annual Immigration Health Surcharge (IHS) providing NHS medical access (check exact GBP rate at gov.uk)',
-    workNote: '20 hrs/week term-time work (degree level); Graduate Route open work permission (no bank maintenance proof required — check gov.uk/graduate-visa)',
+    workNote: '20 hrs/week term-time work (degree level); Graduate Route open work permission (2 years if applying on/before Dec 31, 2026; 18 months for standard BA/MSc from Jan 1, 2027; 3 years for PhD — zero maintenance funds required on gov.uk/graduate-visa)',
     educationSystem: 'England, Wales, and Northern Ireland run 3-year Bachelor (4-year in Scotland) and intensive 1-year taught Master’s degrees (MSc/MA/MBA). Undergraduate applications route centrally through UCAS (up to 5 choices), while PG applications go directly to universities.',
     timeline12m: [
       '10–8 Months Before: Finalize shortlist (UCAS Oct/Jan deadlines for UG/Oxbridge; rolling Nov–May for PG MSc).',
@@ -518,9 +884,9 @@ export const STUDY_ABROAD_COUNTRIES = [
     description: 'Essential guide for Indian applicants to Canada — SDS closure, PAL attestation rules, GIC & living proof, IRCC permit caps & PGWP rules.',
     h1: 'Study in Canada from India: DLI Selection, Costs & Permit Rules',
     heroLead: 'Verify Designated Learning Institution (DLI) status, PAL requirements, and post-Nov 2024 IRCC PGWP eligibility before applying.',
-    directAnswer: 'IRCC has fundamentally tightened Canadian study permits: the fast-track Student Direct Stream (SDS) is discontinued, most college/UG applicants must obtain a Provincial/Territorial Attestation Letter (PAL/TAL), and Post-Graduation Work Permit (PGWP) eligibility now enforces language tests (CLB 7 for degrees, CLB 5 for diplomas) plus field-of-study rules for non-degree programmes.',
+    directAnswer: 'IRCC has fundamentally tightened Canadian study permits: the fast-track Student Direct Stream (SDS) is discontinued, single applicants must prove CAD 22,895/year living capacity (effective Sept 1, 2025) plus Year-1 tuition, most college/UG applicants must obtain a Provincial/Territorial Attestation Letter (PAL/TAL), and Post-Graduation Work Permit (PGWP) eligibility enforces language tests (CLB 7 for degrees, CLB 5 for diplomas) plus field-of-study rules for non-degree programmes.',
     tuition: 'Approx. CAD 18,000–45,000 / yr depending on college vs. university',
-    living: 'Mandatory Year-1 tuition + updated IRCC cost-of-living threshold (GIC + liquid savings — verify exact CAD sum on canada.ca)',
+    living: 'Mandatory Year-1 tuition + IRCC minimum CAD 22,895/yr single-student cost-of-living proof (effective Sept 1, 2025; verify exact CAD sum on canada.ca)',
     tests: 'IELTS / PTE / TOEFL for admission + Mandatory Language Score (CLB 7 / CLB 5) later at PGWP stage',
     intakes: 'September (Fall, major) · January (Winter) · May (Summer)',
     visaUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html',
@@ -577,7 +943,7 @@ export const STUDY_ABROAD_COUNTRIES = [
       ['APS India Official Portal', 'https://aps-india.de/'],
       ['DAAD Study in Germany Database', 'https://www.daad.de/en/']
     ],
-    peers: ['uk', 'usa', 'canada'],
+    peers: ['uk', 'usa', 'canada', 'europe'],
     faqs: [
       { q: 'How much money must be deposited in a German Blocked Account (Sperrkonto)?', a: 'The statutory annual requirement is €11,904 for 12 months (€992 per month withdrawal cap), translating to roughly ₹10.5–12.2 lakh depending on EUR/INR exchange rates plus international wire buffer fees.' },
       { q: 'Can Indian Class 12 CBSE/ISC students enter a German public B.Tech/Bachelor directly?', a: 'Because German Abitur represents 13 years of schooling, Indian 12-year board students generally must either complete 1 year of a recognized Indian Bachelor’s degree in a related field, pass JEE Advanced (for select tracks), or complete a 1-year *Studienkolleg* in Germany.' },
@@ -614,7 +980,7 @@ export const STUDY_ABROAD_COUNTRIES = [
       ['Study Australia Official Portal', 'https://www.studyaustralia.gov.au/'],
       ['CRICOS Registered Courses Directory', 'https://cricos.education.gov.au/']
     ],
-    peers: ['uk', 'canada', 'usa'],
+    peers: ['uk', 'canada', 'usa', 'new-zealand'],
     faqs: [
       { q: 'How much money is officially required for an Australian Student Visa (Subclass 500)?', a: 'Per the Department of Home Affairs, single students must prove AUD 29,710 for 12 months living costs + Year-1 tuition + return airfare (or show parent/partner personal annual income >= AUD 87,856 via official tax assessments).' },
       { q: 'What replaced the old GTE statement in Australia?', a: 'The Genuine Student (GS) requirement replaced GTE, evaluating targeted written answers on your previous study, why you chose Australia/that specific course, career expected outcomes, and genuine intent.' },
