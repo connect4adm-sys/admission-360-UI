@@ -1,5 +1,5 @@
 /* ============================================================
-   ADMISSION-360 — STUDENT COMPANION (BOTTOM-LEFT MASCOT)
+   ADMISSION-360 — STUDENT COMPANION (BOTTOM-RIGHT MASCOT)
    Empathetic, honest, bilingual (English / Hindi / Hinglish)
    with immediate crisis helpline guardrail & optional callback.
    ZERO client-side API keys: optional server proxy configured via
@@ -251,18 +251,17 @@
           <button type="button" class="a360-speech-dismiss" id="a360SpeechClose" aria-label="Minimize companion greeting">&times;</button>
         </div>
         <div class="a360-mascot-row">
-          <button type="button" class="a360-mascot-btn" id="a360MascotBtn" aria-label="Open Admission-360 Student Companion chat" aria-expanded="false">
-            <img src="${BASE}assets/img/a360-companion-mascot.png" alt="Admission-360 Student Companion" width="54" height="54" loading="lazy">
-            <span class="a360-mascot-badge" aria-hidden="true"></span>
-          </button>
           <button type="button" class="a360-restore-pill" id="a360RestorePill" hidden>Need a breather? Chat</button>
+          <button type="button" class="a360-mascot-btn" id="a360MascotBtn" aria-label="Open Admission-360 Student Companion chat" aria-expanded="false">
+            <video class="a360-mascot-video" src="${BASE}assets/img/Cat%203d.webm" autoplay loop muted playsinline disablepictureinpicture width="88" height="88" aria-hidden="true"></video>
+          </button>
         </div>
       </div>
 
       <section class="a360-chat-drawer" id="a360ChatDrawer" role="dialog" aria-modal="false" aria-label="Admission-360 Student Companion Chat" hidden>
         <div class="a360-chat-head">
           <div class="a360-chat-title">
-            <img src="${BASE}assets/img/a360-companion-mascot.png" alt="" width="38" height="38">
+            <video class="a360-head-video" src="${BASE}assets/img/Cat%203d.webm" autoplay loop muted playsinline disablepictureinpicture width="42" height="42" aria-hidden="true"></video>
             <div>
               <strong>Admission-360 Companion</strong>
               <small>English · हिन्दी · Hinglish · Calm Guidance</small>
