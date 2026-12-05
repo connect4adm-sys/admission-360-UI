@@ -6,7 +6,8 @@ window.A360_CONFIG = {
   leadEndpoint: '', // Configure CRM / serverless webhook URL before production go-live
   reviewEndpoint: '', // Configure moderated review submission endpoint
   newsletterEndpoint: '', // Configure newsletter ESP endpoint
-  companionEndpoint: '', // Configure server-side AI Companion proxy (see server/companion-worker.js)
+  companionEndpoint: '', // Optional server proxy (server/companion-worker.js) for live Gemini chat & neural TTS
+  companionTtsEnabled: false, // Browser Web Speech TTS works out-of-the-box; set true once companionEndpoint is deployed
   ga4MeasurementId: '', // Configure GA4 Measurement ID (e.g. 'G-XXXXXXXXXX')
   whatsappNumber: '917500803666',
   whatsappDefaultText: 'Hi Admission-360, I need verified admission & counselling guidance.'

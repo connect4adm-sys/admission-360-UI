@@ -11,6 +11,7 @@
     {
       "id": "acpatil",
       "slug": "",
+      "short": "ACPCE",
       "name": "A. C. Patil College of Engineering",
       "city": "Navi Mumbai",
       "state": "Maharashtra",
@@ -27,6 +28,7 @@
     {
       "id": "apshah",
       "slug": "",
+      "short": "APSIT",
       "name": "A. P. Shah Institute of Technology",
       "city": "Thane",
       "state": "Maharashtra",
@@ -43,6 +45,7 @@
     {
       "id": "ajim",
       "slug": "",
+      "short": "AJIM",
       "name": "A.J. Institute of Management",
       "city": "Mangalore",
       "state": "Karnataka",
@@ -59,6 +62,7 @@
     {
       "id": "abes",
       "slug": "abes-engineering-college",
+      "short": "ABES",
       "name": "ABES Engineering College",
       "city": "Ghaziabad",
       "state": "Delhi NCR",
@@ -75,6 +79,7 @@
     {
       "id": "abesit",
       "slug": "",
+      "short": "ABESIT",
       "name": "ABES Institute of Technology (ABESIT)",
       "city": "Ghaziabad",
       "state": "Delhi NCR",
@@ -91,6 +96,7 @@
     {
       "id": "ace",
       "slug": "",
+      "short": "ACE",
       "name": "ACE Engineering College",
       "city": "Hyderabad",
       "state": "Telangana",
@@ -107,6 +113,7 @@
     {
       "id": "bennett",
       "slug": "bennett-university",
+      "short": "BU",
       "name": "Bennett University",
       "city": "Greater Noida",
       "state": "Delhi NCR",
@@ -123,6 +130,7 @@
     {
       "id": "woxsen",
       "slug": "woxsen-university",
+      "short": "WU",
       "name": "Woxsen University",
       "city": "Hyderabad",
       "state": "Telangana",
@@ -139,6 +147,7 @@
     {
       "id": "srmchennai",
       "slug": "srm-ist-chennai",
+      "short": "SRM",
       "name": "SRM Institute of Science & Technology",
       "city": "Chennai",
       "state": "Tamil Nadu",
@@ -155,6 +164,7 @@
     {
       "id": "dypatilpune",
       "slug": "",
+      "short": "DPU",
       "name": "Dr. D. Y. Patil Vidyapeeth",
       "city": "Pune",
       "state": "Maharashtra",
@@ -171,6 +181,7 @@
     {
       "id": "alliance",
       "slug": "alliance-university",
+      "short": "AU",
       "name": "Alliance University",
       "city": "Bangalore",
       "state": "Karnataka",
@@ -187,6 +198,7 @@
     {
       "id": "madrasmed",
       "slug": "",
+      "short": "MMC",
       "name": "Madras Medical College",
       "city": "Chennai",
       "state": "Tamil Nadu",
@@ -203,6 +215,7 @@
     {
       "id": "srmap",
       "slug": "",
+      "short": "SRM-AP",
       "name": "SRM University AP",
       "city": "Amaravati",
       "state": "Andhra Pradesh",
@@ -219,6 +232,7 @@
     {
       "id": "lpu",
       "slug": "",
+      "short": "LPU",
       "name": "Lovely Professional University (LPU)",
       "city": "Phagwara",
       "state": "Punjab",
@@ -235,6 +249,7 @@
     {
       "id": "chitkara",
       "slug": "",
+      "short": "CU",
       "name": "Chitkara University",
       "city": "Chandigarh",
       "state": "Punjab",
@@ -251,6 +266,7 @@
     {
       "id": "snu",
       "slug": "",
+      "short": "SNU",
       "name": "Shiv Nadar University",
       "city": "Greater Noida",
       "state": "Delhi NCR",
@@ -267,6 +283,7 @@
     {
       "id": "graphicera",
       "slug": "graphic-era-university",
+      "short": "GEU",
       "name": "Graphic Era Deemed University",
       "city": "Dehradun",
       "state": "Uttarakhand",
@@ -283,6 +300,7 @@
     {
       "id": "bml",
       "slug": "",
+      "short": "BMU",
       "name": "BML Munjal University",
       "city": "Gurugram",
       "state": "Delhi NCR",
@@ -299,6 +317,7 @@
     {
       "id": "iitm",
       "slug": "iit-madras",
+      "short": "IITM",
       "name": "IIT Madras (Indian Institute of Technology)",
       "city": "Chennai",
       "state": "Tamil Nadu",
@@ -315,6 +334,7 @@
     {
       "id": "iitd",
       "slug": "iit-delhi",
+      "short": "IITD",
       "name": "IIT Delhi (Indian Institute of Technology)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -331,6 +351,7 @@
     {
       "id": "iitb",
       "slug": "",
+      "short": "IITB",
       "name": "IIT Bombay (Indian Institute of Technology)",
       "city": "Mumbai",
       "state": "Maharashtra",
@@ -347,6 +368,7 @@
     {
       "id": "iitp",
       "slug": "",
+      "short": "IITP",
       "name": "IIT Patna (Indian Institute of Technology)",
       "city": "Patna",
       "state": "Bihar",
@@ -363,6 +385,7 @@
     {
       "id": "iisc",
       "slug": "",
+      "short": "IISc",
       "name": "Indian Institute of Science (IISc Bengaluru)",
       "city": "Bangalore",
       "state": "Karnataka",
@@ -379,6 +402,7 @@
     {
       "id": "nitt",
       "slug": "",
+      "short": "NITT",
       "name": "NIT Tiruchirappalli (NIT Trichy)",
       "city": "Tiruchirappalli",
       "state": "Tamil Nadu",
@@ -395,6 +419,7 @@
     {
       "id": "nitc",
       "slug": "",
+      "short": "NITC",
       "name": "NIT Calicut (National Institute of Technology)",
       "city": "Kozhikode",
       "state": "Kerala",
@@ -411,6 +436,7 @@
     {
       "id": "nitp",
       "slug": "",
+      "short": "NITP",
       "name": "NIT Patna (National Institute of Technology)",
       "city": "Patna",
       "state": "Bihar",
@@ -427,6 +453,7 @@
     {
       "id": "mnnit",
       "slug": "",
+      "short": "MNNIT",
       "name": "MNNIT Allahabad (Motilal Nehru NIT)",
       "city": "Prayagraj",
       "state": "Uttar Pradesh",
@@ -443,6 +470,7 @@
     {
       "id": "mnit",
       "slug": "",
+      "short": "MNIT",
       "name": "MNIT Jaipur (Malaviya National Institute of Technology)",
       "city": "Jaipur",
       "state": "Rajasthan",
@@ -459,6 +487,7 @@
     {
       "id": "manit",
       "slug": "",
+      "short": "MANIT",
       "name": "MANIT Bhopal (Maulana Azad NIT)",
       "city": "Bhopal",
       "state": "Madhya Pradesh",
@@ -475,6 +504,7 @@
     {
       "id": "svnit",
       "slug": "",
+      "short": "SVNIT",
       "name": "SVNIT Surat (Sardar Vallabhbhai NIT)",
       "city": "Surat",
       "state": "Gujarat",
@@ -491,6 +521,7 @@
     {
       "id": "dtu",
       "slug": "",
+      "short": "DTU",
       "name": "Delhi Technological University (DTU)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -507,6 +538,7 @@
     {
       "id": "nsut",
       "slug": "",
+      "short": "NSUT",
       "name": "Netaji Subhas University of Technology (NSUT)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -523,6 +555,7 @@
     {
       "id": "iiith",
       "slug": "",
+      "short": "IIITH",
       "name": "IIIT Hyderabad (International Institute of IT)",
       "city": "Hyderabad",
       "state": "Telangana",
@@ -539,6 +572,7 @@
     {
       "id": "jadavpur",
       "slug": "",
+      "short": "JU",
       "name": "Jadavpur University",
       "city": "Kolkata",
       "state": "West Bengal",
@@ -555,6 +589,7 @@
     {
       "id": "bitmesra",
       "slug": "",
+      "short": "BITM",
       "name": "Birla Institute of Technology, Mesra (BIT Mesra)",
       "city": "Ranchi",
       "state": "Jharkhand",
@@ -571,6 +606,7 @@
     {
       "id": "hbtu",
       "slug": "",
+      "short": "HBTU",
       "name": "Harcourt Butler Technical University (HBTU)",
       "city": "Kanpur",
       "state": "Uttar Pradesh",
@@ -587,6 +623,7 @@
     {
       "id": "coep",
       "slug": "",
+      "short": "COEP",
       "name": "COEP Technological University, Pune",
       "city": "Pune",
       "state": "Maharashtra",
@@ -603,6 +640,7 @@
     {
       "id": "vjti",
       "slug": "",
+      "short": "VJTI",
       "name": "VJTI Mumbai (Veermata Jijabai Tech Institute)",
       "city": "Mumbai",
       "state": "Maharashtra",
@@ -619,6 +657,7 @@
     {
       "id": "ictmumbai",
       "slug": "",
+      "short": "ICT",
       "name": "Institute of Chemical Technology (ICT Mumbai)",
       "city": "Mumbai",
       "state": "Maharashtra",
@@ -635,6 +674,7 @@
     {
       "id": "annauniv",
       "slug": "",
+      "short": "AU-CEG",
       "name": "Anna University (CEG Campus, Guindy)",
       "city": "Chennai",
       "state": "Tamil Nadu",
@@ -651,6 +691,7 @@
     {
       "id": "du",
       "slug": "",
+      "short": "DU",
       "name": "University of Delhi (North & South Campuses)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -667,6 +708,7 @@
     {
       "id": "bhu",
       "slug": "",
+      "short": "BHU",
       "name": "Banaras Hindu University (BHU & IMS-BHU)",
       "city": "Varanasi",
       "state": "Uttar Pradesh",
@@ -683,6 +725,7 @@
     {
       "id": "jmi",
       "slug": "",
+      "short": "JMI",
       "name": "Jamia Millia Islamia (JMI)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -699,6 +742,7 @@
     {
       "id": "iima",
       "slug": "iim-ahmedabad",
+      "short": "IIMA",
       "name": "IIM Ahmedabad (Indian Institute of Management)",
       "city": "Ahmedabad",
       "state": "Gujarat",
@@ -715,6 +759,7 @@
     {
       "id": "aiimsd",
       "slug": "aiims-new-delhi",
+      "short": "AIIMS",
       "name": "AIIMS New Delhi (All India Institute of Medical Sciences)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -731,6 +776,7 @@
     {
       "id": "jipmer",
       "slug": "",
+      "short": "JIPMER",
       "name": "JIPMER Puducherry",
       "city": "Puducherry",
       "state": "Puducherry",
@@ -747,6 +793,7 @@
     {
       "id": "cmc",
       "slug": "",
+      "short": "CMC",
       "name": "Christian Medical College (CMC Vellore)",
       "city": "Vellore",
       "state": "Tamil Nadu",
@@ -763,6 +810,7 @@
     {
       "id": "kgmu",
       "slug": "",
+      "short": "KGMU",
       "name": "King George’s Medical University (KGMU)",
       "city": "Lucknow",
       "state": "Uttar Pradesh",
@@ -779,6 +827,7 @@
     {
       "id": "nlsiu",
       "slug": "nlsiu-bengaluru",
+      "short": "NLSIU",
       "name": "NLSIU Bengaluru (National Law School of India University)",
       "city": "Bangalore",
       "state": "Karnataka",
@@ -795,6 +844,7 @@
     {
       "id": "niftd",
       "slug": "nift-delhi",
+      "short": "NIFT",
       "name": "NIFT Delhi (National Institute of Fashion Technology)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -811,6 +861,7 @@
     {
       "id": "nida",
       "slug": "",
+      "short": "NID",
       "name": "NID Ahmedabad (National Institute of Design)",
       "city": "Ahmedabad",
       "state": "Gujarat",
@@ -827,6 +878,7 @@
     {
       "id": "jamiahamdard",
       "slug": "",
+      "short": "JH",
       "name": "Jamia Hamdard",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -843,6 +895,7 @@
     {
       "id": "iari",
       "slug": "",
+      "short": "IARI",
       "name": "ICAR-IARI New Delhi (Indian Agricultural Research Institute)",
       "city": "New Delhi",
       "state": "Delhi NCR",
@@ -1138,6 +1191,7 @@
       "date": "Session 1: Jan 20–24 & 28, 2027 (notice; initial calendar also listed Jan 22–30, buffer Jan 31) · Session 2: Apr 2–7, 2027 — verify final admit card at jeemain.nta.nic.in",
       "eligibility": "Class 12 PCM (2025, 2026, or appearing 2027)",
       "officialUrl": "https://jeemain.nta.nic.in/",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1148,6 +1202,7 @@
       "date": "Conducted May/June post JEE Main results (2027 official date not announced yet; verify jeeadv.ac.in)",
       "eligibility": "Top 2,50,000 qualifiers of JEE Main Paper 1 + Class 12 criteria",
       "officialUrl": "https://jeeadv.ac.in/",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1158,6 +1213,7 @@
       "date": "2027 official dates not announced yet (historically two sessions in May–June; verify bitsadmission.com)",
       "eligibility": "10+2 PCM with min 75% aggregate + 60% each in P, C, M",
       "officialUrl": "https://www.bitsadmission.com/",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1168,6 +1224,7 @@
       "date": "Notification released Oct 20, 2026; applications open through Mar 31, 2027 (verify vit.ac.in for slot dates)",
       "eligibility": "10+2 PCM/PCB (60% Gen / 50% reserved aggregate)",
       "officialUrl": "https://viteee.vit.ac.in/",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1178,6 +1235,7 @@
       "date": "Multi-phase cycles (verify exact 2027 phase dates on applications.srmist.edu.in)",
       "eligibility": "10+2 PCM/PCB (60% aggregate in PCM)",
       "officialUrl": "https://applications.srmist.edu.in/",
+      "counsellingPath": "colleges/srm-ist-chennai/",
       "path": "colleges/srm-ist-chennai/"
     },
     {
@@ -1188,6 +1246,7 @@
       "date": "2027 official dates not announced yet (notice typically Jan; exam ~May — verify comedk.org)",
       "eligibility": "10+2 PCM + English (45% UR / 40% Karnataka reserved)",
       "officialUrl": "https://www.comedk.org/",
+      "counsellingPath": "state-engineering-counselling/",
       "path": "state-engineering-counselling/"
     },
     {
@@ -1198,6 +1257,7 @@
       "date": "2027 phase dates check manipal.edu (typically multi-phase Apr–May)",
       "eligibility": "10+2 PCM/English (50% aggregate in PM + opt subject)",
       "officialUrl": "https://manipal.edu/mu/admission/indian-students/online-entrance-exam-overview.html",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1208,6 +1268,7 @@
       "date": "2027 official notification awaited (typically Apr–May; verify wbjeeb.nic.in)",
       "eligibility": "10+2 PCM (WB & All India seats for private / WB domicile govt quotas)",
       "officialUrl": "https://wbjeeb.nic.in/",
+      "counsellingPath": "state-engineering-counselling/",
       "path": "state-engineering-counselling/"
     },
     {
@@ -1218,6 +1279,7 @@
       "date": "Tentative schedule released by CET Cell Nov 16, 2026 (PCM/PCB windows ~Apr–May 2027; verify cetcell.mahacet.org)",
       "eligibility": "10+2 PCM/PCB (Maharashtra CAP + All India JEE Main route)",
       "officialUrl": "https://cetcell.mahacet.org/",
+      "counsellingPath": "state-engineering-counselling/",
       "path": "state-engineering-counselling/"
     },
     {
@@ -1228,6 +1290,7 @@
       "date": "2027 notification awaited (expected Jan–Feb; verify cetonline.karnataka.gov.ke/kea)",
       "eligibility": "Karnataka domicile criteria + 10+2 PCM/PCB",
       "officialUrl": "https://cetonline.karnataka.gov.in/kea/",
+      "counsellingPath": "state-engineering-counselling/",
       "path": "state-engineering-counselling/"
     },
     {
@@ -1238,6 +1301,7 @@
       "date": "2027 official notifications not announced yet (historically May; verify APSCHE / TGCHE)",
       "eligibility": "10+2 PCM/PCB + AP/TS local/non-local eligibility rules",
       "officialUrl": "https://eapcet-sche.aptonline.in/EAPCET/",
+      "counsellingPath": "state-engineering-counselling/",
       "path": "state-engineering-counselling/"
     },
     {
@@ -1248,6 +1312,7 @@
       "date": "Starts post JEE Main / CUET results (~June–Aug; check uptac.admissions.nic.in)",
       "eligibility": "JEE Main rank (B.Tech) / CUET (MBA/MCA/BBA) + UP Govt & Private quota",
       "officialUrl": "https://uptac.admissions.nic.in/",
+      "counsellingPath": "engineering-counselling/",
       "path": "engineering-counselling/"
     },
     {
@@ -1258,6 +1323,7 @@
       "date": "Information Notice Oct 23, 2026 (check final 2027 May Sunday exam date bulletin on neet.nta.nic.in)",
       "eligibility": "10+2 PCB + English, min age 17 yrs by Dec 31 of admission year",
       "officialUrl": "https://neet.nta.nic.in/",
+      "counsellingPath": "neet-guidance.html",
       "path": "neet-guidance.html"
     },
     {
@@ -1268,6 +1334,7 @@
       "date": "2027 official NBEMS schedule check natboard.edu.in",
       "eligibility": "MBBS pass + 1-year compulsory rotating internship",
       "officialUrl": "https://natboard.edu.in/",
+      "counsellingPath": "neet-guidance.html",
       "path": "neet-guidance.html"
     },
     {
@@ -1278,6 +1345,7 @@
       "date": "Notification released Dec 1, 2026; application window Dec 10, 2026–Jan 31, 2027 (verify cuet.nta.nic.in)",
       "eligibility": "10+2 pass or appearing (match subjects strictly to Class 12 for DU CSAS)",
       "officialUrl": "https://exams.nta.ac.in/CUET-UG/",
+      "counsellingPath": "cuet-ug-counselling/",
       "path": "cuet-ug-counselling/"
     },
     {
@@ -1288,6 +1356,7 @@
       "date": "Mar 1–25, 2027 (NTA 2027 Calendar; buffer Mar 30–31, 2027 — verify nta.ac.in)",
       "eligibility": "Bachelor degree in relevant discipline",
       "officialUrl": "https://exams.nta.ac.in/CUET-PG/",
+      "counsellingPath": "admissions.html",
       "path": "admissions.html"
     },
     {
@@ -1298,6 +1367,7 @@
       "date": "2026 cycle Nov 29, 2026; check iimcat.ac.in for 2027 late-Nov notification",
       "eligibility": "Bachelor degree (50% Gen / 45% reserved; final-year eligible)",
       "officialUrl": "https://iimcat.ac.in/",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1308,6 +1378,7 @@
       "date": "January 3, 2027 (verify xatonline.in admit notice)",
       "eligibility": "Recognized Bachelor degree (3 yrs min)",
       "officialUrl": "https://xatonline.in/",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1318,6 +1389,7 @@
       "date": "February 7, 2027 (NTA 2027 official calendar; verify nta.ac.in)",
       "eligibility": "Graduate in any discipline",
       "officialUrl": "https://exams.nta.ac.in/CMAT/",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1328,6 +1400,7 @@
       "date": "Conducted in Dec (check snaptest.org for 2026–27 test slots)",
       "eligibility": "Bachelor degree (50% Gen / 45% SC-ST)",
       "officialUrl": "https://www.snaptest.org/",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1338,6 +1411,7 @@
       "date": "Annual 70+ day window (Oct–Dec; verify mba.com/exams/nmat)",
       "eligibility": "Bachelor degree (50% min)",
       "officialUrl": "https://www.mba.com/exams/nmat",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1348,6 +1422,7 @@
       "date": "Multiple quarterly CBT/PBT/IBT cycles (check mat.aima.in & atmaaims.com)",
       "eligibility": "Graduate in any discipline",
       "officialUrl": "https://mat.aima.in/",
+      "counsellingPath": "mba-admission-guidance/",
       "path": "mba-admission-guidance/"
     },
     {
@@ -1358,6 +1433,7 @@
       "date": "December 6, 2026 (Sunday, 2:00–4:00 PM — Consortium official schedule)",
       "eligibility": "10+2 (45% Gen / 40% SC-ST) for 5-yr UG; LLB for LLM",
       "officialUrl": "https://consortiumofnlus.ac.in/",
+      "counsellingPath": "courses/law-clat/",
       "path": "courses/law-clat/"
     },
     {
@@ -1368,6 +1444,7 @@
       "date": "December 13, 2026 (Sunday — nationallawuniversitydelhi.in)",
       "eligibility": "10+2 (45% Gen / 40% SC-ST)",
       "officialUrl": "https://nationallawuniversitydelhi.in/",
+      "counsellingPath": "courses/law-clat/",
       "path": "courses/law-clat/"
     },
     {
@@ -1378,6 +1455,7 @@
       "date": "January 10, 2027 (NTA official calendar; verify nta.ac.in / nift.ac.in)",
       "eligibility": "10+2 any stream (B.Des); 10+2 PCM (B.FTech)",
       "officialUrl": "https://nift.ac.in/",
+      "counsellingPath": "colleges/nift-delhi/",
       "path": "colleges/nift-delhi/"
     },
     {
@@ -1388,6 +1466,7 @@
       "date": "Prelims: December 20, 2026 (Sunday — verify admissions.nid.edu)",
       "eligibility": "10+2 any stream (B.Des); Bachelor degree/Diploma (M.Des)",
       "officialUrl": "https://admissions.nid.edu/",
+      "counsellingPath": "courses.html?stream=Design",
       "path": "courses.html?stream=Design"
     },
     {
@@ -1398,6 +1477,7 @@
       "date": "January 17, 2027 (Sunday, 9:00 AM–12:00 Noon — uceed.iitb.ac.in)",
       "eligibility": "10+2 (All streams allowed for select IIT B.Des; PCM for some seats)",
       "officialUrl": "https://www.uceed.iitb.ac.in/",
+      "counsellingPath": "colleges/iit-delhi/",
       "path": "colleges/iit-delhi/"
     },
     {
@@ -1408,6 +1488,7 @@
       "date": "2027 official COA/NTA dates awaited (verify nata.in & exams.nta.ac.in/NCHM)",
       "eligibility": "NATA: 10+2 PCM (50% min); NCHM JEE: 10+2 English",
       "officialUrl": "https://www.nata.in/",
+      "counsellingPath": "courses.html",
       "path": "courses.html"
     },
     {
@@ -1418,6 +1499,7 @@
       "date": "GATE 2027: Feb 6, 7, 13, 14, 20, 21, 2027 (IIT Madras) · JAM 2027: Feb 14, 2027",
       "eligibility": "GATE: 3rd-yr/grad B.Tech/M.Sc · JAM: Bachelor Science degree",
       "officialUrl": "https://gate2027.iitm.ac.in/",
+      "counsellingPath": "courses.html?level=PG",
       "path": "courses.html?level=PG"
     }
   ],
@@ -1505,6 +1587,8 @@
       "slug": "canada",
       "name": "Canada",
       "region": "North America",
+      "tagline": "World-class education in a safe, multicultural environment.",
+      "intakes": "September (Fall, major) · January (Winter) · May (Summer)",
       "tuition": "Approx. CAD 18,000–45,000 / yr depending on college vs. university",
       "living": "Mandatory Year-1 tuition + IRCC minimum CAD 22,895/yr single-student cost-of-living proof (effective Sept 1, 2025; verify exact CAD sum on canada.ca)",
       "workNote": "PGWP open work permit (1–3 yrs): Master’s grads qualify for 3-yr PGWP; non-degree grads face strict eligible field-of-study lists + CLB 5; changing DLIs requires a new study permit",
@@ -1514,6 +1598,8 @@
       "slug": "usa",
       "name": "USA",
       "region": "North America",
+      "tagline": "Unleash your potential in the land of innovation.",
+      "intakes": "Fall (Aug–Sep, main intake & peak funding) · Spring (Jan)",
       "tuition": "Approx. $20,000–$55,000+ / yr depending on public vs. private university",
       "living": "Approx. $12,000–$22,000 / yr depending on city & university I-20 estimate",
       "workNote": "Up to 20 hrs/week on-campus during term; 12-month Standard OPT + 24-month STEM OPT extension (verify current USCIS rules)",
@@ -1523,6 +1609,8 @@
       "slug": "uk",
       "name": "United Kingdom",
       "region": "Europe",
+      "tagline": "Study at iconic institutions with global recognition.",
+      "intakes": "September (main across all courses) · January (select postgraduate programmes)",
       "tuition": "Approx. £14,000–£35,000+ / yr depending on Russell Group vs. modern universities",
       "living": "UKVI statutory 9-month London vs. outside-London monthly maintenance funds (verify current GBP on gov.uk)",
       "workNote": "20 hrs/week term-time work (degree level); Graduate Route open work permission (2 years if applying on/before Dec 31, 2026; 18 months for standard BA/MSc from Jan 1, 2027; 3 years for PhD — zero maintenance funds required on gov.uk/graduate-visa)",
@@ -1532,6 +1620,8 @@
       "slug": "australia",
       "name": "Australia",
       "region": "Oceania",
+      "tagline": "A sunny study destination with strong global rankings.",
+      "intakes": "February (Semester 1, main) · July (Semester 2)",
       "tuition": "Approx. AUD 28,000–52,000 / yr depending on Group of 8 vs. regional public universities",
       "living": "Statutory 12-month living cost threshold: AUD 29,710 (primary student) + travel + Year-1 tuition (verified on homeaffairs.gov.au)",
       "workNote": "Up to 48 hours per fortnight during semesters; Subclass 485 Temporary Graduate Visa regional incentives & degree-level durations (verify homeaffairs.gov.au)",
@@ -1541,6 +1631,8 @@
       "slug": "germany",
       "name": "Germany",
       "region": "Europe",
+      "tagline": "Engineering excellence with low tuition fees.",
+      "intakes": "Winter Semester (Oct, major) · Summer Semester (Apr)",
       "tuition": "€0–€400/semester at most public universities (€1,500/sem in Baden-Württemberg; higher at private schools)",
       "living": "Statutory Blocked Account (*Sperrkonto*): €11,904 for 12 months (€992/month payout — verify current BAföG cap on india.diplo.de)",
       "workNote": "Up to 140 full / 280 half days student work per year; 18-month Job-Seeker Residence Permit after completing recognized German degree",
@@ -1550,6 +1642,8 @@
       "slug": "new-zealand",
       "name": "New Zealand",
       "region": "Oceania",
+      "tagline": "Adventure and excellence in a stunning landscape.",
+      "intakes": "February (Semester 1, major) · July (Semester 2)",
       "tuition": "Approx. NZD 28,000–45,000 / yr across all 8 public universities & ITPs",
       "living": "Immigration New Zealand minimum living proof: NZD 20,000/year (pro-rata NZD 1,667/mo) + Year-1 tuition (check immigration.govt.nz)",
       "workNote": "Up to 20 hrs/week during term; 1–3 year Post-Study Work Visa depending on NZQF qualification level (Masters Level 9 = 3 yrs)",
@@ -1559,6 +1653,8 @@
       "slug": "uae",
       "name": "UAE",
       "region": "Asia",
+      "tagline": "Modern campuses in a global business hub.",
+      "intakes": "September (main) · January · May (rolling private cycles)",
       "tuition": "Approx. AED 38,000–85,000 / yr depending on UK/US/Australian branch or local university",
       "living": "Approx. AED 30,000–55,000 / yr for studio/shared dorms, metro transport & meals in Dubai/Abu Dhabi",
       "workNote": "Part-time internships permitted with university NOC & MOHRE youth/student permit; job-seeker & UAE Golden Visa for outstanding graduates",
@@ -1568,6 +1664,8 @@
       "slug": "france",
       "name": "France",
       "region": "Europe",
+      "tagline": "Creative learning in a world-famous cultural destination.",
+      "intakes": "September (main) · January / February (select business MScs)",
       "tuition": "Public univs: ~€2,770/€3,770/yr (or partial exoneration); Grandes Écoles MSc/MiM: €12,000–€26,000/yr",
       "living": "French consulate monthly proof: minimum €615/month (~€7,380/yr) + CAF housing rent subsidy eligibility",
       "workNote": "Up to 964 hrs/year (~20 hrs/wk) part-time; 12–24 month RECE post-study residence card + 5-year short-stay Schengen alumni circulation visa for eligible Indian Masters graduates",
@@ -1577,6 +1675,8 @@
       "slug": "netherlands",
       "name": "Netherlands",
       "region": "Europe",
+      "tagline": "English-friendly education in a progressive country.",
+      "intakes": "September (main; deadlines often Jan 15–Apr 1) · February (select courses)",
       "tuition": "Approx. €9,000–€22,000 / yr for non-EU students at Research & Applied Sciences universities",
       "living": "Dutch IND statutory living proof ~€12,200–€14,500/yr (~€1,100–€1,225/mo — verify exact IND figure on ind.nl)",
       "workNote": "Up to 16 hrs/week term-time (with employer TWV work permit); 1-year Orientation Year (Zoekjaar) open work visa after graduating",
@@ -1586,6 +1686,8 @@
       "slug": "switzerland",
       "name": "Switzerland",
       "region": "Europe",
+      "tagline": "Premium education in the heart of Europe.",
+      "intakes": "September (Autumn, main) · February (select Master/hospitality cohorts)",
       "tuition": "Public univs (ETH Zurich, EPFL): ~CHF 1,460–4,400 / yr; Private Hospitality: CHF 25,000–45,000 / yr",
       "living": "Cantonal minimum bank proof: ~CHF 21,000–24,000 / yr (high living cost in Zurich, Geneva & Lausanne)",
       "workNote": "Up to 15 hrs/week after first 6 months of study (Master students); 6-month post-study job-seeker permit upon graduation",
@@ -1595,6 +1697,8 @@
       "slug": "ireland",
       "name": "Ireland",
       "region": "Europe",
+      "tagline": "Ireland combines high-quality education with a friendly English-speaking community and strong tech industry links.",
+      "intakes": "September (Autumn, major across UCD, TCD, Galway, UCC) · January (select tech MSc)",
       "tuition": "Approx. €13,000–€28,000 / yr across Irish public universities & Technological Universities",
       "living": "Irish ISD/INIS minimum €10,000/year immediate funds + Year-1 tuition prepaid (verify exact figure on irishimmigration.ie)",
       "workNote": "20 hrs/week during term (40 hrs holidays); Stamp 1G Graduate Permission gives 12 months (Bachelor’s) or 24 months (Master’s/PhD)",
@@ -1604,6 +1708,8 @@
       "slug": "sweden",
       "name": "Sweden",
       "region": "Europe",
+      "tagline": "Sweden is recognized for innovation, sustainable technology, and strong support for English-speaking international students.",
+      "intakes": "August/September (Autumn, main — single Oct–Jan 15 portal window)",
       "tuition": "Approx. SEK 95,000–195,000 / yr (~₹7.5–15.5 lakh) depending on subject track",
       "living": "Migrationsverket statutory living proof ~SEK 10,314+/month for all study months (check migrationsverket.se)",
       "workNote": "No statutory hour cap on student work (study progress required for renewal); 12-month residence permit to look for work or start business after degree",
@@ -1613,6 +1719,8 @@
       "slug": "finland",
       "name": "Finland",
       "region": "Europe",
+      "tagline": "Finland offers world-leading education methods, a high standard of living, and strong support for student wellbeing.",
+      "intakes": "August/September (Autumn — joint Jan application round) · January (limited)",
       "tuition": "Approx. €8,000–€18,000 / yr at research & UAS universities (generous Year-1/early-bird fee waivers)",
       "living": "Finnish Immigration Service (Migri) proof: €800/month (€9,600/year — raised from €560 in late 2024; verify migri.fi)",
       "workNote": "Up to 30 hrs/week averaged across calendar year; 2-year post-graduation job-seeker/entrepreneur residence permit",
@@ -1622,6 +1730,8 @@
       "slug": "singapore",
       "name": "Singapore",
       "region": "Asia",
+      "tagline": "Singapore blends high-quality education with strong business connections, safe campuses and global career opportunities.",
+      "intakes": "August (Autonomous UG/PG main) · January (select Master’s & private cohorts)",
       "tuition": "Autonomous Univs: ~SGD 18,000–45,000 / yr (lower with MOE Tuition Grant); Private Institutes: SGD 12,000–25,000 / yr",
       "living": "Approx. SGD 12,000–18,000 / yr for hostels/shared HDB rooms, MRT transit & hawker meals",
       "workNote": "Up to 16 hrs/week term-time (only at approved autonomous universities); Long-Term Visit Pass (LTVP) up to 1 yr post-graduation for autonomous/poly grads",
@@ -1631,6 +1741,8 @@
       "slug": "cyprus",
       "name": "Cyprus",
       "region": "Europe",
+      "tagline": "Cyprus provides affordable English-medium programs in a Mediterranean study destination with a relaxed island lifestyle.",
+      "intakes": "September / October (Autumn) · February (Spring)",
       "tuition": "Approx. €3,500–€9,000 / yr across public and CYQAA-accredited private colleges/universities",
       "living": "Approx. €5,500–€8,000 / yr (budget-friendly Mediterranean dorms/shared apartments)",
       "workNote": "Part-time work permitted up to 20 hrs/week in regulated service/retail/hospitality sectors after initial months & Labor Dept registration",
@@ -1640,6 +1752,8 @@
       "slug": "japan",
       "name": "Japan",
       "region": "Asia",
+      "tagline": "Japan blends traditional culture with cutting-edge technology and a strong reputation in engineering, business and design.",
+      "intakes": "April (Main academic year, Japanese tracks) · September / October (Major English-track intake)",
       "tuition": "National Public Univs: ~JPY 535,800/yr (~₹3 lakh); Private Univs: JPY 800,000–1,600,000/yr",
       "living": "Approx. JPY 1,000,000–1,400,000/yr (monthly living ~JPY 85k–120k outside central Tokyo splurges)",
       "workNote": "Up to 28 hrs/week with \"Permission to Engage in Activity Other Than That Permitted\"; smooth conversion to Engineer/Specialist work status on hiring",
@@ -1649,6 +1763,8 @@
       "slug": "south-korea",
       "name": "South Korea",
       "region": "Asia",
+      "tagline": "South Korea is a hub for technology, design and innovation, offering strong industry links and a dynamic student culture.",
+      "intakes": "March (Spring, main Korean academic year) · September (Fall intake)",
       "tuition": "National Univs: ~$3,500–$7,000 / yr; Top Private Univs (Yonsei/Korea): ~$7,500–$14,000 / yr",
       "living": "MOJ D-2 financial proof ~$20,000 / year equivalent in bank balance (or $16k–$20k non-Seoul — check StudyInKorea & KVAC India)",
       "workNote": "Up to 20–30 hrs/week (scales by TOPIK language score & GPA); D-10 Job-Seeker Visa (up to 2 yrs extendable) post-graduation",
@@ -1658,6 +1774,8 @@
       "slug": "latvia",
       "name": "Latvia",
       "region": "Europe",
+      "tagline": "Latvia offers affordable English-medium degrees in a historic Baltic setting with growing research and technology programs.",
+      "intakes": "September (Autumn, major) · February (Spring)",
       "tuition": "Approx. €2,200–€6,000 / yr across public technical, IT & business universities (€12k+ medicine)",
       "living": "Latvia OCMA financial threshold ~€700–€740/month (~€8,400–€8,880/yr in personal bank balance)",
       "workNote": "Up to 20 hrs/week during semesters (40 hrs during holidays); post-graduation 9-month job-seeker temporary residence option",
@@ -1667,6 +1785,8 @@
       "slug": "malta",
       "name": "Malta",
       "region": "Europe",
+      "tagline": "Malta is a fast-growing study destination with English-medium programs, Mediterranean climate, and affordable living.",
+      "intakes": "October (University of Malta Autumn intake) · February / June (private colleges)",
       "tuition": "Approx. €5,500–€11,500 / yr across public University of Malta & MFHEA-licensed colleges",
       "living": "Approx. €7,500–€10,500 / yr (shared accommodation, Tallinja bus pass & essentials)",
       "workNote": "Up to 20 hrs/week permitted only after first 90 days AND employer-applied Jobsplus Work Licence (~€230 fee)",
@@ -1676,6 +1796,8 @@
       "slug": "denmark",
       "name": "Denmark",
       "region": "Europe",
+      "tagline": "Denmark is known for creative learning, sustainability, and strong English-language programs in welcoming cities.",
+      "intakes": "September (Autumn, main) · February (select MScs — apply Sept–Oct)",
       "tuition": "Approx. DKK 60,000–135,000 / yr (~€8,000–€18,000) across Danish universities & university colleges",
       "living": "SIRI official monthly requirement ~DKK 6,820+/month (~DKK 81,840/yr) verified on nyidanmark.dk",
       "workNote": "Up to 20 hrs/week during term (full-time Jun–Aug); Denmark grants a generous 3-year post-study job-seeking residence period to non-EU Bachelor/Master/PhD grads",
@@ -1685,6 +1807,8 @@
       "slug": "turkey",
       "name": "Turkey",
       "region": "Europe",
+      "tagline": "Turkey offers affordable international education with strong medicine, engineering and business programs in historic city settings.",
+      "intakes": "September / October (Autumn, main) · February (select PG)",
       "tuition": "Public Univs: ~$800–$3,000 / yr; Private Foundation Univs (Koç, Sabancı, Bilkent): $8,000–$20,000 / yr (merit waivers common)",
       "living": "Approx. $4,500–$7,500 / yr (low dormitory & daily transport/meal expenses)",
       "workNote": "Limited formal student work rights on BA/BS until work permit exemption/master stage — verify Göç İdaresi Ikamet rules",
@@ -1694,6 +1818,8 @@
       "slug": "czech-republic",
       "name": "Czech Republic",
       "region": "Europe",
+      "tagline": "The Czech Republic delivers affordable, high-quality education in historic cities with strong programs in engineering, medicine and business.",
+      "intakes": "September / October (Autumn, main) · February (select courses)",
       "tuition": "English programmes: ~€2,500–€9,000 / yr (Engineering/Business); €0 tuition ONLY if studying in Czech language",
       "living": "Ministry of Interior proof ~CZK 100,000–130,000+ (~€4,500–€5,500+ liquid savings; Prague rents higher ~€500–€800/mo)",
       "workNote": "Up to 20–full free market access once enrolled in MŠMT-accredited full-time degree; 9-month post-study job-seeker permit & free labour-market access for Czech graduates",
@@ -1703,6 +1829,8 @@
       "slug": "spain",
       "name": "Spain",
       "region": "Europe",
+      "tagline": "Spain offers vibrant city campuses, affordable living and programs strong in business, hospitality, and the arts.",
+      "intakes": "September / October (main) · January / February (select MBA/Master)",
       "tuition": "Public Univs: ~€1,500–€6,000 / yr (region/degree based); Private Business (IE, ESADE, IESE): €20,000–€55,000+",
       "living": "Consular IPREM proof: €600+/month (€7,200+/yr minimum, higher in Madrid/Barcelona for rent)",
       "workNote": "Up to 30 hrs/week automatic work authorization attached directly to Student TIE; 1-year *Búsqueda de Empleo* job-search residence post-Master’s",
@@ -1712,6 +1840,8 @@
       "slug": "hungary",
       "name": "Hungary",
       "region": "Europe",
+      "tagline": "Hungary provides affordable, internationally recognized programs with strong medical and technical education offerings.",
+      "intakes": "September (Autumn, main) · February (select technical/business PG)",
       "tuition": "Approx. €3,500–€9,000 / yr self-funded (€14k–€18k Medicine); €0 with Stipendium Hungaricum",
       "living": "Approx. €5,500–€7,500 / yr in Budapest, Debrecen or Szeged (high Euro value compared to Western capitals)",
       "workNote": "Up to 30 hrs/week during term (full-time 90 days/yr during holidays); 9-month Study-to-Work job-seeking residence permit post-graduation",
@@ -1721,6 +1851,8 @@
       "slug": "italy",
       "name": "Italy",
       "region": "Europe",
+      "tagline": "Italy combines world-renowned arts and design education with historic campuses and modern international degree programs.",
+      "intakes": "September / October (Autumn, single major intake)",
       "tuition": "Public Univs: ~€900–€4,000 / yr (income-scaled via ISEE Parificato — drops near €150/yr with DSU grant)",
       "living": "Consular proof: ~€6,079–€7,500+/yr (~€467–€600+/mo statutory floor; Milan/Rome actual spend €800–€1,100/mo)",
       "workNote": "Up to 20 hrs/week (~1,040 hrs/yr); 1-year *Attesa Occupazione* / job-search residence permit after completing Italian Master’s/Bachelor’s",
@@ -1730,6 +1862,8 @@
       "slug": "lithuania",
       "name": "Lithuania",
       "region": "Europe",
+      "tagline": "Lithuania offers affordable international education in a growing Baltic hub with strong modern university programs.",
+      "intakes": "September (Autumn, main) · February (Spring)",
       "tuition": "Approx. €2,500–€6,000 / yr for Engineering, Business & IT (€12k+ for Medicine/Dentistry)",
       "living": "Approx. €5,000–€7,200 / yr; MIGRIS minimum living proof ~0.5× statutory base monthly (~€520–€550+/mo)",
       "workNote": "Up to 40 hrs/week FULL-TIME work permission now allowed for full-time degree holders in Lithuania! + 12-month post-study TRP",
@@ -1739,6 +1873,8 @@
       "slug": "malaysia",
       "name": "Malaysia",
       "region": "Asia",
+      "tagline": "Malaysia provides value-for-money education in a multicultural environment, with growing international partnerships.",
+      "intakes": "February / March · July / August · September / October",
       "tuition": "Public Univs (UM, UTM, UPM): ~$3,500–$6,500 / yr; International Branches (Monash/Nottingham): ~$9,000–$14,000 / yr",
       "living": "Approx. MYR 18,000–28,000 / yr (~$4,000–$6,200/yr — very budget-friendly KL/Penang student flats & Indian food)",
       "workNote": "Restricted strictly up to 20 hrs/week ONLY during semester breaks/long holidays in limited hospitality/retail roles; **1-year Graduate Pass** available for eligible graduates",
@@ -1748,6 +1884,8 @@
       "slug": "mauritius",
       "name": "Mauritius",
       "region": "Africa",
+      "tagline": "Mauritius offers an island study experience with international programs, English-medium education and a relaxed lifestyle.",
+      "intakes": "February / March · August / September · October",
       "tuition": "Approx. $2,500–$7,500 / yr across public Mauritian universities & licensed UK-partner campuses",
       "living": "Approx. $4,000–$6,000 / yr (budget island apartments, bus transit & close cultural familiarity)",
       "workNote": "Up to 20 hrs/week permitted for full-time recognized tertiary students; Young Professional Occupation Permit (YPOP) up to 3 yrs upon job offer in Mauritius",
@@ -1757,6 +1895,8 @@
       "slug": "europe",
       "name": "Europe",
       "region": "Europe",
+      "tagline": "Discover broad academic choice across historic and modern campuses.",
+      "intakes": "September / October (Autumn, single biggest European cycle) · January / February (secondary)",
       "tuition": "€0–€4,000 / yr at German/Italian/French public univs; €8,000–€22,000 / yr in Netherlands, Ireland & Nordics",
       "living": "€6,000–€14,500 / yr depending strictly on country statutory visa rules (e.g., Germany €11,904 Blocked Account vs Italy/Spain €600+/mo)",
       "workNote": "Most EU/Schengen nations allow ~20–30 hrs/week during term + 9–24 months (36 mo in Denmark!) post-study job-seeker permits",
@@ -1766,6 +1906,8 @@
       "slug": "asia",
       "name": "Asia",
       "region": "Asia",
+      "tagline": "Study in the fastest-growing education region in the world.",
+      "intakes": "February / March · April (Japan) · August / September",
       "tuition": "Public Hubs (Japan/Korea/Malaysia): ~$2,500–$8,500 / yr; Singapore/UAE Branches: ~$10,000–$35,000 / yr",
       "living": "Approx. $4,500–$14,000 / yr depending heavily on Tokyo/Singapore/Dubai vs Kuala Lumpur/Daejeon",
       "workNote": "Strong legal term work in Japan (28 hrs/wk) & Korea (20–30 hrs/wk); restricted term work at Singapore private schools & Malaysia; smooth post-study tech visas in Japan/Korea/UAE",

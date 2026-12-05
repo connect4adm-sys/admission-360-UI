@@ -204,7 +204,7 @@
         <tr>
           <td><span class="rank-num">#${r.rank}</span></td>
           <td><strong>${r.name}</strong></td>
-          <td>${r.score.toFixed(2)}</td>
+          <td>${typeof r.score === 'number' ? r.score.toFixed(2) : (r.scoreText || 'See NIRF 2025 PDF')}</td>
           <td>${r.loc}</td>
           <td><span class="badge badge-sage">${I.check}NIRF 2025</span></td>
         </tr>`).join('');

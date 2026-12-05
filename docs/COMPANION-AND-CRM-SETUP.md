@@ -1,43 +1,48 @@
-# Admission-360 Companion AI & Lead CRM Integration Guide
+# Admission-360 — Mitra AI Companion, Voice & CRM Setup Guide
 
-This static website stores **zero API keys** inside client-side files (`assets/js/*`). Both the **Student Companion AI proxy** and the **CRM Lead Capture webhook** are decoupled through [`assets/js/config.js`](../assets/js/config.js).
+Mitra (`assets/js/companion.js`) stores **zero API keys** on the client side. Voice input, natural speech synthesis, active student memory, page context awareness, and the crisis guardrail all run out-of-the-box in browsers, while optional server AI reasoning and neural Gemini 3.8 TTS upgrade seamlessly via `assets/js/config.js`.
 
 ---
 
-## 1. Current Default Mode (Zero Secrets, Safe Static Hosting)
+## 1. Voice Architecture (Works Out-of-the-Box + Optional Neural Upgrade)
 
-By default in `assets/js/config.js`:
+| Layer | Technology Used | Behaviour |
+|---|---|---|
+| **Voice Input (STT)** | Browser `SpeechRecognition` / `webkitSpeechRecognition` (`en-IN` for English/Hinglish & `hi-IN` toggle) | Tap the Mic button to speak naturally; supports live interim captions, barge-in interruption while Mitra speaks, permission-denied recovery, and shared context with typed input. |
+| **Voice Output (Default)** | Browser `window.speechSynthesis` | Automatically selects the warmest Indian/natural voice (`Neerja`, `Swara`, `Google हिन्दी`, `Rishi`, `Heera`, `Samantha`, etc.), expands Indian education acronyms (`B.Tech`, `₹`, `NIRF`, `10+2`), splits chunks so long replies never clip, and provides **Voice On / Muted**, **Stop Speaking**, and per-message **Listen** replay controls. |
+| **Voice Output (Upgraded Neural TTS)** | `server/companion-worker.js` (`action: "tts"`) calling Gemini 3.8 Flash TTS (`/v1beta/interactions`) | Activated automatically when `companionEndpoint` is deployed and `companionTtsEnabled: true` is set in `assets/js/config.js`. Returns `audio/wav` with emotion-guided `speech_metadata.style`; falls back to Web Speech API on timeout/error. |
+
+---
+
+## 2. Mascot Animation & Rig Notes (`assets/img/Cat 3d.webm`)
+
+- Mitra uses the single transparent `assets/img/Cat 3d.webm` animation (VP8 with alpha channel, `68 KB`) in a background-free floating container anchored bottom-right (`right: 18px; bottom: 18px`, elevated above the mobile CTA bar at `<= 768px`).
+- Visual behaviour synchronizes across **6 states** (`idle`, `greeting`, `listening`, `thinking`, `speaking`, `happy`) using CSS keyframe motion, concentric listening halo, animated equalizer bars, thinking dots, and `<video>.playbackRate` modulation.
+- **Transparency Note:** `Cat 3d.webm` is a single looping video stream without blend-shape mouth visemes, so `SPEAKING` synchronizes via real audio lifecycle events (`onstart`/`onend`), equalizer bars, and rhythmic pulse rather than simulated lip-sync. Replacing it with a multi-state Lottie or Rive rig only requires swapping the renderer in `mountWidget()`.
+
+---
+
+## 3. Privacy, Student Memory & Crisis Guardrail
+
+- **Session Memory vs. Persistence:** Mitra tracks student stage, stream, interests, language preference, compared colleges, and budget sensitivity during the active session. Local storage (`a360_mitra_prefs_v1`) writes **only** if the student explicitly enables **"Remember my study preferences on this device"** in the **Memory** drawer, and can be wiped anytime via **Clear Memory & Chat**.
+- **Crisis Safety First:** Before calling any AI endpoint, both `assets/js/companion.js` and `server/companion-worker.js` check for self-harm/distress cues in English, Hindi, and Hinglish and immediately display **Tele-MANAS (`14416` / `1-800-891-4416`)**, **KIRAN (`1800-599-0019`)**, and **`112`** with zero commercial prompts.
+
+---
+
+## 4. Connecting `server/companion-worker.js` & CRM Lead Webhooks
+
+1. Deploy `server/companion-worker.js` to **Cloudflare Workers** (or wrap its ESM `fetch()` handler in Node/Cloud Run).
+2. Add environment secrets on the server (never commit keys):
+   - `GEMINI_API_KEY`: Your Google AI Studio / Gemini API key.
+   - Optional overrides: `GEMINI_MODEL` (default `gemini-2.5-flash`), `GEMINI_TTS_MODEL` (default `gemini-3.8-flash-tts`), `GEMINI_TTS_VOICE` (default `Kore`).
+3. Configure `assets/js/config.js`:
 
 ```js
 window.A360_CONFIG = {
-  leadEndpoint: '',
-  companionEndpoint: '',
-  ga4MeasurementId: '',
+  leadEndpoint: 'https://your-crm-webhook.example.com/lead',
+  companionEndpoint: 'https://companion-api.admission-360.com/',
+  companionTtsEnabled: true,
+  ga4MeasurementId: 'G-XXXXXXXXXX',
   ...
 };
 ```
-
-- **Enquiry Forms & Counsellor Callback:** Prepare a structured payload (`sourceTopic`, `sourceCategory`, `sourceUrl`, student details) and show a direct WhatsApp pre-filled message, phone helpline (`+91 7500803666`), email link (`hello@admission-360.com`), and copy-summary button — never claiming a fake confirmed booking.
-- **Student Companion (`assets/js/companion.js`):** Runs in transparent **Guided Companion Mode** using `assets/data/companion-kb.json` and `window.A360_DATA`, with full crisis helpline protection (`Tele-MANAS 14416`, `KIRAN 1800-599-0019`, `112`).
-
----
-
-## 2. Connecting the Gemini-Powered Student Companion (`server/companion-worker.js`)
-
-1. Deploy `server/companion-worker.js` to **Cloudflare Workers** (or wrap its `fetch()` logic in a Node.js / Express route on Render, Fly.io, or Cloud Run).
-2. Set the server environment secret:
-   - `GEMINI_API_KEY`: Your Google AI Studio / Gemini API key (never committed to Git).
-   - Optional `GEMINI_MODEL`: Defaults to `gemini-2.5-flash`.
-3. Add your production worker URL to `ALLOWED_ORIGINS` (already includes `https://www.admission-360.com`, `https://admission-360.com`, and `https://connect4adm-sys.github.io`) if deploying on another domain.
-4. Paste the deployed Worker HTTPS endpoint URL into `assets/js/config.js`:
-
-```js
-companionEndpoint: 'https://companion-api.admission-360.com/'
-```
-
----
-
-## 3. Connecting Lead CRM & GA4 Analytics
-
-- **`leadEndpoint`:** Provide a POST endpoint (Formspree, Make, Pipedrive/HubSpot webhook, or custom API) accepting JSON `{ kind, name, phone, email, goal, sourceTopic, sourceCategory, sourceUrl, message }`. Once set, `assets/js/layout.js` automatically switches from local handoff to live POST submission while retaining offline fallback if the request fails.
-- **`ga4MeasurementId`:** Set your `G-XXXXXXXXXX` measurement ID in `assets/js/config.js` to enable Google Analytics 4 event tracking cleanly via `layout.js`.

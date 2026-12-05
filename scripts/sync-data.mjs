@@ -130,6 +130,7 @@ const companionKb = {
   colleges: VERIFIED_COLLEGES.map(c => ({
     id: c.id,
     slug: c.slug,
+    short: c.short,
     name: c.name,
     city: c.city,
     state: c.state,
@@ -161,6 +162,7 @@ const companionKb = {
     date: e.date,
     eligibility: e.eligibility,
     officialUrl: e.officialUrl,
+    counsellingPath: e.counsellingPath,
     path: e.counsellingPath
   })),
   nirf2025Top5: Object.fromEntries(
@@ -170,6 +172,8 @@ const companionKb = {
     slug: c.slug,
     name: c.name,
     region: c.region,
+    tagline: c.tagline,
+    intakes: c.intakes,
     tuition: c.tuition,
     living: c.living,
     workNote: c.workNote,
