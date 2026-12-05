@@ -2941,8 +2941,21 @@
    background: var(--surface);
    border-top: 1px solid var(--border);
    font-size: .76rem;
-   max-height: 240px;
+   max-height: 295px;
    overflow-y: auto
+}
+
+.a360-voice-badge {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   padding: 3px 9px;
+   border-radius: var(--radius-full);
+   background: var(--sapphire-soft);
+   color: var(--sapphire-deep);
+   font-size: .7rem;
+   font-weight: 700;
+   margin-bottom: 8px
 }
 
 .a360-memory-card[hidden] {

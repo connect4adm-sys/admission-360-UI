@@ -52,7 +52,9 @@
     budgetNote: '',
     concern: '',
     muted: false,
-    speechLang: 'en-IN'
+    speechLang: 'en-IN',
+    preferredVoiceURI: '',
+    voiceSpeed: 'normal'
   };
 
   function defaultMemoryLoad() {
@@ -70,6 +72,8 @@
         if (saved.budgetNote) profile.budgetNote = saved.budgetNote;
         if (typeof saved.muted === 'boolean') profile.muted = saved.muted;
         if (saved.speechLang) profile.speechLang = saved.speechLang;
+        if (typeof saved.preferredVoiceURI === 'string') profile.preferredVoiceURI = saved.preferredVoiceURI;
+        if (['calm', 'normal', 'crisp'].includes(saved.voiceSpeed)) profile.voiceSpeed = saved.voiceSpeed;
       }
     } catch { }
   }
@@ -89,7 +93,9 @@
         collegesCompared: profile.collegesCompared,
         budgetNote: profile.budgetNote,
         muted: profile.muted,
-        speechLang: profile.speechLang
+        speechLang: profile.speechLang,
+        preferredVoiceURI: profile.preferredVoiceURI,
+        voiceSpeed: profile.voiceSpeed
       }));
     } catch { }
   }
@@ -106,6 +112,8 @@
     profile.collegesCompared = [];
     profile.budgetNote = '';
     profile.concern = '';
+    profile.preferredVoiceURI = '';
+    profile.voiceSpeed = 'normal';
     history = [];
     userTurnCount = 0;
     lastQuestionAxis = '';
@@ -136,7 +144,7 @@
     const raw = String(text || '');
     if (/[\u0900-\u097F]/.test(raw)) return 'hi';
     const lower = raw.toLowerCase();
-    const hinglishRe = /\b(kya|kaise|kaisa|samajh|tension|pareshan|thak|bhai|yaar|darr|nahi|nhi|chahiye|madad|batao|karu|karo|kam|zyada|mushkil|behtar|mera|meri|mere|hoga|milega|mujhe|main|apna|soch|padhai)\b/;
+    const hinglishRe = /\b(kya|kaise|kaisa|samajh|tension|pareshan|thak|bhai|yaar|darr|nahi|nhi|chahiye|madad|batao|karu|karo|kam|zyada|mushkil|behtar|mera|meri|mere|hoga|milega|mujhe|main|apna|soch|padhai|namaste|namaskar|shukriya|dhanyavaad|hanji)\b/;
     return hinglishRe.test(lower) ? 'hinglish' : 'en';
   }
 
@@ -157,26 +165,118 @@
     return String(v || '').replace(/[^\d]/g, '');
   }
 
-  function prepareSpeechText(raw) {
-    let s = String(raw || '');
+  const HINGLISH_SPEECH_MAP = {
+    aap: 'आप', aapka: 'आपका', aapki: 'आपकी', aapke: 'आपके', aapko: 'आपको',
+    abhi: 'अभी', achha: 'अच्छा', agar: 'अगर', agla: 'अगला', alag: 'अलग',
+    aaraam: 'आराम', aati: 'आती', aata: 'आता', aur: 'और', baat: 'बात',
+    baare: 'बारे', baad: 'बाद', badhiya: 'बढ़िया', batao: 'बताओ', bataiye: 'बताइए',
+    behtar: 'बेहतर', beta: 'बेटा', bhai: 'भाई', bhi: 'भी', bilkul: 'बिल्कुल',
+    chahiye: 'चाहिए', chalo: 'चलो', chinta: 'चिंता', darr: 'डर', dekh: 'देख',
+    dekhne: 'देखने', dekhte: 'देखते', din: 'दिन', dono: 'दोनों', dost: 'दोस्त',
+    ek: 'एक', ghabrao: 'घबराओ', ghar: 'घर', hai: 'है', hain: 'हैं',
+    har: 'हर', ho: 'हो', hoga: 'होगा', hogi: 'होगी', hoon: 'हूँ',
+    hum: 'हम', jaane: 'जाने', jaati: 'जाती', jaise: 'जैसे', jiske: 'जिसके',
+    ka: 'का', kaam: 'काम', kab: 'कब', kahan: 'कहाँ', kaise: 'कैसे',
+    kam: 'कम', kar: 'कर', karein: 'करें', karke: 'करके', karna: 'करना',
+    karne: 'करने', karo: 'करो', karte: 'करते', karu: 'करूँ', kaunsa: 'कौन-सा',
+    kaunsi: 'कौन-सी', ke: 'के', kharcha: 'खर्चा', khud: 'खुद', khush: 'खुश',
+    ki: 'की', kis: 'किस', kisi: 'किसी', kitna: 'कितना', kitne: 'कितने',
+    ko: 'को', kuch: 'कुछ', kya: 'क्या', laga: 'लगा', lagta: 'लगता',
+    lagti: 'लगती', lekin: 'लेकिन', lo: 'लो', madad: 'मदद', main: 'मैं',
+    mat: 'मत', mein: 'में', mera: 'मेरा', mere: 'मेरे', meri: 'मेरी',
+    milega: 'मिलेगा', milenge: 'मिलेंगे', milti: 'मिलती', mujhe: 'मुझे',
+    nahi: 'नहीं', nhi: 'नहीं', namaste: 'नमस्ते', neeche: 'नीचे',
+    paas: 'पास', padhai: 'पढ़ाई', paisa: 'पैसा', paise: 'पैसे', par: 'पर',
+    pareshan: 'परेशान', pehle: 'पहले', poori: 'पूरी', raaste: 'रास्ते',
+    rakhta: 'रखता', rakhti: 'रखती', rehte: 'रहते', saal: 'साल', saans: 'साँस',
+    saath: 'साथ', sab: 'सब', sabse: 'सबसे', sahi: 'सही', sakta: 'सकता',
+    sakte: 'सकते', sakti: 'सकती', samajh: 'समझ', samajhna: 'समझना',
+    samajhne: 'समझने', sawaal: 'सवाल', se: 'से', seedhe: 'सीधे',
+    shukriya: 'शुक्रिया', sirf: 'सिर्फ', soch: 'सोच', sochna: 'सोचना',
+    sun: 'सुन', tareeka: 'तरीका', thak: 'थक', thoda: 'थोड़ा', toh: 'तो',
+    tum: 'तुम', tumhara: 'तुम्हारा', waqt: 'वक्त', ya: 'या', yaar: 'यार',
+    yahin: 'यहीं', yeh: 'यह', zaroor: 'ज़रूर', zaroori: 'ज़रूरी',
+    zindagi: 'ज़िंदगी', zyada: 'ज़्यादा'
+  };
+
+  function hinglishToDevanagariSpeech(text) {
+    return String(text || '').replace(/\b([a-zA-Z]+)\b/g, (m, w) => {
+      const mapped = HINGLISH_SPEECH_MAP[w.toLowerCase()];
+      return mapped || m;
+    });
+  }
+
+  function expandIndianRupees(text) {
+    let out = String(text || '');
+    out = out.replace(/₹\s?(\d+(?:\.\d+)?)\s?(Cr|crore)\b/gi, '$1 crore rupees');
+    out = out.replace(/₹\s?(\d+(?:\.\d+)?)\s?L\b/g, '$1 lakh rupees');
+    out = out.replace(/₹\s?(\d[\d,]*)/g, (_, numStr) => {
+      const n = parseInt(numStr.replace(/,/g, ''), 10);
+      if (!Number.isFinite(n)) return `${numStr} rupees`;
+      if (n >= 100000) {
+        const lakhs = Math.floor(n / 100000);
+        const remTh = Math.round((n % 100000) / 1000);
+        return remTh > 0 ? `${lakhs} lakh ${remTh} thousand rupees` : `${lakhs} lakh rupees`;
+      }
+      if (n >= 1000) {
+        const th = Math.floor(n / 1000);
+        const rest = n % 1000;
+        return rest > 0 ? `${th} thousand ${rest} rupees` : `${th} thousand rupees`;
+      }
+      return `${n} rupees`;
+    });
+    return out;
+  }
+
+  function prepareSpeechText(raw, lang = 'en', convertHinglish = false) {
+    let s = expandIndianRupees(String(raw || ''));
     s = s.replace(/https?:\/\/\S+/g, 'the official portal');
     s = s.replace(/[•→↗]/g, ' ');
-    s = s.replace(/₹\s?/g, 'rupees ');
-    s = s.replace(/€\s?/g, 'euros ');
-    s = s.replace(/£\s?/g, 'pounds ');
+    s = s.replace(/\|/g, ', ');
+    s = s.replace(/–|—/g, ' to ');
+    s = s.replace(/€/g, 'euros ');
+    s = s.replace(/£/g, 'pounds ');
     s = s.replace(/\bCAD\b/g, 'Canadian dollars');
     s = s.replace(/\bAUD\b/g, 'Australian dollars');
+    s = s.replace(/\bApprox\.?/gi, 'around');
+    s = s.replace(/\/\s?yr\b/gi, ' per year');
+    s = s.replace(/\/\s?sem\b/gi, ' per semester');
+    s = s.replace(/\bvs\.?\b/gi, 'versus');
     s = s.replace(/\bB\.Tech\b/gi, 'B Tech');
     s = s.replace(/\bM\.Tech\b/gi, 'M Tech');
     s = s.replace(/\bB\.Com\b/gi, 'B Com');
     s = s.replace(/\bB\.Des\b/gi, 'B Des');
+    s = s.replace(/\bBA LLB\b/gi, 'B A L L B');
+    s = s.replace(/\bJoSAA\b/g, 'Joe Saa');
+    s = s.replace(/\bUPTAC\b/g, 'U P Tac');
+    s = s.replace(/\bCSAB\b/g, 'C Sab');
+    s = s.replace(/\bCUET\b/g, 'C U E T');
+    s = s.replace(/\bAIIMS\b/g, 'Aims');
     s = s.replace(/\bUGC-DEB\b/gi, 'U G C D E B');
     s = s.replace(/\bNIRF\b/g, 'N I R F');
+    s = s.replace(/\bMCC\b/g, 'M C C');
+    s = s.replace(/\bNLU\b/g, 'N L U');
+    s = s.replace(/\bMBBS\b/g, 'M B B S');
+    s = s.replace(/\bBBA\b/g, 'B B A');
+    s = s.replace(/\bBCA\b/g, 'B C A');
+    s = s.replace(/\bMBA\b/g, 'M B A');
+    s = s.replace(/\bPGDM\b/g, 'P G D M');
+    s = s.replace(/\bTFWS\b/g, 'T F W S');
+    s = s.replace(/\bOBC-NCL\b/gi, 'O B C N C L');
+    s = s.replace(/\bEWS\b/g, 'E W S');
     s = s.replace(/\b10\+2\b/g, 'Class 12');
     s = s.replace(/\bAIQ\b/g, 'All India Quota');
     s = s.replace(/(\d+(?:\.\d+)?)L\b/g, '$1 lakh');
+    if (lang === 'hinglish' && convertHinglish) {
+      s = hinglishToDevanagariSpeech(s);
+    }
     s = s.replace(/\s+/g, ' ').trim();
-    return s.slice(0, 650);
+    if (s.length > 460) {
+      const cut = s.slice(0, 460);
+      const lastEnd = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('।'), cut.lastIndexOf('?'));
+      s = lastEnd > 180 ? cut.slice(0, lastEnd + 1) : cut;
+    }
+    return s;
   }
 
   function splitSpeechChunks(text) {
@@ -470,19 +570,158 @@
     return map[emotion] || map.neutral;
   }
 
+  function scoreVoice(v, lang) {
+    if (!v) return -999;
+    const nl = `${v.name || ''} ${v.lang || ''}`.toLowerCase();
+    let score = 0;
+    if (nl.includes('online') || nl.includes('natural')) score += 60;
+    if (nl.includes('google')) score += 35;
+    if (nl.includes('espeak') || nl.includes('david') || nl.includes('zira') || nl.includes('mark') || nl.includes('kalpana')) score -= 55;
+    if (lang === 'hi') {
+      if ((v.lang || '').toLowerCase().startsWith('hi')) score += 100;
+      if (nl.includes('swara') || nl.includes('madhur') || nl.includes('lekha') || nl.includes('हिन्दी')) score += 55;
+    } else {
+      if ((v.lang || '').toLowerCase() === 'en-in') score += 100;
+      else if ((v.lang || '').toLowerCase().startsWith('en')) score += 35;
+      if (nl.includes('neerja') || nl.includes('prabhat') || nl.includes('rishi') || nl.includes('veena') || nl.includes('isha') || nl.includes('sangeeta')) score += 65;
+      if (nl.includes('heera') || nl.includes('ravi') || nl.includes('samantha')) score += 25;
+    }
+    return score;
+  }
+
   function buildOllieReply(userText, kb, pageCtx) {
     updateStudentMemory(userText, kb);
     const lang = profile.preferredLang;
     const emotion = detectEmotion(userText);
     const lower = userText.toLowerCase();
     const opener = buildEmpathyOpener(emotion, lang);
+    const collegesList = (kb && kb.colleges) || DATA.colleges || [];
     const { snippets, links } = searchKbEntities(kb, userText);
     const outLinks = [...links];
     const body = [];
     let followUp = '';
     let shouldOfferCallback = false;
 
-    // 1. High-touch conversational scenarios (avoid generic list dumps!)
+    // 0. Natural Greetings, Thanks & Who-are-you small talk (instant human touch)
+    const trimmed = lower.replace(/[!?.।]/g, '').trim();
+    if (/^(hi|hii+|hello|hey+|namaste|namaskar|helo|good morning|good afternoon|good evening|hlo)$/.test(trimmed)) {
+      return {
+        reply: lang === 'hinglish'
+          ? 'Namaste! Main Ollie hoon. Batao aaj kis cheez mein thodi clarity chahiye — stream, course, college fees ya koi exam?'
+          : lang === 'hi'
+            ? 'नमस्ते! मैं Ollie हूँ। बताइए आज किस विषय में मदद चाहिए — स्ट्रीम, कोर्स, कॉलेज फीस या कोई परीक्षा?'
+            : "Hey, I'm Ollie! Good to have you here. What is on your mind today — Class 10/12 streams, a college comparison, fees, or just feeling stuck on what next?",
+        emotion: 'excited',
+        crisis: false,
+        suggestedLinks: [],
+        offerCallback: false
+      };
+    }
+    if (/\b(kaise ho|how are you|who are you|kaun ho|tum kaun)\b/.test(lower) && lower.length < 60) {
+      return {
+        reply: lang === 'hinglish'
+          ? 'Main bilkul badhiya hoon, shukriya puchhne ke liye! Main Ollie hoon — Admission-360 par students aur parents ko bina kisi pressure ke sahi verified education info samjhane ke liye. Tum batao, kaise ho aur kya plan kar rahe ho?'
+          : 'Doing well, thank you for asking! I am Ollie, here on Admission-360 to walk through colleges, courses, exams, and tough academic choices calmly with verified facts. How are you holding up?',
+        emotion: 'excited',
+        crisis: false,
+        suggestedLinks: [],
+        offerCallback: false
+      };
+    }
+    if (/^(thanks|thank you|thx|shukriya|dhanyavaad|ok thanks|got it thanks|thanku)$/.test(trimmed)) {
+      return {
+        reply: lang === 'hinglish'
+          ? 'Bilkul welcome yaar! Jab bhi koi doubt aaye ya aage shortlisting karni ho, bas puchh lena.'
+          : 'Anytime! Take things at your own pace, and feel free to ask whenever another doubt pops up.',
+        emotion: 'excited',
+        crisis: false,
+        suggestedLinks: [],
+        offerCallback: false
+      };
+    }
+
+    // 1. Direct 2-College Comparison
+    const matchedCols = [];
+    for (const c of collegesList) {
+      const sh = colShortName(c).toLowerCase();
+      const firstWord = (c.name || '').split(/[\s(]+/)[0].toLowerCase();
+      if ((sh.length >= 3 && lower.includes(sh)) || (firstWord.length >= 4 && lower.includes(firstWord))) {
+        if (!matchedCols.find(x => x.id === c.id)) matchedCols.push(c);
+      }
+    }
+    if (matchedCols.length >= 2 && /\b(vs|versus|compare|better|which|difference|or)\b/.test(lower)) {
+      const pair = matchedCols.slice(0, 2);
+      body.push(`${pair[0].name} (${pair[0].city}, ${pair[0].type}): ${pair[0].fees} | Exams: ${pair[0].exams}.`);
+      body.push(`${pair[1].name} (${pair[1].city}, ${pair[1].type}): ${pair[1].fees} | Exams: ${pair[1].exams}.`);
+      outLinks.unshift({ href: `${BASE}compare-colleges/?ids=${pair.map(x => encodeURIComponent(x.id)).join(',')}`, label: `Compare ${colShortName(pair[0])} vs ${colShortName(pair[1])} →` });
+    }
+
+    // 2. Smart City + Stream + Budget College Finder across 53 institutions
+    const cityPatterns = [
+      [/\b(delhi\s*ncr|ncr)\b/, 'Delhi NCR', c => /delhi|noida|ghaziabad|gurgaon|gurugram/i.test(`${c.city} ${c.state}`)],
+      [/\bnoida\b/, 'Noida', c => /noida/i.test(c.city)],
+      [/\bghaziabad\b/, 'Ghaziabad', c => /ghaziabad/i.test(c.city)],
+      [/\b(bengaluru|bangalore)\b/, 'Bangalore', c => /bangalore|bengaluru/i.test(c.city)],
+      [/\bmumbai\b/, 'Mumbai', c => /mumbai/i.test(`${c.city} ${c.state}`)],
+      [/\bpune\b/, 'Pune', c => /pune/i.test(c.city)],
+      [/\bhyderabad\b/, 'Hyderabad', c => /hyderabad/i.test(c.city)],
+      [/\bchennai\b/, 'Chennai', c => /chennai/i.test(c.city)],
+      [/\bdelhi\b/, 'Delhi', c => /delhi/i.test(c.city)],
+      [/\bdehradun\b/, 'Dehradun', c => /dehradun/i.test(c.city)],
+      [/\bahmedabad\b/, 'Ahmedabad', c => /ahmedabad/i.test(c.city)],
+      [/\bvellore\b/, 'Vellore', c => /vellore/i.test(c.city)]
+    ];
+    const cityHit = cityPatterns.find(([re]) => re.test(lower));
+    if (cityHit && /\b(college|colleges|university|universities|institute|find|suggest|best|top|list|options|under|budget|b\.?tech|mbbs|mba|law|bca|design)\b/.test(lower) && matchedCols.length < 2) {
+      let pool = collegesList.filter(cityHit[2]);
+      let streamParam = '';
+      if (/\b(b\.?tech|engineering|cse)\b/.test(lower)) { pool = pool.filter(c => /engineering/i.test(c.stream)); streamParam = 'Engineering'; }
+      else if (/\b(mba|pgdm|management)\b/.test(lower)) { pool = pool.filter(c => /management/i.test(c.stream)); streamParam = 'Management & MBA'; }
+      else if (/\b(mbbs|medical|neet)\b/.test(lower)) { pool = pool.filter(c => /medical/i.test(c.stream)); streamParam = 'Medical'; }
+      else if (/\b(law|clat|llb)\b/.test(lower)) { pool = pool.filter(c => /law/i.test(c.stream)); streamParam = 'Law'; }
+      else if (/\b(design|nift|nid)\b/.test(lower)) { pool = pool.filter(c => /design/i.test(c.stream)); streamParam = 'Design & Arts'; }
+      else if (/\b(bca|computer)\b/.test(lower)) { pool = pool.filter(c => /computer/i.test(c.stream)); streamParam = 'Computer Applications'; }
+      if (/\b(govt|government|public)\b/.test(lower)) pool = pool.filter(c => /government/i.test(c.type));
+      const underMatch = lower.match(/\bunder\s+(\d+(?:\.\d+)?)\s*(?:l|lakh|lac)/);
+      if (underMatch) {
+        const capInr = parseFloat(underMatch[1]) * 100000;
+        const filtered = pool.filter(c => typeof c.feeNumeric === 'number' && c.feeNumeric <= capInr);
+        if (filtered.length) pool = filtered;
+      }
+      if (pool.length) {
+        const top3 = pool.slice(0, 3);
+        body.push(`${cityHit[1]} verified options (${pool.length} matching in directory):\n${top3.map(c => `• ${c.name} (${c.type}) — ${c.fees}`).join('\n')}`);
+        outLinks.unshift({ href: `${BASE}colleges.html?city=${encodeURIComponent(cityHit[1])}${streamParam ? `&stream=${encodeURIComponent(streamParam)}` : ''}`, label: `Filter ${cityHit[1]} Colleges →` });
+      }
+    }
+
+    // 3. NIRF 2025 11-Category Rankings Queries
+    const rkMap = (kb && kb.nirf2025Top5) || DATA.rankingsByStream || {};
+    if (/\b(nirf|ranking|rankings|top\s+\d+\s+college|top\s+(engineering|medical|mba|management|law|pharmacy|architecture|agriculture|research|universities))\b/.test(lower)) {
+      const catEntry = [
+        [/\b(engineering|b\.?tech|iit)\b/, 'Engineering'],
+        [/\b(mba|management|iim)\b/, 'Management'],
+        [/\b(medical|mbbs|aiims)\b/, 'Medical'],
+        [/\b(law|nlu)\b/, 'Law'],
+        [/\b(pharmacy|b\.?pharm)\b/, 'Pharmacy'],
+        [/\b(architecture|b\.?arch)\b/, 'Architecture'],
+        [/\b(agriculture)\b/, 'Agriculture'],
+        [/\b(research)\b/, 'Research'],
+        [/\b(universit)/, 'Universities'],
+        [/\b(overall)\b/, 'Overall']
+      ].find(([re]) => re.test(lower));
+      const cat = catEntry ? catEntry[1] : 'Engineering';
+      const rows = rkMap[cat];
+      if (Array.isArray(rows) && rows.length) {
+        const formatted = typeof rows[0] === 'string'
+          ? rows.slice(0, 5).join('\n')
+          : rows.slice(0, 5).map(r => `#${r.rank} ${r.name} (${r.loc})`).join('\n');
+        body.push(`NIRF India Rankings 2025 (${cat} Top 5 verified from nirfindia.org):\n${formatted}`);
+        outLinks.unshift({ href: `${BASE}rankings.html`, label: `Explore 11 NIRF Categories →` });
+      }
+    }
+
+    // 4. High-touch conversational scenarios (avoid generic list dumps!)
     if (/\b(very )?confused\b/.test(lower) && /\bfuture|life|ahead|what to do|kya karu\b/.test(lower) && !snippets.length) {
       lastQuestionAxis = 'confusion_axis';
       const q = lang === 'hinglish'
@@ -587,6 +826,20 @@
         { href: `${BASE}blog/government-vs-private-college-total-cost-india/`, label: 'Govt vs Private Cost →' },
         { href: `${BASE}scholarships-education-loans/`, label: 'Scholarships & Loans →' }
       );
+    }
+
+    if (/\b(drop year|dropper|gap year|repeat neet|repeat jee|second attempt)\b/.test(lower)) {
+      body.push(lang === 'hinglish'
+        ? 'Drop year lena tabhi smart hai jab clear score gap aur fixed daily routine ho — warna saath mein ek solid B.Tech/BCA/CUET backup form rakhna tension kaafi kam kar deta hai.'
+        : 'Taking a drop year works best when your target score gap is realistic and backed by a fixed daily testing routine — keeping one solid fallback admission or CUET application open removes intense all-or-nothing stress.');
+      outLinks.push({ href: `${BASE}blog/neet-ug-counselling-round-strategy-mcc-state/`, label: 'Round & Drop Strategy →' });
+    }
+
+    if (/\b(online\s*(mba|bba|bca|mca|degree|degrees)|ugc[\s-]*deb|distance)\b/.test(lower)) {
+      body.push(lang === 'hinglish'
+        ? 'Online MBA, BBA ya BCA karne se pehle deb.ugc.ac.in par university ka current session approval aur apni DEB-ID zaroor verify karein — approved online degrees higher study ke liye valid hoti hain.'
+        : 'Before enrolling in an Online MBA, BBA, BCA, or MCA, verify active UGC-DEB entitlement on deb.ugc.ac.in and generate your mandatory DEB-ID linked with ABC/APAAR ID.');
+      outLinks.push({ href: `${BASE}online-degrees.html`, label: 'Compare 17 Online Univs →' });
     }
 
     if (/\b(document|certificate|abc|apaar|obc|ews|domicile|gap|checklist)\b/.test(lower)) {
@@ -708,10 +961,15 @@
         </form>
 
         <div class="a360-memory-card" id="a360MemoryCard" hidden>
-          <h4>What Ollie Remembers This Session</h4>
+          <h4>What Ollie Remembers &amp; Free Voice Settings</h4>
+          <span class="a360-voice-badge" id="a360VoiceBadge">Voice: Checking browser voices...</span>
+          <div class="a360-cb-grid">
+            <div class="a360-cb-field"><label for="a360VoiceSelect">Free Device Voice (EN/HI)</label><select id="a360VoiceSelect"><option value="">Auto Best Indian Voice</option></select></div>
+            <div class="a360-cb-field"><label for="a360SpeedSelect">Voice Pace</label><select id="a360SpeedSelect"><option value="calm">Calm &amp; Slow</option><option value="normal" selected>Natural Conversational</option><option value="crisp">Crisp &amp; Fast</option></select></div>
+          </div>
           <p style="color:var(--muted);line-height:1.4">Used only to keep replies relevant without repeating questions (<a href="${BASE}legal.html#privacy" style="color:var(--sapphire-deep);text-decoration:underline">Privacy Policy</a>).</p>
           <div class="a360-mem-pills" id="a360MemPills"></div>
-          <label class="a360-cb-consent"><input type="checkbox" id="a360MemPersistChk"> <span>Remember my study preferences on this device (optional opt-in)</span></label>
+          <label class="a360-cb-consent"><input type="checkbox" id="a360MemPersistChk"> <span>Remember my study preferences &amp; voice choice on this device (optional opt-in)</span></label>
           <div class="a360-mem-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="a360ClearMemBtn">Clear Memory &amp; Chat</button>
             <button type="button" class="btn btn-secondary btn-sm" id="a360CloseMemBtn">Done</button>
@@ -785,7 +1043,7 @@
 
     noticeEl.innerHTML = hasLiveAi
       ? `<span><strong>Ollie AI Active</strong> · Verified data + voice</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`
-      : `<span><strong>Ollie Voice &amp; Instant Guidance</strong> · Verified DB</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`;
+      : `<span><strong>Ollie · 100% Free Indian Voice &amp; Guide</strong></span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`;
 
     function setOllieState(state) {
       currentState = state;
@@ -822,29 +1080,52 @@
     }
     updateLangUi();
 
-    const cachedVoices = { en: null, hi: null };
+    const voiceBadge = document.getElementById('a360VoiceBadge');
+    const voiceSelect = document.getElementById('a360VoiceSelect');
+    const speedSelect = document.getElementById('a360SpeedSelect');
+    const cachedVoices = { en: null, hi: null, all: [] };
     function refreshVoiceCache() {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) {
+        if (voiceBadge) voiceBadge.textContent = 'Voice: Not supported on this browser';
+        return;
+      }
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return;
-      const pick = (lang) => {
-        const preferred = lang === 'hi'
-          ? ['swara', 'madhur', 'google हिन्दी', 'hindi', 'neerja', 'heera']
-          : ['neerja', 'rishi', 'prabhat', 'samantha', 'google uk english female', 'google us english', 'natural', 'en-in', 'india'];
-        for (const hint of preferred) {
-          const match = voices.find(v => `${v.name} ${v.lang}`.toLowerCase().includes(hint));
-          if (match) return match;
-        }
-        return voices.find(v => (v.lang || '').toLowerCase().startsWith(lang)) || voices[0];
-      };
-      cachedVoices.en = pick('en');
-      cachedVoices.hi = pick('hi');
+      cachedVoices.all = voices;
+      const pickBest = (targetLang) => [...voices].sort((a, b) => scoreVoice(b, targetLang) - scoreVoice(a, targetLang))[0] || null;
+      cachedVoices.en = pickBest('en');
+      cachedVoices.hi = voices.find(v => (v.lang || '').toLowerCase().startsWith('hi')) ? pickBest('hi') : null;
+
+      if (voiceSelect) {
+        const indianFirst = [...voices].sort((a, b) => Math.max(scoreVoice(b, 'en'), scoreVoice(b, 'hi')) - Math.max(scoreVoice(a, 'en'), scoreVoice(a, 'hi'))).slice(0, 12);
+        voiceSelect.innerHTML = '<option value="">Auto Best Indian Voice</option>';
+        indianFirst.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          voiceSelect.appendChild(opt);
+        });
+        if (profile.preferredVoiceURI) voiceSelect.value = profile.preferredVoiceURI;
+      }
+      if (speedSelect) speedSelect.value = profile.voiceSpeed || 'normal';
+      if (voiceBadge) {
+        const hiName = cachedVoices.hi?.name;
+        const enName = cachedVoices.en?.name;
+        voiceBadge.textContent = hiName
+          ? `Free Indian Voices: ${enName || 'Auto'} & ${hiName}`
+          : `Free Voice: ${enName || 'Browser Default'}`;
+      }
     }
 
-    function pickBestVoice(lang) {
-      const k = lang === 'hi' ? 'hi' : 'en';
-      if (!cachedVoices[k]) refreshVoiceCache();
-      return cachedVoices[k];
+    function pickVoiceForUtterance(lang) {
+      if (!cachedVoices.en && !cachedVoices.hi) refreshVoiceCache();
+      if (profile.preferredVoiceURI && cachedVoices.all.length) {
+        const manual = cachedVoices.all.find(v => v.voiceURI === profile.preferredVoiceURI);
+        if (manual) return { voice: manual, useHindiSpeech: /hi/i.test(manual.lang || '') };
+      }
+      if (lang === 'hi' && cachedVoices.hi) return { voice: cachedVoices.hi, useHindiSpeech: true };
+      if (lang === 'hinglish' && cachedVoices.hi) return { voice: cachedVoices.hi, useHindiSpeech: true };
+      return { voice: cachedVoices.en || cachedVoices.hi || null, useHindiSpeech: false };
     }
 
     if ('speechSynthesis' in window) {
@@ -873,7 +1154,8 @@
 
     async function speakText(rawText, lang = 'en', emotion = 'neutral') {
       if (profile.muted) return;
-      const clean = prepareSpeechText(rawText);
+      const { voice, useHindiSpeech } = pickVoiceForUtterance(lang);
+      const clean = prepareSpeechText(rawText, lang, useHindiSpeech);
       if (!clean) return;
       stopSpeaking();
       const sid = ++speakSessionId;
@@ -920,9 +1202,9 @@
 
       const chunks = splitSpeechChunks(clean);
       if (!chunks.length) return;
-      const voice = pickBestVoice(lang);
-      const rate = emotion === 'stressed' || emotion === 'confused' ? 0.95 : emotion === 'excited' ? 1.03 : 0.99;
-      const pitch = emotion === 'stressed' ? 0.98 : 1.04;
+      const baseSpeed = profile.voiceSpeed === 'calm' ? 0.90 : profile.voiceSpeed === 'crisp' ? 1.07 : 0.98;
+      const rate = emotion === 'stressed' || emotion === 'confused' ? Math.max(0.86, baseSpeed - 0.04) : emotion === 'excited' ? Math.min(1.12, baseSpeed + 0.03) : baseSpeed;
+      const pitch = emotion === 'stressed' ? 0.98 : 1.03;
 
       setOllieState('speaking');
       speakWatchdog = setTimeout(() => {
@@ -942,7 +1224,7 @@
         }
         const utt = new window.SpeechSynthesisUtterance(chunks[idx++]);
         if (voice) utt.voice = voice;
-        utt.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+        utt.lang = (lang === 'hi' || useHindiSpeech) ? 'hi-IN' : 'en-IN';
         utt.rate = rate;
         utt.pitch = pitch;
         utt.onend = speakNext;
@@ -1298,6 +1580,14 @@
       if (persistConsent) saveMemoryIfConsented();
       else { try { localStorage.removeItem(PREFS_KEY); } catch { } }
     });
+    voiceSelect?.addEventListener('change', () => {
+      profile.preferredVoiceURI = voiceSelect.value || '';
+      saveMemoryIfConsented();
+    });
+    speedSelect?.addEventListener('change', () => {
+      profile.voiceSpeed = speedSelect.value || 'normal';
+      saveMemoryIfConsented();
+    });
     document.getElementById('a360ClearMemBtn')?.addEventListener('click', () => {
       stopSpeaking();
       clearAllMemory();
@@ -1361,8 +1651,10 @@
     detectLanguage,
     detectEmotion,
     normalizePhoneDigits,
+    hinglishToDevanagariSpeech,
     prepareSpeechText,
     splitSpeechChunks,
+    scoreVoice,
     buildOllieReply,
     resolvePageContext,
     profile
