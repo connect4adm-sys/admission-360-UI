@@ -8,31 +8,213 @@ window.A360_CONFIG = {
   newsletterEndpoint: '', // Configure newsletter ESP endpoint
   companionEndpoint: '', // Optional server proxy (server/companion-worker.js) for live Gemini chat & neural TTS
   companionTtsEnabled: false, // Browser Web Speech TTS works out-of-the-box; set true once companionEndpoint is deployed
-  ga4MeasurementId: '', // Configure GA4 Measurement ID (e.g. 'G-XXXXXXXXXX')
+  ga4MeasurementId: 'G-093G8G6Q7J',
+  metaPixelId: '1489738782964292',
   whatsappNumber: '917500803666',
   whatsappDefaultText: 'Hi Admission-360, I need verified admission & counselling guidance.'
 };
 
 window.dataLayer = window.dataLayer || [];
 
-window.A360_TRACK = function (eventName, params) {
-  const payload = Object.assign({ event: eventName, page: document.body?.dataset?.page || 'unknown' }, params || {});
-  window.dataLayer.push(payload);
-  if (typeof window.gtag === 'function' && window.A360_CONFIG.ga4MeasurementId) {
-    window.gtag('event', eventName, params || {});
-  }
-};
+(function initTrackingLayer() {
+  const GA_ID = window.A360_CONFIG.ga4MeasurementId;
+  const PIXEL_ID = window.A360_CONFIG.metaPixelId;
+  const PII_KEY_RE = /^(name|full_?name|phone|mobile|tel|email|e_?mail|message|msg|password|pw|raw|rawText|transcript|queryText|studentName|contact)$/i;
+  const recentActionKeys = new Map();
 
-(function initAnalytics() {
-  const id = window.A360_CONFIG.ga4MeasurementId;
-  if (!id) return;
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-  document.head.appendChild(s);
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', id);
+  function isAdminRoute() {
+    return /\/superadmin(?:\/|$)/.test(window.location.pathname);
+  }
+
+  function isOptedOut() {
+    if (isAdminRoute()) return true;
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return true;
+    try {
+      return localStorage.getItem('a360_analytics_consent_v1') === 'denied';
+    } catch {
+      return false;
+    }
+  }
+
+  function applyConsentState(denied) {
+    if (GA_ID) window[`ga-disable-${GA_ID}`] = Boolean(denied);
+    if (typeof window.fbq === 'function' && PIXEL_ID) {
+      try {
+        window.fbq('consent', denied ? 'revoke' : 'grant');
+      } catch { }
+    }
+  }
+
+  window.A360_ANALYTICS_CONSENT = {
+    grant: () => applyConsentState(false),
+    revoke: () => applyConsentState(true)
+  };
+
+  function sanitizeHref(val) {
+    const s = String(val || '');
+    if (!s) return '';
+    if (/^tel:/i.test(s)) return 'tel:redacted';
+    if (/^mailto:/i.test(s)) return 'mailto:redacted';
+    if (/wa\.me|whatsapp\.com/i.test(s)) return 'whatsapp:handoff';
+    try {
+      const u = new URL(s, window.location.origin);
+      return u.pathname;
+    } catch {
+      return s.split('?')[0].slice(0, 120);
+    }
+  }
+
+  function sanitizeParams(params) {
+    const out = {};
+    if (!params || typeof params !== 'object') return out;
+    for (const [k, v] of Object.entries(params)) {
+      if (PII_KEY_RE.test(k) || v === undefined || v === null) continue;
+      if (k === 'href' || /url$/i.test(k)) {
+        out[k] = sanitizeHref(v);
+        continue;
+      }
+      if (typeof v === 'string') {
+        if (/@/.test(v) || /\b\d{10,}\b/.test(v)) continue;
+        out[k] = v.slice(0, 120);
+      } else if (typeof v === 'number' || typeof v === 'boolean') {
+        out[k] = v;
+      }
+    }
+    return out;
+  }
+
+  function isActionDuplicate(key, windowMs = 800) {
+    const now = Date.now();
+    const prev = recentActionKeys.get(key) || 0;
+    if (now - prev < windowMs) return true;
+    recentActionKeys.set(key, now);
+    return false;
+  }
+
+  window.A360_TRACK = function (eventName, params) {
+    if (isOptedOut()) return;
+    const page = document.body?.dataset?.page || 'unknown';
+    const safe = Object.assign({ event: eventName, page }, sanitizeParams(params));
+    window.dataLayer.push(safe);
+
+    const hasGa = Boolean(GA_ID && typeof window.gtag === 'function');
+    const hasFb = Boolean(PIXEL_ID && typeof window.fbq === 'function');
+
+    if (eventName === 'form_submit_confirmed') {
+      const leadParams = {
+        content_name: String(safe.kind || 'enquiry'),
+        content_category: String(safe.sourceTopic || page),
+        page
+      };
+      if (isActionDuplicate(`lead:${leadParams.content_name}:${leadParams.content_category}`, 1500)) return;
+      if (hasGa) window.gtag('event', 'generate_lead', leadParams);
+      if (hasFb) window.fbq('track', 'Lead', { content_name: leadParams.content_name, content_category: leadParams.content_category });
+      return;
+    }
+
+    if (eventName === 'whatsapp_click' || eventName === 'call_click' || eventName === 'lead_handoff_click') {
+      const method = eventName === 'whatsapp_click' ? 'whatsapp' : (eventName === 'call_click' ? 'phone' : String(safe.method || 'handoff'));
+      if (isActionDuplicate(`contact:${method}:${page}`, 600)) return;
+      if (hasGa) window.gtag('event', 'contact', { method, page });
+      if (hasFb) window.fbq('track', 'Contact', { content_name: method, content_category: page });
+      return;
+    }
+
+    if (eventName === 'compare_run' || eventName === 'pathway_helper_submit' || eventName === 'open_consult_modal') {
+      if (isActionDuplicate(`sel:${eventName}:${safe.topic || safe.ids || ''}`, 600)) return;
+      if (hasGa) {
+        window.gtag('event', 'select_content', {
+          content_type: eventName,
+          item_id: String(safe.topic || safe.ids || safe.course || safe.exam || page).slice(0, 80)
+        });
+      }
+      return;
+    }
+
+    // Ignore form_submit_attempt / form_submit_error as conversion events in third-party tags
+    if (eventName === 'form_submit_attempt' || eventName === 'form_submit_error') return;
+
+    if (hasGa) {
+      window.gtag('event', eventName, sanitizeParams(params));
+    }
+  };
+
+  /* Fallback initialization ONLY if base head tags are absent (prevents duplicate config calls) */
+  if (!isAdminRoute() && GA_ID) {
+    applyConsentState(isOptedOut());
+    const hasGtagScript = Boolean(document.querySelector('script[src*="googletagmanager.com/gtag/js"]'));
+    const hasGtagFn = typeof window.gtag === 'function';
+    if (!hasGtagScript && !hasGtagFn) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+      document.head.appendChild(s);
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+    }
+  }
+
+  /* Dynamic SPA / pushState / popstate route tracking without duplicate PageViews */
+  if (!isAdminRoute() && !window.__a360RouteTrackingBound) {
+    window.__a360RouteTrackingBound = true;
+    let lastTrackedPath = `${window.location.pathname}${window.location.search}`;
+    let lastRouteTrackTs = 0;
+
+    function trackDynamicRoute() {
+      if (isOptedOut()) return;
+      const nextPath = `${window.location.pathname}${window.location.search}`;
+      if (nextPath === lastTrackedPath) return;
+      const now = Date.now();
+      if (now - lastRouteTrackTs < 150) return;
+      lastTrackedPath = nextPath;
+      lastRouteTrackTs = now;
+
+      setTimeout(() => {
+        // Note: GA4 stream G-093G8G6Q7J has Enhanced Measurement history-change tracking enabled;
+        // omit manual gtag('event', 'page_view') here so GA4 does not emit duplicate page_views.
+        if (PIXEL_ID && typeof window.fbq === 'function') {
+          window.fbq('track', 'PageView');
+        }
+      }, 0);
+    }
+
+    const origPushState = window.history.pushState.bind(window.history);
+    window.history.pushState = function (...args) {
+      const ret = origPushState(...args);
+      trackDynamicRoute();
+      return ret;
+    };
+    window.addEventListener('popstate', trackDynamicRoute);
+  }
+
+  /* Detail page ViewContent / view_item once per load */
+  function fireDetailViewContent() {
+    if (window.__a360ViewItemTracked || isOptedOut()) return;
+    const eType = document.body?.dataset?.entityType || '';
+    const eLabel = document.body?.dataset?.entityLabel || '';
+    if (!eType || !eLabel) return;
+    window.__a360ViewItemTracked = true;
+    if (GA_ID && typeof window.gtag === 'function') {
+      window.gtag('event', 'view_item', {
+        content_type: eType,
+        item_name: eLabel.slice(0, 100),
+        page: document.body?.dataset?.page || ''
+      });
+    }
+    if (PIXEL_ID && typeof window.fbq === 'function') {
+      window.fbq('track', 'ViewContent', {
+        content_type: eType,
+        content_name: eLabel.slice(0, 100)
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fireDetailViewContent, { once: true });
+  } else {
+    fireDetailViewContent();
+  }
 })();
 
 (function initLeadHandler() {

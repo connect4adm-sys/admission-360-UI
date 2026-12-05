@@ -305,9 +305,32 @@ export function renderPage({
   <link rel="stylesheet" href="${base}assets/css/components.css">
   <link rel="stylesheet" href="${base}assets/css/animations.css">
   <link rel="stylesheet" href="${base}assets/css/pages.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-093G8G6Q7J"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-093G8G6Q7J');
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1489738782964292');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
   ${schemaScripts}
 </head>
 <body data-page="${pageKey}" data-base="${base}" data-entity-type="${esc(entityType)}" data-entity-label="${esc(entityLabel)}">
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1489738782964292&amp;ev=PageView&amp;noscript=1" alt=""/></noscript>
   <a href="#main" class="skip-link">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   ${renderHeader(base, pageKey)}

@@ -349,11 +349,13 @@
     document.body.appendChild(bar);
     document.getElementById('a360ConsentAccept')?.addEventListener('click', () => {
       setConsentStatus('granted');
+      window.A360_ANALYTICS_CONSENT?.grant?.();
       bar.remove();
       startInstrumentation();
     });
     document.getElementById('a360ConsentDecline')?.addEventListener('click', () => {
       setConsentStatus('denied');
+      window.A360_ANALYTICS_CONSENT?.revoke?.();
       bar.remove();
       if (flushTimer) clearInterval(flushTimer);
       if (hbTimer) clearInterval(hbTimer);
@@ -362,8 +364,8 @@
 
   window.A360_CONSENT = {
     status: getConsentStatus,
-    accept: () => { setConsentStatus('granted'); document.getElementById('a360ConsentBar')?.remove(); startInstrumentation(); },
-    decline: () => { setConsentStatus('denied'); document.getElementById('a360ConsentBar')?.remove(); }
+    accept: () => { setConsentStatus('granted'); window.A360_ANALYTICS_CONSENT?.grant?.(); document.getElementById('a360ConsentBar')?.remove(); startInstrumentation(); },
+    decline: () => { setConsentStatus('denied'); window.A360_ANALYTICS_CONSENT?.revoke?.(); document.getElementById('a360ConsentBar')?.remove(); }
   };
 
   function bootStaticTelemetry() {
