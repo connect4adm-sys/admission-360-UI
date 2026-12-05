@@ -1333,6 +1333,7 @@ function buildInfraFiles() {
 Allow: /
 Disallow: /archive/
 Disallow: /scripts/
+Disallow: /superadmin/
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;

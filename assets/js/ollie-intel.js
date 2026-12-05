@@ -129,6 +129,11 @@
     { label: 'VIT Vellore', aliases: ['vit vellore', 'vellore institute of technology'] },
     { label: 'SRM Institute of Science and Technology', aliases: ['srm university', 'srm ist', 'srmist', 'srm chennai'] },
     { label: 'Manipal Academy of Higher Education', aliases: ['manipal university', 'mahe', 'mit manipal'] },
+    { label: 'IITs (Indian Institutes of Technology)', aliases: ['iit', 'iits', 'आईआईटी'] },
+    { label: 'NITs (National Institutes of Technology)', aliases: ['nit', 'nits', 'एनआईटी'] },
+    { label: 'IIMs (Indian Institutes of Management)', aliases: ['iim', 'iims', 'आईआईएम'] },
+    { label: 'AIIMS', aliases: ['aiims', 'एम्स'] },
+    { label: 'NLUs (National Law Universities)', aliases: ['nlu', 'nlus', 'एनएलयू'] },
     { label: 'IIT Delhi', aliases: ['iit delhi', 'indian institute of technology delhi'] },
     { label: 'IIT Bombay', aliases: ['iit bombay', 'iit mumbai'] },
     { label: 'IIT Madras', aliases: ['iit madras', 'iit chennai'] },
@@ -172,7 +177,7 @@
     { key: 'university_course_eval', label: 'University & Course Evaluation', re: /\b(which\s+(university|college)|good\s+for|best\s+(college|university)|worth\s+it|review|how\s+is)\b/i },
     { key: 'course_selection', label: 'Course Selection', re: /\b(which\s+course|choose\s+(a\s+)?course|course\s+selection|course\s+for|what\s+to\s+study|pursue\s+b\.?tech|pursue\s+mba|pursue\s+bba|pursue\s+bca|pursue\s+mbbs)\b/i },
     { key: 'college_admissions', label: 'College Admissions', re: /\b(college|colleges|university|universities|admission|admissions|available\s+in|direct\s+admission|without\s+entrance|seat|seats)\b/i },
-    { key: 'entrance_prep', label: 'Entrance Preparation', re: /\b(prepare\s+for|preparation|crack\s+|entrance\s+exam|syllabus|mock\s+test|cuet|jee|neet|clat|upsc|bitsat)\b/i },
+    { key: 'entrance_prep', label: 'Entrance Preparation', re: /\b(prepare\s+for|preparation|crack\s+|entrance\s+exam|syllabus|mock\s+test|cuet|jee|neet|clat|upsc|bitsat|(konsa|kaunsa|kaun\s*sa|which)\s+(exam|pariksha)|exam\s+(dena|chahiye|hota|required))\b/i },
     { key: 'eligibility_criteria', label: 'Eligibility & Criteria', re: ELIGIBILITY_RE },
     { key: 'stream_selection', label: 'Stream Selection', re: /\b(stream\s+selection|between\s+(pcm|pcb|commerce|science|arts|humanities)|after\s+10th|pcm\s+vs\s+pcb|commerce\s+(vs|or|and)\s+(arts|humanities|science))\b/i },
     { key: 'career_guidance', label: 'Career Guidance', re: /\b(which\s+career|career\s+(guidance|advice|option|path)|confused\s+about\s+(future|career)|after\s+12th)\b/i },
@@ -472,19 +477,55 @@
   let serverConfigCache = null;
   let configPromise = null;
 
+  let isStaticMode = typeof window !== 'undefined' && (window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io'));
+
   function fetchTrackingConfig() {
+    if (isStaticMode) return Promise.resolve({ enabled: true, consentRequired: false, staticMode: true });
     if (serverConfigCache) return Promise.resolve(serverConfigCache);
     if (configPromise) return configPromise;
     configPromise = fetch('/api/public/tracking-config', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(cfg => { serverConfigCache = cfg; return cfg; })
-      .catch(() => null);
+      .then(r => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null))
+      .then(cfg => {
+        if (!cfg) {
+          isStaticMode = true;
+          serverConfigCache = { enabled: true, consentRequired: false, staticMode: true };
+          return serverConfigCache;
+        }
+        serverConfigCache = cfg;
+        return cfg;
+      })
+      .catch(() => {
+        isStaticMode = true;
+        return { enabled: true, consentRequired: false, staticMode: true };
+      });
     return configPromise;
+  }
+
+  function recordStaticSignals(freshSignals, fromVoice) {
+    try {
+      const key = 'a360_static_ops_v1';
+      const store = JSON.parse(localStorage.getItem(key) || 'null') || {};
+      if (store.settings && store.settings.trackingEnabled === false) return;
+      if (!Array.isArray(store.ollieSignals)) store.ollieSignals = [];
+      const ts = Date.now();
+      for (const s of freshSignals) {
+        store.ollieSignals.push({
+          kind: s.kind,
+          key: s.key,
+          label: s.label,
+          intent: s.intent || 'info',
+          channel: fromVoice ? 'voice' : 'text',
+          ts,
+          interactionTs: ts
+        });
+      }
+      if (store.ollieSignals.length > 1000) store.ollieSignals = store.ollieSignals.slice(-1000);
+      localStorage.setItem(key, JSON.stringify(store));
+    } catch { }
   }
 
   async function processInteraction(rawText, opts = {}) {
     if (typeof window === 'undefined' || typeof fetch !== 'function') return;
-    if (window.location.protocol === 'file:' || window.location.hostname.endsWith('.github.io')) return;
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
 
     const consentStatus = window.A360_CONSENT?.status?.() || 'pending';
@@ -505,6 +546,10 @@
 
     const cfg = await fetchTrackingConfig();
     if (!cfg || !cfg.enabled) return;
+    if (cfg.staticMode) {
+      recordStaticSignals(freshSignals, opts.fromVoice);
+      return;
+    }
     if (cfg.consentRequired && (window.A360_CONSENT?.status?.() || 'pending') !== 'granted') return;
 
     fetch('/api/public/ollie-signals', {

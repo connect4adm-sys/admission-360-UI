@@ -8,10 +8,10 @@
 (function () {
   if (window.__a360TelemetryLoaded) return;
   window.__a360TelemetryLoaded = true;
+  if (/\/superadmin(?:\/|$)/.test(window.location.pathname)) return;
 
-  if (location.protocol === 'file:' || location.hostname.endsWith('.github.io')) {
-    return; // Pure static mirror without Node backend
-  }
+  let isStaticMode = location.protocol === 'file:' || location.hostname.endsWith('.github.io');
+  const STATIC_OPS_KEY = 'a360_static_ops_v1';
 
   const CONSENT_KEY = 'a360_analytics_consent_v1';
   const VID_KEY = 'a360_vid_v1';
@@ -132,9 +132,42 @@
     if (queue.length >= 10) flush(false);
   }
 
+  function recordStaticEvents(batch) {
+    try {
+      const store = JSON.parse(localStorage.getItem(STATIC_OPS_KEY) || 'null') || {};
+      if (store.settings && store.settings.trackingEnabled === false) return;
+      if (!Array.isArray(store.events)) store.events = [];
+      for (const ev of batch) {
+        store.events.push({
+          eventType: ev.type || 'page_view',
+          pageUrl: ev.pageUrl || window.location.pathname,
+          visitorId,
+          sessionId,
+          referrer: externalReferrer,
+          utmSource,
+          utmMedium,
+          utmCampaign,
+          hasPaidClickId,
+          sectionId: ev.sectionId || '',
+          sectionName: ev.sectionName || '',
+          dwellMs: Number(ev.dwellMs) || 0,
+          scrollPct: typeof ev.scrollPct === 'number' ? ev.scrollPct : null,
+          ua: navigator.userAgent,
+          ts: ev.ts || Date.now()
+        });
+      }
+      if (store.events.length > 2000) store.events = store.events.slice(-2000);
+      localStorage.setItem(STATIC_OPS_KEY, JSON.stringify(store));
+    } catch { }
+  }
+
   function flush(useBeacon = false) {
     if (!queue.length) return;
     const batch = queue.splice(0, 35);
+    if (isStaticMode) {
+      recordStaticEvents(batch);
+      return;
+    }
     const body = JSON.stringify({
       visitorId,
       sessionId,
@@ -333,18 +366,41 @@
     decline: () => { setConsentStatus('denied'); document.getElementById('a360ConsentBar')?.remove(); }
   };
 
-  fetch('/api/public/tracking-config', { cache: 'no-store' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(cfg => {
-      if (!cfg || !cfg.enabled) return;
-      if (cfg.heartbeatSeconds) hbIntervalMs = Math.max(10000, cfg.heartbeatSeconds * 1000);
-      const status = getConsentStatus();
-      if (status === 'denied') return;
-      if (status === 'granted' || !cfg.consentRequired) {
-        startInstrumentation();
-      } else {
-        showConsentNotice();
-      }
-    })
-    .catch(() => { /* static-only environment: keep idle silently */ });
+  function bootStaticTelemetry() {
+    isStaticMode = true;
+    const status = getConsentStatus();
+    if (status === 'denied') return;
+    let st = {};
+    try { st = (JSON.parse(localStorage.getItem(STATIC_OPS_KEY) || 'null') || {}).settings || {}; } catch { st = {}; }
+    if (st.trackingEnabled === false) return;
+    if (st.heartbeatSeconds) hbIntervalMs = Math.max(10000, st.heartbeatSeconds * 1000);
+    if (st.consentRequired && status !== 'granted') {
+      showConsentNotice();
+    } else {
+      startInstrumentation();
+    }
+  }
+
+  if (isStaticMode) {
+    bootStaticTelemetry();
+  } else {
+    fetch('/api/public/tracking-config', { cache: 'no-store' })
+      .then(r => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null))
+      .then(cfg => {
+        if (!cfg) {
+          bootStaticTelemetry();
+          return;
+        }
+        if (!cfg.enabled) return;
+        if (cfg.heartbeatSeconds) hbIntervalMs = Math.max(10000, cfg.heartbeatSeconds * 1000);
+        const status = getConsentStatus();
+        if (status === 'denied') return;
+        if (status === 'granted' || !cfg.consentRequired) {
+          startInstrumentation();
+        } else {
+          showConsentNotice();
+        }
+      })
+      .catch(() => { bootStaticTelemetry(); });
+  }
 })();

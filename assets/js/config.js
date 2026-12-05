@@ -126,7 +126,39 @@ window.A360_TRACK = function (eventName, params) {
 
     window.A360_TRACK('form_submit_attempt', { kind, hasEndpoint: Boolean(endpoint), sourceTopic: enrichedPayload.sourceTopic });
 
+    function saveStaticLead() {
+      try {
+        const key = 'a360_static_ops_v1';
+        const store = JSON.parse(localStorage.getItem(key) || 'null') || {};
+        if (!Array.isArray(store.leads)) store.leads = [];
+        const nextId = store.leads.reduce((m, l) => Math.max(m, Number(l.id) || 0), 0) + 1;
+        store.leads.unshift({
+          id: nextId,
+          name: payload.name || '',
+          phone: payload.phone || '',
+          email: payload.email || '',
+          kind,
+          interest: payload.goal || enrichedPayload.sourceTopic || '',
+          college_interest: payload.college || '',
+          message: payload.message || '',
+          source_page: enrichedPayload.sourcePage,
+          source_section: enrichedPayload.sourceSection,
+          first_source: 'Direct',
+          last_source: 'Direct',
+          city: 'Browser Local',
+          region: '',
+          country: 'Static Mode',
+          device_category: /mobi|android|iphone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop',
+          status: 'New',
+          notes: '',
+          created_at: Date.now()
+        });
+        localStorage.setItem(key, JSON.stringify(store));
+      } catch { }
+    }
+
     if (!endpoint) {
+      saveStaticLead();
       renderDirectHandoff(statusEl, kind, enrichedPayload, false);
       window.showToast?.('Choose WhatsApp, Email, or Call below to complete delivery.');
       return { ok: false, mode: 'handoff' };
@@ -153,6 +185,7 @@ window.A360_TRACK = function (eventName, params) {
       return { ok: true, mode: 'api' };
     } catch (_err) {
       window.A360_TRACK('form_submit_error', { kind });
+      saveStaticLead();
       renderDirectHandoff(statusEl, kind, enrichedPayload, true);
       window.showToast?.('Could not reach form server — use direct WhatsApp, Email, or Call below.');
       return { ok: false, mode: 'error_handoff' };

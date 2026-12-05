@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /archive/
 Disallow: /scripts/
+Disallow: /superadmin/
 
 Sitemap: https://www.admission-360.com/sitemap.xml
