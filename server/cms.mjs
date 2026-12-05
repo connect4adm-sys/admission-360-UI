@@ -167,7 +167,7 @@ export function savePost(db, input = {}, editId = null) {
   const seoTitle = String(input.seo_title ?? input.seoTitle ?? existing?.seo_title ?? `${title} | Admission-360`).trim().slice(0, 160);
   const focusKeyword = String(input.focus_keyword ?? input.focusKeyword ?? existing?.focus_keyword ?? '').trim().slice(0, 80);
   const canonicalUrl = String(input.canonical_url ?? input.canonicalUrl ?? existing?.canonical_url ?? `${SITE_URL}/blog/${slug}/`).trim().slice(0, 240);
-  const ogImage = String(input.og_image ?? input.ogImage ?? input.featured_image ?? existing?.og_image ?? 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=1200&q=80&auto=format&fit=crop').trim().slice(0, 360);
+  const ogImage = String(input.og_image ?? input.ogImage ?? input.featured_image ?? existing?.og_image ?? `${SITE_URL}/assets/img/hero/india-campus-hero.jpg`).trim().slice(0, 360);
   const featuredImage = String(input.featured_image ?? input.featuredImage ?? existing?.featured_image ?? ogImage).trim().slice(0, 360);
   const featuredCaption = String(input.featured_caption ?? input.featuredCaption ?? existing?.featured_caption ?? '').trim().slice(0, 240);
   const author = String(input.author ?? existing?.author ?? 'Dev Chitransh').trim().slice(0, 80) || 'Dev Chitransh';
@@ -407,7 +407,7 @@ export function syncPublicBlogs(db) {
     blogHtml = blogHtml.replace(/(<div class="tabs" role="tablist" aria-label="Article categories">)[\s\S]*?(<\/div>)/i, `$1\n        ${tabsHtml}\n      $2`);
 
     const cardsHtml = published.map(b => {
-      const imgUrl = b.featured_image || b.og_image || 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=1200&q=80&auto=format&fit=crop';
+      const imgUrl = b.featured_image || b.og_image || 'assets/img/hero/india-campus-hero.jpg';
       const updatedStr = new Date(b.updated_at).toISOString().slice(0, 10);
       return `<article class="blog-card"><img src="${esc(imgUrl)}" alt="${esc(b.title)}" loading="lazy" decoding="async"><div class="blog-body"><div class="blog-meta"><span class="badge badge-sage">${esc(b.category)}</span><span>${b.reading_minutes} min read</span><span>Updated ${esc(updatedStr)}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.meta_description || b.subtitle)}</p><a href="blog/${esc(b.slug)}/" class="btn btn-primary btn-sm">Read Full Guide →</a></div></article>`;
     }).join('');

@@ -68,11 +68,21 @@ function renderProgrammeCardHtml(p, base = '') {
 </article>`;
 }
 
+function relImg(p, base = '') {
+  if (!p) return '';
+  return /^https?:\/\//i.test(p) ? p : `${base}${p.replace(/^\/+/, '')}`;
+}
+
+function absImg(p) {
+  if (!p) return `${SITE_URL}/assets/img/hero/india-campus-hero.jpg`;
+  return /^https?:\/\//i.test(p) ? p : `${SITE_URL}/${p.replace(/^\/+/, '')}`;
+}
+
 function renderCollegeCardHtml(c, base = '') {
   const detailHref = c.slug ? `${base}colleges/${c.slug}/` : `${base}compare-colleges/?ids=${c.id}`;
   return `<article class="college-card">
   <div class="college-img">
-    <img src="${esc(c.img)}" alt="${esc(c.name)} campus in ${esc(c.city)}" loading="lazy" decoding="async">
+    <img src="${esc(relImg(c.img, base))}" alt="${esc(c.name)} campus in ${esc(c.city)}" loading="lazy" decoding="async">
     <span class="badge badge-primary">${esc(c.type)}</span>
   </div>
   <div class="college-body">
@@ -223,16 +233,16 @@ function buildRootPages() {
       <div class="college-grid" id="collegeGrid">${DATA.colleges.map(c => renderCollegeCardHtml(c, '')).join('')}</div>
       <div class="compare-shell" id="compare" style="margin-top:44px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-          <div><h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--midnight)">Side-by-Side Comparison Tray</h2><p id="compareHint" style="font-size:.82rem;color:var(--muted)">Select up to 3 colleges using the "Compare" checkboxes above.</p></div>
+          <div><h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--midnight)">Side-by-Side Comparison Tray</h2><p id="compareHint" style="font-size:.82rem;color:var(--muted)">Click "Select a College" below or use the "Compare" checkboxes above (up to 3 colleges).</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button type="button" class="btn btn-secondary btn-sm" id="clearCompareBtn" hidden>Clear All</button>
             <a href="compare-colleges/" class="btn btn-secondary btn-sm" id="openComparePageBtn">Open Standalone Compare Page →</a>
           </div>
         </div>
         <div class="compare-tray" id="compareTray">
-          <div class="compare-slot" data-slot="0">${ICONS.plus} Select a college above</div>
-          <div class="compare-slot" data-slot="1">${ICONS.plus} Select a college above</div>
-          <div class="compare-slot" data-slot="2">${ICONS.plus} Select a college above</div>
+          <div class="compare-slot" data-slot="0" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">${ICONS.plus} Select a College</div>
+          <div class="compare-slot" data-slot="1" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">${ICONS.plus} Select a College</div>
+          <div class="compare-slot" data-slot="2" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">${ICONS.plus} Select a College</div>
           <button type="button" class="btn btn-primary" onclick="renderComparison()">Compare now</button>
         </div>
         <div class="compare-table-wrap" id="compareTableWrap"><table class="compare-table" id="compareTable"><thead></thead><tbody></tbody></table></div>
@@ -661,7 +671,7 @@ function buildRootPages() {
         <button class="tab active" data-blog-cat="All">All Guides (${DATA.blogs.length})</button>
         ${[...new Set(DATA.blogs.map(b => b.cat))].map(cat => `<button class="tab" data-blog-cat="${esc(cat)}">${esc(cat)}</button>`).join('')}
       </div>
-      <div class="blog-grid" id="blogGrid">${DATA.blogs.map(b => `<article class="blog-card"><img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy"><div class="blog-body"><div class="blog-meta"><span class="badge badge-sage">${esc(b.cat)}</span><span>${esc(b.read)}</span><span>Updated ${esc(b.updated)}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.summary)}</p><a href="blog/${esc(b.slug)}/" class="btn btn-primary btn-sm">Read Full Guide →</a></div></article>`).join('')}</div>
+      <div class="blog-grid" id="blogGrid">${DATA.blogs.map(b => `<article class="blog-card"><img src="${esc(relImg(b.img, ''))}" alt="${esc(b.title)}" loading="lazy"><div class="blog-body"><div class="blog-meta"><span class="badge badge-sage">${esc(b.cat)}</span><span>${esc(b.read)}</span><span>Updated ${esc(b.updated)}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.summary)}</p><a href="blog/${esc(b.slug)}/" class="btn btn-primary btn-sm">Read Full Guide →</a></div></article>`).join('')}</div>
     </div></section>`
   }), { indexable: true, slugPath: '/blog.html' });
 
@@ -973,7 +983,7 @@ function buildCleanSubpages() {
       entityLabel: `College: ${c.name}`,
       title,
       description,
-      ogImage: c.img,
+      ogImage: absImg(c.img),
       schemas: [collegeSchema, faqJsonLd(p.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },
@@ -1239,7 +1249,7 @@ function buildCleanSubpages() {
       description: b.description,
       datePublished: b.date,
       dateModified: b.updated,
-      image: blogMeta?.img || 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=1200&q=80&auto=format&fit=crop',
+      image: absImg(blogMeta?.img),
       author: { '@type': 'Person', name: 'Dev Chitransh', url: `${SITE_URL}/about.html` },
       publisher: { '@type': 'Organization', name: 'Admission-360', url: SITE_URL },
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${b.slug}/` }
@@ -1284,7 +1294,7 @@ function buildCleanSubpages() {
       title: b.title,
       description: b.description,
       ogType: 'article',
-      ogImage: blogMeta?.img,
+      ogImage: absImg(blogMeta?.img),
       schemas: [articleSchema, faqJsonLd(b.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },

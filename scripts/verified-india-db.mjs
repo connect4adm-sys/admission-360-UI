@@ -38,7 +38,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not ranked in top 100 Engineering band',
     officialUrl: 'https://www.acpce.org/', admissionsUrl: 'https://www.acpce.org/',
     verificationStatus: 'REQUIRES OFFICIAL VERIFICATION', sourceUrl: 'https://www.acpce.org/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/acpatil.jpg', featured: true
   },
   {
     id: 'apshah', slug: '', name: 'A. P. Shah Institute of Technology', short: 'APSIT',
@@ -50,7 +50,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not ranked in top 100 Engineering band',
     officialUrl: 'https://www.apsit.edu.in/', admissionsUrl: 'https://www.apsit.edu.in/',
     verificationStatus: 'REQUIRES OFFICIAL VERIFICATION', sourceUrl: 'https://www.apsit.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/apshah.jpg', featured: true
   },
   {
     id: 'ajim', slug: '', name: 'A.J. Institute of Management', short: 'AJIM',
@@ -62,7 +62,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not ranked in Management top 100',
     officialUrl: 'https://www.ajim.ac.in/', admissionsUrl: 'https://www.ajim.ac.in/',
     verificationStatus: 'REQUIRES OFFICIAL VERIFICATION', sourceUrl: 'https://www.ajim.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/ajim.jpg', featured: false
   },
   {
     id: 'abes', slug: 'abes-engineering-college', name: 'ABES Engineering College', short: 'ABES',
@@ -74,7 +74,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'See official NIRF band/data PDF',
     officialUrl: 'https://www.abes.ac.in/', admissionsUrl: 'https://www.abes.ac.in/',
     verificationStatus: 'VERIFIED — RELIABLE SECONDARY SOURCE', sourceUrl: 'https://www.abes.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/abes.jpg', featured: true
   },
   {
     id: 'abesit', slug: '', name: 'ABES Institute of Technology (ABESIT)', short: 'ABESIT',
@@ -86,7 +86,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not ranked in top 100 Engineering band',
     officialUrl: 'https://www.abesit.in/', admissionsUrl: 'https://www.abesit.in/',
     verificationStatus: 'REQUIRES OFFICIAL VERIFICATION', sourceUrl: 'https://www.abesit.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/abesit.jpg', featured: false
   },
   {
     id: 'ace', slug: '', name: 'ACE Engineering College', short: 'ACE',
@@ -98,7 +98,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not ranked in top 100 Engineering band',
     officialUrl: 'https://www.aceec.ac.in/', admissionsUrl: 'https://www.aceec.ac.in/',
     verificationStatus: 'REQUIRES OFFICIAL VERIFICATION', sourceUrl: 'https://www.aceec.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/ace.jpg', featured: false
   },
   {
     id: 'bennett', slug: 'bennett-university', name: 'Bennett University', short: 'BU',
@@ -110,7 +110,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check nirfindia.org for latest edition',
     officialUrl: 'https://www.bennett.edu.in/', admissionsUrl: 'https://www.bennett.edu.in/admissions/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.bennett.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521738-87a53d7a50d8?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/bennett.jpg', featured: true
   },
   {
     id: 'woxsen', slug: 'woxsen-university', name: 'Woxsen University', short: 'WU',
@@ -122,7 +122,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check nirfindia.org for current submissions',
     officialUrl: 'https://woxsen.edu.in/', admissionsUrl: 'https://woxsen.edu.in/admissions/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://woxsen.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1754531976828-69e42ce4e0d9?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/woxsen.jpg', featured: false
   },
   {
     id: 'srmchennai', slug: 'srm-ist-chennai', name: 'SRM Institute of Science & Technology', short: 'SRM',
@@ -134,7 +134,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://www.srmist.edu.in/', admissionsUrl: 'https://applications.srmist.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.srmist.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/srmchennai.jpg', featured: false
   },
   {
     id: 'dypatilpune', slug: '', name: 'Dr. D. Y. Patil Vidyapeeth', short: 'DPU',
@@ -146,7 +146,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://dpu.edu.in/', admissionsUrl: 'https://dpu.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://dpu.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/dypatilpune.jpg', featured: false
   },
   {
     id: 'alliance', slug: 'alliance-university', name: 'Alliance University', short: 'AU',
@@ -158,7 +158,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check nirfindia.org for Law / Management bands',
     officialUrl: 'https://www.alliance.edu.in/', admissionsUrl: 'https://www.alliance.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.alliance.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/alliance.jpg', featured: false
   },
   {
     id: 'madrasmed', slug: '', name: 'Madras Medical College', short: 'MMC',
@@ -170,7 +170,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest Medical rank on nirfindia.org',
     officialUrl: 'https://www.mmc.ac.in/', admissionsUrl: 'https://www.mmc.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.mmc.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/madrasmed.jpg', featured: false
   },
   {
     id: 'srmap', slug: '', name: 'SRM University AP', short: 'SRM-AP',
@@ -182,7 +182,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://srmap.edu.in/', admissionsUrl: 'https://srmap.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://srmap.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/srmap.jpg', featured: false
   },
   {
     id: 'lpu', slug: '', name: 'Lovely Professional University (LPU)', short: 'LPU',
@@ -194,7 +194,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://www.lpu.in/', admissionsUrl: 'https://admission.lpu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.lpu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/lpu.jpg', featured: false
   },
   {
     id: 'chitkara', slug: '', name: 'Chitkara University', short: 'CU',
@@ -206,7 +206,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://www.chitkara.edu.in/', admissionsUrl: 'https://www.chitkara.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.chitkara.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/chitkara.jpg', featured: false
   },
   {
     id: 'snu', slug: '', name: 'Shiv Nadar University', short: 'SNU',
@@ -218,7 +218,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://snu.edu.in/', admissionsUrl: 'https://snu.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://snu.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/snu.jpg', featured: false
   },
   {
     id: 'graphicera', slug: 'graphic-era-university', name: 'Graphic Era Deemed University', short: 'GEU',
@@ -230,7 +230,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify latest rank on nirfindia.org',
     officialUrl: 'https://geu.ac.in/', admissionsUrl: 'https://geu.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://geu.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/graphicera.jpg', featured: false
   },
   {
     id: 'bml', slug: '', name: 'BML Munjal University', short: 'BMU',
@@ -242,7 +242,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check nirfindia.org',
     officialUrl: 'https://www.bmu.edu.in/', admissionsUrl: 'https://www.bmu.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.bmu.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/bml.jpg', featured: false
   },
 
   // --- 32 NEWLY RESEARCHED VERIFIED INDIAN INSTITUTIONS ACROSS 16+ STATES ---
@@ -258,7 +258,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Overall · #1 Engineering · #2 Research (NIRF 2025)',
     officialUrl: 'https://www.iitm.ac.in/', admissionsUrl: 'https://fees.iitm.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iitm.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/iitm.jpg', featured: true
   },
   {
     id: 'iitd', slug: 'iit-delhi', name: 'IIT Delhi (Indian Institute of Technology)', short: 'IITD',
@@ -272,7 +272,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#3 Overall · #2 Engineering · #5 Management · #3 Research (NIRF 2025)',
     officialUrl: 'https://www.iitd.ac.in/', admissionsUrl: 'https://ecampus.iitd.ac.in/scorner/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iitd.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/iitd.jpg', featured: true
   },
   {
     id: 'iitb', slug: '', name: 'IIT Bombay (Indian Institute of Technology)', short: 'IITB',
@@ -286,7 +286,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#4 Overall · #3 Engineering · #4 Research (NIRF 2025)',
     officialUrl: 'https://www.iitb.ac.in/', admissionsUrl: 'https://www.iitb.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iitb.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/iitb.jpg', featured: false
   },
   {
     id: 'iitp', slug: '', name: 'IIT Patna (Indian Institute of Technology)', short: 'IITP',
@@ -300,7 +300,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#19 Engineering · #36 Overall (NIRF 2025)',
     officialUrl: 'https://www.iitp.ac.in/', admissionsUrl: 'https://www.iitp.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iitp.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/iitp.jpg', featured: false
   },
   {
     id: 'iisc', slug: '', name: 'Indian Institute of Science (IISc Bengaluru)', short: 'IISc',
@@ -314,7 +314,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Universities · #1 Research · #2 Overall (NIRF 2025)',
     officialUrl: 'https://iisc.ac.in/', admissionsUrl: 'https://iisc.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://iisc.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/iisc.jpg', featured: false
   },
   {
     id: 'nitt', slug: '', name: 'NIT Tiruchirappalli (NIT Trichy)', short: 'NITT',
@@ -328,7 +328,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#9 Engineering (NIRF 2025)',
     officialUrl: 'https://www.nitt.edu/', admissionsUrl: 'https://www.nitt.edu/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.nitt.edu/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/nitt.jpg', featured: false
   },
   {
     id: 'nitc', slug: '', name: 'NIT Calicut (National Institute of Technology)', short: 'NITC',
@@ -342,7 +342,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#2 Architecture & Planning · #21 Engineering · #35 Overall (NIRF 2025)',
     officialUrl: 'https://nitc.ac.in/', admissionsUrl: 'https://nitc.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://nitc.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/nitc.jpg', featured: false
   },
   {
     id: 'nitp', slug: '', name: 'NIT Patna (National Institute of Technology)', short: 'NITP',
@@ -356,7 +356,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#53 Engineering (NIRF 2025)',
     officialUrl: 'https://www.nitp.ac.in/', admissionsUrl: 'https://www.nitp.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.nitp.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/nitp.jpg', featured: false
   },
   {
     id: 'mnnit', slug: '', name: 'MNNIT Allahabad (Motilal Nehru NIT)', short: 'MNNIT',
@@ -370,7 +370,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#62 Engineering (NIRF 2025)',
     officialUrl: 'http://www.mnnit.ac.in/', admissionsUrl: 'http://www.mnnit.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'http://www.mnnit.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/mnnit.jpg', featured: false
   },
   {
     id: 'mnit', slug: '', name: 'MNIT Jaipur (Malaviya National Institute of Technology)', short: 'MNIT',
@@ -384,7 +384,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#42 Engineering · #12 Architecture · #77 Overall (NIRF 2025)',
     officialUrl: 'https://www.mnit.ac.in/', admissionsUrl: 'https://www.mnit.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.mnit.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/mnit.jpg', featured: false
   },
   {
     id: 'manit', slug: '', name: 'MANIT Bhopal (Maulana Azad NIT)', short: 'MANIT',
@@ -398,7 +398,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#81 Engineering (NIRF 2025)',
     officialUrl: 'https://www.manit.ac.in/', admissionsUrl: 'https://www.manit.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.manit.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/manit.jpg', featured: false
   },
   {
     id: 'svnit', slug: '', name: 'SVNIT Surat (Sardar Vallabhbhai NIT)', short: 'SVNIT',
@@ -412,7 +412,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#66 Engineering (NIRF 2025)',
     officialUrl: 'https://www.svnit.ac.in/', admissionsUrl: 'https://www.svnit.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.svnit.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/svnit.jpg', featured: false
   },
   {
     id: 'dtu', slug: '', name: 'Delhi Technological University (DTU)', short: 'DTU',
@@ -426,7 +426,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#30 Engineering (NIRF 2025)',
     officialUrl: 'https://www.dtu.ac.in/', admissionsUrl: 'https://www.dtu.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.dtu.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/dtu.jpg', featured: true
   },
   {
     id: 'nsut', slug: '', name: 'Netaji Subhas University of Technology (NSUT)', short: 'NSUT',
@@ -440,7 +440,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#70 Engineering (NIRF 2025)',
     officialUrl: 'https://www.nsut.ac.in/', admissionsUrl: 'https://www.nsut.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.nsut.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/nsut.jpg', featured: false
   },
   {
     id: 'iiith', slug: '', name: 'IIIT Hyderabad (International Institute of IT)', short: 'IIITH',
@@ -454,7 +454,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#38 Engineering (NIRF 2025)',
     officialUrl: 'https://www.iiit.ac.in/', admissionsUrl: 'https://ugadmissions.iiit.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iiit.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/iiith.jpg', featured: false
   },
   {
     id: 'jadavpur', slug: '', name: 'Jadavpur University', short: 'JU',
@@ -468,7 +468,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#18 Engineering (NIRF 2025)',
     officialUrl: 'https://jadavpuruniversity.in/', admissionsUrl: 'https://jadavpuruniversity.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://jadavpuruniversity.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/jadavpur.jpg', featured: true
   },
   {
     id: 'bitmesra', slug: '', name: 'Birla Institute of Technology, Mesra (BIT Mesra)', short: 'BITM',
@@ -482,7 +482,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#51 Engineering (NIRF 2025)',
     officialUrl: 'https://www.bitmesra.ac.in/', admissionsUrl: 'https://www.bitmesra.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.bitmesra.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/bitmesra.jpg', featured: false
   },
   {
     id: 'hbtu', slug: '', name: 'Harcourt Butler Technical University (HBTU)', short: 'HBTU',
@@ -496,7 +496,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Participating institution (check hbtu.ac.in CEIQA reports)',
     officialUrl: 'https://hbtu.ac.in/', admissionsUrl: 'https://hbtu.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://hbtu.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/hbtu.jpg', featured: false
   },
   {
     id: 'coep', slug: '', name: 'COEP Technological University, Pune', short: 'COEP',
@@ -510,7 +510,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check coeptech.ac.in / nirfindia.org for current rank',
     officialUrl: 'https://www.coeptech.ac.in/', admissionsUrl: 'https://www.coeptech.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.coeptech.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/coep.jpg', featured: false
   },
   {
     id: 'vjti', slug: '', name: 'VJTI Mumbai (Veermata Jijabai Tech Institute)', short: 'VJTI',
@@ -524,7 +524,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Check vjti.ac.in/nirf for current band',
     officialUrl: 'https://vjti.ac.in/', admissionsUrl: 'https://vjti.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://vjti.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/vjti.jpg', featured: false
   },
   {
     id: 'ictmumbai', slug: '', name: 'Institute of Chemical Technology (ICT Mumbai)', short: 'ICT',
@@ -538,7 +538,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#5 Pharmacy (NIRF 2025)',
     officialUrl: 'https://www.ictmumbai.edu.in/', admissionsUrl: 'https://www.ictmumbai.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.ictmumbai.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/ictmumbai.jpg', featured: false
   },
   {
     id: 'annauniv', slug: '', name: 'Anna University (CEG Campus, Guindy)', short: 'AU-CEG',
@@ -552,7 +552,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Verify current edition on annauniv.edu/nirf.php',
     officialUrl: 'https://www.annauniv.edu/', admissionsUrl: 'https://www.annauniv.edu/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.annauniv.edu/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/annauniv.jpg', featured: false
   },
   {
     id: 'du', slug: '', name: 'University of Delhi (North & South Campuses)', short: 'DU',
@@ -566,7 +566,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Constituent Colleges hold #1–#5 (Hindu, Miranda, St. Stephen’s, KMC, ARSD — NIRF 2025)',
     officialUrl: 'https://www.du.ac.in/', admissionsUrl: 'https://admission.uod.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.du.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/du.jpg', featured: true
   },
   {
     id: 'bhu', slug: '', name: 'Banaras Hindu University (BHU & IMS-BHU)', short: 'BHU',
@@ -580,7 +580,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#5 Universities · #4 Agriculture · #6 Medical (IMS-BHU umbrella, NIRF 2025)',
     officialUrl: 'https://www.bhu.ac.in/', admissionsUrl: 'https://www.bhu.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.bhu.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/bhu.jpg', featured: false
   },
   {
     id: 'jmi', slug: '', name: 'Jamia Millia Islamia (JMI)', short: 'JMI',
@@ -594,7 +594,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#3 Universities · #4 Architecture & Planning (NIRF 2025)',
     officialUrl: 'https://www.jmi.ac.in/', admissionsUrl: 'https://admission.jmi.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.jmi.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/jmi.jpg', featured: false
   },
   {
     id: 'iima', slug: 'iim-ahmedabad', name: 'IIM Ahmedabad (Indian Institute of Management)', short: 'IIMA',
@@ -608,7 +608,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Management (NIRF 2025)',
     officialUrl: 'https://www.iima.ac.in/', admissionsUrl: 'https://www.iima.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iima.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/iima.jpg', featured: true
   },
   {
     id: 'aiimsd', slug: 'aiims-new-delhi', name: 'AIIMS New Delhi (All India Institute of Medical Sciences)', short: 'AIIMS',
@@ -622,7 +622,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Medical (NIRF 2025)',
     officialUrl: 'https://www.aiims.edu/', admissionsUrl: 'https://aiimsexams.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.aiims.edu/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/aiimsd.jpg', featured: true
   },
   {
     id: 'jipmer', slug: '', name: 'JIPMER Puducherry', short: 'JIPMER',
@@ -636,7 +636,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#4 Medical (NIRF 2025)',
     officialUrl: 'https://jipmer.edu.in/', admissionsUrl: 'https://jipmer.edu.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://jipmer.edu.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/jipmer.jpg', featured: false
   },
   {
     id: 'cmc', slug: '', name: 'Christian Medical College (CMC Vellore)', short: 'CMC',
@@ -650,7 +650,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#3 Medical (NIRF 2025)',
     officialUrl: 'https://www.cmcvellore.ac.in/', admissionsUrl: 'https://admissions.cmcvellore.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.cmcvellore.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/cmc.jpg', featured: false
   },
   {
     id: 'kgmu', slug: '', name: 'King George’s Medical University (KGMU)', short: 'KGMU',
@@ -664,7 +664,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#8 Medical (NIRF 2025)',
     officialUrl: 'https://www.kgmu.org/', admissionsUrl: 'https://www.kgmu.org/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.kgmu.org/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/kgmu.jpg', featured: false
   },
   {
     id: 'nlsiu', slug: 'nlsiu-bengaluru', name: 'NLSIU Bengaluru (National Law School of India University)', short: 'NLSIU',
@@ -678,7 +678,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Law (NIRF 2025)',
     officialUrl: 'https://www.nls.ac.in/', admissionsUrl: 'https://admissions.nls.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.nls.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/nlsiu.jpg', featured: true
   },
   {
     id: 'niftd', slug: 'nift-delhi', name: 'NIFT Delhi (National Institute of Fashion Technology)', short: 'NIFT',
@@ -692,7 +692,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not applicable (NIRF has no standalone Fashion/Design category)',
     officialUrl: 'https://nift.ac.in/', admissionsUrl: 'https://nift.ac.in/admission',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://nift.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=700&q=75&auto=format&fit=crop', featured: true
+    img: 'assets/img/colleges/niftd.jpg', featured: true
   },
   {
     id: 'nida', slug: '', name: 'NID Ahmedabad (National Institute of Design)', short: 'NID',
@@ -706,7 +706,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: 'Not applicable (NID operates as specialized Design INI outside NIRF)',
     officialUrl: 'https://www.nid.edu/', admissionsUrl: 'https://admissions.nid.edu/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.nid.edu/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/nida.jpg', featured: false
   },
   {
     id: 'jamiahamdard', slug: '', name: 'Jamia Hamdard', short: 'JH',
@@ -720,7 +720,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Pharmacy · #47 Universities · #40 Medical (NIRF 2025)',
     officialUrl: 'https://www.jamiahamdard.ac.in/', admissionsUrl: 'https://www.jamiahamdard.ac.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.jamiahamdard.ac.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/jamiahamdard.jpg', featured: false
   },
   {
     id: 'iari', slug: '', name: 'ICAR-IARI New Delhi (Indian Agricultural Research Institute)', short: 'IARI',
@@ -734,7 +734,7 @@ export const VERIFIED_COLLEGES = [
     nirf2025: '#1 Agriculture & Allied Sectors · #24 Overall · #29 Research (NIRF 2025)',
     officialUrl: 'https://www.iari.res.in/', admissionsUrl: 'https://www.iari.res.in/',
     verificationStatus: 'VERIFIED — OFFICIAL SOURCE', sourceUrl: 'https://www.iari.res.in/', lastVerified: 'December 2026',
-    img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=75&auto=format&fit=crop', featured: false
+    img: 'assets/img/colleges/iari.jpg', featured: false
   }
 ];
 

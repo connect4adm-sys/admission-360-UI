@@ -125,7 +125,7 @@ function seedBlogPostsIfEmpty(db) {
     const readMin = Math.max(1, Math.round(words / 200));
     const pubTs = Date.parse(`${b.updated || b.date || '2026-12-05'}T10:00:00+05:30`) || Date.now();
     const crtTs = Date.parse(`${b.date || '2026-03-05'}T10:00:00+05:30`) || pubTs;
-    const img = meta.img || 'https://images.unsplash.com/photo-1659292862395-2ded345088df?w=1200&q=80&auto=format&fit=crop';
+    const img = meta.img || 'assets/img/hero/india-campus-hero.jpg';
     const canonical = `${ENV.PUBLIC_SITE_URL}/blog/${b.slug}/`;
     const tocArr = Array.isArray(b.toc) ? b.toc : [];
     const srcArr = Array.isArray(b.sources) ? b.sources : [];

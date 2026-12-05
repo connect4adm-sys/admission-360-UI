@@ -92,7 +92,7 @@
               <a href="${BASE}colleges/bennett-university/">${ICONS.building}Bennett University</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=240&q=75&auto=format&fit=crop" alt="Indian university campus" width="72" height="54" loading="lazy">
+              <img src="${BASE}assets/img/nav/menu-ugc-verify.jpg" alt="Indian university campus" width="72" height="54" loading="lazy">
               <div><strong>How to verify UGC &amp; AICTE recognition</strong><p>Check annual vs. total fees, approvals, and accepted exams before applying.</p></div>
             </div>
           </div>
@@ -150,7 +150,7 @@
               <a href="${BASE}engineering-counselling/">${ICONS.cog}JoSAA &amp; CSAB Strategy</a>
             </div>
             <div class="mega-feature">
-              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" width="72" height="54" loading="lazy">
+              <img src="${BASE}assets/img/nav/menu-exam-calendar.jpg" alt="Entrance exam calendar and official portals" width="72" height="54" loading="lazy">
               <div><strong>2026–27 &amp; 2027–28 Official Exam Calendar</strong><p>View confirmed NTA JEE Main, CMAT, CUET PG dates, eligibility &amp; counselling links.</p></div>
             </div>
           </div>
@@ -328,7 +328,6 @@
 <div class="mobile-cta-bar" id="mobileCtaBar">
   <a href="${phoneHref}" class="btn btn-secondary" data-track="call_click" aria-label="Call Admission-360">${ICONS.phone} Call</a>
   <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" data-track="whatsapp_click" aria-label="WhatsApp Admission-360">${ICONS.wa} WhatsApp</a>
-  <button class="btn btn-primary" data-open-consult style="flex:1">Free Call</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
   }

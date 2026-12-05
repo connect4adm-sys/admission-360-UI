@@ -84,7 +84,7 @@ window.A360_DATA = {
       "verificationStatus": "REQUIRES OFFICIAL VERIFICATION",
       "sourceUrl": "https://www.acpce.org/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/acpatil.jpg",
       "featured": true
     },
     {
@@ -111,7 +111,7 @@ window.A360_DATA = {
       "verificationStatus": "REQUIRES OFFICIAL VERIFICATION",
       "sourceUrl": "https://www.apsit.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/apshah.jpg",
       "featured": true
     },
     {
@@ -138,7 +138,7 @@ window.A360_DATA = {
       "verificationStatus": "REQUIRES OFFICIAL VERIFICATION",
       "sourceUrl": "https://www.ajim.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/ajim.jpg",
       "featured": false
     },
     {
@@ -165,7 +165,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — RELIABLE SECONDARY SOURCE",
       "sourceUrl": "https://www.abes.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/abes.jpg",
       "featured": true
     },
     {
@@ -192,7 +192,7 @@ window.A360_DATA = {
       "verificationStatus": "REQUIRES OFFICIAL VERIFICATION",
       "sourceUrl": "https://www.abesit.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/abesit.jpg",
       "featured": false
     },
     {
@@ -219,7 +219,7 @@ window.A360_DATA = {
       "verificationStatus": "REQUIRES OFFICIAL VERIFICATION",
       "sourceUrl": "https://www.aceec.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/ace.jpg",
       "featured": false
     },
     {
@@ -246,7 +246,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.bennett.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521738-87a53d7a50d8?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/bennett.jpg",
       "featured": true
     },
     {
@@ -273,7 +273,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://woxsen.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1754531976828-69e42ce4e0d9?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/woxsen.jpg",
       "featured": false
     },
     {
@@ -300,7 +300,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.srmist.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/srmchennai.jpg",
       "featured": false
     },
     {
@@ -327,7 +327,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://dpu.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/dypatilpune.jpg",
       "featured": false
     },
     {
@@ -354,7 +354,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.alliance.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/alliance.jpg",
       "featured": false
     },
     {
@@ -381,7 +381,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.mmc.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/madrasmed.jpg",
       "featured": false
     },
     {
@@ -408,7 +408,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://srmap.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1656298015901-f7e7e6c5d8ba?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/srmap.jpg",
       "featured": false
     },
     {
@@ -435,7 +435,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.lpu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1659292862395-2ded345088df?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/lpu.jpg",
       "featured": false
     },
     {
@@ -462,7 +462,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.chitkara.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/chitkara.jpg",
       "featured": false
     },
     {
@@ -489,7 +489,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://snu.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1637589308599-3478cc55510d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/snu.jpg",
       "featured": false
     },
     {
@@ -516,7 +516,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://geu.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1758270705518-b61b40527e76?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/graphicera.jpg",
       "featured": false
     },
     {
@@ -543,7 +543,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.bmu.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/bml.jpg",
       "featured": false
     },
     {
@@ -570,7 +570,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iitm.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iitm.jpg",
       "featured": true
     },
     {
@@ -597,7 +597,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iitd.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iitd.jpg",
       "featured": true
     },
     {
@@ -624,7 +624,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iitb.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iitb.jpg",
       "featured": false
     },
     {
@@ -651,7 +651,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iitp.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iitp.jpg",
       "featured": false
     },
     {
@@ -678,7 +678,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://iisc.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iisc.jpg",
       "featured": false
     },
     {
@@ -705,7 +705,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.nitt.edu/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nitt.jpg",
       "featured": false
     },
     {
@@ -732,7 +732,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://nitc.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nitc.jpg",
       "featured": false
     },
     {
@@ -759,7 +759,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.nitp.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nitp.jpg",
       "featured": false
     },
     {
@@ -786,7 +786,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "http://www.mnnit.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521631-e4e6d77704d8?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/mnnit.jpg",
       "featured": false
     },
     {
@@ -813,7 +813,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.mnit.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/mnit.jpg",
       "featured": false
     },
     {
@@ -840,7 +840,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.manit.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/manit.jpg",
       "featured": false
     },
     {
@@ -867,7 +867,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.svnit.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/svnit.jpg",
       "featured": false
     },
     {
@@ -894,7 +894,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.dtu.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/dtu.jpg",
       "featured": true
     },
     {
@@ -921,7 +921,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.nsut.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nsut.jpg",
       "featured": false
     },
     {
@@ -948,7 +948,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iiit.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iiith.jpg",
       "featured": false
     },
     {
@@ -975,7 +975,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://jadavpuruniversity.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/jadavpur.jpg",
       "featured": true
     },
     {
@@ -1002,7 +1002,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.bitmesra.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/bitmesra.jpg",
       "featured": false
     },
     {
@@ -1029,7 +1029,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://hbtu.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1756755599512-59a28cb5f93a?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/hbtu.jpg",
       "featured": false
     },
     {
@@ -1056,7 +1056,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.coeptech.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/coep.jpg",
       "featured": false
     },
     {
@@ -1083,7 +1083,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://vjti.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/vjti.jpg",
       "featured": false
     },
     {
@@ -1110,7 +1110,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.ictmumbai.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/ictmumbai.jpg",
       "featured": false
     },
     {
@@ -1137,7 +1137,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.annauniv.edu/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1695205846379-70ca8519b716?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/annauniv.jpg",
       "featured": false
     },
     {
@@ -1164,7 +1164,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.du.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/du.jpg",
       "featured": true
     },
     {
@@ -1191,7 +1191,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.bhu.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/bhu.jpg",
       "featured": false
     },
     {
@@ -1218,7 +1218,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.jmi.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1562774053-701939374585?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/jmi.jpg",
       "featured": false
     },
     {
@@ -1245,7 +1245,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iima.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iima.jpg",
       "featured": true
     },
     {
@@ -1272,7 +1272,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.aiims.edu/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/aiimsd.jpg",
       "featured": true
     },
     {
@@ -1299,7 +1299,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://jipmer.edu.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/jipmer.jpg",
       "featured": false
     },
     {
@@ -1326,7 +1326,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.cmcvellore.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/cmc.jpg",
       "featured": false
     },
     {
@@ -1353,7 +1353,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.kgmu.org/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/kgmu.jpg",
       "featured": false
     },
     {
@@ -1380,7 +1380,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.nls.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1635403981075-f639da783aac?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nlsiu.jpg",
       "featured": true
     },
     {
@@ -1407,7 +1407,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://nift.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1558655146-d09347e92766?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/niftd.jpg",
       "featured": true
     },
     {
@@ -1434,7 +1434,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.nid.edu/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1558655146-d09347e92766?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/nida.jpg",
       "featured": false
     },
     {
@@ -1461,7 +1461,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.jamiahamdard.ac.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/jamiahamdard.jpg",
       "featured": false
     },
     {
@@ -1488,7 +1488,7 @@ window.A360_DATA = {
       "verificationStatus": "VERIFIED — OFFICIAL SOURCE",
       "sourceUrl": "https://www.iari.res.in/",
       "lastVerified": "December 2026",
-      "img": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/colleges/iari.jpg",
       "featured": false
     }
   ],
@@ -4293,7 +4293,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "6 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1680084521816-cc1ad0433ceb?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/after-12th-decisions.jpg",
       "summary": "A step-by-step framework for Class 12 students and parents: stream fit, UGC/AICTE recognition checks, total 4-year cost calculation, entrance vs merit tracks, and backup timelines."
     },
     {
@@ -4304,7 +4304,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "7 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1640456516695-7c017212c3e8?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/josaa-cutoff-analysis.jpg",
       "summary": "Why Round 1 closing ranks mislead applicants, how Freeze/Float/Slide rules work, and how to balance aspirational vs safe branches."
     },
     {
@@ -4315,7 +4315,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "6 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1686624386665-4cd01b96d0f6?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/counselling-documents.jpg",
       "summary": "Exact document verification checklist for JoSAA, UPTAC, and MCC NEET UG — including category certificate cut-off rules, migration, gap affidavit, and scan specs."
     },
     {
@@ -4326,7 +4326,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "5 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1758270705067-0d7edee57af0?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/private-admission-scholarships.jpg",
       "summary": "How to track private university form windows alongside central exams without overpaying application fees or missing UGC refund timelines."
     },
     {
@@ -4337,7 +4337,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "7 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/compare-colleges-fees.jpg",
       "summary": "How Indian families should verify UGC/AICTE/NIRF disclosures, separate median from highest CTC, and calculate 4-year tuition + hostel + exam charges."
     },
     {
@@ -4348,7 +4348,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "8 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/neet-mcc-counselling.jpg",
       "summary": "Clear walkthrough of MCC Round 1 free exit, Round 2 upgradation, Deemed vs State MBBS quotas, and how to avoid forfeiting security deposits."
     },
     {
@@ -4359,7 +4359,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "6 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/avoid-admission-scams.jpg",
       "summary": "Eight concrete red flags of fraudulent college agents, how to verify official portals vs lookalike domains, and how families should verify payments and UGC refund rules."
     },
     {
@@ -4370,7 +4370,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "6 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/govt-vs-private-cost.jpg",
       "summary": "How Indian families should compare 4-year B.Tech and 5.5-year MBBS outlays across IITs/NITs, AIIMS/State Govt colleges, and private universities."
     },
     {
@@ -4381,7 +4381,7 @@ window.A360_DATA = {
       "updated": "December 2026",
       "read": "6 min read",
       "author": "Dev Chitransh",
-      "img": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=75&auto=format&fit=crop",
+      "img": "assets/img/blog/after-10th-streams.jpg",
       "summary": "Subject eligibility rules across Class 11–12 streams vs 3-year AICTE Polytechnic Diplomas and 2nd-year B.Tech Lateral Entry constraints."
     }
   ],

@@ -115,6 +115,170 @@
     toast('Comparison list cleared.');
   }
 
+  function setAtSlot(slotIndex, rawId) {
+    const id = String(rawId || '').trim().toLowerCase();
+    const col = VALID_MAP.get(id);
+    if (!col) {
+      toast('Selected college record is unavailable.');
+      return false;
+    }
+    const idx = Number(slotIndex);
+    if (selectedIds.includes(id) && selectedIds[idx] !== id) {
+      toast(`${col.short} is already in your comparison list.`);
+      return false;
+    }
+    if (!Number.isNaN(idx) && idx >= 0 && idx < selectedIds.length) {
+      if (selectedIds[idx] === id) return true;
+      const next = [...selectedIds];
+      next[idx] = id;
+      writeStorageIds(next);
+      toast(`Selected ${col.short} for comparison (${selectedIds.length}/${MAX_COMPARE}).`);
+      window.A360_TRACK?.('compare_add', { id });
+      return true;
+    }
+    return addId(id);
+  }
+
+  /* ==================== FLOATING INLINE SLOT PICKER ==================== */
+  let activePickerSlotEl = null;
+  let activePickerSlotIndex = -1;
+
+  function ensureSlotPicker() {
+    let picker = document.getElementById('a360SlotPicker');
+    if (picker) return picker;
+    picker = document.createElement('div');
+    picker.id = 'a360SlotPicker';
+    picker.className = 'a360-slot-picker';
+    picker.hidden = true;
+    picker.setAttribute('role', 'dialog');
+    picker.setAttribute('aria-label', 'Select a college to compare');
+    picker.innerHTML = `
+      <div class="a360-slot-picker-head">
+        <input type="search" id="a360SlotSearch" class="a360-slot-search" placeholder="Search college, city, stream..." autocomplete="off" aria-label="Search colleges">
+        <button type="button" class="a360-slot-close" aria-label="Close college list">&times;</button>
+      </div>
+      <div class="a360-slot-picker-list" id="a360SlotList" role="listbox"></div>
+    `;
+    document.body.appendChild(picker);
+
+    const searchInput = picker.querySelector('#a360SlotSearch');
+    const closeBtn = picker.querySelector('.a360-slot-close');
+    const listEl = picker.querySelector('#a360SlotList');
+
+    searchInput?.addEventListener('input', () => {
+      renderSlotPickerList(searchInput.value);
+    });
+    closeBtn?.addEventListener('click', () => closeSlotPicker(true));
+    listEl?.addEventListener('click', e => {
+      const opt = e.target.closest('[data-slot-pick-id]');
+      if (!opt || opt.disabled) return;
+      const pickId = opt.dataset.slotPickId;
+      setAtSlot(activePickerSlotIndex, pickId);
+      closeSlotPicker(true);
+    });
+    return picker;
+  }
+
+  function renderSlotPickerList(query) {
+    const picker = ensureSlotPicker();
+    const listEl = picker.querySelector('#a360SlotList');
+    if (!listEl) return;
+    const q = String(query || '').trim().toLowerCase();
+    const currentId = (activePickerSlotIndex >= 0 && activePickerSlotIndex < selectedIds.length)
+      ? selectedIds[activePickerSlotIndex]
+      : '';
+    const cols = (D.colleges || []).filter(c => {
+      if (!q) return true;
+      const hay = [c.name, c.short, c.city, c.state, c.stream, c.type, c.courses, c.exams].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    if (!cols.length) {
+      listEl.innerHTML = '<div class="a360-slot-empty">No matching colleges found.</div>';
+      return;
+    }
+    listEl.innerHTML = cols.map(c => {
+      const id = String(c.id || '').toLowerCase();
+      const isCurrent = id === currentId;
+      const isPickedElsewhere = !isCurrent && selectedIds.includes(id);
+      const badge = isCurrent ? 'Current' : (isPickedElsewhere ? 'Selected' : (c.fees || ''));
+      return `<button type="button" class="a360-slot-option${isCurrent ? ' is-current' : ''}${isPickedElsewhere ? ' is-picked' : ''}" role="option" aria-selected="${isCurrent ? 'true' : 'false'}" data-slot-pick-id="${esc(c.id)}"${isPickedElsewhere ? ' disabled' : ''}><span class="a360-slot-option-main"><strong>${esc(c.name)}</strong><span class="a360-slot-option-meta">${esc(c.city)} · ${esc(c.stream)} · ${esc(c.type)}</span></span>${badge ? `<span class="a360-slot-option-tag">${esc(badge)}</span>` : ''}</button>`;
+    }).join('');
+  }
+
+  function positionSlotPicker(slotEl) {
+    const picker = ensureSlotPicker();
+    if (!slotEl || picker.hidden) return;
+    const rect = slotEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const mobileBar = document.getElementById('mobileCtaBar');
+    const mobileBarRect = (mobileBar && getComputedStyle(mobileBar).display !== 'none')
+      ? mobileBar.getBoundingClientRect()
+      : null;
+    const bottomSafe = mobileBarRect ? Math.max(12, vh - mobileBarRect.top + 8) : 12;
+    const desiredMin = vw >= 640 ? 340 : 280;
+    const width = Math.min(Math.max(rect.width, desiredMin), Math.max(200, vw - 16));
+    const left = Math.max(8, Math.min(rect.left, vw - width - 8));
+    const availBelow = vh - bottomSafe - rect.bottom - 6;
+    const availAbove = rect.top - 12;
+    const openBelow = availBelow >= 210 || availBelow >= availAbove;
+    const maxHeight = Math.max(120, Math.min(340, openBelow ? availBelow : availAbove));
+
+    picker.style.width = `${Math.round(width)}px`;
+    picker.style.left = `${Math.round(left)}px`;
+    picker.style.maxHeight = `${Math.round(maxHeight)}px`;
+
+    if (openBelow) {
+      picker.style.top = `${Math.round(Math.max(8, rect.bottom + 6))}px`;
+      picker.style.bottom = 'auto';
+    } else {
+      picker.style.top = 'auto';
+      picker.style.bottom = `${Math.round(Math.max(bottomSafe, vh - rect.top + 6))}px`;
+    }
+  }
+
+  function closeSlotPicker(restoreFocus) {
+    const picker = document.getElementById('a360SlotPicker');
+    if (picker) picker.hidden = true;
+    const prevSlot = activePickerSlotEl;
+    document.querySelectorAll('.compare-slot').forEach(el => {
+      el.classList.remove('is-picker-open');
+      el.setAttribute('aria-expanded', 'false');
+    });
+    activePickerSlotEl = null;
+    activePickerSlotIndex = -1;
+    if (restoreFocus && prevSlot && prevSlot.isConnected) {
+      prevSlot.focus({ preventScroll: true });
+    }
+  }
+
+  function openSlotPicker(slotEl) {
+    if (!slotEl) return;
+    const picker = ensureSlotPicker();
+    const slotIdx = Number(slotEl.dataset.slot);
+    if (!picker.hidden && activePickerSlotEl === slotEl) {
+      closeSlotPicker(false);
+      return;
+    }
+    closeSlotPicker(false);
+    activePickerSlotEl = slotEl;
+    activePickerSlotIndex = Number.isNaN(slotIdx) ? -1 : slotIdx;
+
+    slotEl.classList.add('is-picker-open');
+    slotEl.setAttribute('aria-expanded', 'true');
+
+    const searchInput = picker.querySelector('#a360SlotSearch');
+    if (searchInput) searchInput.value = '';
+    renderSlotPickerList('');
+
+    picker.hidden = false;
+    positionSlotPicker(slotEl);
+
+    if (searchInput && window.innerWidth >= 640) {
+      searchInput.focus({ preventScroll: true });
+    }
+  }
+
   /* ==================== BASIC RECORD NORMALIZER (CLIENT FALLBACK) ==================== */
   function buildFallbackRecord(c) {
     const isTotalSubsidized = /total/i.test(c.fees) && c.id === 'aiimsd';
@@ -325,13 +489,20 @@
     if (openBtn) openBtn.href = comparePageHref(selectedIds);
 
     tray.querySelectorAll('.compare-slot').forEach((slot, i) => {
+      slot.dataset.slot = String(i);
+      slot.setAttribute('role', 'button');
+      slot.setAttribute('tabindex', '0');
+      slot.setAttribute('aria-haspopup', 'listbox');
+      const isOpen = activePickerSlotEl === slot && !document.getElementById('a360SlotPicker')?.hidden;
+      slot.classList.toggle('is-picker-open', Boolean(isOpen));
+      slot.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       const c = VALID_MAP.get(selectedIds[i]);
       if (c) {
         slot.classList.add('filled');
         slot.innerHTML = `${esc(c.short)} · ${esc(c.name)} <button type="button" class="remove" data-cmp-remove="${esc(c.id)}" aria-label="Remove ${esc(c.name)}">×</button>`;
       } else {
         slot.classList.remove('filled');
-        slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg> Select a college above`;
+        slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg> Select a College`;
       }
     });
 
@@ -339,7 +510,7 @@
     if (hint) {
       hint.style.color = '';
       hint.textContent = selectedIds.length === 0
-        ? 'Tick "Compare" on any college card above, or open our full Compare Colleges tool.'
+        ? 'Click "Select a College" above, tick "Compare" on any college card, or open our full Compare Colleges tool.'
         : `${selectedIds.length} of ${MAX_COMPARE} selected (${selectedIds.map(id => VALID_MAP.get(id)?.short).filter(Boolean).join(', ')}). ${selectedIds.length >= 2 ? 'Click "Compare now" or open the standalone comparison workspace.' : 'Select at least 1 more college to compare.'}`;
     }
   }
@@ -411,8 +582,51 @@
     }
     if (e.target.closest('[data-cmp-clear-all]') || e.target.closest('#clearCompareBtn')) {
       clearAll();
+      return;
+    }
+    const slotEl = e.target.closest('.compare-slot');
+    if (slotEl) {
+      openSlotPicker(slotEl);
+      return;
+    }
+    const picker = document.getElementById('a360SlotPicker');
+    if (picker && !picker.hidden && !e.target.closest('#a360SlotPicker')) {
+      closeSlotPicker(false);
     }
   });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const picker = document.getElementById('a360SlotPicker');
+      if (picker && !picker.hidden) {
+        closeSlotPicker(true);
+      }
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('compare-slot')) {
+      e.preventDefault();
+      openSlotPicker(e.target);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    const picker = document.getElementById('a360SlotPicker');
+    if (picker && !picker.hidden && activePickerSlotEl) {
+      positionSlotPicker(activePickerSlotEl);
+    }
+  });
+
+  window.addEventListener('scroll', e => {
+    const picker = document.getElementById('a360SlotPicker');
+    if (!picker || picker.hidden || !activePickerSlotEl) return;
+    if (e.target && e.target.closest && e.target.closest('#a360SlotPicker')) return;
+    const rect = activePickerSlotEl.getBoundingClientRect();
+    if (!activePickerSlotEl.isConnected || rect.bottom < 0 || rect.top > window.innerHeight) {
+      closeSlotPicker(false);
+    } else {
+      positionSlotPicker(activePickerSlotEl);
+    }
+  }, true);
 
   window.addEventListener('storage', e => {
     if (e.key === STORAGE_KEY) {

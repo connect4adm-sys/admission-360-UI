@@ -39,7 +39,7 @@ const EXTRA_BLOGS = [
     updated: 'December 2026',
     read: '6 min read',
     author: 'Dev Chitransh',
-    img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=75&auto=format&fit=crop',
+    img: 'assets/img/blog/govt-vs-private-cost.jpg',
     summary: 'How Indian families should compare 4-year B.Tech and 5.5-year MBBS outlays across IITs/NITs, AIIMS/State Govt colleges, and private universities.'
   },
   {
@@ -50,7 +50,7 @@ const EXTRA_BLOGS = [
     updated: 'December 2026',
     read: '6 min read',
     author: 'Dev Chitransh',
-    img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=75&auto=format&fit=crop',
+    img: 'assets/img/blog/after-10th-streams.jpg',
     summary: 'Subject eligibility rules across Class 11–12 streams vs 3-year AICTE Polytechnic Diplomas and 2nd-year B.Tech Lateral Entry constraints.'
   }
 ];

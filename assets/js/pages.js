@@ -50,10 +50,11 @@
 
   function renderCollegeCard(c, isChecked, showCompare) {
     const detailUrl = collegeDetailHref(c);
+    const colImg = /^https?:\/\//i.test(c.img || '') ? c.img : `${BASE}${c.img}`;
     return `
       <article class="college-card">
         <div class="college-img">
-          <img src="${c.img}" alt="${c.name} campus" loading="lazy" onerror="this.style.display='none'">
+          <img src="${colImg}" alt="${c.name} campus" loading="lazy" onerror="this.style.display='none'">
           <span class="badge badge-sage">${c.type}</span>
         </div>
         <div class="college-body">
@@ -808,7 +809,7 @@
       const items = D.blogs.filter(b => (cat === 'All' || b.cat === cat) && (!q || `${b.title} ${b.summary} ${b.cat}`.toLowerCase().includes(q)));
       grid.innerHTML = items.length ? items.map(b => `
         <article class="blog-card reveal" id="${b.slug}">
-          <img src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.style.display='none'">
+          <img src="${/^https?:\/\//i.test(b.img || '') ? b.img : BASE + b.img}" alt="${b.title}" loading="lazy" onerror="this.style.display='none'">
           <div class="blog-body">
             <div class="blog-meta"><span class="badge badge-sage">${b.cat}</span><span>Updated ${b.updated}</span><span>·</span><span>${b.read}</span></div>
             <h3><a href="${BASE}blog/${b.slug}/">${b.title}</a></h3>
