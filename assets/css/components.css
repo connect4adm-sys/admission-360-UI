@@ -3116,3 +3116,9 @@
       transition: none
    }
 }
+
+/* First-Party Privacy & Analytics Consent Bar */
+.a360-consent-bar{position:fixed;left:18px;bottom:18px;z-index:930;max-width:min(420px,calc(100vw - 36px));background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.76rem;line-height:1.4;color:var(--midnight)}
+.a360-consent-bar a{color:var(--sapphire-deep);text-decoration:underline;font-weight:700}
+.a360-consent-actions{display:flex;gap:6px;flex-shrink:0}
+@media(max-width:768px){.a360-consent-bar{left:12px;right:12px;bottom:154px;max-width:none;flex-direction:column;align-items:stretch}}

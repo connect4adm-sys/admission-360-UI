@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission-360 Private Control Center</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="__ADMIN_PREFIX__/assets/admin.css">
+</head>
+<body data-admin-prefix="__ADMIN_PREFIX__">
+  <!-- AUTHENTICATION SCREEN -->
+  <main class="auth-screen" id="authScreen" hidden>
+    <section class="auth-card" aria-labelledby="loginHeading">
+      <div class="auth-badge">Private Operations Portal · Noindex</div>
+      <h1 id="loginHeading">Admission-360 Control Center</h1>
+      <p class="auth-sub">Enter the administrator password to access analytics, live visitors, leads, blog CMS, and footer controls.</p>
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label for="loginPassword">Administrator Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter admin password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign In Securely</button>
+        <div class="alert alert-error" id="loginError" hidden></div>
+      </form>
+      <p class="auth-foot">Protected by HttpOnly session cookies, scrypt hashing, and login attempt rate limiting.</p>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED ADMIN WORKSPACE -->
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Admin Navigation">
+      <div class="brand-row">
+        <div class="brand-mark">A360</div>
+        <div>
+          <strong>Admission-360</strong>
+          <small>Central Admin</small>
+        </div>
+        <button type="button" class="mobile-close-btn" id="closeSidebarBtn" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="live">Live Visitors <span class="live-pill" id="sideLiveBadge">0</span></button>
+        <button type="button" class="nav-btn" data-view="analytics">Analytics</button>
+        <button type="button" class="nav-btn" data-view="pages">Pages &amp; Sections</button>
+        <button type="button" class="nav-btn" data-view="locations">Locations</button>
+        <button type="button" class="nav-btn" data-view="sources">Traffic Sources</button>
+        <button type="button" class="nav-btn" data-view="leads">Leads CRM</button>
+        <button type="button" class="nav-btn" data-view="blogs">Blog Management</button>
+        <button type="button" class="nav-btn" data-view="footer">Footer Management</button>
+        <button type="button" class="nav-btn" data-view="tracking">Tracking Config</button>
+        <button type="button" class="nav-btn" data-view="settings">Admin Settings</button>
+      </nav>
+
+      <div class="side-footer">
+        <a href="/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm btn-block">View Public Website ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm btn-block" id="logoutBtn">Log Out</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="hamburger-btn" id="openSidebarBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="viewTitle">Overview</h1>
+            <small id="viewMeta">Reporting Timezone: Asia/Kolkata</small>
+          </div>
+        </div>
+
+        <div class="date-bar" id="globalDateBar">
+          <div class="preset-group" role="group" aria-label="Global Date Filter">
+            <button type="button" class="preset-btn" data-preset="today">Today</button>
+            <button type="button" class="preset-btn" data-preset="yesterday">Yesterday</button>
+            <button type="button" class="preset-btn active" data-preset="7d">Last 7 Days</button>
+            <button type="button" class="preset-btn" data-preset="30d">Last 1 Month</button>
+            <button type="button" class="preset-btn" data-preset="custom">Custom</button>
+          </div>
+          <div class="custom-dates" id="customDatesBox" hidden>
+            <input type="date" id="customStartDate" aria-label="Start date">
+            <span>to</span>
+            <input type="date" id="customEndDate" aria-label="End date">
+            <button type="button" class="btn btn-primary btn-sm" id="applyCustomDateBtn">Apply</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetDateBtn">Reset</button>
+          </div>
+          <span class="tz-chip" id="activeRangeChip">Asia/Kolkata</span>
+        </div>
+      </header>
+
+      <div class="rotate-banner" id="rotateBanner" hidden>
+        <span>Security reminder: You are using the initial administrator password. Rotate your password under <strong>Admin Settings</strong>.</span>
+        <button type="button" class="btn btn-sm btn-primary" data-jump-view="settings">Change Password</button>
+      </div>
+
+      <section class="content-area" id="contentArea">
+        <!-- 1. OVERVIEW -->
+        <div class="view-pane" data-pane="overview">
+          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head"><h2>Visitors, Page Views &amp; Leads Trend</h2><span class="muted" id="ovTrendBadge"></span></div>
+              <div class="chart-box" id="overviewTrendChart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Top Traffic Sources</h2><button type="button" class="link-btn" data-jump-view="sources">Inspect Sources →</button></div>
+              <div id="overviewSourcesBox"></div>
+            </article>
+          </div>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head"><h2>Top Performing Pages</h2><button type="button" class="link-btn" data-jump-view="pages">Pages &amp; Sections →</button></div>
+              <div class="table-wrap" id="overviewPagesTable"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Top Visitor Locations</h2><button type="button" class="link-btn" data-jump-view="locations">Geo Analytics →</button></div>
+              <div class="table-wrap" id="overviewLocationsTable"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2. LIVE VISITORS -->
+        <div class="view-pane" data-pane="live" hidden>
+          <div class="info-banner" id="liveMethodologyNote"></div>
+          <div class="kpi-grid" id="liveKpis"></div>
+          <div class="grid-3">
+            <article class="panel"><h2>Active Users by Page</h2><div id="liveByPage"></div></article>
+            <article class="panel"><h2>Active Users by Country</h2><div id="liveByCountry"></div></article>
+            <article class="panel"><h2>Active Users by Device</h2><div id="liveByDevice"></div></article>
+          </div>
+          <div class="grid-2">
+            <article class="panel"><h2>Current Active Sessions</h2><div class="table-wrap" id="liveSessionsTable"></div></article>
+            <article class="panel"><h2>Recent Live Activity Feed</h2><div class="table-wrap" id="liveActivityTable"></div></article>
+          </div>
+        </div>
+
+        <!-- 3. ANALYTICS -->
+        <div class="view-pane" data-pane="analytics" hidden>
+          <div class="kpi-grid" id="analyticsKpis"></div>
+          <div class="grid-2">
+            <article class="panel"><h2>Daily Engagement &amp; Conversion Trend</h2><div class="chart-box" id="analyticsTrendChart"></div></article>
+            <article class="panel"><h2>Device &amp; Channel Breakdown</h2><div id="analyticsDeviceMix"></div></article>
+          </div>
+          <article class="panel"><h2>Landing Pages &amp; Conversion Funnel</h2><div class="table-wrap" id="analyticsLandingTable"></div></article>
+        </div>
+
+        <!-- 4. PAGES & SECTIONS -->
+        <div class="view-pane" data-pane="pages" hidden>
+          <div class="info-banner" id="sectionMethodologyBanner"></div>
+          <article class="panel">
+            <div class="panel-head"><h2>Page Performance &amp; Lead Opportunities</h2><input type="search" id="pageFilterInput" class="search-sm" placeholder="Filter by page URL..."></div>
+            <div class="table-wrap" id="pagesDetailTable"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h2>Section-Level Attention, Dwell Time &amp; Skipped Rate</h2><input type="search" id="sectionFilterInput" class="search-sm" placeholder="Filter by section name or URL..."></div>
+            <div class="table-wrap" id="sectionsDetailTable"></div>
+          </article>
+        </div>
+
+        <!-- 5. LOCATIONS -->
+        <div class="view-pane" data-pane="locations" hidden>
+          <div class="info-banner" id="geoDisclaimerBanner"></div>
+          <div class="filter-toolbar">
+            <select id="geoCountryFilter"><option value="">All Countries</option></select>
+            <select id="geoStateFilter"><option value="">All States / Regions</option></select>
+            <button type="button" class="btn btn-ghost btn-sm" id="geoResetFilterBtn">Clear Location Filter</button>
+          </div>
+          <div class="grid-2">
+            <article class="panel"><h2>Top Countries &amp; Conversion</h2><div class="table-wrap" id="geoCountryTable"></div></article>
+            <article class="panel"><h2>Top States / Provinces</h2><div class="table-wrap" id="geoStateTable"></div></article>
+          </div>
+          <article class="panel"><h2>Top Cities &amp; Approximate Local Areas</h2><div class="table-wrap" id="geoCityTable"></div></article>
+        </div>
+
+        <!-- 6. TRAFFIC SOURCES -->
+        <div class="view-pane" data-pane="sources" hidden>
+          <div class="filter-toolbar">
+            <div class="seg-group" role="group" aria-label="Attribution model">
+              <button type="button" class="seg-btn active" data-attr-mode="last">Last-Touch Attribution</button>
+              <button type="button" class="seg-btn" data-attr-mode="first">First-Touch Attribution</button>
+            </div>
+            <span class="chip-clear" id="sourceFilterChip" hidden>Source: <strong id="sourceFilterName"></strong> <button type="button" id="clearSourceFilterBtn">&times;</button></span>
+          </div>
+          <article class="panel">
+            <div class="panel-head"><h2>All Acquisition Channels &amp; Sources</h2><span class="muted">Click any source row to inspect campaigns, countries &amp; landing pages</span></div>
+            <div class="table-wrap" id="sourcesMainTable"></div>
+          </article>
+          <div class="grid-3">
+            <article class="panel"><h2>Campaigns (UTM)</h2><div class="table-wrap" id="acqCampaignsTable"></div></article>
+            <article class="panel"><h2>Country Acquisition</h2><div class="table-wrap" id="acqCountriesTable"></div></article>
+            <article class="panel"><h2>Device Acquisition</h2><div class="table-wrap" id="acqDevicesTable"></div></article>
+          </div>
+        </div>
+
+        <!-- 7. LEADS CRM -->
+        <div class="view-pane" data-pane="leads" hidden>
+          <div class="kpi-grid" id="leadsKpiBar"></div>
+          <div class="filter-toolbar">
+            <input type="search" id="leadSearchInput" placeholder="Search name, phone, email, course, page...">
+            <select id="leadStatusFilter">
+              <option value="All">All Statuses</option>
+              <option>New</option><option>Contacted</option><option>Follow-up</option><option>Qualified</option><option>Converted</option><option>Not Interested</option>
+            </select>
+            <select id="leadSortSelect">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name">Name A–Z</option>
+              <option value="status">By Status</option>
+            </select>
+            <label class="inline-check"><input type="checkbox" id="leadAllDatesChk"> Show All Dates</label>
+            <div class="spacer"></div>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportLeadsCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="exportLeadsXlsBtn">Export Excel (.xls)</button>
+          </div>
+          <article class="panel">
+            <div class="table-wrap" id="leadsTableWrap"></div>
+            <div class="pagination-bar" id="leadsPagination"></div>
+          </article>
+        </div>
+
+        <!-- 8. BLOG MANAGEMENT CMS -->
+        <div class="view-pane" data-pane="blogs" hidden>
+          <div class="blog-subnav">
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" id="blogTabSheet">Spreadsheet &amp; Overview</button>
+              <button type="button" class="seg-btn" id="blogTabEditor">Document Editor</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="newBlogBtn">+ New Article</button>
+          </div>
+
+          <!-- Spreadsheet Mode -->
+          <div id="blogSheetPane">
+            <div class="kpi-grid" id="blogKpis"></div>
+            <div class="filter-toolbar">
+              <input type="search" id="blogSearchInput" placeholder="Search title, slug, author, category...">
+              <select id="blogStatusFilter"><option value="All">All Statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select>
+              <select id="blogCatFilter"><option value="All">All Categories</option></select>
+              <select id="blogBulkAction">
+                <option value="">Bulk Action...</option>
+                <option value="status:published">Publish Selected</option>
+                <option value="status:draft">Move Selected to Draft</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="applyBulkBlogBtn">Apply</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="exportBlogsCsvBtn">Export Sheet CSV</button>
+            </div>
+            <article class="panel"><div class="table-wrap" id="blogSheetTable"></div></article>
+          </div>
+
+          <!-- Document Editor Mode -->
+          <div id="blogEditorPane" hidden>
+            <div class="editor-topbar">
+              <div class="editor-meta-pills">
+                <span class="badge badge-neutral" id="edStatusBadge">Draft</span>
+                <span class="muted" id="edSaveState">Not saved yet</span>
+                <span class="muted" id="edWordStats">0 words · 1 min read</span>
+              </div>
+              <div class="editor-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="edRevisionsBtn">Revisions</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="edPreviewBtn">Preview</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="edSaveDraftBtn">Save Draft</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="edScheduleBtn">Schedule</button>
+                <button type="button" class="btn btn-primary btn-sm" id="edPublishBtn">Publish Live</button>
+              </div>
+            </div>
+
+            <div class="editor-layout">
+              <div class="editor-doc-col">
+                <input type="text" id="edTitle" class="doc-title-input" placeholder="Article Headline (H1)...">
+                <input type="text" id="edSubtitle" class="doc-sub-input" placeholder="Subtitle / crisp hero lead for students & parents...">
+
+                <div class="doc-toolbar" id="docToolbar" role="toolbar" aria-label="Rich text formatting">
+                  <button type="button" data-cmd="formatBlock:H2">H2</button>
+                  <button type="button" data-cmd="formatBlock:H3">H3</button>
+                  <button type="button" data-cmd="formatBlock:P">Text</button>
+                  <button type="button" data-cmd="bold"><strong>B</strong></button>
+                  <button type="button" data-cmd="italic"><em>I</em></button>
+                  <button type="button" data-cmd="underline"><u>U</u></button>
+                  <button type="button" data-cmd="insertUnorderedList">&bull; List</button>
+                  <button type="button" data-cmd="insertOrderedList">1. List</button>
+                  <button type="button" data-cmd="formatBlock:BLOCKQUOTE">Quote</button>
+                  <button type="button" id="edInsertCalloutBtn">Callout</button>
+                  <button type="button" id="edInsertTableBtn">Table</button>
+                  <button type="button" id="edInsertLinkBtn">Link</button>
+                  <button type="button" id="edUploadImgBtn">Image</button>
+                  <button type="button" id="edInsertEmbedBtn">Embed</button>
+                  <input type="file" id="edImgFile" accept="image/png,image/jpeg,image/webp" hidden>
+                </div>
+
+                <div id="edBody" class="doc-canvas" contenteditable="true" aria-label="Article content editor"></div>
+              </div>
+
+              <aside class="editor-side-col">
+                <div class="side-card">
+                  <h3>Publishing &amp; Taxonomy</h3>
+                  <div class="field"><label for="edSlug">URL Slug (preserve on updates)</label><input type="text" id="edSlug"></div>
+                  <div class="field"><label for="edCategory">Category</label><input type="text" id="edCategory" value="Admission Guide"></div>
+                  <div class="field"><label for="edAuthor">Author</label><input type="text" id="edAuthor" value="Dev Chitransh"></div>
+                  <div class="field"><label for="edTags">Tags (comma separated)</label><input type="text" id="edTags"></div>
+                  <div class="field"><label for="edScheduleAt">Schedule Publish Date/Time</label><input type="datetime-local" id="edScheduleAt"></div>
+                </div>
+                <div class="side-card">
+                  <h3>SEO &amp; Social Metadata</h3>
+                  <div class="field"><label for="edSeoTitle">SEO Title (<span id="edSeoTitleCount">0</span>/72)</label><input type="text" id="edSeoTitle"></div>
+                  <div class="field"><label for="edMetaDesc">Meta Description (<span id="edMetaDescCount">0</span>/175)</label><textarea id="edMetaDesc" rows="3"></textarea></div>
+                  <div class="field"><label for="edKeyword">Focus Keyword</label><input type="text" id="edKeyword"></div>
+                  <div class="field"><label for="edCanonical">Canonical URL</label><input type="text" id="edCanonical"></div>
+                  <div class="field"><label for="edFeaturedImg">Featured / OG Image URL</label><input type="text" id="edFeaturedImg"></div>
+                  <div class="field"><label for="edFeaturedCap">Image Caption</label><input type="text" id="edFeaturedCap"></div>
+                  <div class="seo-check-pill" id="edSeoIndicator">SEO Status: Checking...</div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. FOOTER MANAGEMENT -->
+        <div class="view-pane" data-pane="footer" hidden>
+          <div class="editor-topbar">
+            <div class="editor-meta-pills">
+              <strong id="footerVersionLabel">Footer Builder</strong>
+              <span class="muted" id="footerStatusNote"></span>
+            </div>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="footerSaveDraftBtn">Save Draft</button>
+              <button type="button" class="btn btn-primary btn-sm" id="footerPublishBtn">Publish to Website</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h2>Brand, Contact &amp; Copyright</h2>
+              <div class="field"><label for="ftTagline">Footer Brand Description</label><textarea id="ftTagline" rows="2"></textarea></div>
+              <div class="field"><label for="ftDisclaimer">Disclaimer Text</label><textarea id="ftDisclaimer" rows="3"></textarea></div>
+              <div class="field"><label for="ftCopyright">Copyright Line</label><input type="text" id="ftCopyright"></div>
+              <div class="grid-2-tight">
+                <div class="field"><label for="ftPhone">Phone Display</label><input type="text" id="ftPhone"></div>
+                <div class="field"><label for="ftEmail">Email</label><input type="text" id="ftEmail"></div>
+              </div>
+              <div class="grid-2-tight">
+                <div class="field"><label for="ftWaLabel">WhatsApp Label</label><input type="text" id="ftWaLabel"></div>
+                <div class="field"><label for="ftWaHref">WhatsApp URL</label><input type="text" id="ftWaHref"></div>
+              </div>
+              <div class="field"><label for="ftAddress">Office Address</label><input type="text" id="ftAddress"></div>
+              <div class="toggle-row">
+                <label><input type="checkbox" id="ftShowPhone"> Show Phone</label>
+                <label><input type="checkbox" id="ftShowEmail"> Show Email</label>
+                <label><input type="checkbox" id="ftShowWa"> Show WhatsApp</label>
+                <label><input type="checkbox" id="ftShowAddr"> Show Address</label>
+              </div>
+              <h3 style="margin-top:14px">Social Media Links</h3>
+              <div id="ftSocialsEditor"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><h2>Footer Navigation Columns &amp; Links</h2><button type="button" class="btn btn-secondary btn-sm" id="ftAddColBtn">+ Add Section</button></div>
+              <div id="ftColumnsEditor"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <h2>Live Footer Preview</h2>
+              <div class="footer-preview-box" id="ftPreviewBox"></div>
+            </article>
+            <article class="panel">
+              <h2>Footer Version History</h2>
+              <div class="table-wrap" id="ftVersionsTable"></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 10. TRACKING CONFIGURATION -->
+        <div class="view-pane" data-pane="tracking" hidden>
+          <article class="panel" style="max-width:760px">
+            <h2>First-Party Analytics, Live Threshold &amp; Privacy Settings</h2>
+            <form id="trackingConfigForm" class="settings-form">
+              <label class="toggle-item"><input type="checkbox" id="tcEnabled"> <span>Enable First-Party Website Analytics &amp; Section Instrumentation</span></label>
+              <label class="toggle-item"><input type="checkbox" id="tcConsentReq"> <span>Require Visitor Analytics Consent Prompt Before Tracking</span></label>
+              <div class="grid-2-tight">
+                <div class="field"><label for="tcTimezone">Reporting Timezone</label><input type="text" id="tcTimezone" value="Asia/Kolkata"></div>
+                <div class="field"><label for="tcLiveSec">Live Active Window (Seconds)</label><input type="number" id="tcLiveSec" min="15" max="600"></div>
+              </div>
+              <div class="grid-2-tight">
+                <div class="field"><label for="tcHbSec">Heartbeat Interval (Seconds)</label><input type="number" id="tcHbSec" min="10" max="120"></div>
+                <div class="field"><label for="tcRetDays">Raw Event Retention (Days)</label><input type="number" id="tcRetDays" min="7" max="1825"></div>
+              </div>
+              <div class="field">
+                <label for="tcGeoMode">IP Geolocation Mode</label>
+                <select id="tcGeoMode">
+                  <option value="headers_then_ipwho">Proxy Headers + Server IP Lookup (ipwho.is, approx city/state, no GPS)</option>
+                  <option value="headers_only">CDN / Proxy Headers Only (no outbound lookup)</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Tracking Settings</button>
+                <button type="button" class="btn btn-secondary" id="runRetentionCleanupBtn">Run Retention Cleanup Now</button>
+              </div>
+              <div class="status-msg" id="tcStatusMsg"></div>
+            </form>
+          </article>
+        </div>
+
+        <!-- 11. ADMIN SETTINGS -->
+        <div class="view-pane" data-pane="settings" hidden>
+          <div class="grid-2">
+            <article class="panel">
+              <h2>Change Administrator Password</h2>
+              <form id="changePasswordForm" class="settings-form">
+                <div class="field"><label for="curPwInput">Current Password</label><input type="password" id="curPwInput" required></div>
+                <div class="field"><label for="newPwInput">New Password (min 8 chars)</label><input type="password" id="newPwInput" minlength="8" required></div>
+                <div class="field"><label for="confPwInput">Confirm New Password</label><input type="password" id="confPwInput" minlength="8" required></div>
+                <button type="submit" class="btn btn-primary">Update Admin Password</button>
+                <div class="status-msg" id="pwStatusMsg"></div>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><h2>Active Admin Sessions</h2><button type="button" class="btn btn-secondary btn-sm" id="revokeOthersBtn">Log Out Other Sessions</button></div>
+              <div class="table-wrap" id="adminSessionsTable"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL FOR LEAD DETAIL / BLOG PREVIEW / REVISIONS -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-head">
+        <h2 id="adminModalTitle">Details</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="adminModalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <script src="__ADMIN_PREFIX__/assets/admin.js" defer></script>
+</body>
+</html>

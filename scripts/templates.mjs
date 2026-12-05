@@ -321,6 +321,7 @@ export function renderPage({
   <script src="${base}assets/js/layout.js" defer></script>
   <script src="${base}assets/js/pages.js" defer></script>
   <script src="${base}assets/js/companion.js" defer></script>
+  <script src="${base}assets/js/telemetry.js" defer></script>
 </body>
 </html>
 `;

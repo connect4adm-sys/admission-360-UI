@@ -7,7 +7,7 @@ const warnings = [];
 
 function walkHtml(dir, list = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (ent.name === '.git' || ent.name === 'archive' || ent.name === 'scripts' || ent.name === 'node_modules') continue;
+    if (ent.name === '.git' || ent.name === 'archive' || ent.name === 'scripts' || ent.name === 'node_modules' || ent.name === 'server' || ent.name === 'docs') continue;
     const p = path.join(dir, ent.name);
     if (ent.isDirectory()) walkHtml(p, list);
     else if (ent.name.endsWith('.html')) list.push(p);

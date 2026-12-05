@@ -6,3 +6,10 @@ desktop.ini
 node_modules/
 .vscode/
 .idea/
+
+# Private Admin Server Secrets & Runtime SQLite Data
+server/.env
+server/data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

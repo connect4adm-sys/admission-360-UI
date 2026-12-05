@@ -100,14 +100,28 @@ window.A360_TRACK = function (eventName, params) {
     recentSubmissions.set(dedupeKey, Date.now());
 
     const cfg = window.A360_CONFIG;
+    const isBackendOrigin = location.protocol !== 'file:' && !location.hostname.endsWith('.github.io');
     const endpoint = kind === 'review' ? cfg.reviewEndpoint
       : kind === 'newsletter' ? cfg.newsletterEndpoint
-      : cfg.leadEndpoint;
+      : (cfg.leadEndpoint || (isBackendOrigin ? '/api/public/leads' : ''));
+
+    const sectionEl = form?.closest('section, .tool-card, .consult-modal, footer');
+    const detectedSection = sectionEl?.id || sectionEl?.querySelector('h2, h3')?.textContent?.trim()?.slice(0, 80) || '';
+    const teleCtx = window.A360_GET_CONTEXT ? window.A360_GET_CONTEXT() : {};
 
     const enrichedPayload = Object.assign({
       sourceTopic: document.body?.dataset?.entityLabel || payload.goal || kind,
       sourceCategory: document.body?.dataset?.entityType || 'general',
-      sourceUrl: window.location.href
+      sourceUrl: window.location.href,
+      sourcePage: window.location.pathname,
+      sourceSection: detectedSection,
+      visitorId: teleCtx.visitorId || '',
+      sessionId: teleCtx.sessionId || '',
+      utmSource: teleCtx.utmSource || '',
+      utmMedium: teleCtx.utmMedium || '',
+      utmCampaign: teleCtx.utmCampaign || '',
+      hasPaidClickId: Boolean(teleCtx.hasPaidClickId),
+      referrer: teleCtx.referrer || ''
     }, payload);
 
     window.A360_TRACK('form_submit_attempt', { kind, hasEndpoint: Boolean(endpoint), sourceTopic: enrichedPayload.sourceTopic });

@@ -239,6 +239,35 @@
 </footer>`;
   }
 
+  /* 3B. Live Footer Hydration from Admin CMS (when published) */
+  (function hydratePublishedFooter() {
+    if (location.protocol === 'file:') return;
+    const footerEl = document.querySelector('footer.site-footer');
+    if (!footerEl) return;
+    const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const socialIcon = id => id === 'instagram'
+      ? '<svg class="icon" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>'
+      : id === 'youtube'
+        ? '<svg class="icon" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>'
+        : id === 'linkedin'
+          ? '<svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>'
+          : '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
+    const applyFooterCfg = cfg => {
+      if (!cfg || !Array.isArray(cfg.columns)) return;
+      const ct = cfg.contact || {};
+      const cols = cfg.columns.filter(c => c.visible !== false);
+      const socials = (cfg.socials || []).filter(s => s.visible !== false && s.url);
+      const gridStyle = cols.length !== 4 ? ` style="grid-template-columns:1.5fr repeat(${Math.max(1, cols.length)},minmax(0,1fr))"` : '';
+      const resolveUrl = raw => /^(https?:|mailto:|tel:)/i.test(String(raw || '')) ? raw : `${BASE}${String(raw || '').replace(/^\/+/, '')}`;
+      footerEl.outerHTML = `<footer class="site-footer"><div class="container"><div class="footer-grid"${gridStyle}><div class="footer-brand"><a href="${BASE}index.html" class="logo" aria-label="Admission360 home"><img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="44" height="44" loading="lazy" decoding="async"><span>Admission<em>360</em></span></a><p>${escHtml(cfg.brandTagline || '')}</p><div class="footer-contact-meta">${ct.showPhone !== false ? `<a href="${escHtml(ct.phoneHref || `tel:${ct.phone}`)}" data-track="call_click">📞 ${escHtml(ct.phone)}</a>` : ''}${ct.showEmail !== false ? `<a href="${escHtml(ct.emailHref || `mailto:${ct.email}`)}">✉ ${escHtml(ct.email)}</a>` : ''}${ct.showWhatsapp !== false ? `<a href="${escHtml(ct.whatsappHref)}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">💬 ${escHtml(ct.whatsappLabel || 'WhatsApp Counselling Desk')}</a>` : ''}${ct.showAddress !== false ? `<span>📍 ${escHtml(ct.address)}</span>` : ''}</div>${cfg.disclaimer ? `<p class="footer-disclaimer">${escHtml(cfg.disclaimer)}</p>` : ''}</div>${cols.map(col => `<div class="footer-col"><h3>${escHtml(col.title)}</h3>${(col.links || []).filter(l => l.visible !== false).map(l => { const h = resolveUrl(l.url); const ext = /^https?:/i.test(h); return `<a href="${escHtml(h)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escHtml(l.label)}</a>`; }).join('')}</div>`).join('')}</div><div class="footer-bottom"><span>${escHtml(cfg.copyrightText || '')}</span><div class="social-row" aria-label="Social links">${socials.map(s => `<a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escHtml(s.label)}">${socialIcon(s.id)}</a>`).join('')}</div></div></div></footer>`;
+    };
+    const ep = location.hostname.endsWith('.github.io') ? `${BASE}assets/data/footer-config.json` : '/api/public/footer';
+    fetch(ep, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => { if (data && data.config && data.versionId > 1) applyFooterCfg(data.config); })
+      .catch(() => { });
+  })();
+
   /* 4. Inject Shared Consultation Modal, Toast & Mobile Sticky Bar */
   if (!document.getElementById('consultModal')) {
     document.body.insertAdjacentHTML('beforeend', `
