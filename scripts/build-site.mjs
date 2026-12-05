@@ -1537,8 +1537,255 @@ function buildCompareBundle() {
   console.log(`✓ Built assets/data/compare-profiles.json (${records.length} normalized comparison records)`);
 }
 
+function buildWebsiteRouteIndex() {
+  const routes = [];
+  const pushRoute = (url, spec) => {
+    const cleanUrl = String(url || '').replace(/^\/+/, '');
+    const diskRel = cleanUrl === '' || cleanUrl.endsWith('/') ? `${cleanUrl}index.html` : cleanUrl;
+    if (!fs.existsSync(path.join(ROOT, diskRel))) return;
+    routes.push({
+      url: cleanUrl || 'index.html',
+      title: spec.title,
+      category: spec.category,
+      topics: spec.topics || [],
+      courses: spec.courses || [],
+      exams: spec.exams || [],
+      universities: spec.universities || [],
+      locations: spec.locations || [],
+      keywords: spec.keywords || [],
+      summary: spec.summary || '',
+      lastUpdated: spec.lastUpdated || TODAY
+    });
+  };
+
+  pushRoute('colleges.html', {
+    title: 'Colleges & Universities Directory (53 Verified Institutions)',
+    category: 'Directory',
+    topics: ['college_admissions', 'college_info', 'fees_scholarships'],
+    courses: ['B.Tech', 'MBA', 'MBBS', 'BBA', 'BCA', 'Law'],
+    exams: ['JEE Main', 'NEET UG', 'CUET', 'CAT', 'CLAT'],
+    keywords: ['colleges in india', 'delhi ncr colleges', 'bangalore', 'pune', 'fees', 'filters'],
+    summary: `Filter ${DATA.colleges.length} Indian institutions by city, stream, degree level, ownership type, and annual tuition.`
+  });
+  pushRoute('courses.html', {
+    title: 'Courses After 10th, 12th & Graduation + Stream Matcher',
+    category: 'Courses',
+    topics: ['course_info', 'career_guidance', 'eligibility', 'course_comparison'],
+    courses: ['B.Tech', 'BBA', 'BCA', 'B.Com', 'BA', 'B.Sc', 'MBA', 'MBBS', 'Law', 'Polytechnic'],
+    keywords: ['after 12th', 'after 10th', 'stream matcher', 'non maths', 'career options'],
+    summary: `Compare ${DATA.programmes.length} courses on eligibility, duration, accepted exams, and indicative fees.`
+  });
+  pushRoute('exams.html', {
+    title: 'Entrance Exams 2026–27 & 2027–28 Official Calendar',
+    category: 'Exams',
+    topics: ['entrance_exam', 'eligibility', 'govt_exams'],
+    exams: (DATA.exams || []).map(e => e.name),
+    keywords: ['jee main', 'jee advanced', 'neet', 'cuet', 'cat', 'clat', 'gate', 'bitsat', 'dates'],
+    summary: `Verified national and state entrance test schedules across ${DATA.exams.length} examinations.`
+  });
+  pushRoute('compare-colleges/', {
+    title: 'Compare Colleges Side by Side & 4-Year Cost Calculator',
+    category: 'Tool',
+    topics: ['college_comparison', 'fees_scholarships', 'placements_outcomes'],
+    courses: ['B.Tech', 'MBA', 'MBBS', 'BBA', 'Law'],
+    keywords: ['compare', 'vs', 'difference', '4-year cost', 'hostel fee'],
+    summary: 'Side-by-side 7-factor comparison across 53 institutions with discrepancy checks and Cost Calculator.'
+  });
+  pushRoute('online-degrees.html', {
+    title: 'UGC-DEB Online MBA, BBA, BCA & MCA Universities',
+    category: 'Online Degrees',
+    topics: ['course_info', 'college_info', 'accreditation'],
+    courses: ['Online MBA', 'Online BBA', 'Online BCA', 'Online MCA'],
+    keywords: ['online mba', 'online bba', 'online bca', 'ugc deb', 'deb id', 'working professionals'],
+    summary: `Verify UGC-DEB entitled online universities (${(DATA.onlineUniversities || []).length} listed providers) and DEB-ID rules.`
+  });
+  pushRoute('scholarships-education-loans/', {
+    title: 'Scholarships & Education Loans (NSP, PM-Vidyalaxmi & TFWS)',
+    category: 'Scholarships & Aid',
+    topics: ['fees_scholarships', 'eligibility'],
+    keywords: ['scholarship', 'nsp', 'vidyalaxmi', 'education loan', 'tfws', 'fee waiver', 'chhatravritti'],
+    summary: 'Central NSP schemes, state TFWS fee waivers, and Vidya Lakshmi collateral-free education loan norms.'
+  });
+  pushRoute('neet-guidance.html', {
+    title: 'NEET UG Counselling, Cutoffs & MCC AIQ vs State Quota',
+    category: 'Exams & Counselling',
+    topics: ['entrance_exam', 'admission_process', 'fees_scholarships'],
+    courses: ['MBBS', 'BDS', 'BAMS', 'BHMS'],
+    exams: ['NEET UG', 'NEET PG'],
+    keywords: ['neet', 'mbbs', 'aiims', 'mcc', 'state quota', 'cutoff'],
+    summary: 'MCC 15% AIQ, AIIMS/JIPMER, Deemed universities, and 85% State Quota NEET UG counselling guidance.'
+  });
+  pushRoute('engineering-counselling/', {
+    title: 'Engineering Counselling: JoSAA, CSAB & UPTAC (IITs, NITs, IIITs)',
+    category: 'Exams & Counselling',
+    topics: ['entrance_exam', 'admission_process', 'college_info'],
+    courses: ['B.Tech', 'M.Tech'],
+    exams: ['JEE Main', 'JEE Advanced', 'UPTAC'],
+    universities: ['IIT', 'NIT', 'IIIT'],
+    keywords: ['iit', 'nit', 'josaa', 'csab', 'uptac', 'jee main', 'jee advanced', 'cse'],
+    summary: 'JoSAA IIT/NIT/IIIT seat allocation rules, CSAB special rounds, and state UPTAC counselling.'
+  });
+  pushRoute('state-engineering-counselling/', {
+    title: 'State Engineering CETs: MHT-CET, KCET, WBJEE & EAPCET',
+    category: 'Exams & Counselling',
+    topics: ['entrance_exam', 'admission_process'],
+    courses: ['B.Tech'],
+    exams: ['MHT-CET', 'KCET', 'WBJEE', 'AP & TS EAPCET'],
+    keywords: ['mht cet', 'kcet', 'wbjee', 'state cet', 'domicile'],
+    summary: 'State-level B.Tech counselling routes in Maharashtra, Karnataka, West Bengal, AP & Telangana.'
+  });
+  pushRoute('cuet-ug-counselling/', {
+    title: 'CUET UG Counselling: DU CSAS, BHU & Participating Universities',
+    category: 'Exams & Counselling',
+    topics: ['entrance_exam', 'admission_process', 'college_info'],
+    courses: ['BBA', 'B.Com', 'BA', 'B.Sc', 'BCA'],
+    exams: ['CUET'],
+    universities: ['Delhi University', 'Banaras Hindu University', 'Jamia Millia Islamia'],
+    keywords: ['cuet', 'du', 'csas', 'bhu', 'central university', 'subject mapping'],
+    summary: 'Domain subject mapping, DU CSAS rounds, and Central University admissions via CUET UG.'
+  });
+  pushRoute('mba-admission-guidance/', {
+    title: 'MBA & PGDM Admission Guide: CAT, XAT, CMAT & IIMs',
+    category: 'Courses & Exams',
+    topics: ['course_info', 'entrance_exam', 'admission_process', 'placements_outcomes'],
+    courses: ['MBA', 'PGDM'],
+    exams: ['CAT', 'XAT', 'CMAT', 'SNAP', 'NMAT', 'MAT'],
+    universities: ['IIM Ahmedabad'],
+    keywords: ['mba', 'pgdm', 'cat', 'iim', 'gdpi', 'without cat'],
+    summary: 'CAT/XAT/CMAT timelines, GD-PI prep, MBA vs PGDM differences, and AICTE/UGC checks.'
+  });
+  pushRoute('private-medical-college-fees/', {
+    title: 'Private & Deemed Medical College MBBS Total Fees',
+    category: 'Fees & Medical',
+    topics: ['fees_scholarships', 'college_info'],
+    courses: ['MBBS'],
+    exams: ['NEET UG'],
+    keywords: ['private mbbs', 'deemed medical', 'hostel', '5.5 year budget'],
+    summary: 'Compare total 4.5–5.5 year private/deemed MBBS outlays vs government medical seats.'
+  });
+  pushRoute('mbbs-abroad-vs-private-india/', {
+    title: 'MBBS Abroad vs Private MBBS in India (NMC FMGL Rules)',
+    category: 'Study Abroad & Medical',
+    topics: ['study_abroad', 'course_comparison', 'eligibility'],
+    courses: ['MBBS'],
+    exams: ['NEET UG'],
+    keywords: ['mbbs abroad', 'fmgl', 'nmc', 'next exam', 'russia', 'georgia'],
+    summary: 'Mandatory NEET UG, 54+12 month NMC FMGL internship rules, and India private vs abroad cost math.'
+  });
+  pushRoute('study-abroad.html', {
+    title: 'Study Abroad from India: 30 Country Guides, Visas & Costs',
+    category: 'Study Abroad',
+    topics: ['study_abroad', 'fees_scholarships', 'eligibility'],
+    exams: ['IELTS', 'TOEFL', 'GRE', 'GMAT', 'SAT'],
+    locations: ALL_COUNTRIES_30.map(c => c.name),
+    keywords: ['study abroad', 'foreign', 'visa', 'aps germany', 'blocked account', 'pgwp', 'ielts'],
+    summary: '30 verified country guides covering tuition, statutory living proof, visas, and post-study work rules.'
+  });
+  pushRoute('rankings.html', {
+    title: 'NIRF India Rankings 2025 (11 Official Categories)',
+    category: 'Rankings',
+    topics: ['college_info', 'placements_outcomes'],
+    keywords: ['nirf', 'ranking', 'top colleges', 'top iit', 'top mba', 'top medical', 'median salary'],
+    summary: 'Official NIRF 2025 top institutions and how to verify audited graduation/median salary PDFs.'
+  });
+  pushRoute('live-forms.html', {
+    title: 'Partner University & Entrance Application Portals',
+    category: 'Admissions',
+    topics: ['admission_process', 'website_navigation'],
+    keywords: ['application form', 'apply', 'last date', 'registration', 'without entrance'],
+    summary: 'Official university admission portals and entrance form tracking directory.'
+  });
+  pushRoute('resources.html', {
+    title: 'Document Checklists & Official Verification Portals',
+    category: 'Resources',
+    topics: ['admission_process', 'eligibility'],
+    keywords: ['documents', 'checklist', 'abc id', 'apaar', 'obc ncl', 'ews', 'certificates'],
+    summary: 'Interactive Class 10/12, category/domicile, and DigiLocker ABC/APAAR document checklist.'
+  });
+  pushRoute('admissions.html', {
+    title: 'Admission-360 1-on-1 Counselling Services & Noida Desk',
+    category: 'Counselling',
+    topics: ['counselling_assistance'],
+    keywords: ['counsellor', 'counselor', 'shortlist', 'noida', 'callback', 'guidance'],
+    summary: 'Ethical choice-filling, document checks, and 1-on-1 admission counselling support.'
+  });
+  pushRoute('contact.html', {
+    title: 'Contact Admission-360 Noida HQ (+91 7500803666)',
+    category: 'Counselling',
+    topics: ['counselling_assistance'],
+    keywords: ['contact', 'phone', 'whatsapp', 'noida', 'counsellor'],
+    summary: 'Reach Admission-360 Noida HQ via phone, WhatsApp, or consultation form.'
+  });
+
+  const courseKeywordMap = {
+    btech: ['B.Tech', 'Engineering', 'CSE', 'AI', 'JEE', 'Lateral Entry'],
+    mba: ['MBA', 'PGDM', 'CAT', 'Management', 'Placements'],
+    mbbs: ['MBBS', 'NEET', 'Medical', 'BDS'],
+    'bba-bca': ['BBA', 'BCA', 'BMS', 'MCA', 'Management', 'Computer Applications'],
+    'law-clat': ['LLB', 'BA LLB', 'CLAT', 'AILET', 'NLU', 'Law'],
+    'bcom-commerce': ['B.Com', 'M.Com', 'CA', 'CS', 'CMA', 'Commerce'],
+    'polytechnic-after-10th': ['Polytechnic', 'Diploma', 'After 10th', 'B.Tech Lateral Entry']
+  };
+  for (const ch of COURSE_HUBS) {
+    pushRoute(`courses/${ch.slug}/`, {
+      title: ch.h1,
+      category: 'Course Guide',
+      topics: ['course_info', 'eligibility', 'career_guidance', 'fees_scholarships'],
+      courses: courseKeywordMap[ch.slug] || [ch.slug],
+      keywords: [ch.slug, ch.collegesFilter, 'eligibility', 'fees', 'career', 'syllabus'],
+      summary: ch.description
+    });
+  }
+
+  for (const slug of COLLEGE_DETAIL_SLUGS) {
+    const c = DATA.colleges.find(x => x.slug === slug);
+    if (!c) continue;
+    pushRoute(`colleges/${slug}/`, {
+      title: `${c.name}, ${c.city}`,
+      category: 'College Profile',
+      topics: ['college_info', 'fees_scholarships', 'admission_process', 'eligibility'],
+      courses: c.courses.split(',').map(s => s.trim()).filter(Boolean),
+      exams: c.exams.split(/[,/]/).map(s => s.trim()).filter(Boolean),
+      universities: [c.name, c.short],
+      locations: [c.city, c.state],
+      keywords: [c.name, c.short, c.city, c.stream, c.type],
+      summary: `${c.type} institution in ${c.city} · Indicative fee: ${c.fees} · Exams: ${c.exams}`
+    });
+  }
+
+  for (const sa of ALL_COUNTRIES_30) {
+    pushRoute(`study-abroad/${sa.slug}/`, {
+      title: `Study in ${sa.name}`,
+      category: 'Study Abroad Country',
+      topics: ['study_abroad', 'fees_scholarships', 'eligibility'],
+      locations: [sa.name, sa.region],
+      keywords: ['study abroad', sa.name.toLowerCase(), 'visa', 'tuition', 'post study work'],
+      summary: `${sa.tuition} · Living proof: ${sa.living}`
+    });
+  }
+
+  for (const b of BLOG_PAGES) {
+    pushRoute(`blog/${b.slug}/`, {
+      title: b.h1,
+      category: 'Blog Guide',
+      topics: ['general_edu', 'career_guidance', 'admission_process'],
+      keywords: [b.cat, b.slug.replace(/-/g, ' ')],
+      summary: b.description
+    });
+  }
+
+  const outPath = path.join(ROOT, 'assets/data/website-route-index.json');
+  fs.writeFileSync(outPath, JSON.stringify({
+    generatedAt: TODAY,
+    totalRoutes: routes.length,
+    routes
+  }, null, 2), 'utf8');
+  console.log(`✓ Built assets/data/website-route-index.json (${routes.length} verified live routes)`);
+}
+
 buildHomePage();
 buildRootPages();
 buildCleanSubpages();
 buildInfraFiles();
 buildCompareBundle();
+buildWebsiteRouteIndex();

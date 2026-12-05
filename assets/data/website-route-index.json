@@ -1,0 +1,2273 @@
+{
+  "generatedAt": "2026-12-05",
+  "totalRoutes": 77,
+  "routes": [
+    {
+      "url": "colleges.html",
+      "title": "Colleges & Universities Directory (53 Verified Institutions)",
+      "category": "Directory",
+      "topics": [
+        "college_admissions",
+        "college_info",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "B.Tech",
+        "MBA",
+        "MBBS",
+        "BBA",
+        "BCA",
+        "Law"
+      ],
+      "exams": [
+        "JEE Main",
+        "NEET UG",
+        "CUET",
+        "CAT",
+        "CLAT"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "colleges in india",
+        "delhi ncr colleges",
+        "bangalore",
+        "pune",
+        "fees",
+        "filters"
+      ],
+      "summary": "Filter 53 Indian institutions by city, stream, degree level, ownership type, and annual tuition.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses.html",
+      "title": "Courses After 10th, 12th & Graduation + Stream Matcher",
+      "category": "Courses",
+      "topics": [
+        "course_info",
+        "career_guidance",
+        "eligibility",
+        "course_comparison"
+      ],
+      "courses": [
+        "B.Tech",
+        "BBA",
+        "BCA",
+        "B.Com",
+        "BA",
+        "B.Sc",
+        "MBA",
+        "MBBS",
+        "Law",
+        "Polytechnic"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "after 12th",
+        "after 10th",
+        "stream matcher",
+        "non maths",
+        "career options"
+      ],
+      "summary": "Compare 27 courses on eligibility, duration, accepted exams, and indicative fees.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "exams.html",
+      "title": "Entrance Exams 2026–27 & 2027–28 Official Calendar",
+      "category": "Exams",
+      "topics": [
+        "entrance_exam",
+        "eligibility",
+        "govt_exams"
+      ],
+      "courses": [],
+      "exams": [
+        "JEE Main 2027",
+        "JEE Advanced",
+        "BITSAT",
+        "VITEEE 2027",
+        "SRMJEEE",
+        "COMEDK UGET",
+        "MET (Manipal)",
+        "WBJEE",
+        "MHT-CET 2027",
+        "KCET (UGCET)",
+        "AP & TS EAPCET",
+        "UPTAC (AKTU)",
+        "NEET UG 2027",
+        "NEET PG (NBEMS)",
+        "CUET UG 2027",
+        "CUET PG 2027",
+        "CAT",
+        "XAT 2027",
+        "CMAT 2027",
+        "SNAP (Symbiosis)",
+        "NMAT by GMAC",
+        "MAT & ATMA",
+        "CLAT 2027",
+        "AILET 2027",
+        "NIFT 2027 (NTA)",
+        "NID DAT 2027",
+        "UCEED & CEED 2027",
+        "NATA & NCHM JEE",
+        "GATE 2027 & IIT JAM"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "jee main",
+        "jee advanced",
+        "neet",
+        "cuet",
+        "cat",
+        "clat",
+        "gate",
+        "bitsat",
+        "dates"
+      ],
+      "summary": "Verified national and state entrance test schedules across 29 examinations.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "compare-colleges/",
+      "title": "Compare Colleges Side by Side & 4-Year Cost Calculator",
+      "category": "Tool",
+      "topics": [
+        "college_comparison",
+        "fees_scholarships",
+        "placements_outcomes"
+      ],
+      "courses": [
+        "B.Tech",
+        "MBA",
+        "MBBS",
+        "BBA",
+        "Law"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "compare",
+        "vs",
+        "difference",
+        "4-year cost",
+        "hostel fee"
+      ],
+      "summary": "Side-by-side 7-factor comparison across 53 institutions with discrepancy checks and Cost Calculator.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "online-degrees.html",
+      "title": "UGC-DEB Online MBA, BBA, BCA & MCA Universities",
+      "category": "Online Degrees",
+      "topics": [
+        "course_info",
+        "college_info",
+        "accreditation"
+      ],
+      "courses": [
+        "Online MBA",
+        "Online BBA",
+        "Online BCA",
+        "Online MCA"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "online mba",
+        "online bba",
+        "online bca",
+        "ugc deb",
+        "deb id",
+        "working professionals"
+      ],
+      "summary": "Verify UGC-DEB entitled online universities (17 listed providers) and DEB-ID rules.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "scholarships-education-loans/",
+      "title": "Scholarships & Education Loans (NSP, PM-Vidyalaxmi & TFWS)",
+      "category": "Scholarships & Aid",
+      "topics": [
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "scholarship",
+        "nsp",
+        "vidyalaxmi",
+        "education loan",
+        "tfws",
+        "fee waiver",
+        "chhatravritti"
+      ],
+      "summary": "Central NSP schemes, state TFWS fee waivers, and Vidya Lakshmi collateral-free education loan norms.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "neet-guidance.html",
+      "title": "NEET UG Counselling, Cutoffs & MCC AIQ vs State Quota",
+      "category": "Exams & Counselling",
+      "topics": [
+        "entrance_exam",
+        "admission_process",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "MBBS",
+        "BDS",
+        "BAMS",
+        "BHMS"
+      ],
+      "exams": [
+        "NEET UG",
+        "NEET PG"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "neet",
+        "mbbs",
+        "aiims",
+        "mcc",
+        "state quota",
+        "cutoff"
+      ],
+      "summary": "MCC 15% AIQ, AIIMS/JIPMER, Deemed universities, and 85% State Quota NEET UG counselling guidance.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "engineering-counselling/",
+      "title": "Engineering Counselling: JoSAA, CSAB & UPTAC (IITs, NITs, IIITs)",
+      "category": "Exams & Counselling",
+      "topics": [
+        "entrance_exam",
+        "admission_process",
+        "college_info"
+      ],
+      "courses": [
+        "B.Tech",
+        "M.Tech"
+      ],
+      "exams": [
+        "JEE Main",
+        "JEE Advanced",
+        "UPTAC"
+      ],
+      "universities": [
+        "IIT",
+        "NIT",
+        "IIIT"
+      ],
+      "locations": [],
+      "keywords": [
+        "iit",
+        "nit",
+        "josaa",
+        "csab",
+        "uptac",
+        "jee main",
+        "jee advanced",
+        "cse"
+      ],
+      "summary": "JoSAA IIT/NIT/IIIT seat allocation rules, CSAB special rounds, and state UPTAC counselling.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "state-engineering-counselling/",
+      "title": "State Engineering CETs: MHT-CET, KCET, WBJEE & EAPCET",
+      "category": "Exams & Counselling",
+      "topics": [
+        "entrance_exam",
+        "admission_process"
+      ],
+      "courses": [
+        "B.Tech"
+      ],
+      "exams": [
+        "MHT-CET",
+        "KCET",
+        "WBJEE",
+        "AP & TS EAPCET"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "mht cet",
+        "kcet",
+        "wbjee",
+        "state cet",
+        "domicile"
+      ],
+      "summary": "State-level B.Tech counselling routes in Maharashtra, Karnataka, West Bengal, AP & Telangana.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "cuet-ug-counselling/",
+      "title": "CUET UG Counselling: DU CSAS, BHU & Participating Universities",
+      "category": "Exams & Counselling",
+      "topics": [
+        "entrance_exam",
+        "admission_process",
+        "college_info"
+      ],
+      "courses": [
+        "BBA",
+        "B.Com",
+        "BA",
+        "B.Sc",
+        "BCA"
+      ],
+      "exams": [
+        "CUET"
+      ],
+      "universities": [
+        "Delhi University",
+        "Banaras Hindu University",
+        "Jamia Millia Islamia"
+      ],
+      "locations": [],
+      "keywords": [
+        "cuet",
+        "du",
+        "csas",
+        "bhu",
+        "central university",
+        "subject mapping"
+      ],
+      "summary": "Domain subject mapping, DU CSAS rounds, and Central University admissions via CUET UG.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "mba-admission-guidance/",
+      "title": "MBA & PGDM Admission Guide: CAT, XAT, CMAT & IIMs",
+      "category": "Courses & Exams",
+      "topics": [
+        "course_info",
+        "entrance_exam",
+        "admission_process",
+        "placements_outcomes"
+      ],
+      "courses": [
+        "MBA",
+        "PGDM"
+      ],
+      "exams": [
+        "CAT",
+        "XAT",
+        "CMAT",
+        "SNAP",
+        "NMAT",
+        "MAT"
+      ],
+      "universities": [
+        "IIM Ahmedabad"
+      ],
+      "locations": [],
+      "keywords": [
+        "mba",
+        "pgdm",
+        "cat",
+        "iim",
+        "gdpi",
+        "without cat"
+      ],
+      "summary": "CAT/XAT/CMAT timelines, GD-PI prep, MBA vs PGDM differences, and AICTE/UGC checks.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "private-medical-college-fees/",
+      "title": "Private & Deemed Medical College MBBS Total Fees",
+      "category": "Fees & Medical",
+      "topics": [
+        "fees_scholarships",
+        "college_info"
+      ],
+      "courses": [
+        "MBBS"
+      ],
+      "exams": [
+        "NEET UG"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "private mbbs",
+        "deemed medical",
+        "hostel",
+        "5.5 year budget"
+      ],
+      "summary": "Compare total 4.5–5.5 year private/deemed MBBS outlays vs government medical seats.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "mbbs-abroad-vs-private-india/",
+      "title": "MBBS Abroad vs Private MBBS in India (NMC FMGL Rules)",
+      "category": "Study Abroad & Medical",
+      "topics": [
+        "study_abroad",
+        "course_comparison",
+        "eligibility"
+      ],
+      "courses": [
+        "MBBS"
+      ],
+      "exams": [
+        "NEET UG"
+      ],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "mbbs abroad",
+        "fmgl",
+        "nmc",
+        "next exam",
+        "russia",
+        "georgia"
+      ],
+      "summary": "Mandatory NEET UG, 54+12 month NMC FMGL internship rules, and India private vs abroad cost math.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad.html",
+      "title": "Study Abroad from India: 30 Country Guides, Visas & Costs",
+      "category": "Study Abroad",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [
+        "IELTS",
+        "TOEFL",
+        "GRE",
+        "GMAT",
+        "SAT"
+      ],
+      "universities": [],
+      "locations": [
+        "Canada",
+        "USA",
+        "United Kingdom",
+        "Australia",
+        "Germany",
+        "New Zealand",
+        "UAE",
+        "France",
+        "Netherlands",
+        "Switzerland",
+        "Ireland",
+        "Sweden",
+        "Finland",
+        "Singapore",
+        "Cyprus",
+        "Japan",
+        "South Korea",
+        "Latvia",
+        "Malta",
+        "Denmark",
+        "Turkey",
+        "Czech Republic",
+        "Spain",
+        "Hungary",
+        "Italy",
+        "Lithuania",
+        "Malaysia",
+        "Mauritius",
+        "Europe",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "foreign",
+        "visa",
+        "aps germany",
+        "blocked account",
+        "pgwp",
+        "ielts"
+      ],
+      "summary": "30 verified country guides covering tuition, statutory living proof, visas, and post-study work rules.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "rankings.html",
+      "title": "NIRF India Rankings 2025 (11 Official Categories)",
+      "category": "Rankings",
+      "topics": [
+        "college_info",
+        "placements_outcomes"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "nirf",
+        "ranking",
+        "top colleges",
+        "top iit",
+        "top mba",
+        "top medical",
+        "median salary"
+      ],
+      "summary": "Official NIRF 2025 top institutions and how to verify audited graduation/median salary PDFs.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "live-forms.html",
+      "title": "Partner University & Entrance Application Portals",
+      "category": "Admissions",
+      "topics": [
+        "admission_process",
+        "website_navigation"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "application form",
+        "apply",
+        "last date",
+        "registration",
+        "without entrance"
+      ],
+      "summary": "Official university admission portals and entrance form tracking directory.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "resources.html",
+      "title": "Document Checklists & Official Verification Portals",
+      "category": "Resources",
+      "topics": [
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "documents",
+        "checklist",
+        "abc id",
+        "apaar",
+        "obc ncl",
+        "ews",
+        "certificates"
+      ],
+      "summary": "Interactive Class 10/12, category/domicile, and DigiLocker ABC/APAAR document checklist.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "admissions.html",
+      "title": "Admission-360 1-on-1 Counselling Services & Noida Desk",
+      "category": "Counselling",
+      "topics": [
+        "counselling_assistance"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "counsellor",
+        "counselor",
+        "shortlist",
+        "noida",
+        "callback",
+        "guidance"
+      ],
+      "summary": "Ethical choice-filling, document checks, and 1-on-1 admission counselling support.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "contact.html",
+      "title": "Contact Admission-360 Noida HQ (+91 7500803666)",
+      "category": "Counselling",
+      "topics": [
+        "counselling_assistance"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "contact",
+        "phone",
+        "whatsapp",
+        "noida",
+        "counsellor"
+      ],
+      "summary": "Reach Admission-360 Noida HQ via phone, WhatsApp, or consultation form.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/btech/",
+      "title": "B.Tech Admission in India: Eligibility, Entrance Exams & Fee Guide",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "B.Tech",
+        "Engineering",
+        "CSE",
+        "AI",
+        "JEE",
+        "Lateral Entry"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "btech",
+        "Engineering",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Explore B.Tech eligibility (10+2 PCM), JEE Main, JoSAA, CSAB & UPTAC counselling, annual vs 4-year fees, and top specializations.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/mba/",
+      "title": "MBA & PGDM Admission Guide: Eligibility, Exams, Fees & Career Fit",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "MBA",
+        "PGDM",
+        "CAT",
+        "Management",
+        "Placements"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "mba",
+        "Management",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Compare MBA vs PGDM recognition, eligibility, CAT/XAT/CMAT exams, fee ranges, and full-time vs UGC-DEB Online MBA paths.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/mbbs/",
+      "title": "MBBS Admission in India: NEET UG, Quotas, Fees & Bond Rules",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "MBBS",
+        "NEET",
+        "Medical",
+        "BDS"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "mbbs",
+        "Medical",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Understand MBBS eligibility (10+2 PCB), mandatory NEET UG qualification, MCC 15% AIQ vs 85% State Quota, govt vs private fees & bonds.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/bba-bca/",
+      "title": "BBA vs BCA After Class 12: Which Undergraduate Degree Fits Better?",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "BBA",
+        "BCA",
+        "BMS",
+        "MCA",
+        "Management",
+        "Computer Applications"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "bba-bca",
+        "Computer Applications",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Compare BBA and BCA after Class 12 — eligibility for Arts/Commerce/Science students, CUET/IPU entrance routes, fee ranges & career paths.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/law-clat/",
+      "title": "Law Admissions in India: 5-Year BA LLB (CLAT) vs. 3-Year LL.B.",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "LLB",
+        "BA LLB",
+        "CLAT",
+        "AILET",
+        "NLU",
+        "Law"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "law-clat",
+        "Law",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Compare 5-year BA LLB/BBA LLB via CLAT & AILET vs 3-year LLB after graduation — Bar Council (BCI) rules, NLU fees & career scope.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/bcom-commerce/",
+      "title": "B.Com & Commerce Degrees After 12th: CUET UG, Maths Rules & CA Pairing",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "B.Com",
+        "M.Com",
+        "CA",
+        "CS",
+        "CMA",
+        "Commerce"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "bcom-commerce",
+        "Commerce",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Plan B.Com (Hons), B.Com Program, Economics & Finance after Class 12 — CUET UG DU CSAS Maths rules, BHU, CA/CS/CMA pairing & fee ranges.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "courses/polytechnic-after-10th/",
+      "title": "Polytechnic Diploma After 10th: Trades, B.Tech Lateral Entry & Fees",
+      "category": "Course Guide",
+      "topics": [
+        "course_info",
+        "eligibility",
+        "career_guidance",
+        "fees_scholarships"
+      ],
+      "courses": [
+        "Polytechnic",
+        "Diploma",
+        "After 10th",
+        "B.Tech Lateral Entry"
+      ],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "polytechnic-after-10th",
+        "Engineering",
+        "eligibility",
+        "fees",
+        "career",
+        "syllabus"
+      ],
+      "summary": "Explore Polytechnic Diploma in Engineering after Class 10 — JEECUP, Delhi CET, 2nd-year B.Tech Lateral Entry, SSC JE jobs & fees.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/abes-engineering-college/",
+      "title": "ABES Engineering College, Ghaziabad",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "MCA",
+        "MBA"
+      ],
+      "exams": [
+        "JEE Main",
+        "UPTAC (AKTU)"
+      ],
+      "universities": [
+        "ABES Engineering College",
+        "ABES"
+      ],
+      "locations": [
+        "Ghaziabad",
+        "Delhi NCR"
+      ],
+      "keywords": [
+        "ABES Engineering College",
+        "ABES",
+        "Ghaziabad",
+        "Engineering",
+        "Private"
+      ],
+      "summary": "Private institution in Ghaziabad · Indicative fee: ₹1,22,400 / yr (indicative tuition) · Exams: JEE Main, UPTAC (AKTU)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/bennett-university/",
+      "title": "Bennett University, Greater Noida",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "BBA",
+        "MBA",
+        "BA LLB"
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET UG",
+        "CLAT",
+        "Personal Interview"
+      ],
+      "universities": [
+        "Bennett University",
+        "BU"
+      ],
+      "locations": [
+        "Greater Noida",
+        "Delhi NCR"
+      ],
+      "keywords": [
+        "Bennett University",
+        "BU",
+        "Greater Noida",
+        "Engineering",
+        "Private"
+      ],
+      "summary": "Private institution in Greater Noida · Indicative fee: ₹3,95,000 / yr (indicative base tuition) · Exams: JEE Main, CUET UG, CLAT, Personal Interview",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/graphic-era-university/",
+      "title": "Graphic Era Deemed University, Dehradun",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "BCA",
+        "BBA",
+        "MBA",
+        "BHM"
+      ],
+      "exams": [
+        "JEE Main",
+        "CUET",
+        "CAT"
+      ],
+      "universities": [
+        "Graphic Era Deemed University",
+        "GEU"
+      ],
+      "locations": [
+        "Dehradun",
+        "Uttarakhand"
+      ],
+      "keywords": [
+        "Graphic Era Deemed University",
+        "GEU",
+        "Dehradun",
+        "Engineering",
+        "Deemed"
+      ],
+      "summary": "Deemed institution in Dehradun · Indicative fee: ₹2,50,000 / yr (branch-dependent) · Exams: JEE Main, CUET, CAT",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/woxsen-university/",
+      "title": "Woxsen University, Hyderabad",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "MBA",
+        "BBA",
+        "B.Des",
+        "B.Tech",
+        "B.Arch"
+      ],
+      "exams": [
+        "CAT",
+        "NMAT",
+        "GMAT",
+        "WAT"
+      ],
+      "universities": [
+        "Woxsen University",
+        "WU"
+      ],
+      "locations": [
+        "Hyderabad",
+        "Telangana"
+      ],
+      "keywords": [
+        "Woxsen University",
+        "WU",
+        "Hyderabad",
+        "Management & MBA",
+        "Private"
+      ],
+      "summary": "Private institution in Hyderabad · Indicative fee: ₹4,20,000 / yr (programme-dependent) · Exams: CAT, NMAT, GMAT, WAT",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/srm-ist-chennai/",
+      "title": "SRM Institute of Science & Technology, Chennai",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "M.Tech",
+        "MBA",
+        "MBBS"
+      ],
+      "exams": [
+        "SRMJEEE",
+        "JEE Main",
+        "NEET UG (for MBBS)"
+      ],
+      "universities": [
+        "SRM Institute of Science & Technology",
+        "SRM"
+      ],
+      "locations": [
+        "Chennai",
+        "Tamil Nadu"
+      ],
+      "keywords": [
+        "SRM Institute of Science & Technology",
+        "SRM",
+        "Chennai",
+        "Engineering",
+        "Deemed"
+      ],
+      "summary": "Deemed institution in Chennai · Indicative fee: ₹2,75,000 / yr (varies by branch) · Exams: SRMJEEE, JEE Main, NEET UG (for MBBS)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/alliance-university/",
+      "title": "Alliance University, Bangalore",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "BA LLB",
+        "BBA LLB",
+        "LLB",
+        "MBA",
+        "B.Tech"
+      ],
+      "exams": [
+        "CLAT",
+        "SLAT",
+        "AUSAT",
+        "CAT"
+      ],
+      "universities": [
+        "Alliance University",
+        "AU"
+      ],
+      "locations": [
+        "Bangalore",
+        "Karnataka"
+      ],
+      "keywords": [
+        "Alliance University",
+        "AU",
+        "Bangalore",
+        "Law",
+        "Private"
+      ],
+      "summary": "Private institution in Bangalore · Indicative fee: ₹3,25,000 / yr (programme-dependent) · Exams: CLAT, SLAT/AUSAT, CAT",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/iit-madras/",
+      "title": "IIT Madras (Indian Institute of Technology), Chennai",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "Dual Degree",
+        "M.Tech",
+        "MBA",
+        "MS",
+        "BS Data Science (Online)"
+      ],
+      "exams": [
+        "JEE Advanced (B.Tech)",
+        "GATE (M.Tech)",
+        "CAT (MBA)",
+        "Qualifier (BS Online)"
+      ],
+      "universities": [
+        "IIT Madras (Indian Institute of Technology)",
+        "IITM"
+      ],
+      "locations": [
+        "Chennai",
+        "Tamil Nadu"
+      ],
+      "keywords": [
+        "IIT Madras (Indian Institute of Technology)",
+        "IITM",
+        "Chennai",
+        "Engineering",
+        "Government"
+      ],
+      "summary": "Government institution in Chennai · Indicative fee: Approx. ₹2,20,000–₹2,82,000 / yr (Gen/OBC incl. inst. charges; income/SC-ST waivers apply) · Exams: JEE Advanced (B.Tech), GATE (M.Tech), CAT (MBA), Qualifier (BS Online)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/iit-delhi/",
+      "title": "IIT Delhi (Indian Institute of Technology), New Delhi",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Tech",
+        "B.Des",
+        "M.Tech",
+        "MBA (DMS)",
+        "M.Sc",
+        "PhD"
+      ],
+      "exams": [
+        "JEE Advanced (B.Tech)",
+        "UCEED (B.Des)",
+        "GATE",
+        "CAT (MBA)"
+      ],
+      "universities": [
+        "IIT Delhi (Indian Institute of Technology)",
+        "IITD"
+      ],
+      "locations": [
+        "New Delhi",
+        "Delhi NCR"
+      ],
+      "keywords": [
+        "IIT Delhi (Indian Institute of Technology)",
+        "IITD",
+        "New Delhi",
+        "Engineering",
+        "Government"
+      ],
+      "summary": "Government institution in New Delhi · Indicative fee: Approx. ₹2,25,000 / yr (Gen/OBC B.Tech; income & SC/ST/PwD tuition waivers) · Exams: JEE Advanced (B.Tech), UCEED (B.Des), GATE, CAT (MBA)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/aiims-new-delhi/",
+      "title": "AIIMS New Delhi (All India Institute of Medical Sciences), New Delhi",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "MBBS",
+        "B.Sc Nursing",
+        "MD/MS (INI-CET)",
+        "DM/M.Ch",
+        "PhD"
+      ],
+      "exams": [
+        "NEET UG via MCC (100% Central Quota)",
+        "AIIMS B.Sc Nursing",
+        "INI-CET"
+      ],
+      "universities": [
+        "AIIMS New Delhi (All India Institute of Medical Sciences)",
+        "AIIMS"
+      ],
+      "locations": [
+        "New Delhi",
+        "Delhi NCR"
+      ],
+      "keywords": [
+        "AIIMS New Delhi (All India Institute of Medical Sciences)",
+        "AIIMS",
+        "New Delhi",
+        "Medical",
+        "Government"
+      ],
+      "summary": "Government institution in New Delhi · Indicative fee: ₹5,856 total (approx. ₹1,628 academic + ₹4,228 initial hostel — full course subsidized) · Exams: NEET UG via MCC (100% Central Quota), AIIMS B.Sc Nursing, INI-CET",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/iim-ahmedabad/",
+      "title": "IIM Ahmedabad (Indian Institute of Management), Ahmedabad",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "MBA (PGP)",
+        "MBA-FABM",
+        "PGPX (Executive)",
+        "PhD"
+      ],
+      "exams": [
+        "CAT (Domestic PGP)",
+        "GMAT (Overseas & PGPX)"
+      ],
+      "universities": [
+        "IIM Ahmedabad (Indian Institute of Management)",
+        "IIMA"
+      ],
+      "locations": [
+        "Ahmedabad",
+        "Gujarat"
+      ],
+      "keywords": [
+        "IIM Ahmedabad (Indian Institute of Management)",
+        "IIMA",
+        "Ahmedabad",
+        "Management & MBA",
+        "Government"
+      ],
+      "summary": "Government institution in Ahmedabad · Indicative fee: ₹13,75,000 / yr (~₹27.50 Lakhs total 2-year PGP fee incl. basic accommodation) · Exams: CAT (Domestic PGP), GMAT (Overseas & PGPX)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/nlsiu-bengaluru/",
+      "title": "NLSIU Bengaluru (National Law School of India University), Bangalore",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.A. LL.B. (Hons)",
+        "3-Year LL.B. (Hons)",
+        "LL.M.",
+        "MPP"
+      ],
+      "exams": [
+        "CLAT UG & PG (5-yr Law & LLM)",
+        "NLSAT (3-yr LLB & MPP)"
+      ],
+      "universities": [
+        "NLSIU Bengaluru (National Law School of India University)",
+        "NLSIU"
+      ],
+      "locations": [
+        "Bangalore",
+        "Karnataka"
+      ],
+      "keywords": [
+        "NLSIU Bengaluru (National Law School of India University)",
+        "NLSIU",
+        "Bangalore",
+        "Law",
+        "Government"
+      ],
+      "summary": "Government institution in Bangalore · Indicative fee: ₹4,51,000–₹5,38,000 / yr (inclusive of tuition, facilities & mandatory campus housing/meals) · Exams: CLAT UG & PG (5-yr Law & LLM), NLSAT (3-yr LLB & MPP)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "colleges/nift-delhi/",
+      "title": "NIFT Delhi (National Institute of Fashion Technology), New Delhi",
+      "category": "College Profile",
+      "topics": [
+        "college_info",
+        "fees_scholarships",
+        "admission_process",
+        "eligibility"
+      ],
+      "courses": [
+        "B.Des (Fashion",
+        "Accessory",
+        "Comm Design)",
+        "B.FTech",
+        "M.Des",
+        "MFM"
+      ],
+      "exams": [
+        "NIFT Entrance Exam (GAT + CAT + Situation Test",
+        "PI via NTA)"
+      ],
+      "universities": [
+        "NIFT Delhi (National Institute of Fashion Technology)",
+        "NIFT"
+      ],
+      "locations": [
+        "New Delhi",
+        "Delhi NCR"
+      ],
+      "keywords": [
+        "NIFT Delhi (National Institute of Fashion Technology)",
+        "NIFT",
+        "New Delhi",
+        "Design & Arts",
+        "Government"
+      ],
+      "summary": "Government institution in New Delhi · Indicative fee: ₹3,05,000 / yr (approx. ₹2.8L–₹3.3L/yr non-NRI incl. registration/exam/security) · Exams: NIFT Entrance Exam (GAT + CAT + Situation Test / PI via NTA)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/canada/",
+      "title": "Study in Canada",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Canada",
+        "North America"
+      ],
+      "keywords": [
+        "study abroad",
+        "canada",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. CAD 18,000–45,000 / yr depending on college vs. university · Living proof: Mandatory Year-1 tuition + IRCC minimum CAD 22,895/yr single-student cost-of-living proof (effective Sept 1, 2025; verify exact CAD sum on canada.ca)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/usa/",
+      "title": "Study in USA",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "USA",
+        "North America"
+      ],
+      "keywords": [
+        "study abroad",
+        "usa",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. $20,000–$55,000+ / yr depending on public vs. private university · Living proof: Approx. $12,000–$22,000 / yr depending on city & university I-20 estimate",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/uk/",
+      "title": "Study in United Kingdom",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "United Kingdom",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "united kingdom",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. £14,000–£35,000+ / yr depending on Russell Group vs. modern universities · Living proof: UKVI statutory 9-month London vs. outside-London monthly maintenance funds (verify current GBP on gov.uk)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/australia/",
+      "title": "Study in Australia",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Australia",
+        "Oceania"
+      ],
+      "keywords": [
+        "study abroad",
+        "australia",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. AUD 28,000–52,000 / yr depending on Group of 8 vs. regional public universities · Living proof: Statutory 12-month living cost threshold: AUD 29,710 (primary student) + travel + Year-1 tuition (verified on homeaffairs.gov.au)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/germany/",
+      "title": "Study in Germany",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Germany",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "germany",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "€0–€400/semester at most public universities (€1,500/sem in Baden-Württemberg; higher at private schools) · Living proof: Statutory Blocked Account (*Sperrkonto*): €11,904 for 12 months (€992/month payout — verify current BAföG cap on india.diplo.de)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/new-zealand/",
+      "title": "Study in New Zealand",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "New Zealand",
+        "Oceania"
+      ],
+      "keywords": [
+        "study abroad",
+        "new zealand",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. NZD 28,000–45,000 / yr across all 8 public universities & ITPs · Living proof: Immigration New Zealand minimum living proof: NZD 20,000/year (pro-rata NZD 1,667/mo) + Year-1 tuition (check immigration.govt.nz)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/uae/",
+      "title": "Study in UAE",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "UAE",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "uae",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. AED 38,000–85,000 / yr depending on UK/US/Australian branch or local university · Living proof: Approx. AED 30,000–55,000 / yr for studio/shared dorms, metro transport & meals in Dubai/Abu Dhabi",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/france/",
+      "title": "Study in France",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "France",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "france",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public univs: ~€2,770/€3,770/yr (or partial exoneration); Grandes Écoles MSc/MiM: €12,000–€26,000/yr · Living proof: French consulate monthly proof: minimum €615/month (~€7,380/yr) + CAF housing rent subsidy eligibility",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/netherlands/",
+      "title": "Study in Netherlands",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Netherlands",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "netherlands",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €9,000–€22,000 / yr for non-EU students at Research & Applied Sciences universities · Living proof: Dutch IND statutory living proof ~€12,200–€14,500/yr (~€1,100–€1,225/mo — verify exact IND figure on ind.nl)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/switzerland/",
+      "title": "Study in Switzerland",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Switzerland",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "switzerland",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public univs (ETH Zurich, EPFL): ~CHF 1,460–4,400 / yr; Private Hospitality: CHF 25,000–45,000 / yr · Living proof: Cantonal minimum bank proof: ~CHF 21,000–24,000 / yr (high living cost in Zurich, Geneva & Lausanne)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/ireland/",
+      "title": "Study in Ireland",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Ireland",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "ireland",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €13,000–€28,000 / yr across Irish public universities & Technological Universities · Living proof: Irish ISD/INIS minimum €10,000/year immediate funds + Year-1 tuition prepaid (verify exact figure on irishimmigration.ie)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/sweden/",
+      "title": "Study in Sweden",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Sweden",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "sweden",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. SEK 95,000–195,000 / yr (~₹7.5–15.5 lakh) depending on subject track · Living proof: Migrationsverket statutory living proof ~SEK 10,314+/month for all study months (check migrationsverket.se)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/finland/",
+      "title": "Study in Finland",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Finland",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "finland",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €8,000–€18,000 / yr at research & UAS universities (generous Year-1/early-bird fee waivers) · Living proof: Finnish Immigration Service (Migri) proof: €800/month (€9,600/year — raised from €560 in late 2024; verify migri.fi)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/singapore/",
+      "title": "Study in Singapore",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Singapore",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "singapore",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Autonomous Univs: ~SGD 18,000–45,000 / yr (lower with MOE Tuition Grant); Private Institutes: SGD 12,000–25,000 / yr · Living proof: Approx. SGD 12,000–18,000 / yr for hostels/shared HDB rooms, MRT transit & hawker meals",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/cyprus/",
+      "title": "Study in Cyprus",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Cyprus",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "cyprus",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €3,500–€9,000 / yr across public and CYQAA-accredited private colleges/universities · Living proof: Approx. €5,500–€8,000 / yr (budget-friendly Mediterranean dorms/shared apartments)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/japan/",
+      "title": "Study in Japan",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Japan",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "japan",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "National Public Univs: ~JPY 535,800/yr (~₹3 lakh); Private Univs: JPY 800,000–1,600,000/yr · Living proof: Approx. JPY 1,000,000–1,400,000/yr (monthly living ~JPY 85k–120k outside central Tokyo splurges)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/south-korea/",
+      "title": "Study in South Korea",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "South Korea",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "south korea",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "National Univs: ~$3,500–$7,000 / yr; Top Private Univs (Yonsei/Korea): ~$7,500–$14,000 / yr · Living proof: MOJ D-2 financial proof ~$20,000 / year equivalent in bank balance (or $16k–$20k non-Seoul — check StudyInKorea & KVAC India)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/latvia/",
+      "title": "Study in Latvia",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Latvia",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "latvia",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €2,200–€6,000 / yr across public technical, IT & business universities (€12k+ medicine) · Living proof: Latvia OCMA financial threshold ~€700–€740/month (~€8,400–€8,880/yr in personal bank balance)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/malta/",
+      "title": "Study in Malta",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Malta",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "malta",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €5,500–€11,500 / yr across public University of Malta & MFHEA-licensed colleges · Living proof: Approx. €7,500–€10,500 / yr (shared accommodation, Tallinja bus pass & essentials)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/denmark/",
+      "title": "Study in Denmark",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Denmark",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "denmark",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. DKK 60,000–135,000 / yr (~€8,000–€18,000) across Danish universities & university colleges · Living proof: SIRI official monthly requirement ~DKK 6,820+/month (~DKK 81,840/yr) verified on nyidanmark.dk",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/turkey/",
+      "title": "Study in Turkey",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Turkey",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "turkey",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public Univs: ~$800–$3,000 / yr; Private Foundation Univs (Koç, Sabancı, Bilkent): $8,000–$20,000 / yr (merit waivers common) · Living proof: Approx. $4,500–$7,500 / yr (low dormitory & daily transport/meal expenses)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/czech-republic/",
+      "title": "Study in Czech Republic",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Czech Republic",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "czech republic",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "English programmes: ~€2,500–€9,000 / yr (Engineering/Business); €0 tuition ONLY if studying in Czech language · Living proof: Ministry of Interior proof ~CZK 100,000–130,000+ (~€4,500–€5,500+ liquid savings; Prague rents higher ~€500–€800/mo)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/spain/",
+      "title": "Study in Spain",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Spain",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "spain",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public Univs: ~€1,500–€6,000 / yr (region/degree based); Private Business (IE, ESADE, IESE): €20,000–€55,000+ · Living proof: Consular IPREM proof: €600+/month (€7,200+/yr minimum, higher in Madrid/Barcelona for rent)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/hungary/",
+      "title": "Study in Hungary",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Hungary",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "hungary",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €3,500–€9,000 / yr self-funded (€14k–€18k Medicine); €0 with Stipendium Hungaricum · Living proof: Approx. €5,500–€7,500 / yr in Budapest, Debrecen or Szeged (high Euro value compared to Western capitals)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/italy/",
+      "title": "Study in Italy",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Italy",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "italy",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public Univs: ~€900–€4,000 / yr (income-scaled via ISEE Parificato — drops near €150/yr with DSU grant) · Living proof: Consular proof: ~€6,079–€7,500+/yr (~€467–€600+/mo statutory floor; Milan/Rome actual spend €800–€1,100/mo)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/lithuania/",
+      "title": "Study in Lithuania",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Lithuania",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "lithuania",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. €2,500–€6,000 / yr for Engineering, Business & IT (€12k+ for Medicine/Dentistry) · Living proof: Approx. €5,000–€7,200 / yr; MIGRIS minimum living proof ~0.5× statutory base monthly (~€520–€550+/mo)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/malaysia/",
+      "title": "Study in Malaysia",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Malaysia",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "malaysia",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public Univs (UM, UTM, UPM): ~$3,500–$6,500 / yr; International Branches (Monash/Nottingham): ~$9,000–$14,000 / yr · Living proof: Approx. MYR 18,000–28,000 / yr (~$4,000–$6,200/yr — very budget-friendly KL/Penang student flats & Indian food)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/mauritius/",
+      "title": "Study in Mauritius",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Mauritius",
+        "Africa"
+      ],
+      "keywords": [
+        "study abroad",
+        "mauritius",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Approx. $2,500–$7,500 / yr across public Mauritian universities & licensed UK-partner campuses · Living proof: Approx. $4,000–$6,000 / yr (budget island apartments, bus transit & close cultural familiarity)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/europe/",
+      "title": "Study in Europe",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Europe",
+        "Europe"
+      ],
+      "keywords": [
+        "study abroad",
+        "europe",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "€0–€4,000 / yr at German/Italian/French public univs; €8,000–€22,000 / yr in Netherlands, Ireland & Nordics · Living proof: €6,000–€14,500 / yr depending strictly on country statutory visa rules (e.g., Germany €11,904 Blocked Account vs Italy/Spain €600+/mo)",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "study-abroad/asia/",
+      "title": "Study in Asia",
+      "category": "Study Abroad Country",
+      "topics": [
+        "study_abroad",
+        "fees_scholarships",
+        "eligibility"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [
+        "Asia",
+        "Asia"
+      ],
+      "keywords": [
+        "study abroad",
+        "asia",
+        "visa",
+        "tuition",
+        "post study work"
+      ],
+      "summary": "Public Hubs (Japan/Korea/Malaysia): ~$2,500–$8,500 / yr; Singapore/UAE Branches: ~$10,000–$35,000 / yr · Living proof: Approx. $4,500–$14,000 / yr depending heavily on Tokyo/Singapore/Dubai vs Kuala Lumpur/Daejeon",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/college-admission-after-12th-guide/",
+      "title": "Confused About College Admission After 12th? Start With These 5 Decisions",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Admission Guide",
+        "college admission after 12th guide"
+      ],
+      "summary": "Confused about college admission after Class 12? Follow this 5-step decision guide on courses, UGC/AICTE checks, total fees, entrance exams & backups.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/engineering-cutoff-analysis-josaa-uptac/",
+      "title": "JoSAA, CSAB & UPTAC Cutoff Analysis: How Choice Filling Works Across Rounds",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Cutoff Analysis",
+        "engineering cutoff analysis josaa uptac"
+      ],
+      "summary": "Understand JoSAA, CSAB special rounds, and UPTAC (AKTU) cutoff movement, CRL vs category ranks, Freeze/Float/Slide & choice filling.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/jee-main-neet-counselling-documents-updates/",
+      "title": "JEE Main & NEET Counselling Document Checklist: Avoid Verification Rejections",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Counselling Updates",
+        "jee main neet counselling documents updates"
+      ],
+      "summary": "Complete 12-document verification checklist for JoSAA, UPTAC & MCC NEET UG — avoid OBC-NCL/EWS format rejections, name mismatches & PDF errors.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/college-application-forms-deadlines-guide/",
+      "title": "Private University Admission Forms & Early Scholarships: What to Verify Before Applying",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Admission Deadlines",
+        "college application forms deadlines guide"
+      ],
+      "summary": "How to evaluate private university admission forms, application fees, scholarship terms, and UGC refund rules before paying any deposit.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/how-to-compare-colleges-beyond-placements/",
+      "title": "Choosing a College? Compare Total Fees & Recognition, Not Just Highest Packages",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "University Comparison",
+        "how to compare colleges beyond placements"
+      ],
+      "summary": "Stop picking colleges from \"Highest Package\" banners. Learn to read NIRF institutional median data, statutory approvals & 4-year total costs.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/neet-ug-counselling-round-strategy-mcc-state/",
+      "title": "NEET UG Counselling Process: MCC 15% AIQ vs 85% State Quota & Security Deposit Rules",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Round Strategy",
+        "neet ug counselling round strategy mcc state"
+      ],
+      "summary": "Understand MCC 15% AIQ, Deemed universities, 85% State Quota MBBS counselling, Round 1 free exit vs Round 2/3 forfeiture rules.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/avoid-admission-counselling-scams-india/",
+      "title": "How to Spot Fake Admission Agents & Protect Yourself From Seat-Guarantee Scams",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Fraud Prevention",
+        "avoid admission counselling scams india"
+      ],
+      "summary": "Protect students and parents from fake management-quota guarantees, lookalike counselling domains & illegal cash demands with 8 safety checks.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/government-vs-private-college-total-cost-india/",
+      "title": "Government vs. Private Engineering & Medical Colleges: Real Multi-Year Cost Comparison",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "Cost & Comparison",
+        "government vs private college total cost india"
+      ],
+      "summary": "Compare 4-year B.Tech and 5.5-year MBBS costs between government INIs, state colleges & private universities — hidden fees, hostels & loans.",
+      "lastUpdated": "2026-12-05"
+    },
+    {
+      "url": "blog/after-10th-stream-selection-polytechnic-guide/",
+      "title": "After Class 10 in India: Science, Commerce, Arts or Polytechnic Diploma?",
+      "category": "Blog Guide",
+      "topics": [
+        "general_edu",
+        "career_guidance",
+        "admission_process"
+      ],
+      "courses": [],
+      "exams": [],
+      "universities": [],
+      "locations": [],
+      "keywords": [
+        "After 10th Guide",
+        "after 10th stream selection polytechnic guide"
+      ],
+      "summary": "Decide after Class 10 board results — Class 11–12 Science (PCM/PCB), Commerce, Humanities or 3-year Polytechnic Diploma & Lateral B.Tech.",
+      "lastUpdated": "2026-12-05"
+    }
+  ]
+}

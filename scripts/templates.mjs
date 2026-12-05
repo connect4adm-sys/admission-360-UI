@@ -322,6 +322,7 @@ export function renderPage({
   <script src="${base}assets/js/compare.js" defer></script>
   <script src="${base}assets/js/pages.js" defer></script>
   <script src="${base}assets/js/ollie-intel.js" defer></script>
+  <script src="${base}assets/js/ollie-nlu.js" defer></script>
   <script src="${base}assets/js/companion.js" defer></script>
   <script src="${base}assets/js/telemetry.js" defer></script>
 </body>

@@ -185,8 +185,11 @@ async function handleChat(body, env, clientIp, headers) {
   const kbSnippets = Array.isArray(body?.kbSnippets) ? body.kbSnippets.slice(0, 6) : [];
   const emotion = String(body?.emotion || 'neutral');
 
+  const nlu = body?.nluContext || null;
+
   const contextBlock = [
     p.label ? `Active page: ${String(p.label).slice(0, 120)} (section: ${String(p.page || 'general').slice(0, 40)}, type: ${String(p.entityType || 'Page').slice(0, 40)})` : '',
+    nlu ? `Detected language: ${String(nlu.lang || '')} | Primary intent: ${String(nlu.primaryIntent || '')} | Entities: ${JSON.stringify(nlu.entities || {})}` : '',
     prof.stage ? `Student stage: ${String(prof.stage).slice(0, 60)}` : '',
     prof.stream ? `Stream / track: ${String(prof.stream).slice(0, 60)}` : '',
     Array.isArray(prof.interests) && prof.interests.length ? `Interests: ${prof.interests.slice(0, 5).join(', ')}` : '',

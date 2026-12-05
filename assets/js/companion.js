@@ -28,6 +28,7 @@
   const PREFS_KEY = 'a360_Ollie_prefs_v1';
 
   let kbCache = null;
+  let routeIndexCache = null;
   let history = [];
   let userTurnCount = 0;
   let lastQuestionAxis = '';
@@ -117,6 +118,7 @@
     history = [];
     userTurnCount = 0;
     lastQuestionAxis = '';
+    try { window.A360_OLLIE_NLU?.resetContext?.(); } catch { }
   }
 
   function detectCrisis(text) {
@@ -378,6 +380,10 @@
       .then(res => (res.ok ? res.json() : null))
       .then(data => { if (data && Array.isArray(data.colleges)) kbCache = data; })
       .catch(() => { });
+    fetch(`${BASE}assets/data/website-route-index.json`, { cache: 'default' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => { if (data && Array.isArray(data.routes)) routeIndexCache = data; })
+      .catch(() => { });
   }
 
   async function ensureKb() {
@@ -614,7 +620,8 @@
         emotion: 'excited',
         crisis: false,
         suggestedLinks: [],
-        offerCallback: false
+        offerCallback: false,
+        followUps: pageCtx?.chips || []
       };
     }
     if (/\b(kaise ho|how are you|who are you|kaun ho|tum kaun)\b/.test(lower) && lower.length < 60) {
@@ -625,7 +632,8 @@
         emotion: 'excited',
         crisis: false,
         suggestedLinks: [],
-        offerCallback: false
+        offerCallback: false,
+        followUps: pageCtx?.chips || []
       };
     }
     if (/^(thanks|thank you|thx|shukriya|dhanyavaad|ok thanks|got it thanks|thanku)$/.test(trimmed)) {
@@ -636,8 +644,30 @@
         emotion: 'excited',
         crisis: false,
         suggestedLinks: [],
-        offerCallback: false
+        offerCallback: false,
+        followUps: pageCtx?.chips || []
       };
+    }
+
+    // 0B. Run Multilingual NLU + Website Knowledge Retrieval Pipeline first
+    const nluEngine = window.A360_OLLIE_NLU;
+    if (nluEngine && typeof nluEngine.handleTurn === 'function') {
+      const nluRes = nluEngine.handleTurn(userText, { kb, routeIndex: routeIndexCache, base: BASE });
+      if (nluRes && nluRes.replyLang) profile.preferredLang = nluRes.replyLang;
+      const isHeavyStress = emotion === 'stressed' || emotion === 'low_confidence' || emotion === 'parental_pressure';
+      if (nluRes && (nluRes.primaryIntent !== 'ambiguous' || !isHeavyStress)) {
+        const mergedLinks = dedupeLinks([...(nluRes.suggestedLinks || []), ...links]).slice(0, 3);
+        const replyBody = isHeavyStress ? `${opener}\n\n${nluRes.reply}` : nluRes.reply;
+        return {
+          reply: replyBody,
+          emotion,
+          crisis: false,
+          suggestedLinks: mergedLinks,
+          offerCallback: Boolean(nluRes.offerCallback),
+          followUps: Array.isArray(nluRes.followUps) ? nluRes.followUps : [],
+          nlu: nluRes
+        };
+      }
     }
 
     // 1. Direct 2-College Comparison
@@ -1452,6 +1482,9 @@
       const emotion = detectEmotion(clean);
       const { snippets, links } = searchKbEntities(kb, clean);
 
+      const local = buildOllieReply(clean, kb, pageCtx);
+      const localLinks = Array.isArray(local.suggestedLinks) ? local.suggestedLinks : [];
+
       if (hasLiveAi) {
         setOllieState('thinking');
         showThinkingBubble();
@@ -1468,6 +1501,7 @@
               pageContext: { page: pageCtx.page, label: pageCtx.label, entityType: pageCtx.entityType, url: pageCtx.url },
               studentProfile: profile,
               kbSnippets: snippets,
+              nluContext: local.nlu ? { lang: local.nlu.lang, primaryIntent: local.nlu.primaryIntent, entities: local.nlu.entities } : null,
               emotion
             }),
             signal: ctrl.signal
@@ -1482,7 +1516,7 @@
               return;
             }
             if (payload && payload.reply) {
-              const replyLinks = Array.isArray(payload.suggestedLinks) && payload.suggestedLinks.length ? payload.suggestedLinks : links;
+              const replyLinks = Array.isArray(payload.suggestedLinks) && payload.suggestedLinks.length ? payload.suggestedLinks : localLinks;
               appendMessage('bot', payload.reply, {
                 links: replyLinks,
                 lang: profile.preferredLang,
@@ -1490,6 +1524,7 @@
                 speakAloud: !profile.muted || fromVoice
               });
               history.push({ role: 'model', text: payload.reply });
+              if (Array.isArray(local.followUps) && local.followUps.length) renderChips({ chips: local.followUps });
               if (profile.muted) setOllieState(emotion === 'excited' ? 'happy' : 'idle');
               return;
             }
@@ -1498,14 +1533,16 @@
         removeThinkingBubble();
       }
 
-      const local = buildOllieReply(clean, kb, pageCtx);
       appendMessage('bot', local.reply, {
-        links: local.suggestedLinks,
+        links: localLinks,
         lang: profile.preferredLang,
         emotion: local.emotion,
         speakAloud: !profile.muted || fromVoice
       });
       history.push({ role: 'model', text: local.reply });
+      if (Array.isArray(local.followUps) && local.followUps.length) {
+        renderChips({ chips: local.followUps });
+      }
       if (profile.muted) setOllieState(local.emotion === 'excited' ? 'happy' : 'idle');
     }
 
