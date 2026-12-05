@@ -26,7 +26,7 @@ if (fs.existsSync(envPath)) {
 }
 
 function normalizeAdminPrefix(raw) {
-  let s = String(raw || '/ops-a360-9d4e7b2a').trim();
+  let s = String(raw || '/superadmin').trim();
   if (!s.startsWith('/')) s = `/${s}`;
   if (s.length > 1 && s.endsWith('/')) s = s.slice(0, -1);
   return s;
