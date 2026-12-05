@@ -1,3 +1,5 @@
+import { purgeExpiredOllieData } from './ollie-intel.mjs';
+
 export function formatDateInTz(ts, timeZone = 'Asia/Kolkata') {
   try {
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -702,5 +704,6 @@ export function runRetentionCleanup(db) {
   const cutoffTs = Date.now() - days * 86400000;
   const delEvents = db.prepare('DELETE FROM events WHERE ts < ?').run(cutoffTs).changes || 0;
   const delExpiredSess = db.prepare('DELETE FROM admin_sessions WHERE expires_at < ?').run(Date.now()).changes || 0;
-  return { deletedRawEvents: delEvents, deletedExpiredAdminSessions: delExpiredSess, retentionDays: days };
+  const olliePurge = purgeExpiredOllieData(db, days, cfg.reporting_timezone || 'Asia/Kolkata');
+  return { deletedRawEvents: delEvents, deletedExpiredAdminSessions: delExpiredSess, ...olliePurge, retentionDays: days };
 }

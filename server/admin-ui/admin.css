@@ -100,6 +100,15 @@ a{color:var(--sapphire-deep)}
 .panel-head h2{margin-bottom:0}
 .muted{color:var(--muted);font-size:12px}
 .info-banner{background:var(--sapphire-soft);border:1px solid #C6DDF6;color:var(--sapphire-deep);padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.45}
+.ollie-privacy-banner{background:#ECFDF5;border-color:#A7F3D0;color:#065F46;font-weight:600}
+.ollie-toolbar{justify-content:space-between;gap:10px}
+.ollie-subtabs{flex-wrap:wrap}
+.ollie-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ollie-controls input{min-width:220px}
+.trend-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.trend-up{background:var(--success-bg);color:var(--success)}
+.trend-down{background:var(--danger-bg);color:var(--danger)}
+.trend-flat{background:#EDF2F7;color:#475569}
 
 /* Tables & Bars */
 .table-wrap{overflow-x:auto}

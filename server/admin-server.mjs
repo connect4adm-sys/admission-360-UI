@@ -33,6 +33,7 @@ import {
   runRetentionCleanup
 } from './analytics.mjs';
 import { createLead, exportLeads, getLead, listLeads, updateLead } from './leads.mjs';
+import { getOllieInsights, ingestOllieSignals } from './ollie-intel.mjs';
 import {
   bulkUpdatePosts,
   deletePost,
@@ -169,6 +170,19 @@ export function createAdminServer() {
         return;
       }
 
+      if (pathname === '/api/public/ollie-signals' && method === 'POST') {
+        const body = await readJsonBody(req, 64 * 1024);
+        const cfg = db.prepare('SELECT geo_mode FROM admin_config WHERE id = 1').get();
+        const geo = await resolveIpLocation(req, cfg?.geo_mode || ENV.GEO_LOOKUP_MODE);
+        const result = ingestOllieSignals(db, req, body, geo);
+        if (!result.ok) {
+          sendJson(res, result.status || 400, { ok: false, error: result.error });
+          return;
+        }
+        sendJson(res, 200, result);
+        return;
+      }
+
       if (pathname === '/api/public/leads' && method === 'POST') {
         const body = await readJsonBody(req, 256 * 1024);
         const cfg = db.prepare('SELECT geo_mode FROM admin_config WHERE id = 1').get();
@@ -298,6 +312,12 @@ export function createAdminServer() {
         if (pathname === '/api/admin/acquisition' && method === 'GET') {
           const range = resolveDateRange(query, tz);
           sendJson(res, 200, getAcquisitionReport(db, range, query.attribution || 'last', query.source || ''));
+          return;
+        }
+
+        if (pathname === '/api/admin/ollie/insights' && method === 'GET') {
+          const range = resolveDateRange(query, tz);
+          sendJson(res, 200, getOllieInsights(db, range, query));
           return;
         }
 

@@ -15,6 +15,7 @@
   let attrSourceFilter = '';
   let leadsPage = 1;
   let selectedLeadIds = new Set();
+  let ollieActiveTab = 'overview';
 
   // Blog Editor State
   let editingPostId = null;
@@ -33,6 +34,7 @@
     locations: 'Geographical Location Analytics',
     sources: 'Traffic Sources & Attribution',
     leads: 'Leads Management CRM',
+    ollie: 'Ollie Privacy-First Intelligence',
     blogs: 'Blog Management CMS',
     footer: 'Footer Management',
     tracking: 'Tracking Configuration',
@@ -136,12 +138,17 @@
     }).join('');
   }
 
-  function renderSvgTrendChart(container, series) {
+  function renderSvgTrendChart(container, series, defs) {
     if (!container) return;
     if (!series || !series.length) {
       container.innerHTML = '<p class="muted">No trend data in range.</p>';
       return;
     }
+    const lineDefs = defs || [
+      { key: 'pageViews', color: '#38BDF8', label: 'Page Views', stroke: 2 },
+      { key: 'visitors', color: '#0474C4', label: 'Visitors', stroke: 2.5 },
+      { key: 'leads', color: '#10B981', label: 'Leads', stroke: 2 }
+    ];
     const w = 640;
     const h = 210;
     const padL = 36;
@@ -150,7 +157,7 @@
     const padR = 14;
     const innerW = w - padL - padR;
     const innerH = h - padT - padB;
-    const maxY = Math.max(4, ...series.map(d => Math.max(d.visitors || 0, d.pageViews || 0, d.leads || 0)));
+    const maxY = Math.max(4, ...series.map(d => Math.max(...lineDefs.map(ld => Number(d[ld.key]) || 0))));
 
     const pt = (arrKey, col, label) => {
       const coords = series.map((d, idx) => {
@@ -159,16 +166,13 @@
         return [x, y, d];
       });
       const poly = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-      const circles = coords.map(([x, y, d]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${col}"><title>${esc(d.date)} · ${label}: ${d[arrKey]}</title></circle>`).join('');
+      const circles = coords.map(([x, y, d]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${col}"><title>${esc(d.date)} · ${esc(label)}: ${d[arrKey]}</title></circle>`).join('');
       return { poly, circles };
     };
 
-    const viewsLine = pt('pageViews', '#38BDF8', 'Page Views');
-    const visLine = pt('visitors', '#0474C4', 'Visitors');
-    const leadsLine = pt('leads', '#10B981', 'Leads');
-
+    const rendered = lineDefs.map(ld => ({ ...ld, ...pt(ld.key, ld.color, ld.label) }));
     const stepX = Math.max(1, Math.ceil(series.length / 6));
-    const xLabels = series.filter((_, i) => i % stepX === 0 || i === series.length - 1).map((d, _, arr) => {
+    const xLabels = series.filter((_, i) => i % stepX === 0 || i === series.length - 1).map(d => {
       const idx = series.indexOf(d);
       const x = padL + (series.length === 1 ? innerW / 2 : (idx / (series.length - 1)) * innerW);
       return `<text x="${x.toFixed(1)}" y="${h - 6}" font-size="10" fill="#5A697E" text-anchor="middle">${esc(d.date.slice(5))}</text>`;
@@ -176,19 +180,15 @@
 
     container.innerHTML = `
       <div style="display:flex;gap:14px;font-size:11px;margin-bottom:6px;flex-wrap:wrap">
-        <span><strong style="color:#0474C4">●</strong> Unique Visitors</span>
-        <span><strong style="color:#38BDF8">●</strong> Page Views</span>
-        <span><strong style="color:#10B981">●</strong> Leads</span>
+        ${rendered.map(r => `<span><strong style="color:${r.color}">●</strong> ${esc(r.label)}</span>`).join('')}
       </div>
-      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Traffic and leads trend">
+      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Trend chart">
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#DCE5F1"/>
         <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#DCE5F1"/>
         <text x="${padL - 5}" y="${padT + 8}" font-size="10" fill="#5A697E" text-anchor="end">${maxY}</text>
         <text x="${padL - 5}" y="${h - padB}" font-size="10" fill="#5A697E" text-anchor="end">0</text>
-        ${series.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2" points="${viewsLine.poly}"/>` : ''}
-        ${series.length > 1 ? `<polyline fill="none" stroke="#0474C4" stroke-width="2.5" points="${visLine.poly}"/>` : ''}
-        ${series.length > 1 ? `<polyline fill="none" stroke="#10B981" stroke-width="2" points="${leadsLine.poly}"/>` : ''}
-        ${viewsLine.circles}${visLine.circles}${leadsLine.circles}${xLabels}
+        ${series.length > 1 ? rendered.map(r => `<polyline fill="none" stroke="${r.color}" stroke-width="${r.stroke || 2}" points="${r.poly}"/>`).join('') : ''}
+        ${rendered.map(r => r.circles).join('')}${xLabels}
       </svg>
     `;
   }
@@ -266,6 +266,7 @@
     else if (view === 'locations') await loadLocations();
     else if (view === 'sources') await loadAcquisition();
     else if (view === 'leads') await loadLeads();
+    else if (view === 'ollie') await loadOllieIntelligence();
     else if (view === 'blogs') await loadBlogs();
     else if (view === 'footer') await loadFooter();
     else if (view === 'tracking') await loadTrackingSettings();
@@ -552,6 +553,140 @@
   }
   document.getElementById('exportLeadsCsvBtn')?.addEventListener('click', () => triggerLeadExport('csv'));
   document.getElementById('exportLeadsXlsBtn')?.addEventListener('click', () => triggerLeadExport('xls'));
+
+  /* ==================== OLLIE PRIVACY-FIRST INTELLIGENCE ==================== */
+  function trendBadgeHtml(row) {
+    const arrow = row.trendDir === 'up' ? '↑' : row.trendDir === 'down' ? '↓' : '→';
+    const cls = row.trendDir === 'up' ? 'trend-up' : row.trendDir === 'down' ? 'trend-down' : 'trend-flat';
+    const sign = row.delta > 0 ? '+' : '';
+    return `<span class="trend-pill ${cls}">${arrow} ${sign}${row.delta} (${row.prevMentions} prev)</span>`;
+  }
+
+  function intentsSummary(intents = {}) {
+    const parts = [];
+    if (intents.positive) parts.push(`Interested: ${intents.positive}`);
+    if (intents.eligibility) parts.push(`Eligibility: ${intents.eligibility}`);
+    if (intents.comparison) parts.push(`Compare: ${intents.comparison}`);
+    if (intents.career) parts.push(`Career: ${intents.career}`);
+    if (intents.info) parts.push(`Info: ${intents.info}`);
+    return parts.join(' · ') || 'Info';
+  }
+
+  function renderOllieTable(containerId, rows, labelHeader, emptyMsg, extraCol) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    if (!rows || !rows.length) {
+      el.innerHTML = `<p class="muted">${esc(emptyMsg)}</p>`;
+      return;
+    }
+    el.innerHTML = `<table class="adm-table"><thead><tr><th>${esc(labelHeader)}</th><th>Qualifying Mentions</th><th>Share %</th><th>Trend vs Prev</th>${extraCol ? `<th>${esc(extraCol.head)}</th>` : ''}<th>Context Split</th></tr></thead><tbody>${rows.map(r => `<tr><td><strong>${esc(r.label)}</strong></td><td>${r.mentions}</td><td>${r.sharePct}%</td><td>${trendBadgeHtml(r)}</td>${extraCol ? `<td>${extraCol.render(r)}</td>` : ''}<td><small class="muted">${esc(intentsSummary(r.intents))}</small></td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function showOllieSubTab(tab) {
+    ollieActiveTab = tab;
+    document.querySelectorAll('[data-ollie-tab]').forEach(b => b.classList.toggle('active', b.dataset.ollieTab === tab));
+    document.querySelectorAll('[data-ollie-pane]').forEach(p => { p.hidden = p.dataset.olliePane !== tab; });
+  }
+  document.querySelectorAll('[data-ollie-tab]').forEach(btn => {
+    btn.addEventListener('click', () => showOllieSubTab(btn.dataset.ollieTab));
+  });
+  document.addEventListener('click', e => {
+    const jump = e.target.closest('[data-ollie-jump]');
+    if (jump) showOllieSubTab(jump.dataset.ollieJump);
+  });
+
+  async function loadOllieIntelligence() {
+    const q = document.getElementById('ollieSearchInput')?.value || '';
+    const sort = document.getElementById('ollieSortSelect')?.value || 'freq_desc';
+    const country = document.getElementById('ollieGeoCountry')?.value || '';
+    const state = document.getElementById('ollieGeoState')?.value || '';
+    const city = document.getElementById('ollieGeoCity')?.value || '';
+
+    const data = await api(`/api/admin/ollie/insights?${dateQueryParams({ q, sort, country, state, city })}`);
+    syncRangeBadge(data.range);
+    showOllieSubTab(ollieActiveTab);
+
+    const k = data.kpis;
+    document.getElementById('olliePrivacyBanner').textContent = data.privacyGuarantee;
+    document.getElementById('ollieGeoDisclaimerBanner').textContent = data.locationDisclaimer;
+    document.getElementById('olliePeriodCompare').textContent = `${data.range.startDate}..${data.range.endDate} vs ${data.previousRange.startDate}..${data.previousRange.endDate}`;
+
+    const sigDiff = k.totalSignals - k.prevTotalSignals;
+    document.getElementById('ollieKpiGrid').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Qualifying Interactions</div><div class="kpi-val">${k.qualifyingInteractions}</div><div class="kpi-sub">Voice: ${k.voiceInteractions} · Text: ${k.textInteractions}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Educational Signals</div><div class="kpi-val">${k.totalSignals}</div><div class="kpi-sub">${sigDiff >= 0 ? '+' : ''}${sigDiff} vs prev (${k.prevTotalSignals})</div></div>
+      <div class="kpi-card"><div class="kpi-label">Discussed Courses</div><div class="kpi-val">${k.distinctCourses}</div><div class="kpi-sub">Unique normalized courses</div></div>
+      <div class="kpi-card"><div class="kpi-label">Discussed Universities</div><div class="kpi-val">${k.distinctUniversities}</div><div class="kpi-sub">Unique colleges &amp; unis</div></div>
+      <div class="kpi-card"><div class="kpi-label">Discussed Exams</div><div class="kpi-val">${k.distinctExams}</div><div class="kpi-sub">Entrance &amp; competitive</div></div>
+      <div class="kpi-card"><div class="kpi-label">Negative Statements Filtered</div><div class="kpi-val">${k.negativePreferencesFiltered}</div><div class="kpi-sub">Excluded from positive counts</div></div>
+    `;
+
+    renderSvgTrendChart(document.getElementById('ollieTrendChart'), data.dailySeries, [
+      { key: 'signals', color: '#0474C4', label: 'Educational Signals', stroke: 2.5 },
+      { key: 'interactions', color: '#10B981', label: 'Qualifying Interactions', stroke: 2 }
+    ]);
+
+    renderBars(document.getElementById('ollieOvTopicsBars'), data.topics.slice(0, 6), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderBars(document.getElementById('ollieOvCoursesBars'), data.courses.slice(0, 6), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderBars(document.getElementById('ollieOvUniBars'), data.universities.slice(0, 6), 'label', 'mentions', r => `${r.mentions} mentions`);
+    renderBars(document.getElementById('ollieOvExamBars'), data.exams.slice(0, 6), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+
+    renderBars(document.getElementById('ollieTopicsChart'), data.topics.slice(0, 12), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderOllieTable('ollieTopicsTable', data.topics, 'Educational Topic', 'Insufficient qualifying topic data in this date range.');
+
+    renderBars(document.getElementById('ollieCoursesChart'), data.courses.slice(0, 12), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderOllieTable('ollieCoursesTable', data.courses, 'Course Interest', 'No qualifying course discussions recorded in this date range.');
+
+    renderOllieTable('ollieUniversitiesTable', data.universities, 'University / College', 'No qualifying university mentions recorded in this date range.', {
+      head: 'Co-Discussed Courses',
+      render: r => (r.relatedCourses && r.relatedCourses.length)
+        ? r.relatedCourses.map(c => `<span class="badge badge-neutral" style="margin-right:4px">${esc(c.course)} (${c.count})</span>`).join('')
+        : '<span class="muted">General discussion</span>'
+    });
+
+    renderBars(document.getElementById('ollieExamsChart'), data.exams.slice(0, 12), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderOllieTable('ollieExamsTable', data.exams, 'Exam Name', 'No qualifying examination discussions recorded in this date range.');
+
+    renderBars(document.getElementById('ollieKeywordsChart'), data.keywords.slice(0, 12), 'label', 'mentions', r => `${r.mentions} (${r.sharePct}%)`);
+    renderOllieTable('ollieKeywordsTable', data.keywords, 'Normalized Topic / Phrase', 'No recurring normalized educational keywords in this date range.');
+
+    renderOllieTable('ollieStudyLocTable', data.locations.byStudyDestination, 'Asked Study Hub / Country', 'No study destination or city college queries recorded in this date range.');
+
+    const vGeo = data.locations.byVisitorRegion || [];
+    const populateSelect = (id, allLabel, vals) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${esc(allLabel)}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      if (vals.includes(prev)) sel.value = prev;
+    };
+    if (!country) populateSelect('ollieGeoCountry', 'All Countries', [...new Set(vGeo.map(r => r.country))]);
+    if (!state) populateSelect('ollieGeoState', 'All States / Regions', [...new Set(vGeo.map(r => r.state))]);
+    if (!city) populateSelect('ollieGeoCity', 'All Cities', [...new Set(vGeo.map(r => r.city))]);
+
+    const regTbl = document.getElementById('ollieVisitorGeoTable');
+    if (regTbl) {
+      regTbl.innerHTML = vGeo.length
+        ? `<table class="adm-table"><thead><tr><th>City</th><th>State / Region</th><th>Country</th><th>Interest Type</th><th>Normalized Topic / Entity</th><th>Mentions</th></tr></thead><tbody>${vGeo.map(r => `<tr><td>${esc(r.city)}</td><td>${esc(r.state)}</td><td>${esc(r.country)}</td><td><span class="badge badge-neutral">${esc(r.kind)}</span></td><td><strong>${esc(r.interest)}</strong></td><td>${r.mentions}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="muted">No regional educational interest signals in this date range.</p>';
+    }
+  }
+
+  let ollieSearchTimer = null;
+  document.getElementById('ollieSearchInput')?.addEventListener('input', () => {
+    clearTimeout(ollieSearchTimer);
+    ollieSearchTimer = setTimeout(loadOllieIntelligence, 200);
+  });
+  ['ollieSortSelect', 'ollieGeoCountry', 'ollieGeoState', 'ollieGeoCity'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', loadOllieIntelligence);
+  });
+  document.getElementById('ollieGeoResetBtn')?.addEventListener('click', () => {
+    ['ollieGeoCountry', 'ollieGeoState', 'ollieGeoCity'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    loadOllieIntelligence();
+  });
 
   /* ==================== BLOG MANAGEMENT CMS ==================== */
   function showBlogTab(mode) {

@@ -406,6 +406,50 @@ export function getDb() {
       published_at INTEGER
     );
 
+    -- Ollie Privacy-First Aggregated Intelligence (zero conversations/messages/user IDs)
+    CREATE TABLE IF NOT EXISTS ollie_daily_summary (
+      ist_date TEXT PRIMARY KEY,
+      qualifying_interactions INTEGER NOT NULL DEFAULT 0,
+      total_signals INTEGER NOT NULL DEFAULT 0,
+      voice_interactions INTEGER NOT NULL DEFAULT 0,
+      text_interactions INTEGER NOT NULL DEFAULT 0,
+      updated_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS ollie_daily_signals (
+      ist_date TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      entity_key TEXT NOT NULL,
+      entity_label TEXT NOT NULL,
+      qualifying_mentions INTEGER NOT NULL DEFAULT 0,
+      positive_count INTEGER NOT NULL DEFAULT 0,
+      info_count INTEGER NOT NULL DEFAULT 0,
+      comparison_count INTEGER NOT NULL DEFAULT 0,
+      eligibility_count INTEGER NOT NULL DEFAULT 0,
+      career_count INTEGER NOT NULL DEFAULT 0,
+      negative_count INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (ist_date, kind, entity_key)
+    );
+
+    CREATE TABLE IF NOT EXISTS ollie_daily_uni_courses (
+      ist_date TEXT NOT NULL,
+      university_label TEXT NOT NULL,
+      course_label TEXT NOT NULL,
+      co_mentions INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (ist_date, university_label, course_label)
+    );
+
+    CREATE TABLE IF NOT EXISTS ollie_daily_geo_signals (
+      ist_date TEXT NOT NULL,
+      country TEXT NOT NULL,
+      region TEXT NOT NULL,
+      city TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      entity_label TEXT NOT NULL,
+      mentions INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (ist_date, country, region, city, kind, entity_label)
+    );
+
     CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen_at);
     CREATE INDEX IF NOT EXISTS idx_sessions_ist ON sessions(ist_date, visitor_id);
     CREATE INDEX IF NOT EXISTS idx_events_ist_type ON events(ist_date, event_type);
@@ -414,6 +458,8 @@ export function getDb() {
     CREATE INDEX IF NOT EXISTS idx_leads_ist_status ON leads(ist_date, status);
     CREATE INDEX IF NOT EXISTS idx_leads_dedupe ON leads(dedupe_hash, created_at);
     CREATE INDEX IF NOT EXISTS idx_blog_status ON blog_posts(status, updated_at);
+    CREATE INDEX IF NOT EXISTS idx_ollie_sig_ist ON ollie_daily_signals(ist_date, kind);
+    CREATE INDEX IF NOT EXISTS idx_ollie_geo_ist ON ollie_daily_geo_signals(ist_date, country, region, city);
   `);
 
   ensureInitialAdminPassword(db);

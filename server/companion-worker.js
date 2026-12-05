@@ -1,8 +1,10 @@
 /**
  * Admission-360 — Ollie AI Student Companion Proxy (Cloudflare Worker / Edge ESM)
  *
- * SECURITY MODEL:
+ * SECURITY & PRIVACY MODEL:
  * - Reads `env.GEMINI_API_KEY` exclusively server-side (NEVER expose in client JS).
+ * - Never persists, logs, or writes student messages, chat transcripts, or TTS audio to disk/analytics.
+ * - Any optional upstream Gemini API integration should use Paid / Zero-Data-Retention API settings so prompts are not retained or used for training.
  * - Enforces CORS allowlist and sliding-window per-IP rate limiting (chat: 20/min, tts: 15/min).
  * - Runs self-harm / crisis guardrail BEFORE calling any upstream Gemini API.
  * - Supports both conversational mentoring (`action: "chat"`) and Gemini 3.8 Flash neural TTS

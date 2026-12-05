@@ -1446,6 +1446,7 @@
 
       const kb = getKbInstant();
       const pageCtx = resolvePageContext(kb);
+      try { window.A360_OLLIE_INTEL?.processInteraction?.(clean, { kb, fromVoice }); } catch { }
       updateStudentMemory(clean, kb);
       refreshMemoryUi();
       const emotion = detectEmotion(clean);

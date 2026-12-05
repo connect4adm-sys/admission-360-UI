@@ -46,6 +46,7 @@
         <button type="button" class="nav-btn" data-view="locations">Locations</button>
         <button type="button" class="nav-btn" data-view="sources">Traffic Sources</button>
         <button type="button" class="nav-btn" data-view="leads">Leads CRM</button>
+        <button type="button" class="nav-btn" data-view="ollie">Ollie Intelligence</button>
         <button type="button" class="nav-btn" data-view="blogs">Blog Management</button>
         <button type="button" class="nav-btn" data-view="footer">Footer Management</button>
         <button type="button" class="nav-btn" data-view="tracking">Tracking Config</button>
@@ -216,6 +217,118 @@
             <div class="table-wrap" id="leadsTableWrap"></div>
             <div class="pagination-bar" id="leadsPagination"></div>
           </article>
+        </div>
+
+        <!-- 7B. OLLIE PRIVACY-FIRST CONVERSATION INTELLIGENCE -->
+        <div class="view-pane" data-pane="ollie" hidden>
+          <div class="info-banner ollie-privacy-banner" id="olliePrivacyBanner">
+            Privacy-First Guarantee: Zero raw conversations, chat messages, or voice transcripts are stored or recoverable. Displays aggregated high-confidence educational signals only.
+          </div>
+
+          <div class="filter-toolbar ollie-toolbar">
+            <div class="seg-group ollie-subtabs" role="tablist" aria-label="Ollie Intelligence Sections">
+              <button type="button" class="seg-btn active" data-ollie-tab="overview">Overview</button>
+              <button type="button" class="seg-btn" data-ollie-tab="topics">Trending Topics</button>
+              <button type="button" class="seg-btn" data-ollie-tab="courses">Course Interests</button>
+              <button type="button" class="seg-btn" data-ollie-tab="universities">University Interests</button>
+              <button type="button" class="seg-btn" data-ollie-tab="exams">Examination Interests</button>
+              <button type="button" class="seg-btn" data-ollie-tab="keywords">Important Keywords</button>
+              <button type="button" class="seg-btn" data-ollie-tab="locations">Location Insights</button>
+            </div>
+            <div class="ollie-controls">
+              <input type="search" id="ollieSearchInput" placeholder="Search course, university, exam, topic...">
+              <select id="ollieSortSelect" aria-label="Sort Ollie insights">
+                <option value="freq_desc">Highest Frequency</option>
+                <option value="trend_desc">Fastest Rising Trend</option>
+                <option value="freq_asc">Lowest Frequency</option>
+                <option value="alpha">Alphabetical A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 1: Overview -->
+          <div data-ollie-pane="overview">
+            <div class="kpi-grid" id="ollieKpiGrid"></div>
+            <div class="grid-2" style="margin-top:16px">
+              <article class="panel">
+                <div class="panel-head"><h2>Ollie Educational Signal Trend</h2><span class="muted" id="olliePeriodCompare"></span></div>
+                <div class="chart-box" id="ollieTrendChart"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><h2>Most Discussed Topics</h2><button type="button" class="link-btn" data-ollie-jump="topics">All Topics →</button></div>
+                <div id="ollieOvTopicsBars"></div>
+              </article>
+            </div>
+            <div class="grid-3" style="margin-top:16px">
+              <article class="panel">
+                <div class="panel-head"><h2>Discussed Courses</h2><button type="button" class="link-btn" data-ollie-jump="courses">Details →</button></div>
+                <div id="ollieOvCoursesBars"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><h2>Discussed Universities</h2><button type="button" class="link-btn" data-ollie-jump="universities">Details →</button></div>
+                <div id="ollieOvUniBars"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><h2>Discussed Exams</h2><button type="button" class="link-btn" data-ollie-jump="exams">Details →</button></div>
+                <div id="ollieOvExamBars"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 2: Trending Topics -->
+          <div data-ollie-pane="topics" hidden>
+            <div class="grid-2">
+              <article class="panel"><h2>Topic Frequency Share</h2><div id="ollieTopicsChart"></div></article>
+              <article class="panel"><h2>Most Discussed Educational Topics</h2><div class="table-wrap" id="ollieTopicsTable"></div></article>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 3: Course Interests -->
+          <div data-ollie-pane="courses" hidden>
+            <div class="info-banner" style="margin-bottom:14px">Labeled strictly as <strong>Discussed Courses / Course Interests</strong> from qualifying companion interactions (not search-engine query volume; negative preferences excluded).</div>
+            <div class="grid-2">
+              <article class="panel"><h2>Discussed Courses Breakdown</h2><div id="ollieCoursesChart"></div></article>
+              <article class="panel"><h2>Course Interests &amp; Intent Signals</h2><div class="table-wrap" id="ollieCoursesTable"></div></article>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 4: University Interests -->
+          <div data-ollie-pane="universities" hidden>
+            <div class="info-banner" style="margin-bottom:14px">Mentioning a university in discussion reflects informational or comparison interest, not verified admission intent. Related courses appear only when reliably co-discussed.</div>
+            <article class="panel"><h2>Most Discussed Universities &amp; Colleges</h2><div class="table-wrap" id="ollieUniversitiesTable"></div></article>
+          </div>
+
+          <!-- Ollie Tab 5: Examination Interests -->
+          <div data-ollie-pane="exams" hidden>
+            <div class="grid-2">
+              <article class="panel"><h2>Discussed Examinations</h2><div id="ollieExamsChart"></div></article>
+              <article class="panel"><h2>Examination Interest &amp; Trend</h2><div class="table-wrap" id="ollieExamsTable"></div></article>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 6: Important Keywords -->
+          <div data-ollie-pane="keywords" hidden>
+            <div class="info-banner" style="margin-bottom:14px">Shows recurring normalized educational topic labels only — never complete user sentences, questions, or personal notes.</div>
+            <div class="grid-2">
+              <article class="panel"><h2>Top Normalized Educational Phrases</h2><div id="ollieKeywordsChart"></div></article>
+              <article class="panel"><h2>Keyword &amp; Phrase Trends</h2><div class="table-wrap" id="ollieKeywordsTable"></div></article>
+            </div>
+          </div>
+
+          <!-- Ollie Tab 7: Location Insights -->
+          <div data-ollie-pane="locations" hidden>
+            <div class="info-banner" id="ollieGeoDisclaimerBanner" style="margin-bottom:14px"></div>
+            <div class="filter-toolbar" style="margin-bottom:14px">
+              <select id="ollieGeoCountry"><option value="">All Countries</option></select>
+              <select id="ollieGeoState"><option value="">All States / Regions</option></select>
+              <select id="ollieGeoCity"><option value="">All Cities</option></select>
+              <button type="button" class="btn btn-ghost btn-sm" id="ollieGeoResetBtn">Reset Geo Filters</button>
+            </div>
+            <div class="grid-2">
+              <article class="panel"><h2>Asked Study Destinations &amp; Hubs</h2><div class="table-wrap" id="ollieStudyLocTable"></div></article>
+              <article class="panel"><h2>Broad IP Region Educational Interests</h2><div class="table-wrap" id="ollieVisitorGeoTable"></div></article>
+            </div>
+          </div>
         </div>
 
         <!-- 8. BLOG MANAGEMENT CMS -->
