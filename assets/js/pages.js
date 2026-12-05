@@ -329,7 +329,9 @@
           name: name.value.trim(),
           email: email.value.trim(),
           phone: (phone?.value || '').replace(/\D/g, '').slice(-10),
-          goal: interest.value
+          goal: interest.value,
+          sourceTopic: `Homepage Direct Enquiry: ${interest.value || 'General'}`,
+          sourceCategory: 'Homepage Enquiry'
         },
         statusEl,
         submitBtn
@@ -623,7 +625,7 @@
             <div class="exam-head"><h3>${I[e.icon] || I.book}${e.name}</h3><span class="badge badge-neutral">${e.stream}</span></div>
             <p class="exam-detail"><strong>${e.full}</strong></p>
             <p style="font-size:.8rem;color:var(--muted);line-height:1.5"><strong>Eligibility:</strong> ${e.eligibility}<br><strong>Pattern:</strong> ${e.pattern}</p>
-            <div class="exam-footer"><span>${e.date}</span><div style="display:flex;gap:10px;align-items:center"><a href="${e.officialUrl}" target="_blank" rel="noopener noreferrer">Official Site</a><a href="${e.counsellingPath}">Counselling Guide ${I.arrow}</a></div></div>
+            <div class="exam-footer"><span>${e.date}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="${e.officialUrl}" target="_blank" rel="noopener noreferrer">Official Site</a><a href="${e.counsellingPath}">Guide ${I.arrow}</a><button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${e.stream}" data-consult-note="Exam: ${e.name}">Enquire</button></div></div>
           </div>`).join('');
       }
       document.querySelectorAll('[data-exam-stream]').forEach(tab => {
@@ -877,27 +879,40 @@
     search?.addEventListener('input', renderOnline); level?.addEventListener('change', renderOnline); courseSel?.addEventListener('change', renderOnline); renderOnline();
   }
 
-  /* ==================== 10. STUDY ABROAD HUB ==================== */
+  /* ==================== 10. STUDY ABROAD HUB (ALL 30 COUNTRIES) ==================== */
   if (page === 'study-abroad') {
-    const featGrid = document.getElementById('saFeaturedGrid'), allWrap = document.getElementById('saAllRegions');
+    const featGrid = document.getElementById('saFeaturedGrid'), allWrap = document.getElementById('saAllRegions'), saSearch = document.getElementById('saSearch'), saCount = document.getElementById('saCount');
     let activeRegion = 'All';
+    const allCountries = D.studyAbroad.allRegions || [];
     function renderAbroad() {
-      const feat = D.studyAbroad.featured.filter(d => activeRegion === 'All' || d.region === activeRegion);
+      const q = (saSearch?.value || '').trim().toLowerCase();
+      const list = allCountries.filter(d => (activeRegion === 'All' || d.region === activeRegion) && (!q || `${d.name} ${d.region} ${d.highlight || ''} ${d.tagline || ''}`.toLowerCase().includes(q)));
+      if (saCount) saCount.textContent = `Showing ${list.length} of ${allCountries.length} study destinations`;
       if (featGrid) {
-        featGrid.innerHTML = (feat.length ? feat : D.studyAbroad.featured).map(d => {
-          const href = d.slug ? `${BASE}study-abroad/${d.slug}/` : '#';
-          const openAttr = d.slug ? '' : `data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}"`;
+        featGrid.innerHTML = list.length ? list.map(d => {
+          const href = `${BASE}study-abroad/${d.slug}/`;
+          const statsLine = [d.universities ? `${d.universities} Univs` : '', d.permit ? `${d.permit} Stay Back` : ''].filter(Boolean).join(' · ');
           return `
-            <a href="${href}" class="dest-card reveal" ${openAttr}>
-              <img src="${d.img}" alt="Study in ${d.name} for Indian students" loading="lazy" onerror="this.style.display='none'">
-              <span class="badge badge-sky">${d.badge}</span>
-              <div class="overlay"><h3>${d.name}</h3><p>${d.region}</p><p style="color:var(--sky);font-weight:600">${d.highlight}</p></div>
-            </a>`;
-        }).join('');
+            <article class="sa-country-card reveal">
+              <a href="${href}" class="sa-card-media">
+                <img src="${BASE}${d.img}" alt="${d.name} universities and student guide" loading="lazy" onerror="this.style.display='none'">
+                <span class="badge badge-sky">${d.region}</span>
+                ${d.featured ? '<span class="badge badge-primary" style="right:12px;left:auto">POPULAR</span>' : ''}
+              </a>
+              <div class="sa-card-body">
+                <h3><a href="${href}">${d.name}</a></h3>
+                <p>${d.highlight || d.tagline || 'Explore universities, visas & living costs.'}</p>
+                ${statsLine ? `<div class="sa-card-stats">${statsLine}</div>` : ''}
+                <div class="sa-card-actions">
+                  <a href="${href}" class="btn btn-primary btn-sm">Country Guide ${I.arrow}</a>
+                  <button type="button" class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}">Enquire</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('') : `<div class="review-empty" style="grid-column:1/-1"><h3>No matching destinations</h3><p>Try clearing search keywords or switching region tabs.</p></div>`;
       }
-      const list = D.studyAbroad.allRegions.filter(d => activeRegion === 'All' || d.region === activeRegion);
       if (allWrap) {
-        allWrap.innerHTML = list.map(d => `<button class="country-chip" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${d.name}">${d.name} <small style="color:var(--muted);font-weight:500">· ${d.region}</small></button>`).join('');
+        allWrap.innerHTML = allCountries.map(d => `<a href="${BASE}study-abroad/${d.slug}/" class="country-chip">${d.name} <small style="color:var(--muted);font-weight:500">· ${d.region}</small></a>`).join('');
       }
       window.observeReveals();
     }
@@ -908,6 +923,7 @@
         activeRegion = tab.dataset.saRegion; renderAbroad();
       });
     });
+    saSearch?.addEventListener('input', renderAbroad);
     renderAbroad();
   }
 
@@ -965,6 +981,17 @@
   }
 
   if (page === 'contact') {
+    const cParams = new URLSearchParams(window.location.search);
+    const urlSource = (cParams.get('source') || '').trim();
+    const urlCat = (cParams.get('category') || '').trim();
+    const srcInput = document.getElementById('ctSourceTopic');
+    const topicSel = document.getElementById('ctTopic');
+    if (srcInput) srcInput.value = urlSource || 'Direct Enquiry — Contact Page';
+    if (topicSel && urlCat) {
+      const m = Array.from(topicSel.options).find(o => o.text.toLowerCase().includes(urlCat.toLowerCase()));
+      if (m) topicSel.value = m.text;
+    }
+
     const oGrid = document.getElementById('contactOffices'), faqWrap = document.getElementById('faqWrap');
     if (oGrid) oGrid.innerHTML = D.brand.regionalOffices.map(o => `<article class="office-card reveal"><span class="badge badge-sage" style="width:fit-content">${o.badge}</span><h3>${o.city}</h3><p>${o.address}</p><p style="color:var(--sapphire-deep);font-weight:600;font-size:.8rem">${o.focus}</p></article>`).join('');
     if (faqWrap && !faqWrap.children.length) {
@@ -979,13 +1006,18 @@
     });
     document.getElementById('contactForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      const form = e.target, name = form.querySelector('#ctName'), phone = form.querySelector('#ctPhone'), email = form.querySelector('#ctEmail'), topic = form.querySelector('#ctTopic'), msg = form.querySelector('#ctMsg');
+      const form = e.target, name = form.querySelector('#ctName'), phone = form.querySelector('#ctPhone'), email = form.querySelector('#ctEmail'), topic = form.querySelector('#ctTopic'), msg = form.querySelector('#ctMsg'), srcEl = form.querySelector('#ctSourceTopic');
       let ok = true;
-      [name, phone, email, topic].forEach(f => {
+      [name, phone, topic].forEach(f => {
         const wrap = f.closest('.form-field');
-        const valid = f.id === 'ctEmail' ? /^\S+@\S+\.\S+$/.test(f.value) : (f.id === 'ctPhone' ? /^\d{10}$/.test(f.value.trim()) : !!f.value.trim());
+        const valid = f.id === 'ctPhone' ? /^\d{10}$/.test(f.value.trim()) : !!f.value.trim();
         wrap.classList.toggle('invalid', !valid); if (!valid) ok = false;
       });
+      if (email && email.value.trim()) {
+        const validEmail = /^\S+@\S+\.\S+$/.test(email.value.trim());
+        email.closest('.form-field').classList.toggle('invalid', !validEmail);
+        if (!validEmail) ok = false;
+      }
       if (!ok) return;
       await window.A360_SUBMIT_LEAD?.({
         form,
@@ -993,8 +1025,10 @@
         payload: {
           name: name.value.trim(),
           phone: phone.value.trim(),
-          email: email.value.trim(),
+          email: (email?.value || '').trim(),
           goal: topic.value,
+          sourceTopic: (srcEl?.value || `Contact: ${topic.value}`).trim(),
+          sourceCategory: urlCat || topic.value,
           message: (msg?.value || '').trim()
         },
         statusEl: document.getElementById('contactStatus'),
@@ -1002,6 +1036,35 @@
       });
     });
     window.observeReveals();
+  }
+
+  /* ==================== 12B. STUDY ABROAD INLINE COUNTRY ENQUIRY FORM ==================== */
+  const saInlineForm = document.getElementById('saInlineForm');
+  if (saInlineForm) {
+    saInlineForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('saName');
+      const phone = document.getElementById('saPhone');
+      const level = document.getElementById('saLevel');
+      const intake = document.getElementById('saIntake');
+      const countryTopic = (document.getElementById('saSourceTopic')?.value || document.body?.dataset?.entityLabel || 'Study Abroad Enquiry').trim();
+      if (!name?.value.trim()) { name?.focus(); window.showToast('Please enter your name.'); return; }
+      if (!/^\d{10}$/.test((phone?.value || '').trim())) { phone?.focus(); window.showToast('Please enter a valid 10-digit WhatsApp/mobile number.'); return; }
+      await window.A360_SUBMIT_LEAD?.({
+        form: saInlineForm,
+        kind: 'Country Counselling Enquiry',
+        payload: {
+          name: name.value.trim(),
+          phone: phone.value.trim(),
+          goal: `Study Abroad — ${level?.value || 'UG/PG'}`,
+          sourceTopic: countryTopic,
+          sourceCategory: 'Study Abroad',
+          message: `Degree Level: ${level?.value || 'N/A'} | Target Intake: ${intake?.value || 'Flexible'}`
+        },
+        statusEl: document.getElementById('saInlineStatus'),
+        submitBtn: saInlineForm.querySelector('button[type="submit"]')
+      });
+    });
   }
 
   if (page === 'legal') {

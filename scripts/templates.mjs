@@ -36,7 +36,7 @@ export function renderHeader(BASE, page) {
   return `<header class="site-header" id="header">
   <div class="container nav-inner">
     <a href="${BASE}index.html" class="logo" aria-label="Admission360 home">
-      <span class="logo-mark">${ICONS.cap}</span>
+      <img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="40" height="40" decoding="async" fetchpriority="high">
       <span>Admission<em>360</em></span>
     </a>
 
@@ -98,7 +98,37 @@ export function renderHeader(BASE, page) {
           </div>
         </div>
       </div>
-      <div class="nav-item"><a href="${BASE}exams.html" class="nav-link"${isActive('exams')}>Exams</a></div>
+      <div class="nav-item">
+        <a href="${BASE}exams.html" class="nav-link"${isActive('exams')}>Exams ${ICONS.chev}</a>
+        <div class="mega mega-center">
+          <div class="mega-grid">
+            <div class="mega-col"><h4>Engineering &amp; Tech</h4>
+              <a href="${BASE}exams.html#jee">${ICONS.cog}JEE Main 2027</a>
+              <a href="${BASE}exams.html#jee-adv">${ICONS.cog}JEE Advanced (IITs)</a>
+              <a href="${BASE}exams.html#gate">${ICONS.cog}GATE (M.Tech / PSU)</a>
+              <a href="${BASE}exams.html#uptac">${ICONS.building}UPTAC (AKTU)</a>
+              <a href="${BASE}exams.html#mht-cet">${ICONS.cog}MHT-CET</a>
+            </div>
+            <div class="mega-col"><h4>Medical, Central &amp; Law</h4>
+              <a href="${BASE}exams.html#neet">${ICONS.steth}NEET UG (MBBS / BDS)</a>
+              <a href="${BASE}exams.html#cuet-ug">${ICONS.gradCap}CUET UG (DU / BHU)</a>
+              <a href="${BASE}exams.html#cuet-pg">${ICONS.gradCap}CUET PG 2027</a>
+              <a href="${BASE}exams.html#clat">${ICONS.scale}CLAT (24 NLUs)</a>
+            </div>
+            <div class="mega-col"><h4>MBA &amp; Counselling Hubs</h4>
+              <a href="${BASE}exams.html#cat">${ICONS.chart}CAT (IIMs / B-Schools)</a>
+              <a href="${BASE}exams.html#xat">${ICONS.chart}XAT (XLRI)</a>
+              <a href="${BASE}exams.html#cmat">${ICONS.chart}CMAT 2027</a>
+              <a href="${BASE}neet-guidance.html">${ICONS.steth}NEET Cutoff Explorer</a>
+              <a href="${BASE}engineering-counselling/">${ICONS.cog}JoSAA &amp; CSAB Strategy</a>
+            </div>
+            <div class="mega-feature">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" loading="lazy">
+              <div><strong>2026–27 &amp; 2027–28 Official Exam Calendar</strong><p>View confirmed NTA JEE Main, CMAT, CUET PG dates, eligibility &amp; counselling links.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="nav-item"><a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions</a></div>
       <div class="nav-item"><a href="${BASE}rankings.html" class="nav-link"${isActive('rankings')}>Rankings</a></div>
       <div class="nav-item"><a href="${BASE}reviews.html" class="nav-link"${isActive('reviews')}>Reviews</a></div>
@@ -139,7 +169,7 @@ export function renderFooter(BASE) {
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="${BASE}index.html" class="logo" aria-label="Admission360 home">
-          <span class="logo-mark">${ICONS.cap}</span>
+          <img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="44" height="44" loading="lazy" decoding="async">
           <span>Admission<em>360</em></span>
         </a>
         <p>Independent education guidance and admission counselling resource for Indian &amp; study-abroad aspirants.</p>
@@ -208,6 +238,9 @@ export function renderPage({
   ogType = 'website',
   schemas = [],
   breadcrumbs = [],
+  entityType = '',
+  entityLabel = '',
+  customHeroHtml = null,
   h1,
   heroLead,
   heroPills = '',
@@ -219,6 +252,15 @@ export function renderPage({
   const bcHtml = breadcrumbs.map((b, i) => i < breadcrumbs.length - 1
     ? `<a href="${b.href}">${esc(b.name)}</a> <span>/</span>`
     : `<span>${esc(b.name)}</span>`).join(' ');
+
+  const heroHtml = customHeroHtml !== null ? customHeroHtml : `<section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">${bcHtml}</nav>
+        <h1>${esc(h1)}</h1>
+        <p>${esc(heroLead)}</p>
+        ${heroPills ? `<div class="page-hero-stats">${heroPills}</div>` : ''}
+      </div>
+    </section>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -236,7 +278,8 @@ export function renderPage({
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${ogImage}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230474C4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/jpeg" href="${base}assets/img/admission-360-logo.jpg">
+  <link rel="apple-touch-icon" href="${base}assets/img/admission-360-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -246,19 +289,12 @@ export function renderPage({
   <link rel="stylesheet" href="${base}assets/css/pages.css">
   ${schemaScripts}
 </head>
-<body data-page="${pageKey}" data-base="${base}">
+<body data-page="${pageKey}" data-base="${base}" data-entity-type="${esc(entityType)}" data-entity-label="${esc(entityLabel)}">
   <a href="#main" class="skip-link">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   ${renderHeader(base, pageKey)}
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">${bcHtml}</nav>
-        <h1>${esc(h1)}</h1>
-        <p>${esc(heroLead)}</p>
-        ${heroPills ? `<div class="page-hero-stats">${heroPills}</div>` : ''}
-      </div>
-    </section>
+    ${heroHtml}
     ${mainHtml}
   </main>
   ${renderFooter(base)}

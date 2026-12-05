@@ -14,9 +14,9 @@ import { BLOG_PAGES, VERTICAL_HUBS } from './content-articles.mjs';
 import {
   COLLEGE_DETAIL_SLUGS,
   getCollegeDetailMeta,
-  COURSE_HUBS,
-  STUDY_ABROAD_COUNTRIES
+  COURSE_HUBS
 } from './content-entities.mjs';
+import { ALL_COUNTRIES_30 } from './study-abroad-30.mjs';
 
 const TODAY = '2026-12-04';
 const canonicalUrls = [];
@@ -93,7 +93,7 @@ function renderExamCardHtml(e, base = '', includeId = false) {
   <div class="exam-detail"><strong>Pattern:</strong> <span>${esc(e.pattern)}</span></div>
   <div class="exam-footer">
     <a href="${base}${esc(e.counsellingPath)}">Counselling Guide ${ICONS.arrow}</a>
-    <a href="${esc(e.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>
+    <a href="${esc(e.officialUrl)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>${includeId ? `<button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${esc(e.stream)}" data-consult-note="Exam: ${esc(e.name)}">Enquire</button>` : ''}
   </div>
 </article>`;
 }
@@ -165,6 +165,8 @@ function buildRootPages() {
   writeOut('colleges.html', renderPage({
     pageKey: 'colleges',
     slugPath: '/colleges.html',
+    entityType: 'Colleges',
+    entityLabel: 'Colleges in India Directory',
     title: 'Colleges in India: Annual Fees, Exams & Compare | Admission-360',
     description: 'Browse curated Indian colleges with indicative annual tuition, accepted exams, UGC/AICTE verification links & 3-college comparison.',
     schemas: [faqJsonLd(colFaqs)],
@@ -224,6 +226,8 @@ function buildRootPages() {
   writeOut('courses.html', renderPage({
     pageKey: 'courses',
     slugPath: '/courses.html',
+    entityType: 'Courses',
+    entityLabel: 'Courses After 12th & Graduation',
     title: 'Courses After 12th & Graduation in India | Admission-360',
     description: 'Explore 16 UG, PG & Diploma courses after Class 12 & graduation — use our Stream-to-Exam Matcher, NEP 4-year explainer & fee ranges.',
     schemas: [faqJsonLd(crsFaqs)],
@@ -286,6 +290,8 @@ function buildRootPages() {
   writeOut('exams.html', renderPage({
     pageKey: 'exams',
     slugPath: '/exams.html',
+    entityType: 'Entrance Exams',
+    entityLabel: 'Entrance Exams 2026–27 & Dates',
     title: 'Entrance Exams in India 2026–27 & 2027–28 Dates | Admission-360',
     description: 'Check official JEE Main 2027, CMAT 2027, CUET PG 2027 schedules, NEET UG, CUET UG, CAT, XAT, CLAT & GATE eligibility and official portals.',
     schemas: [faqJsonLd(examFaqs)],
@@ -338,6 +344,8 @@ function buildRootPages() {
   writeOut('neet-guidance.html', renderPage({
     pageKey: 'neet',
     slugPath: '/neet-guidance.html',
+    entityType: 'NEET UG',
+    entityLabel: 'NEET UG Counselling & Cutoffs',
     title: 'NEET UG Counselling & Cutoffs: MCC 15% AIQ vs State | Admission-360',
     description: 'Explore historical NEET UG MBBS closing rank examples across MCC 15% AIQ, AIIMS, Deemed & State quotas along with MCC R1–R3 rules & bonds.',
     schemas: [faqJsonLd(neetFaqs)],
@@ -389,6 +397,8 @@ function buildRootPages() {
   writeOut('admissions.html', renderPage({
     pageKey: 'admissions',
     slugPath: '/admissions.html',
+    entityType: 'Admissions',
+    entityLabel: 'Admission Counselling Packages',
     title: 'Admission Counselling Services & Fee Structure | Admission-360',
     description: 'Transparent college admission counselling packages for JoSAA, UPTAC, NEET MCC, CUET, CAT/MBA, plus fraud prevention & written scope disclosures.',
     schemas: [faqJsonLd(admFaqs)],
@@ -439,6 +449,8 @@ function buildRootPages() {
   writeOut('rankings.html', renderPage({
     pageKey: 'rankings',
     slugPath: '/rankings.html',
+    entityType: 'Rankings',
+    entityLabel: 'NIRF Rankings 2025 Explorer',
     title: 'NIRF Rankings 2025 Reference & Methodology | Admission-360',
     description: 'Browse NIRF 2025 rankings across Engineering, Management, Medical & Law, learn how TLR/RP/GO weights work, and compare NIRF vs NAAC vs NBA.',
     schemas: [faqJsonLd(rkFaqs)],
@@ -532,20 +544,22 @@ function buildRootPages() {
   writeOut('study-abroad.html', renderPage({
     pageKey: 'study-abroad',
     slugPath: '/study-abroad.html',
-    title: 'Study Abroad from India: USA, UK, Canada & Germany | Admission-360',
-    description: 'Compare study abroad destinations from India — 2026–27 Germany Sperrkonto, Canada post-SDS/PGWP, Australia AUD 29,710, UK IHS/Graduate Route & USA F-1.',
+    entityType: 'Study Abroad',
+    entityLabel: 'Study Abroad from India (All 30 Destinations)',
+    title: 'Study Abroad from India: 30 Country Guides & Visas | Admission-360',
+    description: 'Compare 30 study abroad destinations from India — 2026–27 visa thresholds, Germany APS, Canada PGWP, UK Graduate Route, USA OPT, Japan MEXT & Korea GKS.',
     schemas: [faqJsonLd(saFaqs)],
     breadcrumbs: [
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Study Abroad', href: 'study-abroad.html', url: '/study-abroad.html' }
     ],
-    h1: 'Study Abroad from India: Country Guides, Intakes & Visa Rules',
-    heroLead: 'Compare verified living-fund proofs, post-study work rules, 12-month timelines, and official embassy portals across top study destinations.',
+    h1: 'Study Abroad from India: 30 Country Guides, Costs & Visas',
+    heroLead: 'Compare verified living-fund proofs, top universities, scholarships, 12-month timelines, and official embassy portals across all 30 international study destinations.',
     heroPills: `<a href="study-abroad/usa/" class="ph-pill">USA Guide →</a><a href="study-abroad/uk/" class="ph-pill">UK Guide →</a><a href="study-abroad/canada/" class="ph-pill">Canada Guide →</a><a href="study-abroad/germany/" class="ph-pill">Germany (APS) →</a><a href="study-abroad/australia/" class="ph-pill">Australia →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>Direct Summary: Side-by-Side Comparison of Top 5 Destinations (2026–27 Rules)</h2>
-        <p>Immigration caps and statutory living thresholds change fast. Review our official-source comparison below and open individual country guides before shortlisting universities or paying consultancy deposits.</p>
+        <p>Immigration caps and statutory living thresholds change fast. Review our official-source comparison below and open any of our 30 dedicated country guides before shortlisting universities or paying consultancy deposits.</p>
         <div class="aeo-meta"><a href="scholarships-education-loans/">Education Loans &amp; Funding Guide →</a><a href="resources.html#docChecklistApp">Abroad Visa Document Checklist →</a></div>
       </div>
 
@@ -557,15 +571,19 @@ function buildRootPages() {
         <tr><td><strong>Australia</strong></td><td>AUD 28,000–52,000</td><td>AUD 29,710 living + OSHC (+ GS check)</td><td>Subclass 485 (regional tiers apply)</td><td><a href="study-abroad/australia/">Australia Guide →</a></td></tr>
       </tbody></table></div>
 
+      <div class="filter-panel" style="grid-template-columns:1fr"><div class="filter-group"><label for="saSearch">Search All 30 Study Destinations (e.g. Germany, Japan, Ireland, Netherlands, Dubai, Italy)</label><input type="text" id="saSearch" placeholder="Type country name, region, or highlight..."></div></div>
       <div class="tabs" role="tablist" aria-label="Study abroad region filter">
-        <button class="tab active" data-sa-region="All">All Regions</button>
+        <button class="tab active" data-sa-region="All">All Destinations (30)</button>
         <button class="tab" data-sa-region="North America">North America</button>
         <button class="tab" data-sa-region="Europe">Europe</button>
+        <button class="tab" data-sa-region="Asia">Asia</button>
         <button class="tab" data-sa-region="Oceania">Oceania</button>
+        <button class="tab" data-sa-region="Africa">Africa</button>
       </div>
-      <div class="dest-grid cols-5" id="saFeaturedGrid">${DATA.studyAbroad.featured.map(d => `<a href="${d.slug ? `study-abroad/${esc(d.slug)}/` : 'contact.html'}" class="dest-card"><img src="${esc(d.img)}" alt="Study in ${esc(d.name)} for Indian students" loading="lazy"><span class="badge badge-sky">${esc(d.badge)}</span><div class="overlay"><h3>${esc(d.name)}</h3><p>${esc(d.highlight)}</p><span>${d.slug ? 'Country Guide →' : 'Request Guidance →'}</span></div></a>`).join('')}</div>
-      <div class="section-header" style="margin-top:48px"><div><p class="section-eyebrow">Global Coverage</p><h2 class="section-title">All 28 Supported International Destinations</h2></div></div>
-      <div class="country-chips" id="saAllRegions">${DATA.studyAbroad.allRegions.map(c => `<a href="contact.html" class="country-chip">${esc(c.name)} <small style="color:var(--muted)">(${esc(c.region)})</small></a>`).join('')}</div>
+      <div class="results-bar"><span id="saCount">Showing all ${ALL_COUNTRIES_30.length} study destinations</span><button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study Abroad Guidance">Get Shortlisting Advice</button></div>
+      <div class="sa-directory-grid" id="saFeaturedGrid">${ALL_COUNTRIES_30.map(d => `<article class="sa-country-card"><a href="study-abroad/${esc(d.slug)}/" class="sa-card-media"><img src="assets/img/countries/${esc(d.image)}" alt="${esc(d.imageAlt)}" loading="lazy"><span class="badge badge-sky">${esc(d.region)}</span>${d.featured ? '<span class="badge badge-primary" style="right:12px;left:auto">POPULAR</span>' : ''}</a><div class="sa-card-body"><h3><a href="study-abroad/${esc(d.slug)}/">${esc(d.name)}</a></h3><p>${esc(d.tagline)}</p><div class="sa-card-stats">${esc(d.stats.universities)} Univs · ${esc(d.stats.permit)} Stay Back</div><div class="sa-card-actions"><a href="study-abroad/${esc(d.slug)}/" class="btn btn-primary btn-sm">Country Guide ${ICONS.arrow}</a><button type="button" class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(d.name)}">Enquire</button></div></div></article>`).join('')}</div>
+      <div class="section-header" style="margin-top:48px"><div><p class="section-eyebrow">Global Coverage</p><h2 class="section-title">All 30 Supported International Destinations</h2></div></div>
+      <div class="country-chips" id="saAllRegions">${ALL_COUNTRIES_30.map(c => `<a href="study-abroad/${esc(c.slug)}/" class="country-chip">${esc(c.name)} <small style="color:var(--muted)">(${esc(c.region)})</small></a>`).join('')}</div>
 
       <div style="margin-top:44px"><h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Study Abroad FAQs</h2>${renderFaqsHtml(saFaqs)}</div>
     </div></section>`
@@ -657,6 +675,8 @@ function buildRootPages() {
   writeOut('live-forms.html', renderPage({
     pageKey: 'live-forms',
     slugPath: '/live-forms.html',
+    entityType: 'Application Forms',
+    entityLabel: 'University Admission Forms Directory',
     title: 'Private University Admission Forms & Portal Links | Admission-360',
     description: 'Compare 27 Indian private university admission portals, application fee filters, admission season calendar & direct official application links.',
     schemas: [faqJsonLd(lfFaqs)],
@@ -692,6 +712,8 @@ function buildRootPages() {
   writeOut('online-degrees.html', renderPage({
     pageKey: 'online-degrees',
     slugPath: '/online-degrees.html',
+    entityType: 'Online Degree',
+    entityLabel: 'UGC-DEB Online Degrees Hub',
     title: 'UGC-DEB Online Degrees & MBA/BCA Universities | Admission-360',
     description: 'Compare 17 universities for Online MBA, BBA, BCA & MCA — learn mandatory DEB-ID creation, Online vs ODL rules, and verify entitlement at deb.ugc.ac.in.',
     schemas: [faqJsonLd(odFaqs)],
@@ -802,6 +824,7 @@ function buildRootPages() {
           <div class="form-field"><label for="ctName">Student / Parent Name</label><input type="text" id="ctName" required placeholder="Full name"></div>
           <div class="form-field"><label for="ctPhone">Mobile Number</label><input type="tel" id="ctPhone" required placeholder="10-digit WhatsApp/mobile number"></div>
           <div class="form-field"><label for="ctEmail">Email <span class="opt">(optional)</span></label><input type="email" id="ctEmail" placeholder="you@example.com"></div>
+          <div class="form-field"><label for="ctSourceTopic">Enquiring About (Topic / Source)</label><input type="text" id="ctSourceTopic" placeholder="e.g. Study in Germany / JEE Main / General"></div>
           <div class="form-field"><label for="ctTopic">Query Track</label><select id="ctTopic"><option>UG Admissions (B.Tech / BBA / BCA)</option><option>NEET UG / MBBS Counselling</option><option>MBA / PGDM Admissions</option><option>Online Degrees (UGC-DEB)</option><option>Study Abroad</option></select></div>
           <div class="form-field"><label for="ctMsg">Preferred Colleges / Exam Score</label><textarea id="ctMsg" rows="3" placeholder="Share Class 12 % / JEE / NEET / CAT status and budget range..."></textarea></div>
           <button type="submit" class="btn btn-primary btn-block">Prepare Counselling Request</button>
@@ -860,6 +883,8 @@ function buildCleanSubpages() {
       base: '../',
       pageKey: h.pageKey,
       slugPath: `/${h.dir}/`,
+      entityType: 'Admissions Guide',
+      entityLabel: h.h1,
       title: h.title,
       description: h.description,
       schemas,
@@ -893,6 +918,8 @@ function buildCleanSubpages() {
       base: '../../',
       pageKey: 'college-detail',
       slugPath: `/colleges/${slug}/`,
+      entityType: 'College',
+      entityLabel: `College: ${c.name}`,
       title,
       description,
       ogImage: c.img,
@@ -964,6 +991,8 @@ function buildCleanSubpages() {
       base: '../../',
       pageKey: 'course-detail',
       slugPath: `/courses/${ch.slug}/`,
+      entityType: 'Course',
+      entityLabel: `Course: ${ch.h1}`,
       title: ch.title,
       description: ch.description,
       schemas: [courseSchema, faqJsonLd(ch.faqs)],
@@ -1012,30 +1041,99 @@ function buildCleanSubpages() {
     }), { indexable: true, slugPath: `/courses/${ch.slug}/` });
   }
 
-  // 3.4 5 Study Abroad Country Guides (study-abroad/<slug>/index.html)
-  for (const sa of STUDY_ABROAD_COUNTRIES) {
+  // 3.4 All 30 Study Abroad Country Guides (study-abroad/<slug>/index.html)
+  for (const sa of ALL_COUNTRIES_30) {
+    const primaryIntake = sa.intakes.split('·')[0].trim();
+    const customHeroHtml = `<section class="sa-hero">
+      <img src="../../assets/img/countries/${esc(sa.image)}" alt="${esc(sa.imageAlt)}" class="sa-hero-bg" loading="eager">
+      <div class="sa-hero-scrim" aria-hidden="true"></div>
+      <div class="container sa-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a><span>/</span>
+          <a href="../../study-abroad.html">Study Abroad</a><span>/</span>
+          <span aria-current="page">${esc(sa.name)}</span>
+        </nav>
+        <div class="sa-hero-grid">
+          <div class="sa-hero-copy">
+            <div class="sa-flag-badge">${esc(sa.region)} · Study Abroad Guide</div>
+            <h1>${esc(sa.h1)}</h1>
+            <p>${esc(sa.heroLead)}</p>
+            <div class="page-hero-pills">
+              <a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Visa Source ↗</a>
+              <a href="#saInlineFormBox" class="ph-pill">Get Free ${esc(sa.name)} Shortlist ↓</a>
+              <button type="button" class="ph-pill" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(sa.name)}">Book 1-on-1 Session</button>
+            </div>
+          </div>
+          <div class="sa-hero-stats">
+            <div class="sa-stat-card"><small>Higher Ed Hub</small><strong>${esc(sa.stats.universities)}</strong></div>
+            <div class="sa-stat-card"><small>Post-Study Stay</small><strong>${esc(sa.stats.permit)}</strong></div>
+            <div class="sa-stat-card"><small>Primary Intakes</small><strong>${esc(primaryIntake)}</strong></div>
+            <div class="sa-stat-card"><small>Region Hub</small><strong>${esc(sa.region)}</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
     writeOut(`study-abroad/${sa.slug}/index.html`, renderPage({
       base: '../../',
       pageKey: 'country-detail',
       slugPath: `/study-abroad/${sa.slug}/`,
+      entityType: 'Study Abroad',
+      entityLabel: `Study in ${sa.name}`,
+      ogImage: `${SITE_URL}/assets/img/countries/${sa.image}`,
       title: sa.title,
-      description: sa.description,
+      description: sa.metaDescription,
       schemas: [faqJsonLd(sa.faqs)],
       breadcrumbs: [
         { name: 'Home', href: '../../index.html', url: '/index.html' },
         { name: 'Study Abroad', href: '../../study-abroad.html', url: '/study-abroad.html' },
         { name: sa.name, href: './', url: `/study-abroad/${sa.slug}/` }
       ],
-      h1: sa.h1,
-      heroLead: sa.heroLead,
-      heroPills: `<a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer" class="ph-pill">Official Visa Source ↗</a><a href="../../scholarships-education-loans/" class="ph-pill">Loans &amp; Forex Proof →</a><button class="ph-pill" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(sa.name)}">Book Abroad Session</button>`,
+      customHeroHtml,
       mainHtml: `<section class="section"><div class="container">
         <div class="aeo-box">
-          <h2>Direct Summary for Indian Applicants (2026–27 Rules)</h2>
+          <h2>Direct Summary: Studying in ${esc(sa.name)} (2026–27 Overview)</h2>
           <p>${esc(sa.directAnswer)}</p>
-          <div class="aeo-meta"><span>Verified Dec 2026 — Re-verify current thresholds on official portal</span><a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer">Official Immigration Portal ↗</a></div>
+          <div class="aeo-meta"><span>Verified Dec 2026 — Re-check thresholds on official government portals</span><a href="${esc(sa.visaUrl)}" target="_blank" rel="noopener noreferrer">Official Immigration Portal ↗</a><a href="../../scholarships-education-loans/">Education Loans &amp; Forex Guide →</a></div>
         </div>
-        <div class="data-table-wrap" style="margin-bottom:32px"><table class="data-table"><thead><tr><th>Planning Factor</th><th>Verified Guidance / Threshold</th></tr></thead><tbody>
+
+        <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:14px">Why Choose ${esc(sa.name)} for Higher Education?</h2>
+        <div class="sa-reasons-grid">
+          ${sa.reasons.map((r, i) => `<article class="sa-reason-card"><div class="sa-reason-num">${i + 1}</div><p>${esc(r)}</p></article>`).join('')}
+        </div>
+
+        <div class="sa-inline-cta" id="saInlineFormBox">
+          <div class="sa-inline-cta-copy">
+            <span class="badge badge-sky" style="margin-bottom:10px">Personalized Abroad Desk</span>
+            <h2>Get Your ${esc(sa.name)} University Shortlist &amp; Visa Checklist</h2>
+            <p>Share your degree level and target intake. Our Study Abroad team logs your exact interest topic (<strong>Study in ${esc(sa.name)}</strong>) so a counsellor responds with relevant university tiers, SOP structure, and financial proof rules.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(sa.name)}">Open Full Enquiry Modal</button>
+              <a href="../../contact.html?source=${encodeURIComponent(`Study in ${sa.name}`)}&amp;category=Study%20Abroad" class="btn btn-secondary btn-sm" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)">Contact Desk with Topic →</a>
+            </div>
+          </div>
+          <form class="sa-inline-cta-form" id="saInlineForm">
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" id="saSourceTopic" value="Study in ${esc(sa.name)}">
+            <div class="consult-source-pill" style="margin-bottom:12px">Enquiring About: <strong>Study in ${esc(sa.name)}</strong></div>
+            <div class="form-field"><label for="saName">Student Name</label><input type="text" id="saName" required placeholder="Full name"></div>
+            <div class="form-field"><label for="saPhone">WhatsApp / Mobile Number</label><input type="tel" id="saPhone" required placeholder="10-digit Indian mobile number"></div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <div class="form-field"><label for="saLevel">Target Degree</label><select id="saLevel"><option>Master’s / MS / MBA</option><option>Bachelor’s / UG</option><option>PhD / Research</option><option>Diploma / Pathway</option></select></div>
+              <div class="form-field"><label for="saIntake">Preferred Intake</label><select id="saIntake"><option>${esc(primaryIntake)} 2027</option><option>Autumn / Sep 2027</option><option>Spring / Jan–Feb 2027</option><option>Flexible / Exploring</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Request ${esc(sa.name)} Callback →</button>
+            <div id="saInlineStatus" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Leading Universities &amp; Study Hubs in ${esc(sa.name)}</h2>
+        <div class="sa-uni-grid">
+          ${sa.topUniversities.map(u => `<div class="sa-uni-card"><span>Highlighted Institution</span><strong>${esc(u)}</strong></div>`).join('')}
+        </div>
+
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Costs, Intakes, Requirements &amp; Visa Rules</h2>
+        <div class="data-table-wrap" style="margin-bottom:28px"><table class="data-table"><thead><tr><th>Planning Factor</th><th>Verified Guidance / Threshold</th></tr></thead><tbody>
           <tr><td>Indicative Annual Tuition</td><td>${esc(sa.tuition)}</td></tr>
           <tr><td>Living &amp; Statutory Financial Proof</td><td>${esc(sa.living)}</td></tr>
           <tr><td>Visa, Insurance &amp; Extra Fees</td><td>${esc(sa.visaCostNote)}</td></tr>
@@ -1044,18 +1142,33 @@ function buildCleanSubpages() {
           <tr><td>Part-Time &amp; Post-Study Work Rules</td><td>${esc(sa.workNote)}</td></tr>
         </tbody></table></div>
 
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Living Essentials &amp; Student Lifestyle in ${esc(sa.name)}</h2>
+        <div class="sa-living-grid">
+          ${sa.livingInfo.map(li => `<article class="sa-living-card"><h3>${esc(li.title)}</h3><p>${esc(li.content)}</p></article>`).join('')}
+        </div>
+        <ul class="sa-life-list">
+          ${sa.studentLife.map(st => `<li>${esc(st)}</li>`).join('')}
+        </ul>
+
         <div class="checklist-grid" style="margin-bottom:32px">
-          <div class="checklist-card"><h3>Education System &amp; Key Challenges</h3><p style="font-size:.88rem;line-height:1.65;color:var(--midnight)">${esc(sa.educationSystem)}</p><p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Common Challenges:</strong> ${esc(sa.challenges)}</p><p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Funding &amp; Work Context:</strong> ${esc(sa.scholarshipsAndWork)}</p></div>
+          <div class="checklist-card">
+            <h3>Education System, Funding &amp; Risks</h3>
+            <p style="font-size:.88rem;line-height:1.65;color:var(--midnight)">${esc(sa.educationSystem)}</p>
+            <p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Entry Requirements Check:</strong> ${esc(sa.requirements.join(' · '))}</p>
+            <p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Funding &amp; Work Context:</strong> ${esc(sa.scholarshipsAndWork)}</p>
+            <p style="font-size:.86rem;line-height:1.6;color:var(--muted)"><strong>Key Risks to Prepare For:</strong> ${esc(sa.challenges)}</p>
+          </div>
           <div class="checklist-card"><h3>12-Month Step-by-Step Timeline</h3><ul>${sa.timeline12m.map(step => `<li>${esc(step)}</li>`).join('')}</ul></div>
         </div>
 
+        <h2 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:12px">Official ${esc(sa.name)} Government &amp; University Portals</h2>
         <div class="portal-grid" style="margin-bottom:36px">
-          ${sa.officialSources.map(([lbl, u]) => `<div class="portal-card"><strong>${esc(lbl)}</strong><span>Official government / university directory</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open Official Site ↗</a></div>`).join('')}
+          ${sa.officialSources.map(([lbl, u]) => `<div class="portal-card"><strong>${esc(lbl)}</strong><span>Official government / university portal</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open Official Site ↗</a></div>`).join('')}
         </div>
 
         <div class="cta-banner" style="margin-bottom:36px">
-          <div><h2>Need University Shortlisting &amp; SOP Checklist for ${esc(sa.name)}?</h2><p>Compare peer destinations (${sa.peers.map(p => `<a href="../${esc(p)}/" style="color:var(--sky);text-decoration:underline">${esc(p.toUpperCase())}</a>`).join(' · ')}) or speak with a counsellor on document lists.</p></div>
-          <button class="btn btn-primary" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Shortlist ${esc(sa.name)}">Request ${esc(sa.name)} Consultation</button>
+          <div><h2>Compare Peer Destinations Alongside ${esc(sa.name)}</h2><p>Explore sibling guides (${sa.peers.map(p => `<a href="../${esc(p)}/" style="color:var(--sky);text-decoration:underline">${esc(p.toUpperCase())}</a>`).join(' · ')}) or review all <a href="../../study-abroad.html" style="color:var(--sky);text-decoration:underline">30 Country Guides →</a></p></div>
+          <button type="button" class="btn btn-primary" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Shortlist ${esc(sa.name)}">Request ${esc(sa.name)} Consultation</button>
         </div>
 
         <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Study in ${esc(sa.name)} FAQs</h2>
@@ -1133,7 +1246,7 @@ function buildCleanSubpages() {
     }), { indexable: true, slugPath: `/blog/${b.slug}/` });
   }
 
-  console.log('✓ 30 clean-URL subpages built');
+  console.log('✓ 55 clean-URL subpages built');
 }
 
 /* ============================================================

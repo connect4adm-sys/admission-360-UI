@@ -1,0 +1,1752 @@
+[
+  {
+    "name": "Canada",
+    "slug": "canada",
+    "region": "North America",
+    "flagCode": "ca",
+    "image": "canada.jpg",
+    "hero": "canada.jpg",
+    "imageAlt": "Beautiful Canadian campus and cityscape",
+    "tagline": "World-class education in a safe, multicultural environment.",
+    "description": "Canada offers world-class education combined with affordable tuition and excellent post-study work opportunities in a safe, multicultural environment.",
+    "stats": {
+      "students": "12,000+",
+      "universities": "90+",
+      "permit": "3 Years"
+    },
+    "featured": true,
+    "reasons": [
+      "Globally recognized degrees with strong research focus",
+      "Affordable tuition compared to other top study destinations",
+      "3-year post-graduation work permit for graduates",
+      "Welcoming and inclusive multicultural campus life",
+      "Access to highly rated programs in STEM, business and health sciences"
+    ],
+    "requirements": [
+      "IELTS 6.5 or PTE 60 for most programs",
+      "12th grade score of 75% or equivalent",
+      "Strong personal statement highlighting career goals",
+      "Proof of funds and academic transcripts"
+    ],
+    "topUniversities": [
+      "University of Toronto",
+      "McGill University",
+      "University of British Columbia",
+      "University of Waterloo"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Choose between campus residences, shared apartments, or homestays in major Canadian cities."
+      },
+      {
+        "title": "Transportation",
+        "content": "Reliable transit options include buses, subways, and regional trains, plus Canada’s strong student transport discounts."
+      },
+      {
+        "title": "Daily Life",
+        "content": "Enjoy safe neighborhoods, multicultural communities, and easy access to parks and city amenities."
+      },
+      {
+        "title": "Healthcare",
+        "content": "International students receive provincial health coverage in most provinces, plus university wellness centers."
+      }
+    ],
+    "studentLife": [
+      "Cultural festivals and student clubs",
+      "Internship opportunities with Canadian employers",
+      "Outdoor adventures from mountains to lakes",
+      "Support services for international students"
+    ]
+  },
+  {
+    "name": "USA",
+    "slug": "usa",
+    "region": "U.S.",
+    "flagCode": "us",
+    "image": "us.jpg",
+    "hero": "us.jpg",
+    "imageAlt": "Iconic American university architecture",
+    "tagline": "Unleash your potential in the land of innovation.",
+    "description": "The USA offers access to the world's most prestigious universities, cutting-edge research, and unmatched industry networks across hundreds of cities.",
+    "stats": {
+      "students": "15,000+",
+      "universities": "120+",
+      "permit": "12-36 Months"
+    },
+    "tag": "Most Popular",
+    "reasons": [
+      "Access to top-ranked programs in business, engineering and technology",
+      "Strong internship and OPT work opportunities",
+      "Flexible academic pathways with transfer options",
+      "World-class research labs and industry partnerships",
+      "Diverse campus culture from coast to coast"
+    ],
+    "requirements": [
+      "TOEFL 90 or IELTS 6.5+ for most programs",
+      "SAT/ACT recommended for undergraduate admissions",
+      "GRE/GMAT often required for graduate programs",
+      "Compelling Statement of Purpose and letters of recommendation"
+    ],
+    "topUniversities": [
+      "MIT",
+      "Stanford University",
+      "Harvard University",
+      "UC Berkeley"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Choose from dormitories, shared apartments, or private studio options based on your campus location."
+      },
+      {
+        "title": "Transportation",
+        "content": "Most campuses offer student transit passes, and major cities provide extensive public transport systems."
+      },
+      {
+        "title": "Student Services",
+        "content": "Counseling, visa support, and career centers are available at most universities."
+      },
+      {
+        "title": "Campus Culture",
+        "content": "Vibrant student activities, clubs, sports, and volunteer opportunities enrich daily life."
+      }
+    ],
+    "studentLife": [
+      "Career fairs and industry networking events",
+      "Research assistantships and teaching assistant roles",
+      "Student organizations covering culture, sport, and entrepreneurship",
+      "Campus festivals, leadership programs and hackathons"
+    ]
+  },
+  {
+    "name": "United Kingdom",
+    "slug": "uk",
+    "region": "U.K.",
+    "flagCode": "gb",
+    "image": "uk.jpg",
+    "hero": "uk.jpg",
+    "imageAlt": "Historic UK university buildings and grounds",
+    "tagline": "Study at iconic institutions with global recognition.",
+    "description": "The UK combines historic universities with a fast-track academic system and strong employer relationships for international students.",
+    "stats": {
+      "students": "9,000+",
+      "universities": "80+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "Globally recognized degrees with accelerated program options",
+      "Strong focus on practical skills and campus support",
+      "Work opportunities through the Graduate Visa",
+      "Rich cultural experience in England, Scotland, Wales and Northern Ireland",
+      "Access to London, Manchester and top research hubs"
+    ],
+    "requirements": [
+      "IELTS 6.0-6.5 for most programs",
+      "UK university-specific personal statement",
+      "Academic references and official transcripts",
+      "Portfolio or interview for creative and design courses"
+    ],
+    "topUniversities": [
+      "University of Oxford",
+      "University of Cambridge",
+      "London School of Economics",
+      "Imperial College London"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Options include university halls, shared flats, and private rentals in city and campus locations."
+      },
+      {
+        "title": "Transport",
+        "content": "The UK offers student railcards, metro systems, and bus networks for easy travel."
+      },
+      {
+        "title": "Cost Management",
+        "content": "Budget carefully for housing and food; many cities offer affordable student dining and grocery options."
+      },
+      {
+        "title": "Support Networks",
+        "content": "Universities offer welcome services, international student offices, and cultural societies."
+      }
+    ],
+    "studentLife": [
+      "Historic campus traditions and student unions",
+      "Industry-focused placements and internships",
+      "Vibrant city living with arts, music and sport",
+      "Easy travel to Europe during semester breaks"
+    ]
+  },
+  {
+    "name": "Australia",
+    "slug": "australia",
+    "region": "Australia",
+    "flagCode": "au",
+    "image": "australia.jpg",
+    "hero": "australia.jpg",
+    "imageAlt": "Australian coastal city and campus views",
+    "tagline": "A sunny study destination with strong global rankings.",
+    "description": "Australia offers globally ranked universities, excellent student support, and strong post-study work pathways in major coastal cities.",
+    "stats": {
+      "students": "10,000+",
+      "universities": "75+",
+      "permit": "2-3 Years"
+    },
+    "tag": "Top Choice",
+    "reasons": [
+      "High-quality education with research-driven programs",
+      "Industry work opportunities in major cities",
+      "Flexible study options and strong student wellbeing support",
+      "English language environment and multicultural campuses",
+      "Safe cities with high student satisfaction ratings"
+    ],
+    "requirements": [
+      "IELTS 6.5 or equivalent for most programs",
+      "Strong academic transcripts and course prerequisites",
+      "Proof of financial support and health insurance",
+      "Statement of Purpose for postgraduate programs"
+    ],
+    "topUniversities": [
+      "University of Melbourne",
+      "Australian National University",
+      "University of Sydney",
+      "University of Queensland"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Choose from on-campus residences, shared rentals, or private student apartments."
+      },
+      {
+        "title": "Transport",
+        "content": "Efficient city transport includes trains, trams and buses with student concessions."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy beaches, outdoor sports and community events in a warm climate."
+      },
+      {
+        "title": "Student support",
+        "content": "Universities provide counselling, academic coaching, and visa guidance."
+      }
+    ],
+    "studentLife": [
+      "Beach life and outdoor sports",
+      "Student clubs for culture, entrepreneurship and volunteering",
+      "Industry exposure through internships and project work",
+      "Strong campus safety and healthcare support"
+    ]
+  },
+  {
+    "name": "Germany",
+    "slug": "germany",
+    "region": "Germany",
+    "flagCode": "de",
+    "image": "germany.jpg",
+    "hero": "germany.jpg",
+    "imageAlt": "German university campus and architecture",
+    "tagline": "Engineering excellence with low tuition fees.",
+    "description": "Germany is known for its strong engineering, technology and science programs, with many tuition-free or low-cost options for international students.",
+    "stats": {
+      "students": "6,500+",
+      "universities": "65+",
+      "permit": "18 Months"
+    },
+    "reasons": [
+      "Low or no tuition fees at public universities",
+      "Strong engineering and STEM reputation",
+      "Opportunities for internships in leading industries",
+      "Well-developed public transport and student discounts",
+      "High-quality living standards in safe cities"
+    ],
+    "requirements": [
+      "German language skills for many programs; English programs available",
+      "High school GPA and foundation certificates",
+      "Proof of financial stability for visa",
+      "University-specific aptitude tests for select fields"
+    ],
+    "topUniversities": [
+      "Technical University of Munich",
+      "LMU Munich",
+      "Heidelberg University",
+      "RWTH Aachen University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student dorms, WG shared flats, and modern apartments are popular in German cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Excellent rail, tram and bus networks with semester ticket options."
+      },
+      {
+        "title": "Culture",
+        "content": "Enjoy historic cities, festivals, museums, and efficient urban living."
+      },
+      {
+        "title": "Career prospects",
+        "content": "Strong vocational training and industry partnerships with engineering leaders."
+      }
+    ],
+    "studentLife": [
+      "Cultural events and student associations",
+      "Part-time work options during studies",
+      "Access to innovation hubs and research institutions",
+      "Language cafés and intercultural support groups"
+    ]
+  },
+  {
+    "name": "New Zealand",
+    "slug": "new-zealand",
+    "region": "New Zealand",
+    "flagCode": "nz",
+    "image": "newzealand.jpg",
+    "hero": "newzealand.jpg",
+    "imageAlt": "New Zealand scenic university campuses",
+    "tagline": "Adventure and excellence in a stunning landscape.",
+    "description": "New Zealand offers world-class education in a safe, beautiful environment with strong research focus and post-study work opportunities.",
+    "stats": {
+      "students": "8,000+",
+      "universities": "8+",
+      "permit": "3 Years"
+    },
+    "reasons": [
+      "High-quality education with strong research reputation",
+      "Safe and welcoming environment for international students",
+      "3-year post-study work visa for graduates",
+      "Stunning natural beauty and outdoor lifestyle",
+      "English-speaking country with multicultural campuses"
+    ],
+    "requirements": [
+      "IELTS 6.0-6.5 for most programs",
+      "Strong academic records and relevant qualifications",
+      "Proof of financial support for living expenses",
+      "Health insurance and medical certificate"
+    ],
+    "topUniversities": [
+      "University of Auckland",
+      "University of Otago",
+      "Victoria University of Wellington",
+      "University of Canterbury"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Options include university halls, shared flats, and homestays in safe neighborhoods."
+      },
+      {
+        "title": "Transportation",
+        "content": "Reliable public transport with student discounts, plus scenic drives and bike-friendly cities."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy outdoor activities, beaches, mountains, and a laid-back Kiwi culture."
+      },
+      {
+        "title": "Support",
+        "content": "Comprehensive student services including visa support and career counseling."
+      }
+    ],
+    "studentLife": [
+      "Adventure sports and outdoor clubs",
+      "Cultural festivals and international student networks",
+      "Part-time work opportunities in tourism and services",
+      "Research internships and industry partnerships"
+    ]
+  },
+  {
+    "name": "UAE",
+    "slug": "uae",
+    "region": "Asia",
+    "flagCode": "ae",
+    "image": "uae.jpg",
+    "hero": "uae.jpg",
+    "imageAlt": "UAE modern architecture and universities",
+    "tagline": "Modern campuses in a global business hub.",
+    "description": "The UAE blends international university branches with cutting-edge campus infrastructure and strong industry connections.",
+    "stats": {
+      "students": "4,000+",
+      "universities": "15+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "Internationally accredited campuses with global faculty",
+      "Strong internship and business networking opportunities",
+      "Safe and modern student-friendly cities",
+      "Access to international travel across the Gulf region",
+      "English-medium programs with practical focus"
+    ],
+    "requirements": [
+      "IELTS 6.0 or equivalent",
+      "Academic transcripts and references",
+      "Personal statement and interview for some programs",
+      "Financial documentation for dependent visa requests"
+    ],
+    "topUniversities": [
+      "American University of Sharjah",
+      "University of Dubai",
+      "Khalifa University",
+      "NYU Abu Dhabi"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Choose from student apartments, shared villas, or on-campus housing in secure communities."
+      },
+      {
+        "title": "Transport",
+        "content": "Modern metro, bus and ride-share services make city travel easy."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy international dining, shopping malls, beaches and desert experiences."
+      },
+      {
+        "title": "Campus support",
+        "content": "Universities offer dedicated international student support and visa guidance."
+      }
+    ],
+    "studentLife": [
+      "Global student communities and cultural clubs",
+      "Technology, business and hospitality internships",
+      "Modern amenities with a strong focus on safety",
+      "Events and leadership programs across campuses"
+    ]
+  },
+  {
+    "name": "France",
+    "slug": "france",
+    "region": "Europe",
+    "flagCode": "fr",
+    "image": "france.jpg",
+    "hero": "france.jpg",
+    "imageAlt": "Parisian landmarks and French university culture",
+    "tagline": "Creative learning in a world-famous cultural destination.",
+    "description": "France offers strong programs in arts, design, business and hospitality, with campuses located in iconic cultural cities.",
+    "stats": {
+      "students": "4,500+",
+      "universities": "55+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Leading creative and luxury management programs",
+      "Affordable public university tuition for international students",
+      "Rich cultural and language immersion opportunities",
+      "Strong student travel and scholarship support",
+      "Access to Europe’s business and tourism markets"
+    ],
+    "requirements": [
+      "B2 French language for many undergraduate programs",
+      "IELTS or TOEFL for English-taught courses",
+      "Academic references and transcripts",
+      "Portfolio for creative and design fields"
+    ],
+    "topUniversities": [
+      "Université PSL",
+      "Sciences Po",
+      "HEC Paris",
+      "Sorbonne University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Student residences, shared flats and small Parisian apartments are common options."
+      },
+      {
+        "title": "Transport",
+        "content": "Paris and major cities have excellent metro and regional rail systems."
+      },
+      {
+        "title": "Food & Culture",
+        "content": "Enjoy café culture, museums and easy European travel from major hubs."
+      },
+      {
+        "title": "Student Support",
+        "content": "Universities offer international welcome programs and language exchange clubs."
+      }
+    ],
+    "studentLife": [
+      "International festivals and campus societies",
+      "Language practice with local communities",
+      "Internships in fashion, hospitality and business",
+      "European travel and cultural weekends"
+    ]
+  },
+  {
+    "name": "Netherlands",
+    "slug": "netherlands",
+    "region": "Europe",
+    "flagCode": "nl",
+    "image": "netherlands.jpg",
+    "hero": "netherlands.jpg",
+    "imageAlt": "Netherlands university and canals",
+    "tagline": "English-friendly education in a progressive country.",
+    "description": "The Netherlands combines high-quality English-taught degrees with innovative teaching methods and a friendly international student environment.",
+    "stats": {
+      "students": "2,500+",
+      "universities": "13+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Wide range of English-taught undergraduate and graduate programs",
+      "Strong emphasis on international collaboration",
+      "Accessible campuses with global research partnerships",
+      "Modern student cities with excellent transport",
+      "Strong student entrepreneurship and innovation culture"
+    ],
+    "requirements": [
+      "IELTS 6.5 or TOEFL 90 for English programs",
+      "Academic transcripts and motivation statement",
+      "University-specific application requirements",
+      "Proof of finances and visa documentation"
+    ],
+    "topUniversities": [
+      "University of Amsterdam",
+      "Delft University of Technology",
+      "Eindhoven University of Technology",
+      "Leiden University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Campus housing and shared flats are popular in Dutch cities."
+      },
+      {
+        "title": "Cycling culture",
+        "content": "Bike-friendly campuses make daily commuting easy and eco-friendly."
+      },
+      {
+        "title": "English support",
+        "content": "Most services and student groups operate in English."
+      },
+      {
+        "title": "Student lifestyle",
+        "content": "International festivals, markets and cultural events fill the academic year."
+      }
+    ],
+    "studentLife": [
+      "Active student associations and clubs",
+      "Innovation hubs and startup communities",
+      "Cultural exchange programs and city events",
+      "Easy travel across Europe on weekends"
+    ]
+  },
+  {
+    "name": "Switzerland",
+    "slug": "switzerland",
+    "region": "Europe",
+    "flagCode": "ch",
+    "image": "switzerland.jpg",
+    "hero": "switzerland.jpg",
+    "imageAlt": "Switzerland university and mountains",
+    "tagline": "Premium education in the heart of Europe.",
+    "description": "Switzerland delivers world-class programs in finance, hospitality, engineering and life sciences, with secure campuses and scenic landscapes.",
+    "stats": {
+      "students": "2,000+",
+      "universities": "12+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Top-ranked hospitality and management schools",
+      "Strong research focus in finance and engineering",
+      "Multilingual campuses with global alumni networks",
+      "Safe cities with excellent public services",
+      "Close access to European business and research hubs"
+    ],
+    "requirements": [
+      "IELTS 6.5 or TOEFL 90 for English programs",
+      "Academic transcripts and references",
+      "Programme-specific eligibility requirements",
+      "Proof of finances and health insurance"
+    ],
+    "topUniversities": [
+      "ETH Zurich",
+      "University of Zurich",
+      "Ecole hôtelière de Lausanne",
+      "University of Geneva"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "University residences and private apartments in picturesque Swiss towns."
+      },
+      {
+        "title": "Transport",
+        "content": "Efficient trains connect campuses with cities and scenic regions."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy lakes, mountains and a safe, high-quality standard of living."
+      },
+      {
+        "title": "Global opportunities",
+        "content": "Strong internship connections with international banking and hospitality firms."
+      }
+    ],
+    "studentLife": [
+      "International campus communities",
+      "Adventure sports and outdoor recreation",
+      "Networking with global corporate partners",
+      "Multicultural social clubs and events"
+    ]
+  },
+  {
+    "name": "Ireland",
+    "slug": "ireland",
+    "region": "Europe",
+    "flagCode": "ie",
+    "image": "ireland.jpg",
+    "hero": "ireland.jpg",
+    "imageAlt": "Ireland university and landscape",
+    "description": "Ireland combines high-quality education with a friendly English-speaking community and strong tech industry links.",
+    "stats": {
+      "students": "3,500+",
+      "universities": "7+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "English language environment with high-quality programs",
+      "Strong Ireland-based tech and pharma employer network",
+      "Post-study work pathways for graduates",
+      "Vivid student culture and safe city living",
+      "Excellent support for international learners"
+    ],
+    "requirements": [
+      "IELTS 6.5 or equivalent",
+      "Strong academic transcripts",
+      "Personal statement and references",
+      "Programme-specific prerequisites"
+    ],
+    "topUniversities": [
+      "Trinity College Dublin",
+      "University College Dublin",
+      "University of Galway",
+      "Dublin City University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student accommodation and shared houses are common in Dublin and regional cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Public buses, trains and Dublin tram services provide easy travel."
+      },
+      {
+        "title": "Culture",
+        "content": "Festivals, music, sports and social clubs enrich the student experience."
+      },
+      {
+        "title": "Career growth",
+        "content": "Strong placements in technology, finance and creative industries."
+      }
+    ],
+    "studentLife": [
+      "Friendly campus communities",
+      "Cultural and music festivals",
+      "Internship and career support",
+      "English-speaking academic environment"
+    ]
+  },
+  {
+    "name": "Sweden",
+    "slug": "sweden",
+    "region": "Europe",
+    "flagCode": "se",
+    "image": "sweden.jpg",
+    "hero": "sweden.jpg",
+    "imageAlt": "Sweden university and city",
+    "description": "Sweden is recognized for innovation, sustainable technology, and strong support for English-speaking international students.",
+    "stats": {
+      "students": "2,000+",
+      "universities": "14+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "High level of English instruction across many programs",
+      "Strong sustainability and design education",
+      "Supportive campus networks for internationals",
+      "Innovative research and startup ecosystems",
+      "Quality of life in modern Scandinavian cities"
+    ],
+    "requirements": [
+      "IELTS 6.5 or equivalent",
+      "Academic transcripts and motivation letter",
+      "Programme-specific portfolio or test",
+      "Financial proof for visa applications"
+    ],
+    "topUniversities": [
+      "Karolinska Institute",
+      "KTH Royal Institute of Technology",
+      "Lund University",
+      "Uppsala University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student corridors and shared apartments are common in Swedish student cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Excellent public transport and bike-friendly urban routes."
+      },
+      {
+        "title": "Climate",
+        "content": "Enjoy safe cities and high living standards year-round."
+      },
+      {
+        "title": "Culture",
+        "content": "Strong focus on equality, creativity and student collaboration."
+      }
+    ],
+    "studentLife": [
+      "Innovation hubs and research labs",
+      "Student unions and campus events",
+      "Outdoor culture and design communities",
+      "Career opportunities in tech and life sciences"
+    ]
+  },
+  {
+    "name": "Finland",
+    "slug": "finland",
+    "region": "Europe",
+    "flagCode": "fi",
+    "image": "finland.jpg",
+    "hero": "finland.jpg",
+    "imageAlt": "Finland university and nature",
+    "description": "Finland offers world-leading education methods, a high standard of living, and strong support for student wellbeing.",
+    "stats": {
+      "students": "1,500+",
+      "universities": "13+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "Renowned education system focusing on creativity and independence",
+      "Safe and supportive learning environments",
+      "Strong global research partnerships",
+      "Affordable living with efficient public services",
+      "Beautiful campuses surrounded by nature"
+    ],
+    "requirements": [
+      "IELTS 6.5 or TOEFL 90 for English programs",
+      "Academic transcripts and references",
+      "Motivation letter and programme-specific documents",
+      "Proof of finances and health coverage"
+    ],
+    "topUniversities": [
+      "University of Helsinki",
+      "Aalto University",
+      "University of Turku",
+      "Tampere University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student housing companies provide affordable residences in many university cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Effective buses, trams and trains connect campuses to city centers."
+      },
+      {
+        "title": "Student support",
+        "content": "Universities provide tutoring, language help and wellbeing services."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Experience a calm Nordic lifestyle with rich cultural events."
+      }
+    ],
+    "studentLife": [
+      "Strong campus communities and clubs",
+      "Access to technology and innovation ecosystems",
+      "Nature experiences and winter activities",
+      "International exchange networks"
+    ]
+  },
+  {
+    "name": "Singapore",
+    "slug": "singapore",
+    "region": "Asia",
+    "flagCode": "sg",
+    "image": "singapore.jpg",
+    "hero": "singapore.jpg",
+    "imageAlt": "Singapore university and skyline",
+    "description": "Singapore blends high-quality education with strong business connections, safe campuses and global career opportunities.",
+    "stats": {
+      "students": "4,000+",
+      "universities": "6+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Top international university partnerships and research programs",
+      "Strong employment links in finance, technology and logistics",
+      "Safe and modern urban living environment",
+      "English-language programs across multiple disciplines",
+      "Strategic gateway to Asia-Pacific markets"
+    ],
+    "requirements": [
+      "IELTS 6.5 or equivalent",
+      "Academic transcripts and personal statement",
+      "Programme-specific interviews or tests",
+      "Proof of financial support and travel documents"
+    ],
+    "topUniversities": [
+      "National University of Singapore",
+      "NTU Singapore",
+      "Singapore Management University",
+      "Singapore University of Technology and Design"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Campus residences and nearby apartments offer secure student living."
+      },
+      {
+        "title": "Transport",
+        "content": "Extensive MRT and bus networks provide fast city travel."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy a multicultural city with world-class food and leisure options."
+      },
+      {
+        "title": "Career",
+        "content": "Strong internship and graduate hiring by global companies."
+      }
+    ],
+    "studentLife": [
+      "International student communities and clubs",
+      "High-tech campus facilities",
+      "Access to Asia-Pacific industry networks",
+      "Safe city environment with vibrant culture"
+    ]
+  },
+  {
+    "name": "Cyprus",
+    "slug": "cyprus",
+    "region": "Europe",
+    "flagCode": "cy",
+    "image": "cyprus.jpg",
+    "hero": "cyprus.jpg",
+    "imageAlt": "Cyprus university and sea",
+    "description": "Cyprus provides affordable English-medium programs in a Mediterranean study destination with a relaxed island lifestyle.",
+    "stats": {
+      "students": "1,000+",
+      "universities": "4+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Affordable tuition fees and living costs",
+      "English-language programs with international accreditation",
+      "Beachside campus living and safety",
+      "Easy access to Europe and the Middle East",
+      "Strong student support services"
+    ],
+    "requirements": [
+      "IELTS 6.0 or equivalent",
+      "Academic transcripts and references",
+      "Motivation letter and interview for select courses",
+      "Proof of finances and passport documentation"
+    ],
+    "topUniversities": [
+      "University of Cyprus",
+      "Cyprus University of Technology",
+      "European University Cyprus",
+      "University of Nicosia"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Affordable student halls and shared apartments near campus."
+      },
+      {
+        "title": "Transport",
+        "content": "Local buses and shared transport are the main travel options."
+      },
+      {
+        "title": "Climate",
+        "content": "Enjoy mild winters and warm Mediterranean summers."
+      },
+      {
+        "title": "Community",
+        "content": "Small international student communities with strong support."
+      }
+    ],
+    "studentLife": [
+      "Island living with seaside activities",
+      "Student clubs and cultural events",
+      "Easy weekend travel across islands and Europe",
+      "Small class sizes and close faculty support"
+    ]
+  },
+  {
+    "name": "Japan",
+    "slug": "japan",
+    "region": "Asia",
+    "flagCode": "jp",
+    "image": "japan.jpg",
+    "hero": "japan.jpg",
+    "imageAlt": "Japan university and technology",
+    "description": "Japan blends traditional culture with cutting-edge technology and a strong reputation in engineering, business and design.",
+    "stats": {
+      "students": "3,000+",
+      "universities": "100+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Top engineering and technology programs",
+      "Safe cities and excellent public services",
+      "Strong career pathways in automotive and electronics",
+      "Unique cultural immersion opportunities",
+      "High-quality campus facilities and labs"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English-taught programs",
+      "Academic transcripts and references",
+      "Programme-specific tests or interviews",
+      "Proof of finances and visa documents"
+    ],
+    "topUniversities": [
+      "University of Tokyo",
+      "Kyoto University",
+      "Osaka University",
+      "Waseda University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student apartments and dormitories are common in Tokyo and major cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Japan has one of the world’s most reliable rail networks."
+      },
+      {
+        "title": "Culture",
+        "content": "Experience festivals, modern cities and traditional Japanese hospitality."
+      },
+      {
+        "title": "Student aid",
+        "content": "Universities provide language support and international student services."
+      }
+    ],
+    "studentLife": [
+      "Campus clubs and cultural societies",
+      "Industry internships in tech and automotive sectors",
+      "Efficient city living and safe neighborhoods",
+      "Language exchange and cultural immersion"
+    ]
+  },
+  {
+    "name": "South Korea",
+    "slug": "south-korea",
+    "region": "Asia",
+    "flagCode": "kr",
+    "image": "southkorea.jpg",
+    "hero": "southkorea.jpg",
+    "imageAlt": "South Korea university and city",
+    "description": "South Korea is a hub for technology, design and innovation, offering strong industry links and a dynamic student culture.",
+    "stats": {
+      "students": "2,500+",
+      "universities": "50+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Leading programs in IT, design, and business",
+      "Innovative research and startup ecosystems",
+      "High-quality city campuses and safety",
+      "Strong support for international students",
+      "Affordable urban living with fast transport"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and motivation letters",
+      "Some programs require Korean language proficiency",
+      "Proof of financial stability for visa applications"
+    ],
+    "topUniversities": [
+      "Seoul National University",
+      "KAIST",
+      "Yonsei University",
+      "Korea University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Campus dorms and shared housing in city districts are popular."
+      },
+      {
+        "title": "Transport",
+        "content": "Efficient metro and bus systems connect major education hubs."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Vibrant food, culture and technology ecosystems enrich daily life."
+      },
+      {
+        "title": "Career outlook",
+        "content": "Strong company-sponsored internship programmes and research collaborations."
+      }
+    ],
+    "studentLife": [
+      "Fast-paced campus events and university festivals",
+      "Access to tech and entertainment industries",
+      "Language exchange clubs and cultural programmes",
+      "Modern city living with strong student services"
+    ]
+  },
+  {
+    "name": "Latvia",
+    "slug": "latvia",
+    "region": "Europe",
+    "flagCode": "lv",
+    "image": "latvia.jpg",
+    "hero": "latvia.jpg",
+    "imageAlt": "Latvia university and architecture",
+    "description": "Latvia offers affordable English-medium degrees in a historic Baltic setting with growing research and technology programs.",
+    "stats": {
+      "students": "500+",
+      "universities": "5+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Cost-effective tuition and living expenses",
+      "Growing universities with international programs",
+      "Safe cities and welcoming campus environments",
+      "Close access to Baltic and Scandinavian markets",
+      "Supportive international student services"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and references",
+      "Proof of funds for visa processing",
+      "Program-specific enrollment requirements"
+    ],
+    "topUniversities": [
+      "University of Latvia",
+      "Riga Technical University",
+      "Ventspils University of Applied Sciences",
+      "Turiba University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Affordably priced student housing and shared apartments are available in Riga."
+      },
+      {
+        "title": "Transport",
+        "content": "Efficient buses and trams serve major Latvian cities."
+      },
+      {
+        "title": "Student lifestyle",
+        "content": "Enjoy cultural festivals, historic neighborhoods and calm Baltic coast access."
+      },
+      {
+        "title": "Support services",
+        "content": "Universities offer dedicated international student offices."
+      }
+    ],
+    "studentLife": [
+      "Small group learning and personal attention",
+      "Affordable city living with cultural experiences",
+      "Active student communities and events",
+      "Strong support for academic transition"
+    ]
+  },
+  {
+    "name": "Malta",
+    "slug": "malta",
+    "region": "Europe",
+    "flagCode": "mt",
+    "image": "malta.jpg",
+    "hero": "malta.jpg",
+    "imageAlt": "Malta university and harbor",
+    "description": "Malta is a fast-growing study destination with English-medium programs, Mediterranean climate, and affordable living.",
+    "stats": {
+      "students": "800+",
+      "universities": "3+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "English-speaking education and international campus community",
+      "Affordable tuition and living costs",
+      "Beachside student lifestyle and safe environment",
+      "Growing university partnerships and research options",
+      "Easy travel to Europe and Mediterranean countries"
+    ],
+    "requirements": [
+      "IELTS 6.0 or equivalent",
+      "Academic transcripts and references",
+      "Proof of funds and health insurance",
+      "Motivation letter for English programs"
+    ],
+    "topUniversities": [
+      "University of Malta",
+      "American University of Malta",
+      "Institute of Tourism Studies",
+      "European Graduate School"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Student residences and shared flats are available near campus and coastal areas."
+      },
+      {
+        "title": "Transport",
+        "content": "Public buses and short commuting distances make daily travel easy."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy Mediterranean weather, beaches and island culture."
+      },
+      {
+        "title": "Student support",
+        "content": "Universities offer strong international student services."
+      }
+    ],
+    "studentLife": [
+      "Relaxed island lifestyle",
+      "Small international classes",
+      "Beach and cultural activities",
+      "Affordable Mediterranean living"
+    ]
+  },
+  {
+    "name": "Denmark",
+    "slug": "denmark",
+    "region": "Europe",
+    "flagCode": "dk",
+    "image": "denmark.jpg",
+    "hero": "denmark.jpg",
+    "imageAlt": "Denmark university and design",
+    "description": "Denmark is known for creative learning, sustainability, and strong English-language programs in welcoming cities.",
+    "stats": {
+      "students": "1,200+",
+      "universities": "8+",
+      "permit": "2 Years"
+    },
+    "reasons": [
+      "Top programs in design, engineering and business",
+      "Strong sustainability and innovation focus",
+      "High-quality student support and wellbeing services",
+      "English-taught degrees across many fields",
+      "Safe urban living with excellent public services"
+    ],
+    "requirements": [
+      "IELTS 6.5 or equivalent",
+      "Academic transcripts and motivation letters",
+      "Programme-specific portfolio or project work",
+      "Proof of sufficient finances for visa"
+    ],
+    "topUniversities": [
+      "University of Copenhagen",
+      "Technical University of Denmark",
+      "Aarhus University",
+      "Copenhagen Business School"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student housing and shared flats are common in Copenhagen and Aarhus."
+      },
+      {
+        "title": "Transport",
+        "content": "Biking and public transport are widely used by students."
+      },
+      {
+        "title": "Student life",
+        "content": "Strong campus communities and creative cultural events."
+      },
+      {
+        "title": "Career",
+        "content": "Great internship opportunities with clean technology and design firms."
+      }
+    ],
+    "studentLife": [
+      "Creative and sustainability-focused campus culture",
+      "International student networks and support",
+      "Strong focus on collaboration and wellbeing",
+      "Easy travel across Scandinavia"
+    ]
+  },
+  {
+    "name": "Turkey",
+    "slug": "turkey",
+    "region": "Europe",
+    "flagCode": "tr",
+    "image": "turkey.jpg",
+    "hero": "turkey.jpg",
+    "imageAlt": "Turkey university and culture",
+    "description": "Turkey offers affordable international education with strong medicine, engineering and business programs in historic city settings.",
+    "stats": {
+      "students": "2,000+",
+      "universities": "200+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Affordable tuition and living expenses",
+      "Strong medical and engineering education options",
+      "Historic campuses and vibrant city life",
+      "Strategic location between Europe and Asia",
+      "Growing international student communities"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and references",
+      "Preference for high school grades in STEM fields",
+      "Financial documentation for visa processing"
+    ],
+    "topUniversities": [
+      "Bilkent University",
+      "Koç University",
+      "Boğaziçi University",
+      "Middle East Technical University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Student dorms and shared apartments are available in large cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Buses, metro and tram networks serve major universities."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy historical sites, modern city amenities, and rich cuisine."
+      },
+      {
+        "title": "Student support",
+        "content": "Universities offer international offices and community events."
+      }
+    ],
+    "studentLife": [
+      "Vibrant city campuses and cultural events",
+      "Affordable living with strong student communities",
+      "Access to Europe and Asia for travel",
+      "Growing academic and research opportunities"
+    ]
+  },
+  {
+    "name": "Czech Republic",
+    "slug": "czech-republic",
+    "region": "Europe",
+    "flagCode": "cz",
+    "image": "czech.jpg",
+    "hero": "czech.jpg",
+    "imageAlt": "Czech Republic university and history",
+    "description": "The Czech Republic delivers affordable, high-quality education in historic cities with strong programs in engineering, medicine and business.",
+    "stats": {
+      "students": "1,000+",
+      "universities": "26+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Lower tuition fees and living costs",
+      "English-language programs in medicine and engineering",
+      "Central European location with easy travel",
+      "Historic university environments with modern facilities",
+      "Friendly student services and international communities"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and references",
+      "Programme-specific exams for select courses",
+      "Proof of finances and health insurance"
+    ],
+    "topUniversities": [
+      "Charles University",
+      "Czech Technical University",
+      "Masaryk University",
+      "University of Economics Prague"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Affordable apartments and student dorms are available in Prague and Brno."
+      },
+      {
+        "title": "Transport",
+        "content": "Reliable trams and metro systems connect universities and city life."
+      },
+      {
+        "title": "Culture",
+        "content": "Historic neighborhoods, festivals and cafes create vibrant student life."
+      },
+      {
+        "title": "Support",
+        "content": "International offices help with visas and orientation."
+      }
+    ],
+    "studentLife": [
+      "Affordable European student lifestyle",
+      "Historic city glow and campus communities",
+      "Strong focus on science and medicine",
+      "Easy travel across Central Europe"
+    ]
+  },
+  {
+    "name": "Spain",
+    "slug": "spain",
+    "region": "Europe",
+    "flagCode": "es",
+    "image": "spain.jpg",
+    "hero": "spain.jpg",
+    "imageAlt": "Spain university and culture",
+    "description": "Spain offers vibrant city campuses, affordable living and programs strong in business, hospitality, and the arts.",
+    "stats": {
+      "students": "2,500+",
+      "universities": "80+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Affordable tuition and relaxed student lifestyle",
+      "Strong hospitality and business education",
+      "Spanish language immersion and cultural study",
+      "Coastal cities with vibrant campus life",
+      "Good student support and social communities"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Spanish proficiency for local language courses",
+      "Academic transcripts and references",
+      "Motivation letter for competitive programs"
+    ],
+    "topUniversities": [
+      "University of Barcelona",
+      "Complutense University of Madrid",
+      "IE University",
+      "Pompeu Fabra University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Shared apartments and student residences are common in Madrid, Barcelona and Valencia."
+      },
+      {
+        "title": "Transport",
+        "content": "Excellent metro, tram and bus services connect major cities."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy Mediterranean food, festivals and lively nightlife."
+      },
+      {
+        "title": "Support",
+        "content": "Universities provide international office help and cultural integration programs."
+      }
+    ],
+    "studentLife": [
+      "Beachside city living and cultural events",
+      "Language and music festivals",
+      "Strong networking with business and tourism sectors",
+      "Affordable student-friendly lifestyle"
+    ]
+  },
+  {
+    "name": "Hungary",
+    "slug": "hungary",
+    "region": "Europe",
+    "flagCode": "hu",
+    "image": "hungary.jpg",
+    "hero": "hungary.jpg",
+    "imageAlt": "Hungary university and architecture",
+    "description": "Hungary provides affordable, internationally recognized programs with strong medical and technical education offerings.",
+    "stats": {
+      "students": "800+",
+      "universities": "18+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Low tuition fees and affordable living",
+      "Quality medical and technical universities",
+      "Central European location with easy travel",
+      "Historic city campuses and friendly communities",
+      "Good scholarship and exchange opportunities"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and references",
+      "Program-specific medical or engineering prerequisites",
+      "Proof of finances and health insurance"
+    ],
+    "topUniversities": [
+      "Eötvös Loránd University",
+      "Budapest University of Technology and Economics",
+      "Semmelweis University",
+      "University of Debrecen"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Shared flats and student dormitories are affordable in Budapest and major cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Efficient trams, buses and metros provide easy city access."
+      },
+      {
+        "title": "Culture",
+        "content": "Historic architecture, cafés and festivals enrich student life."
+      },
+      {
+        "title": "Support",
+        "content": "International student offices help with housing and visa guidance."
+      }
+    ],
+    "studentLife": [
+      "Historic city living and campus culture",
+      "Affordably priced activities and dining",
+      "Europe access for travel and internships",
+      "Supportive international student environment"
+    ]
+  },
+  {
+    "name": "Italy",
+    "slug": "italy",
+    "region": "Europe",
+    "flagCode": "it",
+    "image": "italy.jpg",
+    "hero": "italy.jpg",
+    "imageAlt": "Italy university and art",
+    "description": "Italy combines world-renowned arts and design education with historic campuses and modern international degree programs.",
+    "stats": {
+      "students": "1,500+",
+      "universities": "90+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Strong programs in art, design, architecture and fashion",
+      "Affordable tuition and rich cultural environment",
+      "English-medium programs at leading universities",
+      "Historic campuses with European study options",
+      "Strong culinary and creative industry exposure"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and portfolio for creative fields",
+      "Motivation letter and references",
+      "Proof of finances and health coverage"
+    ],
+    "topUniversities": [
+      "Politecnico di Milano",
+      "Bocconi University",
+      "Sapienza University of Rome",
+      "University of Bologna"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "Historic apartments and student residences are available near major universities."
+      },
+      {
+        "title": "Transport",
+        "content": "Regional trains and buses make city travel easy."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Enjoy art, food, history and social life across cities."
+      },
+      {
+        "title": "Support",
+        "content": "International student services help with enrolment and visas."
+      }
+    ],
+    "studentLife": [
+      "Creative and cultural campus experiences",
+      "Student festivals and local food culture",
+      "European travel opportunities",
+      "Strong academic and research networks"
+    ]
+  },
+  {
+    "name": "Lithuania",
+    "slug": "lithuania",
+    "region": "Europe",
+    "flagCode": "lt",
+    "image": "lithuania.jpg",
+    "hero": "lithuania.jpg",
+    "imageAlt": "Lithuania university and nature",
+    "description": "Lithuania offers affordable international education in a growing Baltic hub with strong modern university programs.",
+    "stats": {
+      "students": "600+",
+      "universities": "14+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Low cost of living and tuition",
+      "English-language programs in technology and business",
+      "Safe cities with strong student communities",
+      "Good access to Baltic and European exchange programs",
+      "Modern campuses with research partnerships"
+    ],
+    "requirements": [
+      "IELTS or TOEFL for English programs",
+      "Academic transcripts and references",
+      "Proof of finances and visa documentation",
+      "Program-specific qualifying criteria"
+    ],
+    "topUniversities": [
+      "Vilnius University",
+      "Kaunas University of Technology",
+      "Mykolas Romeris University",
+      "Vytautas Magnus University"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Affordable student apartments and dormitories are common in university cities."
+      },
+      {
+        "title": "Transport",
+        "content": "Trams, buses and trains connect towns and campuses."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Calm Baltic cities with a cultural and outdoor lifestyle."
+      },
+      {
+        "title": "Student support",
+        "content": "International offices guide students through adaptation and internships."
+      }
+    ],
+    "studentLife": [
+      "Small campus communities and personal attention",
+      "Affordable culture, cafes and events",
+      "Growing tech and research scene",
+      "European travel and exchange opportunities"
+    ]
+  },
+  {
+    "name": "Malaysia",
+    "slug": "malaysia",
+    "region": "Asia",
+    "flagCode": "my",
+    "image": "malaysia.jpg",
+    "hero": "malaysia.jpg",
+    "imageAlt": "Malaysia university and diversity",
+    "description": "Malaysia provides value-for-money education in a multicultural environment, with growing international partnerships.",
+    "stats": {
+      "students": "3,000+",
+      "universities": "20+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "Affordable tuition and living costs",
+      "English-medium programs across business, engineering and hospitality",
+      "Rich multicultural student environment",
+      "Gateway to Southeast Asia and regional employers",
+      "Strong branch campus partnerships with global universities"
+    ],
+    "requirements": [
+      "IELTS 6.0 or TOEFL 70",
+      "Academic transcripts and references",
+      "Personal statement and health clearance",
+      "Proof of funds for living expenses"
+    ],
+    "topUniversities": [
+      "University of Malaya",
+      "Monash University Malaysia",
+      "Taylor’s University",
+      "Universiti Putra Malaysia"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Student housing, shared apartments and gated communities are widely available."
+      },
+      {
+        "title": "Transport",
+        "content": "Affordable ride-sharing and public transit make commuting easy."
+      },
+      {
+        "title": "Culture",
+        "content": "A multicultural blend of food, festivals and city life."
+      },
+      {
+        "title": "Support",
+        "content": "Universities offer strong international student services and campus safety."
+      }
+    ],
+    "studentLife": [
+      "Diverse campus communities",
+      "Affordable international living",
+      "Regional travel across Southeast Asia",
+      "Strong university-industry connections"
+    ]
+  },
+  {
+    "name": "Mauritius",
+    "slug": "mauritius",
+    "region": "Africa",
+    "flagCode": "mu",
+    "image": "mauritius.jpg",
+    "hero": "mauritius.jpg",
+    "imageAlt": "Mauritius university and beaches",
+    "description": "Mauritius offers an island study experience with international programs, English-medium education and a relaxed lifestyle.",
+    "stats": {
+      "students": "500+",
+      "universities": "3+",
+      "permit": "1 Year"
+    },
+    "reasons": [
+      "English-language instruction and friendly campuses",
+      "Peaceful island environment with warm weather",
+      "Growing international program options",
+      "Affordable student accommodation and living costs",
+      "Easy travel across the Indian Ocean region"
+    ],
+    "requirements": [
+      "IELTS 6.0 or equivalent",
+      "Academic transcripts and references",
+      "Proof of funds and medical checks",
+      "Motivation letter for international programs"
+    ],
+    "topUniversities": [
+      "University of Mauritius",
+      "University of Technology Mauritius",
+      "Open University of Mauritius",
+      "Ecole des Hautes Etudes"
+    ],
+    "livingInfo": [
+      {
+        "title": "Housing",
+        "content": "Beachside apartments and university residences are available for students."
+      },
+      {
+        "title": "Transport",
+        "content": "Local buses, taxis and short island travel keep students connected."
+      },
+      {
+        "title": "Lifestyle",
+        "content": "Relaxed island living with beaches, nature and multicultural communities."
+      },
+      {
+        "title": "Support",
+        "content": "International offices provide orientation and student wellness support."
+      }
+    ],
+    "studentLife": [
+      "Island-style campus experiences",
+      "Outdoor activities and coastal relaxation",
+      "Small international student communities",
+      "Growing academic and research environment"
+    ]
+  },
+  {
+    "name": "Europe",
+    "slug": "europe",
+    "region": "Europe",
+    "flagCode": "eu",
+    "image": "europe.avif",
+    "hero": "europe.avif",
+    "imageAlt": "European cities and universities",
+    "tagline": "Discover broad academic choice across historic and modern campuses.",
+    "description": "Europe offers a range of study options from affordable public universities to elite private institutions, with easy travel and rich cultural exposure.",
+    "stats": {
+      "students": "50,000+",
+      "universities": "500+",
+      "permit": "1-2 Years"
+    },
+    "featured": true,
+    "reasons": [
+      "Wide range of countries and study programs",
+      "Strong scholarship and exchange opportunities",
+      "High student mobility across borders",
+      "Affordable public university tuition in many nations",
+      "Rich cultural and historical experiences"
+    ],
+    "requirements": [
+      "English proficiency for most programs",
+      "Country-specific application documents",
+      "Academic transcripts and motivation statements",
+      "Proof of support for visa applications"
+    ],
+    "topUniversities": [
+      "Multiple cities across Europe offer world-class options"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "From student residences to shared flats, housing varies by country and city."
+      },
+      {
+        "title": "Transport",
+        "content": "Excellent rail and budget flight networks make cross-border travel easy."
+      },
+      {
+        "title": "Culture",
+        "content": "Access to museums, festivals and historic sites across the continent."
+      },
+      {
+        "title": "Support",
+        "content": "Many universities offer international student offices and orientation programs."
+      }
+    ],
+    "studentLife": [
+      "Study abroad flexibility with Erasmus and exchange programs",
+      "Diverse campus cultures across countries",
+      "Academic specialization and research collaborations",
+      "Weekend travel across neighbouring nations"
+    ]
+  },
+  {
+    "name": "Asia",
+    "slug": "asia",
+    "region": "Asia",
+    "flagCode": "globe",
+    "image": "asia.jpg",
+    "hero": "asia.jpg",
+    "imageAlt": "Asian cities and campuses",
+    "tagline": "Study in the fastest-growing education region in the world.",
+    "description": "Asia offers diverse study destinations with rapidly growing universities, strong industry ties, and innovative academic programs.",
+    "stats": {
+      "students": "100,000+",
+      "universities": "1000+",
+      "permit": "1-2 Years"
+    },
+    "reasons": [
+      "Wide range of emerging global education hubs",
+      "Strong career links in technology and business",
+      "High quality of life in leading cities",
+      "Competitive tuition and scholarship options",
+      "Access to fast-growing regional economies"
+    ],
+    "requirements": [
+      "English proficiency for most international programs",
+      "University-specific application documents",
+      "Academic transcripts and reference letters",
+      "Proof of financial support for student visas"
+    ],
+    "topUniversities": [
+      "Top institutions across Asia provide excellent options"
+    ],
+    "livingInfo": [
+      {
+        "title": "Accommodation",
+        "content": "From modern city residences to coastal campuses, options vary by country."
+      },
+      {
+        "title": "Transport",
+        "content": "High-speed trains, metros and regional flights connect many student cities."
+      },
+      {
+        "title": "Culture",
+        "content": "Experience rapidly growing innovation hubs alongside traditional communities."
+      },
+      {
+        "title": "Support",
+        "content": "Universities offer international student offices and global career services."
+      }
+    ],
+    "studentLife": [
+      "Vibrant campus communities and cultural diversity",
+      "Strong industry and internship access",
+      "Affordable study options in many countries",
+      "Fast-paced city living and modern infrastructure"
+    ]
+  }
+]

@@ -58,7 +58,7 @@
 <header class="site-header" id="header">
   <div class="container nav-inner">
     <a href="${BASE}index.html" class="logo" aria-label="Admission360 home">
-      <span class="logo-mark">${ICONS.cap}</span>
+      <img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="40" height="40" decoding="async" fetchpriority="high">
       <span>Admission<em>360</em></span>
     </a>
 
@@ -120,7 +120,37 @@
           </div>
         </div>
       </div>
-      <div class="nav-item"><a href="${BASE}exams.html" class="nav-link"${isActive('exams')}>Exams</a></div>
+      <div class="nav-item">
+        <a href="${BASE}exams.html" class="nav-link"${isActive('exams')}>Exams ${ICONS.chev}</a>
+        <div class="mega mega-center">
+          <div class="mega-grid">
+            <div class="mega-col"><h4>Engineering &amp; Tech</h4>
+              <a href="${BASE}exams.html#jee">${ICONS.cog}JEE Main 2027</a>
+              <a href="${BASE}exams.html#jee-adv">${ICONS.cog}JEE Advanced (IITs)</a>
+              <a href="${BASE}exams.html#gate">${ICONS.cog}GATE (M.Tech / PSU)</a>
+              <a href="${BASE}exams.html#uptac">${ICONS.building}UPTAC (AKTU)</a>
+              <a href="${BASE}exams.html#mht-cet">${ICONS.cog}MHT-CET</a>
+            </div>
+            <div class="mega-col"><h4>Medical, Central &amp; Law</h4>
+              <a href="${BASE}exams.html#neet">${ICONS.steth}NEET UG (MBBS / BDS)</a>
+              <a href="${BASE}exams.html#cuet-ug">${ICONS.gradCap}CUET UG (DU / BHU)</a>
+              <a href="${BASE}exams.html#cuet-pg">${ICONS.gradCap}CUET PG 2027</a>
+              <a href="${BASE}exams.html#clat">${ICONS.scale}CLAT (24 NLUs)</a>
+            </div>
+            <div class="mega-col"><h4>MBA &amp; Counselling Hubs</h4>
+              <a href="${BASE}exams.html#cat">${ICONS.chart}CAT (IIMs / B-Schools)</a>
+              <a href="${BASE}exams.html#xat">${ICONS.chart}XAT (XLRI)</a>
+              <a href="${BASE}exams.html#cmat">${ICONS.chart}CMAT 2027</a>
+              <a href="${BASE}neet-guidance.html">${ICONS.steth}NEET Cutoff Explorer</a>
+              <a href="${BASE}engineering-counselling/">${ICONS.cog}JoSAA &amp; CSAB Strategy</a>
+            </div>
+            <div class="mega-feature">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=240&q=75&auto=format&fit=crop" alt="Entrance exam calendar and official portals" loading="lazy">
+              <div><strong>2026–27 &amp; 2027–28 Official Exam Calendar</strong><p>View confirmed NTA JEE Main, CMAT, CUET PG dates, eligibility &amp; counselling links.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="nav-item"><a href="${BASE}admissions.html" class="nav-link"${isActive('admissions')}>Admissions</a></div>
       <div class="nav-item"><a href="${BASE}rankings.html" class="nav-link"${isActive('rankings')}>Rankings</a></div>
       <div class="nav-item"><a href="${BASE}reviews.html" class="nav-link"${isActive('reviews')}>Reviews</a></div>
@@ -163,7 +193,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="${BASE}index.html" class="logo" aria-label="Admission360 home">
-          <span class="logo-mark">${ICONS.cap}</span>
+          <img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="44" height="44" loading="lazy" decoding="async">
           <span>Admission<em>360</em></span>
         </a>
         <p>Independent education guidance and admission counselling resource for Indian &amp; study-abroad aspirants.</p>
@@ -215,7 +245,9 @@
       <span class="consult-badge">${ICONS.check}Free 1-on-1 Session</span>
       <h2 id="consultTitle">Talk to an Admission Expert</h2>
       <p>Get structured help on shortlisting, JoSAA / NEET / UPTAC rules, fees, and Study Abroad options.</p>
+      <div class="consult-source-pill" id="consultSourceBox" hidden></div>
       <form id="consultForm" novalidate>
+        <input type="hidden" id="cSourceTopic" value="">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px" aria-hidden="true">
         <div class="consult-row">
           <div class="consult-field"><label for="cName">Full name</label><input type="text" id="cName" placeholder="e.g. Aarav Sharma" autocomplete="name" required></div>
@@ -303,6 +335,31 @@
     }));
   }
 
+  /* 7B. Desktop Mega-Menu Hover Intent (180ms grace prevents accidental close) */
+  const megaNavItems = document.querySelectorAll('.main-nav .nav-item');
+  megaNavItems.forEach(item => {
+    if (!item.querySelector('.mega')) return;
+    let closeTimer = null;
+    const openItem = () => {
+      clearTimeout(closeTimer);
+      megaNavItems.forEach(other => { if (other !== item) other.classList.remove('open'); });
+      item.classList.add('open');
+    };
+    const scheduleClose = () => {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => item.classList.remove('open'), 180);
+    };
+    item.addEventListener('mouseenter', openItem);
+    item.addEventListener('mouseleave', scheduleClose);
+    item.addEventListener('focusin', openItem);
+    item.addEventListener('focusout', () => setTimeout(() => {
+      if (!item.contains(document.activeElement)) item.classList.remove('open');
+    }, 120));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') megaNavItems.forEach(i => i.classList.remove('open'));
+  });
+
   /* 8. IntersectionObserver Scroll Reveals & Count-Up Stats */
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let revealObserver = null;
@@ -332,33 +389,48 @@
   window.openConsult = function (topic, note) {
     if (!consultModal) return;
     lastConsultTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const bodyType = document.body?.dataset?.entityType || '';
+    const bodyLabel = document.body?.dataset?.entityLabel || '';
+    const explicitTopic = (note || topic || '').trim();
+    const resolvedTopic = explicitTopic || bodyLabel || 'Direct Enquiry — General Admission Guidance';
+    const resolvedCategory = (topic || bodyType || 'General Admission').trim();
+
     const sel = document.getElementById('cGoal');
     if (sel) {
-      const raw = `${topic || ''} ${note || ''}`.toLowerCase();
+      const raw = `${resolvedTopic} ${resolvedCategory}`.toLowerCase();
       let targetKey = topic || '';
-      if (/josaa|csab|aktu|uptac|mht-cet|kcet|reap|hstes|engineering/.test(raw)) targetKey = 'Engineering (B.Tech / JoSAA / UPTAC)';
+      if (/abroad|study-abroad|canada|usa|uk|united kingdom|australia|germany|new zealand|uae|france|netherlands|switzerland|ireland|sweden|finland|singapore|cyprus|japan|south korea|latvia|malta|denmark|turkey|czech|spain|hungary|italy|lithuania|malaysia|mauritius|europe|asia/.test(raw)) targetKey = 'Study Abroad';
+      else if (/josaa|csab|aktu|uptac|mht-cet|kcet|wbjee|reap|hstes|engineering|b\.tech/.test(raw)) targetKey = 'Engineering (B.Tech / JoSAA / UPTAC)';
       else if (/neet|mcc|medical|mbbs/.test(raw)) targetKey = 'Medical (MBBS / NEET MCC / State)';
-      else if (/mba|pgdm|management/.test(raw) && !/quota/.test(raw)) targetKey = 'Management & MBA / PGDM';
+      else if (/mba|pgdm|cat\b|xat\b|cmat\b|management/.test(raw) && !/quota/.test(raw)) targetKey = 'Management & MBA / PGDM';
       else if (/quota|nri|lateral/.test(raw)) targetKey = 'Management / NRI / LE Quota';
       else if (/online/.test(raw)) targetKey = 'Online Degree Program';
-      else if (/abroad|usa|uk|canada|germany|australia/.test(raw)) targetKey = 'Study Abroad';
       else if (/premium|sop|lor|resume|interview/.test(raw)) targetKey = 'Premium Services (SOP / LOR / PI)';
-      else if (/direct|cuet|du csas|ipu|ug counselling|form/.test(raw)) targetKey = 'Private University Direct Admission';
+      else if (/direct|cuet|du csas|ipu|ug counselling|form|clat|law|bba|bca/.test(raw)) targetKey = 'Private University Direct Admission';
 
       const match = Array.from(sel.options).find(o => o.text.toLowerCase() === targetKey.toLowerCase() || (topic && o.text.toLowerCase().includes(topic.toLowerCase())));
       if (match) sel.value = match.value || match.text;
     }
+
+    const sourceInput = document.getElementById('cSourceTopic');
+    const sourceBox = document.getElementById('consultSourceBox');
+    if (sourceInput) sourceInput.value = resolvedTopic;
+    if (sourceBox) {
+      sourceBox.textContent = `Enquiring About: ${resolvedTopic}`;
+      sourceBox.hidden = false;
+    }
+
     const badgeEl = consultModal.querySelector('.consult-badge');
     if (badgeEl) {
-      const label = note || topic;
-      badgeEl.innerHTML = `${ICONS.check}${label ? `Topic: ${label}` : 'Free 1-on-1 Session'}`;
+      badgeEl.innerHTML = `${ICONS.check}${explicitTopic ? `Topic: ${explicitTopic}` : (bodyLabel ? `From: ${bodyLabel}` : 'Free 1-on-1 Session')}`;
     }
     const statusEl = document.getElementById('consultStatus');
     if (statusEl) { statusEl.innerHTML = ''; statusEl.style.display = 'none'; }
+    consultModal.dataset.sourceCategory = resolvedCategory;
     consultModal.classList.add('open');
     consultModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    track('open_consult_modal', { topic: topic || 'general' });
+    track('open_consult_modal', { topic: resolvedTopic, category: resolvedCategory });
     setTimeout(() => document.getElementById('cName')?.focus(), 200);
   };
 
@@ -394,16 +466,25 @@
       const nameEl = document.getElementById('cName');
       const phoneEl = document.getElementById('cPhone');
       const goalEl = document.getElementById('cGoal');
+      const sourceInput = document.getElementById('cSourceTopic');
       const statusEl = document.getElementById('consultStatus');
       const submitBtn = form.querySelector('button[type="submit"]');
       const name = nameEl.value.trim();
       const phone = phoneEl.value.trim();
       if (!name) { nameEl.focus(); window.showToast('Please enter your name.'); return; }
       if (!/^\d{10}$/.test(phone)) { phoneEl.focus(); window.showToast('Please enter a valid 10-digit mobile number.'); return; }
+      const sourceTopic = (sourceInput?.value || document.body?.dataset?.entityLabel || goalEl?.value || 'Direct Enquiry').trim();
+      const sourceCategory = consultModal.dataset.sourceCategory || document.body?.dataset?.entityType || 'General Admission';
       await window.A360_SUBMIT_LEAD?.({
         form,
         kind: '1-on-1 Counselling',
-        payload: { name, phone, goal: goalEl?.value || 'General Counselling' },
+        payload: {
+          name,
+          phone,
+          goal: goalEl?.value || 'General Counselling',
+          sourceTopic,
+          sourceCategory
+        },
         statusEl,
         submitBtn
       });

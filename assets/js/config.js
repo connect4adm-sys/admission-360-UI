@@ -42,12 +42,15 @@ window.A360_TRACK = function (eventName, params) {
 
   function buildSummaryText(kind, p) {
     const lines = [`Admission-360 Request (${kind})`];
+    if (p.sourceTopic) lines.push(`Enquiring About: ${p.sourceTopic}`);
+    if (p.sourceCategory) lines.push(`Category / Stream: ${p.sourceCategory}`);
     if (p.name) lines.push(`Name: ${p.name}`);
     if (p.phone) lines.push(`Phone: +91 ${p.phone}`);
     if (p.email) lines.push(`Email: ${p.email}`);
-    if (p.goal) lines.push(`Stream / Service: ${p.goal}`);
+    if (p.goal) lines.push(`Selected Track: ${p.goal}`);
     if (p.college) lines.push(`Course / College: ${p.college}`);
     if (p.message) lines.push(`Details: ${p.message}`);
+    lines.push(`Source Page: ${p.sourceUrl || window.location.href}`);
     return lines.join('\n');
   }
 
@@ -101,10 +104,16 @@ window.A360_TRACK = function (eventName, params) {
       : kind === 'newsletter' ? cfg.newsletterEndpoint
       : cfg.leadEndpoint;
 
-    window.A360_TRACK('form_submit_attempt', { kind, hasEndpoint: Boolean(endpoint) });
+    const enrichedPayload = Object.assign({
+      sourceTopic: document.body?.dataset?.entityLabel || payload.goal || kind,
+      sourceCategory: document.body?.dataset?.entityType || 'general',
+      sourceUrl: window.location.href
+    }, payload);
+
+    window.A360_TRACK('form_submit_attempt', { kind, hasEndpoint: Boolean(endpoint), sourceTopic: enrichedPayload.sourceTopic });
 
     if (!endpoint) {
-      renderDirectHandoff(statusEl, kind, payload, false);
+      renderDirectHandoff(statusEl, kind, enrichedPayload, false);
       window.showToast?.('Choose WhatsApp, Email, Call, or Zoho below to complete delivery.');
       return { ok: false, mode: 'handoff' };
     }
@@ -116,12 +125,12 @@ window.A360_TRACK = function (eventName, params) {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ kind, submittedAt: new Date().toISOString(), sourceUrl: window.location.href }, payload))
+        body: JSON.stringify(Object.assign({ kind, submittedAt: new Date().toISOString() }, enrichedPayload))
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      window.A360_TRACK('form_submit_confirmed', { kind });
+      window.A360_TRACK('form_submit_confirmed', { kind, sourceTopic: enrichedPayload.sourceTopic });
       if (statusEl) {
-        statusEl.innerHTML = `<div class="consult-success"><h3>Request Received</h3><p>Thank you${payload.name ? `, ${esc(payload.name.split(' ')[0])}` : ''}. Your ${esc(kind)} request has been logged by Admission-360.</p></div>`;
+        statusEl.innerHTML = `<div class="consult-success"><h3>Request Received</h3><p>Thank you${payload.name ? `, ${esc(payload.name.split(' ')[0])}` : ''}. Your ${esc(kind)} request${enrichedPayload.sourceTopic ? ` regarding <strong>${esc(enrichedPayload.sourceTopic)}</strong>` : ''} has been logged by Admission-360.</p></div>`;
         statusEl.style.display = 'block';
         statusEl.classList.add('show');
       }
@@ -130,7 +139,7 @@ window.A360_TRACK = function (eventName, params) {
       return { ok: true, mode: 'api' };
     } catch (_err) {
       window.A360_TRACK('form_submit_error', { kind });
-      renderDirectHandoff(statusEl, kind, payload, true);
+      renderDirectHandoff(statusEl, kind, enrichedPayload, true);
       window.showToast?.('Could not reach form server — use direct WhatsApp, Email, or Call below.');
       return { ok: false, mode: 'error_handoff' };
     } finally {
