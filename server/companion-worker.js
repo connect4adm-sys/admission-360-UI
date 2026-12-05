@@ -1,5 +1,5 @@
 /**
- * Admission-360 — Mitra AI Student Companion Proxy (Cloudflare Worker / Edge ESM)
+ * Admission-360 — Ollie AI Student Companion Proxy (Cloudflare Worker / Edge ESM)
  *
  * SECURITY MODEL:
  * - Reads `env.GEMINI_API_KEY` exclusively server-side (NEVER expose in client JS).
@@ -20,7 +20,7 @@ const ALLOWED_ORIGINS = [
   'http://127.0.0.1:8765'
 ];
 
-const MITRA_SYSTEM_PROMPT = `You are Mitra — the warm, emotionally intelligent AI Student Companion for Admission-360.
+const Ollie_SYSTEM_PROMPT = `You are Ollie — the warm, emotionally intelligent AI Student Companion for Admission-360.
 
 IDENTITY & TONE:
 - Speak like a thoughtful senior student or friendly mentor — approachable, curious, patient, grounded, never robotic or overly formal, and never artificially hyped.
@@ -207,7 +207,7 @@ async function handleChat(body, env, clientIp, headers) {
       'x-goog-api-key': env.GEMINI_API_KEY
     },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: MITRA_SYSTEM_PROMPT }] },
+      systemInstruction: { parts: [{ text: Ollie_SYSTEM_PROMPT }] },
       contents,
       generationConfig: {
         temperature: 0.5,

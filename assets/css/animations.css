@@ -1,7 +1,7 @@
 /* ============================================================
    ANIMATIONS — COMPOSITOR-SAFE & MOTION-PREFERENCE GATED
    ============================================================ */
-.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;background:linear-gradient(90deg var(--in-oklab),var(--sapphire),var(--sky));transform-origin:left center;transform:scaleX(var(--scroll-p,0));pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;background:linear-gradient(90deg var(--in-oklab),var(--sapphire),var(--sky));transform-origin:left center;transform:scaleX(var(--scroll-p,0));pointer-events:none;will-change:transform}
 
 /* Default static visible state for reduced-motion users & pre-JS fallback */
 .reveal,.reveal-scale{opacity:1;transform:none}
@@ -25,10 +25,10 @@
     100%{box-shadow:0 0 0 0 rgba(168,196,236,0)}
   }
 
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .38s cubic-bezier(.2,.8,.2,1),transform .38s cubic-bezier(.2,.8,.2,1)}
   .reveal.visible{opacity:1;transform:none}
 
-  .reveal-scale{opacity:0;transform:scale(.96);transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+  .reveal-scale{opacity:0;transform:scale(.97);transition:opacity .36s cubic-bezier(.2,.8,.2,1),transform .36s cubic-bezier(.2,.8,.2,1)}
   .reveal-scale.visible{opacity:1;transform:none}
 
   .stagger > *:nth-child(2){transition-delay:.05s}

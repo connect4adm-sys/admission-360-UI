@@ -1,5 +1,5 @@
 /* ============================================================
-   ADMISSION-360 — MITRA AI STUDENT COMPANION (BOTTOM-RIGHT MASCOT)
+   ADMISSION-360 — Ollie AI STUDENT COMPANION (BOTTOM-RIGHT MASCOT)
    Features:
    - Real Voice Output (Web Speech API + optional Gemini 3.8 TTS via server proxy)
    - Real Voice Input (Web Speech STT for English/Hinglish en-IN & Hindi hi-IN)
@@ -25,7 +25,7 @@
   const PAGE_LABEL = document.body?.dataset?.entityLabel || document.title || 'Admission-360';
   const PAGE_CAT = document.body?.dataset?.entityType || 'Student Companion';
   const MINIMIZE_KEY = 'a360_companion_bubble_hidden_v1';
-  const PREFS_KEY = 'a360_mitra_prefs_v1';
+  const PREFS_KEY = 'a360_Ollie_prefs_v1';
 
   let kbCache = null;
   let history = [];
@@ -254,16 +254,8 @@
     saveMemoryIfConsented();
   }
 
-  async function ensureKb() {
-    if (kbCache) return kbCache;
-    try {
-      const res = await fetch(`${BASE}assets/data/companion-kb.json`, { cache: 'default' });
-      if (res.ok) {
-        kbCache = await res.json();
-        return kbCache;
-      }
-    } catch { /* fall back to window.A360_DATA */ }
-    kbCache = {
+  function buildSyncKb() {
+    return {
       colleges: DATA.colleges || [],
       courses: DATA.programmes || [],
       exams: DATA.exams || [],
@@ -271,7 +263,25 @@
       nirf2025Top5: DATA.rankingsByStream || {},
       officialPortals: DATA.officialPortals || []
     };
+  }
+
+  let kbFetchStarted = false;
+  function getKbInstant() {
+    if (!kbCache) kbCache = buildSyncKb();
     return kbCache;
+  }
+
+  function prefetchFullKb() {
+    if (kbFetchStarted) return;
+    kbFetchStarted = true;
+    fetch(`${BASE}assets/data/companion-kb.json`, { cache: 'default' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => { if (data && Array.isArray(data.colleges)) kbCache = data; })
+      .catch(() => { });
+  }
+
+  async function ensureKb() {
+    return getKbInstant();
   }
 
   function colShortName(col) {
@@ -460,7 +470,7 @@
     return map[emotion] || map.neutral;
   }
 
-  function buildMitraReply(userText, kb, pageCtx) {
+  function buildOllieReply(userText, kb, pageCtx) {
     updateStudentMemory(userText, kb);
     const lang = profile.preferredLang;
     const emotion = detectEmotion(userText);
@@ -643,28 +653,28 @@
   function mountWidget() {
     const root = document.createElement('div');
     root.innerHTML = `
-      <div class="a360-companion" id="a360CompanionRoot" data-mitra-state="idle" aria-label="Mitra Student Companion">
+      <div class="a360-companion" id="a360CompanionRoot" data-ollie-state="idle" aria-label="Ollie Student Companion">
         <div class="a360-speech" id="a360SpeechBubble">
-          <button type="button" class="a360-speech-trigger" id="a360SpeechOpen">Hi, I'm Mitra — tired of the pressure? Let's chat.</button>
-          <button type="button" class="a360-speech-dismiss" id="a360SpeechClose" aria-label="Minimize Mitra greeting">&times;</button>
+          <button type="button" class="a360-speech-trigger" id="a360SpeechOpen">Hi, I'm Ollie — I know you're tired of searching? Let's chat.</button>
+          <button type="button" class="a360-speech-dismiss" id="a360SpeechClose" aria-label="Minimize Ollie greeting">&times;</button>
         </div>
         <div class="a360-mascot-row">
-          <button type="button" class="a360-restore-pill" id="a360RestorePill" hidden>Talk to Mitra</button>
-          <button type="button" class="a360-mascot-btn" id="a360MascotBtn" aria-label="Open Mitra AI Student Companion" aria-expanded="false">
+          <button type="button" class="a360-restore-pill" id="a360RestorePill" hidden>Talk to Ollie</button>
+          <button type="button" class="a360-mascot-btn" id="a360MascotBtn" aria-label="Open Ollie AI Student Companion" aria-expanded="false">
             <video class="a360-mascot-video" id="a360LauncherVideo" src="${BASE}assets/img/Cat%203d.webm" autoplay loop muted playsinline disablepictureinpicture width="88" height="88" aria-hidden="true"></video>
           </button>
         </div>
       </div>
 
-      <section class="a360-chat-drawer" id="a360ChatDrawer" data-mitra-state="idle" role="dialog" aria-modal="false" aria-label="Mitra Student Companion" hidden>
+      <section class="a360-chat-drawer" id="a360ChatDrawer" data-ollie-state="idle" role="dialog" aria-modal="false" aria-label="Ollie Student Companion" hidden>
         <div class="a360-chat-head">
           <div class="a360-chat-title">
             <div class="a360-head-avatar">
               <span class="a360-listen-ring" aria-hidden="true"></span>
-              <video class="a360-head-video" id="a360DrawerVideo" src="${BASE}assets/img/Cat%203d.webm" autoplay loop muted playsinline disablepictureinpicture width="44" height="44" aria-hidden="true"></video>
+              <video class="a360-head-video" id="a360DrawerVideo" src="${BASE}assets/img/Cat%203d.webm" loop muted playsinline preload="metadata" disablepictureinpicture width="44" height="44" aria-hidden="true"></video>
             </div>
             <div class="a360-title-text">
-              <strong>Mitra AI</strong>
+              <strong>Ollie AI</strong>
               <div class="a360-state-line">
                 <span class="a360-state-pill" id="a360StateLabel">Ready · EN / हिन्दी</span>
                 <span class="a360-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
@@ -672,10 +682,10 @@
             </div>
           </div>
           <div class="a360-chat-head-actions">
-            <button type="button" class="a360-head-btn" id="a360MuteBtn" aria-label="Mute or unmute Mitra voice" aria-pressed="false" title="Toggle Voice Output">Voice On</button>
-            <button type="button" class="a360-head-btn" id="a360MemoryBtn" aria-label="View or clear Mitra memory" aria-expanded="false" title="Memory & Privacy">Memory</button>
+            <button type="button" class="a360-head-btn" id="a360MuteBtn" aria-label="Mute or unmute Ollie voice" aria-pressed="false" title="Toggle Voice Output">Voice On</button>
+            <button type="button" class="a360-head-btn" id="a360MemoryBtn" aria-label="View or clear Ollie memory" aria-expanded="false" title="Memory & Privacy">Memory</button>
             <button type="button" class="a360-head-btn" id="a360ToggleCallbackBtn">Callback</button>
-            <button type="button" class="a360-head-btn" id="a360CloseDrawerBtn" aria-label="Close Mitra">&times;</button>
+            <button type="button" class="a360-head-btn" id="a360CloseDrawerBtn" aria-label="Close Ollie">&times;</button>
           </div>
         </div>
 
@@ -689,16 +699,16 @@
         </div>
 
         <form class="a360-chat-form" id="a360ChatForm">
-          <button type="button" class="a360-mic-btn" id="a360MicBtn" aria-label="Speak to Mitra using microphone" title="Speak (English / Hindi / Hinglish)">
+          <button type="button" class="a360-mic-btn" id="a360MicBtn" aria-label="Speak to Ollie using microphone" title="Speak (English / Hindi / Hinglish)">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           </button>
           <button type="button" class="a360-lang-btn" id="a360LangBtn" title="Switch voice input language">EN/HI</button>
-          <input type="text" id="a360ChatInput" placeholder="Ask Mitra or tap the mic..." autocomplete="off" maxlength="600">
+          <input type="text" id="a360ChatInput" placeholder="Ask Ollie or tap the mic..." autocomplete="off" maxlength="600">
           <button type="submit" class="a360-send-btn">Send</button>
         </form>
 
         <div class="a360-memory-card" id="a360MemoryCard" hidden>
-          <h4>What Mitra Remembers This Session</h4>
+          <h4>What Ollie Remembers This Session</h4>
           <p style="color:var(--muted);line-height:1.4">Used only to keep replies relevant without repeating questions (<a href="${BASE}legal.html#privacy" style="color:var(--sapphire-deep);text-decoration:underline">Privacy Policy</a>).</p>
           <div class="a360-mem-pills" id="a360MemPills"></div>
           <label class="a360-cb-consent"><input type="checkbox" id="a360MemPersistChk"> <span>Remember my study preferences on this device (optional opt-in)</span></label>
@@ -758,15 +768,30 @@
     const cbStatus = document.getElementById('a360CbStatus');
 
     const hasLiveAi = Boolean(CFG.companionEndpoint && String(CFG.companionEndpoint).trim());
-    noticeEl.innerHTML = hasLiveAi
-      ? `<span><strong>Mitra AI Active</strong> · Verified data + voice</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`
-      : `<span><strong>Mitra Voice &amp; Guidance Active</strong> · Grounded mode (AI proxy unset)</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`;
+    if (hasLiveAi) {
+      try {
+        const epOrigin = new URL(CFG.companionEndpoint, window.location.href).origin;
+        const pre = document.createElement('link');
+        pre.rel = 'preconnect';
+        pre.href = epOrigin;
+        document.head?.appendChild(pre);
+      } catch { }
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(prefetchFullKb, { timeout: 1500 });
+    } else {
+      setTimeout(prefetchFullKb, 400);
+    }
 
-    function setMitraState(state) {
+    noticeEl.innerHTML = hasLiveAi
+      ? `<span><strong>Ollie AI Active</strong> · Verified data + voice</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`
+      : `<span><strong>Ollie Voice &amp; Instant Guidance</strong> · Verified DB</span><a href="${BASE}legal.html#privacy" style="text-decoration:underline">Privacy</a>`;
+
+    function setOllieState(state) {
       currentState = state;
       if (happyTimer) { clearTimeout(happyTimer); happyTimer = null; }
-      companionRoot.dataset.mitraState = state;
-      drawer.dataset.mitraState = state;
+      companionRoot.dataset.ollieState = state;
+      drawer.dataset.ollieState = state;
       const rateMap = { idle: 0.85, greeting: 1.1, listening: 1.0, thinking: 0.65, speaking: 1.25, happy: 1.15 };
       const r = rateMap[state] || 1.0;
       [launcherVideo, drawerVideo].forEach(v => { try { if (v && typeof v.playbackRate === 'number') v.playbackRate = r; } catch { } });
@@ -775,7 +800,7 @@
         greeting: 'Hey! Glad you stopped by',
         listening: `Listening (${profile.speechLang === 'hi-IN' ? 'हिन्दी' : 'EN / Hinglish'})...`,
         thinking: 'Thinking carefully...',
-        speaking: 'Mitra is speaking...',
+        speaking: 'Ollie is speaking...',
         happy: 'Happy to help!'
       };
       if (stateLabel) stateLabel.textContent = labels[state] || labels.idle;
@@ -797,24 +822,36 @@
     }
     updateLangUi();
 
-    function pickBestVoice(lang) {
-      if (!('speechSynthesis' in window)) return null;
+    const cachedVoices = { en: null, hi: null };
+    function refreshVoiceCache() {
+      if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-      const preferred = lang === 'hi'
-        ? ['swara', 'madhur', 'google हिन्दी', 'hindi', 'neerja', 'heera']
-        : ['neerja', 'rishi', 'prabhat', 'samantha', 'google uk english female', 'google us english', 'natural', 'en-in', 'india'];
-      for (const hint of preferred) {
-        const match = voices.find(v => `${v.name} ${v.lang}`.toLowerCase().includes(hint));
-        if (match) return match;
-      }
-      const code = lang === 'hi' ? 'hi' : 'en';
-      return voices.find(v => (v.lang || '').toLowerCase().startsWith(code)) || voices[0];
+      if (!voices.length) return;
+      const pick = (lang) => {
+        const preferred = lang === 'hi'
+          ? ['swara', 'madhur', 'google हिन्दी', 'hindi', 'neerja', 'heera']
+          : ['neerja', 'rishi', 'prabhat', 'samantha', 'google uk english female', 'google us english', 'natural', 'en-in', 'india'];
+        for (const hint of preferred) {
+          const match = voices.find(v => `${v.name} ${v.lang}`.toLowerCase().includes(hint));
+          if (match) return match;
+        }
+        return voices.find(v => (v.lang || '').toLowerCase().startsWith(lang)) || voices[0];
+      };
+      cachedVoices.en = pick('en');
+      cachedVoices.hi = pick('hi');
     }
 
-    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    function pickBestVoice(lang) {
+      const k = lang === 'hi' ? 'hi' : 'en';
+      if (!cachedVoices[k]) refreshVoiceCache();
+      return cachedVoices[k];
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshVoiceCache();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = refreshVoiceCache;
+      }
     }
 
     function stopSpeaking(nextState = 'idle') {
@@ -831,7 +868,7 @@
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch { }
       }
-      if (currentState === 'speaking') setMitraState(nextState);
+      if (currentState === 'speaking') setOllieState(nextState);
     }
 
     async function speakText(rawText, lang = 'en', emotion = 'neutral') {
@@ -862,7 +899,7 @@
               const blob = new Blob([bytes], { type: payload.mimeType || 'audio/wav' });
               activeObjectUrl = URL.createObjectURL(blob);
               activeAudio = new Audio(activeObjectUrl);
-              setMitraState('speaking');
+              setOllieState('speaking');
               activeAudio.onended = () => {
                 if (sid === speakSessionId) {
                   stopSpeaking(emotion === 'excited' ? 'happy' : 'idle');
@@ -887,7 +924,7 @@
       const rate = emotion === 'stressed' || emotion === 'confused' ? 0.95 : emotion === 'excited' ? 1.03 : 0.99;
       const pitch = emotion === 'stressed' ? 0.98 : 1.04;
 
-      setMitraState('speaking');
+      setOllieState('speaking');
       speakWatchdog = setTimeout(() => {
         if (sid === speakSessionId) stopSpeaking('idle');
       }, Math.min(45000, Math.max(8000, clean.length * 95)));
@@ -898,7 +935,7 @@
           if (sid === speakSessionId) {
             stopSpeaking(emotion === 'excited' ? 'happy' : 'idle');
             if (emotion === 'excited') {
-              happyTimer = setTimeout(() => { if (currentState === 'happy') setMitraState('idle'); }, 3200);
+              happyTimer = setTimeout(() => { if (currentState === 'happy') setOllieState('idle'); }, 3200);
             }
           }
           return;
@@ -926,7 +963,7 @@
         try { recognition.abort(); } catch { }
         recognition = null;
       }
-      if (resetState && currentState === 'listening') setMitraState('idle');
+      if (resetState && currentState === 'listening') setOllieState('idle');
     }
 
     function startListening() {
@@ -948,7 +985,7 @@
       rec.maxAlternatives = 1;
       isListening = true;
       micBtn.classList.add('is-listening');
-      setMitraState('listening');
+      setOllieState('listening');
       if (voiceBar) voiceBar.hidden = false;
       if (voiceInterim) voiceInterim.textContent = 'Listening — speak naturally...';
 
@@ -969,7 +1006,7 @@
         if (err === 'not-allowed' || err === 'service-not-allowed') {
           appendNoticeMsg('Microphone permission was blocked. Allow microphone access in your browser bar or type below anytime.');
         } else if (err === 'audio-capture') {
-          appendNoticeMsg('No active microphone found on this device — you can still type to chat with Mitra.');
+          appendNoticeMsg('No active microphone found on this device — you can still type to chat with Ollie.');
         } else if (err === 'no-speech') {
           appendNoticeMsg('Did not catch any words — tap the mic again when ready to speak.');
         }
@@ -981,7 +1018,7 @@
         if (spoken) {
           submitUserMessage(spoken, true);
         } else if (currentState === 'listening') {
-          setMitraState('idle');
+          setOllieState('idle');
         }
       };
 
@@ -1071,7 +1108,7 @@
       const el = document.createElement('div');
       el.className = 'a360-msg thinking-msg';
       el.id = 'a360ThinkingBubble';
-      el.innerHTML = `<span class="a360-thinking-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Mitra is thinking...</span>`;
+      el.innerHTML = `<span class="a360-thinking-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Ollie is thinking...</span>`;
       msgsEl.appendChild(el);
       msgsEl.scrollTop = msgsEl.scrollHeight;
     }
@@ -1096,19 +1133,19 @@
       const kb = await ensureKb();
       const pageCtx = resolvePageContext(kb);
       renderChips(pageCtx);
-      setMitraState('greeting');
-      let greetingText = `Hi, I'm Mitra. Take a breath — you don't have to figure out everything on this website alone.\n\nShare what you're navigating right now in English, Hindi, or Hinglish, or tap the mic to talk.`;
+      setOllieState('greeting');
+      let greetingText = `Hi, I'm Ollie. Take a breath — you don't have to figure out everything on this website alone.\n\nShare what you're navigating right now in English, Hindi, or Hinglish, or tap the mic to talk.`;
       if (pageCtx.entity?.kind === 'college') {
-        greetingText = `Hi, I'm Mitra. You're checking out ${pageCtx.entity.item.name} — ask me about its fees, accepted exams, or whether it genuinely fits your goals.`;
+        greetingText = `Hi, I'm Ollie. You're checking out ${pageCtx.entity.item.name} — ask me about its fees, accepted exams, or whether it genuinely fits your goals.`;
       } else if (pageCtx.entity?.kind === 'country') {
-        greetingText = `Hi, I'm Mitra. Looking at Study in ${pageCtx.entity.item.name}? We can break down INR costs, visa proof rules, or whether it fits your stream.`;
+        greetingText = `Hi, I'm Ollie. Looking at Study in ${pageCtx.entity.item.name}? We can break down INR costs, visa proof rules, or whether it fits your stream.`;
       } else if (pageCtx.entity?.kind === 'course') {
-        greetingText = `Hi, I'm Mitra. Exploring ${PAGE_LABEL}? Ask me about subject eligibility, real day-to-day study, or backup plans.`;
+        greetingText = `Hi, I'm Ollie. Exploring ${PAGE_LABEL}? Ask me about subject eligibility, real day-to-day study, or backup plans.`;
       } else if (PAGE_KEY === 'exams' || PAGE_KEY === 'neet') {
-        greetingText = `Hi, I'm Mitra. Entrance calendars and rank cutoffs can feel intense — ask about dates, counselling rules, or simply talk through how preparation feels.`;
+        greetingText = `Hi, I'm Ollie. Entrance calendars and rank cutoffs can feel intense — ask about dates, counselling rules, or simply talk through how preparation feels.`;
       }
       appendMessage('bot', greetingText, { lang: 'en', emotion: 'neutral', speakAloud: false });
-      setTimeout(() => { if (currentState === 'greeting') setMitraState('idle'); }, 2200);
+      setTimeout(() => { if (currentState === 'greeting') setOllieState('idle'); }, 2200);
     }
 
     async function submitUserMessage(text, fromVoice = false) {
@@ -1121,19 +1158,11 @@
 
       if (detectCrisis(clean)) {
         appendMessage('bot', renderCrisisCard(), { isCrisis: true });
-        setMitraState('idle');
+        setOllieState('idle');
         return;
       }
 
-      setMitraState('thinking');
-      showThinkingBubble();
-      let kb;
-      try {
-        kb = await ensureKb();
-      } catch {
-        kb = {};
-      }
-
+      const kb = getKbInstant();
       const pageCtx = resolvePageContext(kb);
       updateStudentMemory(clean, kb);
       refreshMemoryUi();
@@ -1141,9 +1170,11 @@
       const { snippets, links } = searchKbEntities(kb, clean);
 
       if (hasLiveAi) {
+        setOllieState('thinking');
+        showThinkingBubble();
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 12000);
+          const timer = setTimeout(() => ctrl.abort(), 6500);
           const res = await fetch(CFG.companionEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1164,7 +1195,7 @@
             removeThinkingBubble();
             if (payload && payload.crisis) {
               appendMessage('bot', renderCrisisCard(), { isCrisis: true });
-              setMitraState('idle');
+              setOllieState('idle');
               return;
             }
             if (payload && payload.reply) {
@@ -1176,15 +1207,15 @@
                 speakAloud: !profile.muted || fromVoice
               });
               history.push({ role: 'model', text: payload.reply });
-              if (profile.muted) setMitraState(emotion === 'excited' ? 'happy' : 'idle');
+              if (profile.muted) setOllieState(emotion === 'excited' ? 'happy' : 'idle');
               return;
             }
           }
-        } catch { /* fallback cleanly to local Mitra engine */ }
+        } catch { /* fallback instantaneously to local Ollie engine */ }
+        removeThinkingBubble();
       }
 
-      removeThinkingBubble();
-      const local = buildMitraReply(clean, kb, pageCtx);
+      const local = buildOllieReply(clean, kb, pageCtx);
       appendMessage('bot', local.reply, {
         links: local.suggestedLinks,
         lang: profile.preferredLang,
@@ -1192,7 +1223,7 @@
         speakAloud: !profile.muted || fromVoice
       });
       history.push({ role: 'model', text: local.reply });
-      if (profile.muted) setMitraState(local.emotion === 'excited' ? 'happy' : 'idle');
+      if (profile.muted) setOllieState(local.emotion === 'excited' ? 'happy' : 'idle');
     }
 
     try {
@@ -1206,9 +1237,11 @@
       drawer.hidden = false;
       companionRoot.hidden = true;
       mascotBtn.setAttribute('aria-expanded', 'true');
+      try { launcherVideo?.pause(); } catch { }
+      try { drawerVideo?.play()?.catch(() => { }); } catch { }
       refreshMemoryUi();
       await renderWelcome();
-      setTimeout(() => chatInput?.focus(), 60);
+      setTimeout(() => chatInput?.focus(), 40);
     }
 
     function closeDrawer() {
@@ -1217,7 +1250,9 @@
       drawer.hidden = true;
       companionRoot.hidden = false;
       mascotBtn.setAttribute('aria-expanded', 'false');
-      setMitraState('idle');
+      try { drawerVideo?.pause(); } catch { }
+      try { launcherVideo?.play()?.catch(() => { }); } catch { }
+      setOllieState('idle');
     }
 
     document.getElementById('a360SpeechClose')?.addEventListener('click', () => {
@@ -1306,7 +1341,7 @@
 
       await window.A360_SUBMIT_LEAD?.({
         form: cbForm,
-        kind: 'Mitra Counsellor Callback',
+        kind: 'Ollie Counsellor Callback',
         payload: {
           name: name.value.trim(),
           phone: digits,
@@ -1321,18 +1356,19 @@
     });
   }
 
-  window.A360_MITRA_CHECK = {
+  window.A360_Ollie_CHECK = {
     detectCrisis,
     detectLanguage,
     detectEmotion,
     normalizePhoneDigits,
     prepareSpeechText,
     splitSpeechChunks,
-    buildMitraReply,
+    buildOllieReply,
     resolvePageContext,
     profile
   };
-  window.A360_COMPANION_CHECK = window.A360_MITRA_CHECK;
+  window.A360_OLLIE_CHECK = window.A360_Ollie_CHECK;
+  window.A360_COMPANION_CHECK = window.A360_Ollie_CHECK;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountWidget);

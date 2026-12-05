@@ -299,7 +299,8 @@ export function renderPage({
   <link rel="apple-touch-icon" href="${base}assets/img/admission-360-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="${base}assets/css/tokens.css">
   <link rel="stylesheet" href="${base}assets/css/components.css">
   <link rel="stylesheet" href="${base}assets/css/animations.css">
@@ -315,10 +316,10 @@ export function renderPage({
     ${mainHtml}
   </main>
   ${renderFooter(base)}
-  <script src="${base}assets/js/config.js"></script>
-  <script src="${base}assets/js/data.js"></script>
-  <script src="${base}assets/js/layout.js"></script>
-  <script src="${base}assets/js/pages.js"></script>
+  <script src="${base}assets/js/config.js" defer></script>
+  <script src="${base}assets/js/data.js" defer></script>
+  <script src="${base}assets/js/layout.js" defer></script>
+  <script src="${base}assets/js/pages.js" defer></script>
   <script src="${base}assets/js/companion.js" defer></script>
 </body>
 </html>

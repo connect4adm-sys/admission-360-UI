@@ -71,7 +71,7 @@ function renderCollegeCardHtml(c, base = '') {
   const detailHref = c.slug ? `${base}colleges/${c.slug}/` : `${base}compare-colleges/?ids=${c.id}`;
   return `<article class="college-card">
   <div class="college-img">
-    <img src="${esc(c.img)}" alt="${esc(c.name)} campus in ${esc(c.city)}" loading="lazy">
+    <img src="${esc(c.img)}" alt="${esc(c.name)} campus in ${esc(c.city)}" loading="lazy" decoding="async">
     <span class="badge badge-primary">${esc(c.type)}</span>
   </div>
   <div class="college-body">
@@ -627,7 +627,7 @@ function buildRootPages() {
         <button class="tab" data-sa-region="Africa">Africa</button>
       </div>
       <div class="results-bar"><span id="saCount">Showing all ${ALL_COUNTRIES_30.length} study destinations</span><button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study Abroad Guidance">Get Shortlisting Advice</button></div>
-      <div class="sa-directory-grid" id="saFeaturedGrid">${ALL_COUNTRIES_30.map(d => `<article class="sa-country-card"><a href="study-abroad/${esc(d.slug)}/" class="sa-card-media"><img src="assets/img/countries/${esc(d.image)}" alt="${esc(d.imageAlt)}" loading="lazy"><span class="badge badge-sky">${esc(d.region)}</span>${d.featured ? '<span class="badge badge-primary" style="right:12px;left:auto">POPULAR</span>' : ''}</a><div class="sa-card-body"><h3><a href="study-abroad/${esc(d.slug)}/">${esc(d.name)}</a></h3><p>${esc(d.tagline)}</p><div class="sa-card-stats">${esc(d.stats.universities)} Univs · ${esc(d.stats.permit)} Stay Back</div><div class="sa-card-actions"><a href="study-abroad/${esc(d.slug)}/" class="btn btn-primary btn-sm">Country Guide ${ICONS.arrow}</a><button type="button" class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(d.name)}">Enquire</button></div></div></article>`).join('')}</div>
+      <div class="sa-directory-grid" id="saFeaturedGrid">${ALL_COUNTRIES_30.map(d => `<article class="sa-country-card"><a href="study-abroad/${esc(d.slug)}/" class="sa-card-media"><img src="assets/img/countries/${esc(d.image)}" alt="${esc(d.imageAlt)}" loading="lazy" decoding="async"><span class="badge badge-sky">${esc(d.region)}</span>${d.featured ? '<span class="badge badge-primary" style="right:12px;left:auto">POPULAR</span>' : ''}</a><div class="sa-card-body"><h3><a href="study-abroad/${esc(d.slug)}/">${esc(d.name)}</a></h3><p>${esc(d.tagline)}</p><div class="sa-card-stats">${esc(d.stats.universities)} Univs · ${esc(d.stats.permit)} Stay Back</div><div class="sa-card-actions"><a href="study-abroad/${esc(d.slug)}/" class="btn btn-primary btn-sm">Country Guide ${ICONS.arrow}</a><button type="button" class="btn btn-secondary btn-sm" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Study in ${esc(d.name)}">Enquire</button></div></div></article>`).join('')}</div>
       <div class="section-header" style="margin-top:48px"><div><p class="section-eyebrow">Global Coverage</p><h2 class="section-title">All 30 Supported International Destinations</h2></div></div>
       <div class="country-chips" id="saAllRegions">${ALL_COUNTRIES_30.map(c => `<a href="study-abroad/${esc(c.slug)}/" class="country-chip">${esc(c.name)} <small style="color:var(--muted)">(${esc(c.region)})</small></a>`).join('')}</div>
 
@@ -1092,7 +1092,7 @@ function buildCleanSubpages() {
   for (const sa of ALL_COUNTRIES_30) {
     const primaryIntake = sa.intakes.split('·')[0].trim();
     const customHeroHtml = `<section class="sa-hero">
-      <img src="../../assets/img/countries/${esc(sa.image)}" alt="${esc(sa.imageAlt)}" class="sa-hero-bg" loading="eager">
+      <img src="../../assets/img/countries/${esc(sa.image)}" alt="${esc(sa.imageAlt)}" class="sa-hero-bg" loading="eager" fetchpriority="high" decoding="async">
       <div class="sa-hero-scrim" aria-hidden="true"></div>
       <div class="container sa-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">

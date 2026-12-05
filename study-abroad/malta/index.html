@@ -18,7 +18,8 @@
   <link rel="apple-touch-icon" href="../../assets/img/admission-360-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/animations.css">
@@ -175,7 +176,7 @@
 </nav>
   <main id="main">
     <section class="sa-hero">
-      <img src="../../assets/img/countries/malta.jpg" alt="Malta university and harbor" class="sa-hero-bg" loading="eager">
+      <img src="../../assets/img/countries/malta.jpg" alt="Malta university and harbor" class="sa-hero-bg" loading="eager" fetchpriority="high" decoding="async">
       <div class="sa-hero-scrim" aria-hidden="true"></div>
       <div class="container sa-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -320,10 +321,10 @@
     </div>
   </div>
 </footer>
-  <script src="../../assets/js/config.js"></script>
-  <script src="../../assets/js/data.js"></script>
-  <script src="../../assets/js/layout.js"></script>
-  <script src="../../assets/js/pages.js"></script>
+  <script src="../../assets/js/config.js" defer></script>
+  <script src="../../assets/js/data.js" defer></script>
+  <script src="../../assets/js/layout.js" defer></script>
+  <script src="../../assets/js/pages.js" defer></script>
   <script src="../../assets/js/companion.js" defer></script>
 </body>
 </html>

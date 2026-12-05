@@ -321,17 +321,29 @@
     if (t) track(t.dataset.track, { href: t.getAttribute('href') || '' });
   });
 
-  /* 6. Header Scroll & Fallback Scroll Progress */
+  /* 6. Header Scroll & Fallback Scroll Progress (rAF-throttled) */
   const header = document.getElementById('header');
   const supportsScrollTimeline = CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+  let scrollTicking = false;
+  let wasScrolled = false;
   window.addEventListener('scroll', () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
-    if (!supportsScrollTimeline) {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      doc.style.setProperty('--scroll-p', p.toFixed(4));
-    }
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      const isScrolled = y > 8;
+      if (header && isScrolled !== wasScrolled) {
+        header.classList.toggle('scrolled', isScrolled);
+        wasScrolled = isScrolled;
+      }
+      if (!supportsScrollTimeline) {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        doc.style.setProperty('--scroll-p', p.toFixed(4));
+      }
+      scrollTicking = false;
+    });
   }, { passive: true });
 
   /* 7. Mobile Drawer */
