@@ -62,7 +62,6 @@ window.A360_TRACK = function (eventName, params) {
     const waHref = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msgText)}`;
     const mailHref = `mailto:${brand.email || 'hello@admission-360.com'}?subject=${encodeURIComponent(`Admission-360 ${kind} Request`)}&body=${encodeURIComponent(msgText)}`;
     const telHref = brand.phoneHref || 'tel:+917500803666';
-    const zohoHref = brand.bookingUrl || 'https://admission360.zohobookings.in/#/counseling';
 
     container.innerHTML = `
       <div class="lead-handoff" role="status" aria-live="polite">
@@ -74,7 +73,6 @@ window.A360_TRACK = function (eventName, params) {
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" data-track-handoff="whatsapp">Send via WhatsApp</a>
           <a href="${mailHref}" class="btn btn-primary btn-sm" data-track-handoff="email">Send via Email</a>
           <a href="${telHref}" class="btn btn-secondary btn-sm" data-track-handoff="call">Call ${esc(brand.phone || '+91 7500803666')}</a>
-          <a href="${zohoHref}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-track-handoff="zoho">Book Zoho Slot</a>
         </div>
         <small>Note: Automated form submission activates once the site CRM webhook URL is connected in <code>assets/js/config.js</code>.</small>
       </div>`;
@@ -114,7 +112,7 @@ window.A360_TRACK = function (eventName, params) {
 
     if (!endpoint) {
       renderDirectHandoff(statusEl, kind, enrichedPayload, false);
-      window.showToast?.('Choose WhatsApp, Email, Call, or Zoho below to complete delivery.');
+      window.showToast?.('Choose WhatsApp, Email, or Call below to complete delivery.');
       return { ok: false, mode: 'handoff' };
     }
 

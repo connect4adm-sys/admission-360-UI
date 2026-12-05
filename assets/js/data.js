@@ -13,7 +13,6 @@ window.A360_DATA = {
     whatsappHref: 'https://wa.me/917500803666?text=Hi%20Admission-360%2C%20I%20need%20admission%20%26%20counselling%20guidance.',
     email: 'hello@admission-360.com',
     emailHref: 'mailto:hello@admission-360.com',
-    bookingUrl: 'https://admission360.zohobookings.in/#/counseling',
     hq: 'C-240, Golden I - Techzone IV, Noida Extension, Uttar Pradesh - 201306',
     regionalOffices: [
       { city: 'Noida Extension (Head Office)', badge: 'Verified HQ', address: 'C-240, Golden I - Techzone IV, Noida Extension, UP - 201306', focus: 'Central Counselling, JEE/NEET & Direct Admissions (Call +91 7500803666 for visiting hours)' },
@@ -927,6 +926,6 @@ window.A360_DATA = {
     { q: 'How should students verify NEET UG cutoffs and counselling rules?', a: 'Use our NEET Guidance page for historical reference cutoffs across AIQ, DU, IPU, Govt, Management, and NRI seats, and always cross-check current-cycle bulletins directly on mcc.nic.in and your respective state DME portal.' },
     { q: 'How do I check if an Online Degree university is officially entitled?', a: 'Always check the institution name, exact programme, and specific academic session on the official UGC Distance Education Bureau portal (deb.ugc.ac.in) before paying fees.' },
     { q: 'Where is Admission-360 located?', a: 'Our Head Office is at C-240, Golden I - Techzone IV, Noida Extension, UP - 201306. Appointment-based counselling support is available across Patna, Kota, Indore, Dehradun, and Kolkata via +91 7500803666.' },
-    { q: 'How can I contact a counsellor right away?', a: 'Click "1-on-1 Counselling", chat via WhatsApp (+91 7500803666), email hello@admission-360.com, or book a slot on Zoho Bookings.' }
+    { q: 'How can I contact a counsellor right away?', a: 'Click "1-on-1 Counselling", chat via WhatsApp (+91 7500803666), or email hello@admission-360.com directly.' }
   ]
 };

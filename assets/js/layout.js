@@ -273,8 +273,6 @@
       <div class="consult-alt-row">
         <a href="${waHref}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${ICONS.wa} WhatsApp</a>
         <span aria-hidden="true">·</span>
-        <a href="${D.brand?.bookingUrl || 'https://admission360.zohobookings.in/#/counseling'}" target="_blank" rel="noopener noreferrer" data-track="zoho_click">Zoho Slot ${ICONS.external}</a>
-        <span aria-hidden="true">·</span>
         <a href="${phoneHref}" data-track="call_click">${phoneDisplay}</a>
       </div>
       <div class="consult-micro-trust">✓ Free initial call &nbsp;·&nbsp; ✓ Zero guaranteed-seat claims &nbsp;·&nbsp; ✓ Transparent fees</div>
@@ -300,7 +298,7 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
   };
 
-  /* Track outbound call / whatsapp / zoho clicks */
+  /* Track outbound call & whatsapp clicks */
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-track]');
     if (t) track(t.dataset.track, { href: t.getAttribute('href') || '' });
