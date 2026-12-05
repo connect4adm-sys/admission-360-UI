@@ -108,81 +108,18 @@
       });
     });
 
-    /* Colleges & Compare Tray */
+    /* Colleges (Compare managed globally by assets/js/compare.js) */
     let collegeFilter = 'all';
-    const compareSelected = [];
     function renderHomeColleges() {
       const grid = document.getElementById('collegeGrid');
       if (!grid) return;
       const items = collegeFilter === 'all'
         ? D.colleges.filter(c => c.featured).slice(0, 12)
         : D.colleges.filter(c => matchesCityCluster(c, collegeFilter));
-      grid.innerHTML = items.map(c => renderCollegeCard(c, compareSelected.includes(c.id), true)).join('');
-      grid.querySelectorAll('[data-compare-id]').forEach(cb => {
-        cb.addEventListener('change', e => {
-          const id = e.target.dataset.compareId;
-          const lbl = e.target.closest('.compare-check');
-          if (e.target.checked) {
-            if (compareSelected.length >= 3) { e.target.checked = false; window.showToast('Select up to 3 colleges to compare.'); return; }
-            compareSelected.push(id); lbl.classList.add('checked');
-          } else {
-            const pos = compareSelected.indexOf(id);
-            if (pos > -1) compareSelected.splice(pos, 1);
-            lbl.classList.remove('checked');
-          }
-          updateCompareTray();
-        });
-      });
+      const hasCmp = id => Boolean(window.A360_COMPARE?.has(id));
+      grid.innerHTML = items.map(c => renderCollegeCard(c, hasCmp(c.id), true)).join('');
+      window.A360_COMPARE?.syncPageControls();
     }
-
-    function updateCompareTray() {
-      const tray = document.getElementById('compareTray');
-      if (!tray) return;
-      tray.querySelectorAll('.compare-slot').forEach((slot, i) => {
-        const c = D.colleges.find(x => x.id === compareSelected[i]);
-        if (c) {
-          slot.classList.add('filled');
-          slot.innerHTML = `${c.short} · ${c.name}<button class="remove" data-remove-slot="${i}" aria-label="Remove">×</button>`;
-        } else {
-          slot.classList.remove('filled');
-          slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg> Select a college above`;
-        }
-      });
-      tray.querySelectorAll('[data-remove-slot]').forEach(btn => {
-        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot, 10), 1); updateCompareTray(); renderHomeColleges(); });
-      });
-      const hint = document.getElementById('compareHint');
-      if (hint) {
-        hint.style.color = '';
-        hint.textContent = compareSelected.length === 0
-          ? 'Tick "Compare" on any college card above, or open our full Compare Colleges tool.'
-          : `${compareSelected.length} of 3 selected. ${compareSelected.length >= 2 ? 'Click "Compare now" to inspect fees and exams side by side.' : 'Select at least 2 to compare.'}`;
-      }
-    }
-
-    window.renderComparison = function () {
-      if (compareSelected.length < 2) {
-        const hint = document.getElementById('compareHint');
-        if (hint) { hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
-        return;
-      }
-      const cols = compareSelected.map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
-      const wrap = document.getElementById('compareTableWrap'), table = document.getElementById('compareTable');
-      if (!wrap || !table) return;
-      table.querySelector('thead').innerHTML = `<tr><th>Attribute</th>${cols.map(c => `<th>${c.short}</th>`).join('')}</tr>`;
-      table.querySelector('tbody').innerHTML = [
-        ['Institution', ...cols.map(c => c.slug ? `<a href="colleges/${c.slug}/" style="color:var(--sapphire-deep);text-decoration:underline">${c.name}</a>` : c.name)],
-        ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
-        ['Stream & Ownership', ...cols.map(c => `${c.stream} (${c.type})`)],
-        ['Annual Tuition (Indicative)', ...cols.map(c => c.fees)],
-        ['Total Cost Note', ...cols.map(c => c.totalFee || '—')],
-        ['Accepted Exams', ...cols.map(c => c.exams)],
-        ['Recognition', ...cols.map(c => c.accreditation || '—')]
-      ].map(row => `<tr><td>${row[0]}</td>${row.slice(1).map(v => `<td>${v || '—'}</td>`).join('')}</tr>`).join('');
-      wrap.classList.add('show');
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      window.A360_TRACK?.('compare_run', { ids: compareSelected.join(',') });
-    };
 
     document.querySelectorAll('[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -395,7 +332,7 @@
       });
     });
 
-    renderProgrammes(); renderHomeColleges(); renderRankings(); renderExams(); updateCompareTray();
+    renderProgrammes(); renderHomeColleges(); renderRankings(); renderExams(); window.A360_COMPARE?.syncPageControls();
     window.observeReveals();
   }
 
@@ -412,7 +349,6 @@
     const fSort = document.getElementById('colSort');
     const grid = document.getElementById('collegeGrid');
     const countEl = document.getElementById('colCount');
-    const compareSelected = [];
 
     if (params.get('search') || params.get('q')) fSearch.value = params.get('search') || params.get('q');
     if (params.get('city')) fCity.value = params.get('city');
@@ -448,74 +384,15 @@
       else if (sortMode === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
 
       countEl.textContent = `Showing ${items.length} of ${D.colleges.length} curated institutions (verify latest prospectus fees on official college portals)`;
+      const hasCmp = id => Boolean(window.A360_COMPARE?.has(id));
       grid.innerHTML = items.length
-        ? items.map(c => renderCollegeCard(c, compareSelected.includes(c.id), true)).join('')
+        ? items.map(c => renderCollegeCard(c, hasCmp(c.id), true)).join('')
         : `<div class="review-empty" style="grid-column:1/-1"><h3>No colleges match those filters</h3><p>Try resetting filters or broadening your annual tuition range.</p><button class="btn btn-primary" id="resetCollegesEmpty">Reset filters</button></div>`;
 
       document.getElementById('resetCollegesEmpty')?.addEventListener('click', resetAll);
-      grid.querySelectorAll('[data-compare-id]').forEach(cb => {
-        cb.addEventListener('change', e => {
-          const id = e.target.dataset.compareId;
-          const lbl = e.target.closest('.compare-check');
-          if (e.target.checked) {
-            if (compareSelected.length >= 3) { e.target.checked = false; window.showToast('You can compare up to 3 colleges at once.'); return; }
-            compareSelected.push(id); lbl.classList.add('checked');
-          } else {
-            const idx = compareSelected.indexOf(id);
-            if (idx > -1) compareSelected.splice(idx, 1);
-            lbl.classList.remove('checked');
-          }
-          updateCompareTray();
-        });
-      });
+      window.A360_COMPARE?.syncPageControls();
       window.observeReveals(grid);
     }
-
-    function updateCompareTray() {
-      const tray = document.getElementById('compareTray');
-      if (!tray) return;
-      tray.querySelectorAll('.compare-slot').forEach((slot, i) => {
-        const c = D.colleges.find(x => x.id === compareSelected[i]);
-        if (c) {
-          slot.classList.add('filled');
-          slot.innerHTML = `${c.short} · ${c.name}<button class="remove" data-remove-slot="${i}" aria-label="Remove">×</button>`;
-        } else {
-          slot.classList.remove('filled');
-          slot.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg> Select a college above`;
-        }
-      });
-      tray.querySelectorAll('[data-remove-slot]').forEach(btn => {
-        btn.addEventListener('click', () => { compareSelected.splice(parseInt(btn.dataset.removeSlot, 10), 1); updateCompareTray(); applyFilters(); });
-      });
-      const hint = document.getElementById('compareHint');
-      if (hint) {
-        hint.style.color = '';
-        hint.textContent = compareSelected.length === 0 ? 'Tick "Compare" on any college card above to populate this tray.' : `${compareSelected.length} of 3 selected. ${compareSelected.length >= 2 ? 'Click "Compare now" to view side by side.' : 'Select at least 2 to compare.'}`;
-      }
-    }
-
-    window.renderComparison = function () {
-      if (compareSelected.length < 2) {
-        const hint = document.getElementById('compareHint');
-        if (hint) { hint.textContent = 'Please select at least 2 colleges above to compare side by side.'; hint.style.color = 'var(--sapphire-deep)'; }
-        return;
-      }
-      const cols = compareSelected.map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
-      const wrap = document.getElementById('compareTableWrap'), table = document.getElementById('compareTable');
-      table.querySelector('thead').innerHTML = `<tr><th>Attribute</th>${cols.map(c => `<th>${c.short}</th>`).join('')}</tr>`;
-      table.querySelector('tbody').innerHTML = [
-        ['Institution', ...cols.map(c => c.slug ? `<a href="colleges/${c.slug}/" style="color:var(--sapphire-deep);text-decoration:underline">${c.name}</a>` : c.name)],
-        ['City / State', ...cols.map(c => `${c.city}, ${c.state}`)],
-        ['Stream & Ownership', ...cols.map(c => `${c.stream} (${c.type})`)],
-        ['Courses', ...cols.map(c => c.courses)],
-        ['Indicative Annual Fee', ...cols.map(c => c.fees)],
-        ['Total Cost Note', ...cols.map(c => c.totalFee || '—')],
-        ['Accepted Exams', ...cols.map(c => c.exams)],
-        ['Recognition', ...cols.map(c => c.accreditation || '—')]
-      ].map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
-      wrap.classList.add('show');
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    };
 
     function resetAll() {
       fSearch.value = ''; fCity.value = ''; fStream.value = ''; fType.value = ''; fDegree.value = ''; fFee.value = 600000;
@@ -526,69 +403,11 @@
     [fSearch, fCity, fStream, fType, fDegree, fSort].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', applyFilters));
     fFee.addEventListener('input', () => { updateFeeLabel(); applyFilters(); });
     document.getElementById('resetColleges')?.addEventListener('click', resetAll);
-    updateFeeLabel(); applyFilters(); updateCompareTray();
+    updateFeeLabel(); applyFilters(); window.A360_COMPARE?.syncPageControls();
   }
 
   /* ==================== 2B. DEDICATED COMPARE COLLEGES PAGE ==================== */
-  if (page === 'compare') {
-    const params = new URLSearchParams(window.location.search);
-    const s1 = document.getElementById('cmp1');
-    const s2 = document.getElementById('cmp2');
-    const s3 = document.getElementById('cmp3');
-    const table = document.getElementById('cmpFullTable');
-    const shareNote = document.getElementById('cmpShareUrl');
-
-    if (s1 && s2 && s3) {
-      const opts = '<option value="">Choose institution...</option>' + D.colleges.map(c => `<option value="${c.id}">${c.name} (${c.city})</option>`).join('');
-      [s1, s2, s3].forEach(sel => { sel.innerHTML = opts; });
-      const initIds = (params.get('ids') || 'abes,bennett,graphicera').split(',').filter(Boolean);
-      if (initIds[0]) s1.value = initIds[0];
-      if (initIds[1]) s2.value = initIds[1];
-      if (initIds[2]) s3.value = initIds[2];
-
-      function drawCompare() {
-        const picked = [s1.value, s2.value, s3.value].filter(Boolean).map(id => D.colleges.find(c => c.id === id)).filter(Boolean);
-        if (picked.length < 2) {
-          table.querySelector('thead').innerHTML = '';
-          table.querySelector('tbody').innerHTML = '<tr><td colspan="4" style="padding:24px;text-align:center">Select at least 2 institutions above to compare side by side.</td></tr>';
-          return;
-        }
-        const idsStr = picked.map(c => c.id).join(',');
-        const newUrl = `${window.location.pathname}?ids=${idsStr}`;
-        history.replaceState(null, '', newUrl);
-        if (shareNote) shareNote.textContent = `Shareable link updated: ?ids=${idsStr}`;
-
-        table.querySelector('thead').innerHTML = `<tr><th>Comparison Parameter</th>${picked.map(c => `<th>${c.name}</th>`).join('')}</tr>`;
-        table.querySelector('tbody').innerHTML = [
-          ['City / State', ...picked.map(c => `${c.city}, ${c.state}`)],
-          ['Institution Type', ...picked.map(c => c.type)],
-          ['Primary Stream', ...picked.map(c => c.stream)],
-          ['Programmes Offered', ...picked.map(c => c.courses)],
-          ['Indicative Annual Tuition', ...picked.map(c => `<strong>${c.fees}</strong>`)],
-          ['Total Cost Estimate', ...picked.map(c => c.totalFee || 'Not published — confirm on official portal')],
-          ['Accepted Entrance Exams', ...picked.map(c => c.exams)],
-          ['NIRF 2025 Status', ...picked.map(c => c.nirf2025 || 'Not published / See nirfindia.org')],
-          ['Recognition / Affiliation', ...picked.map(c => c.accreditation || 'Verify on UGC/AICTE')],
-          ['Data Verification Status', ...picked.map(c => `${c.verificationStatus || 'Verify official portal'} (${c.lastVerified || '2026'})`)],
-          ['Official Website', ...picked.map(c => `<a href="${c.officialUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--sapphire-deep);text-decoration:underline">Visit Official Site ↗</a>`)],
-          ['Counselling Action', ...picked.map(c => `<button class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${c.stream}" data-consult-note="Compare: ${c.name}">Ask Counsellor</button>`)]
-        ].map(row => `<tr><td>${row[0]}</td>${row.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
-      }
-      [s1, s2, s3].forEach(sel => sel.addEventListener('change', drawCompare));
-      document.getElementById('cmpRunBtn')?.addEventListener('click', drawCompare);
-      document.querySelectorAll('[data-preset-ids]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const ids = (btn.dataset.presetIds || '').split(',');
-          s1.value = ids[0] || '';
-          s2.value = ids[1] || '';
-          s3.value = ids[2] || '';
-          drawCompare();
-          table.closest('.compare-table-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-      });
-      drawCompare();
-    }
-  }
+  /* Managed seamlessly by assets/js/compare.js */
 
   /* ==================== 3. COURSES PAGE ==================== */
   if (page === 'courses') {

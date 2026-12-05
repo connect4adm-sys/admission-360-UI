@@ -67,6 +67,21 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+let compareBundleCache = { mtimeMs: 0, payload: null, byId: new Map() };
+
+function getCompareDataset() {
+  const filePath = path.join(ROOT_DIR, 'assets/data/compare-profiles.json');
+  if (!fs.existsSync(filePath)) return null;
+  const st = fs.statSync(filePath);
+  if (compareBundleCache.payload && compareBundleCache.mtimeMs === st.mtimeMs) {
+    return compareBundleCache;
+  }
+  const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const byId = new Map((parsed.colleges || []).map(c => [c.id, c]));
+  compareBundleCache = { mtimeMs: st.mtimeMs, payload: parsed, byId };
+  return compareBundleCache;
+}
+
 function sendJson(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
@@ -158,6 +173,61 @@ export function createAdminServer() {
       if (pathname === '/api/public/footer' && method === 'GET') {
         const st = getFooterState(db);
         sendJson(res, 200, { versionId: st.published?.id || 1, config: st.published?.config || {} });
+        return;
+      }
+
+      if (pathname === '/api/public/compare' && method === 'GET') {
+        const ds = getCompareDataset();
+        if (!ds || !ds.payload) {
+          sendJson(res, 503, { ok: false, error: 'Comparison dataset unavailable' });
+          return;
+        }
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        if (query.list === '1') {
+          const summary = (ds.payload.colleges || []).map(c => ({
+            id: c.id,
+            name: c.basic.name,
+            short: c.basic.short,
+            city: c.basic.city,
+            state: c.basic.state,
+            stream: c.programmes.stream,
+            type: c.basic.type,
+            fees: c.fees.annualDisplay
+          }));
+          sendJson(res, 200, {
+            ok: true,
+            limit: 3,
+            totalDirectory: summary.length,
+            source: 'first-party-api',
+            colleges: summary
+          });
+          return;
+        }
+        const rawIds = String(query.ids || '')
+          .split(',')
+          .map(s => s.trim().toLowerCase())
+          .filter(Boolean);
+        const deduped = [];
+        const invalidIds = [];
+        const seen = new Set();
+        for (const id of rawIds) {
+          if (seen.has(id)) continue;
+          seen.add(id);
+          if (ds.byId.has(id)) {
+            if (deduped.length < 3) deduped.push(ds.byId.get(id));
+          } else {
+            invalidIds.push(id);
+          }
+        }
+        sendJson(res, 200, {
+          ok: true,
+          limit: 3,
+          colleges: deduped,
+          invalidIds,
+          totalDirectory: ds.payload.total || ds.byId.size,
+          methodologyNote: ds.payload.methodologyNote,
+          source: 'first-party-api'
+        });
         return;
       }
 

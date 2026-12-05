@@ -79,7 +79,7 @@ export const COLLEGE_PROFILES = {
       ['../../courses/btech/', 'B.Tech Career & Eligibility Guide'],
       ['../../courses/mba/', 'MBA & PGDM Admission Guide'],
       ['../../blog/college-application-forms-deadlines-guide/', 'Private University Form & Refund Rules'],
-      ['../../compare-colleges/?ids=bennett,srm,abes', 'Compare Bennett vs SRM vs ABES']
+      ['../../compare-colleges/?ids=bennett,srmchennai,abes', 'Compare Bennett vs SRM vs ABES']
     ],
     faqs: [
       { q: 'Is Bennett University degree valid for government jobs and IIT M.Tech / IIM MBA?', a: 'Yes. Bennett University is established under a Uttar Pradesh State Act and recognized under UGC Section 2(f), making its degrees valid for GATE, CAT, UPSC, and international Master’s applications.' },
@@ -187,7 +187,7 @@ export const COLLEGE_PROFILES = {
       ['../../courses/btech/', 'B.Tech Admissions & Branch Comparison'],
       ['../../engineering-counselling/', 'Compare SRMJEEE vs JoSAA / UPTAC'],
       ['../../live-forms.html', 'University Application Portals Directory'],
-      ['../../compare-colleges/?ids=srm,bennett,abes', 'Compare SRM vs Bennett vs ABES']
+      ['../../compare-colleges/?ids=srmchennai,bennett,abes', 'Compare SRM vs Bennett vs ABES']
     ],
     faqs: [
       { q: 'Does SRM Kattankulathur accept JEE Main without SRMJEEE?', a: 'Policies vary across admission phases. Typically SRMJEEE is the primary gateway for B.Tech counselling and branch preference allotment at KTR Campus — verify current phase rules on applications.srmist.edu.in.' },

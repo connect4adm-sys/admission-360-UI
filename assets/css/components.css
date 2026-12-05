@@ -3122,3 +3122,21 @@
 .a360-consent-bar a{color:var(--sapphire-deep);text-decoration:underline;font-weight:700}
 .a360-consent-actions{display:flex;gap:6px;flex-shrink:0}
 @media(max-width:768px){.a360-consent-bar{left:12px;right:12px;bottom:154px;max-width:none;flex-direction:column;align-items:stretch}}
+
+/* Global Floating Comparison Dock (Bottom-Left; stays clear of Ollie mascot on Bottom-Right) */
+.a360-compare-dock{position:fixed;left:18px;bottom:18px;z-index:925;width:min(360px,calc(100vw - 140px));background:var(--white);border:1.5px solid var(--sapphire);border-radius:14px;box-shadow:var(--shadow-lg);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.a360-dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--midnight)}
+.a360-dock-clear{background:none;border:none;color:var(--muted);font-size:.73rem;font-weight:700;text-decoration:underline;cursor:pointer}
+.a360-dock-clear:hover{color:var(--midnight)}
+.a360-dock-chips{display:flex;flex-wrap:wrap;gap:6px}
+.a360-dock-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sapphire-soft);color:var(--sapphire-deep);border:1px solid #C6DDF6;border-radius:999px;padding:3px 9px;font-size:.74rem;font-weight:700}
+.a360-dock-chip button{background:none;border:none;color:var(--sapphire-deep);font-size:15px;line-height:1;cursor:pointer;padding:0}
+.a360-dock-actions .btn{width:100%}
+[data-compare-toggle].is-compared{background:var(--sapphire-soft);border-color:var(--sapphire);color:var(--sapphire-deep)}
+body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
+@media(max-width:768px){
+  .a360-compare-dock{left:12px;right:98px;bottom:74px;width:auto;padding:10px 11px}
+  body:has(#a360CompareDock:not([hidden])) .a360-speech{display:none}
+  body:has(#a360CompareDock:not([hidden])) .toast{bottom:192px;left:12px;right:12px;max-width:none}
+}
+@media print{.a360-compare-dock,.a360-consent-bar,.a360-companion,.a360-chat-drawer{display:none!important}}

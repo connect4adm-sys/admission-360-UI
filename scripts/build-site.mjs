@@ -13,6 +13,7 @@ import {
 import { BLOG_PAGES, VERTICAL_HUBS } from './content-articles.mjs';
 import {
   COLLEGE_DETAIL_SLUGS,
+  COLLEGE_PROFILES,
   getCollegeDetailMeta,
   COURSE_HUBS
 } from './content-entities.mjs';
@@ -202,7 +203,7 @@ function buildRootPages() {
     ],
     h1: 'Colleges & Universities in India: Fees, Exams & Approvals',
     heroLead: 'Filter institutions by city, stream, degree level, ownership type, and annual tuition — then compare up to 3 colleges side by side.',
-    heroPills: `<span class="ph-pill"><strong>18</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a>`,
+    heroPills: `<span class="ph-pill"><strong>${DATA.colleges.length}</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>How to Evaluate Colleges on This Directory</h2>
@@ -223,7 +224,10 @@ function buildRootPages() {
       <div class="compare-shell" id="compare" style="margin-top:44px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
           <div><h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--midnight)">Side-by-Side Comparison Tray</h2><p id="compareHint" style="font-size:.82rem;color:var(--muted)">Select up to 3 colleges using the "Compare" checkboxes above.</p></div>
-          <a href="compare-colleges/" class="btn btn-secondary btn-sm">Open Standalone Compare Page →</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-secondary btn-sm" id="clearCompareBtn" hidden>Clear All</button>
+            <a href="compare-colleges/" class="btn btn-secondary btn-sm" id="openComparePageBtn">Open Standalone Compare Page →</a>
+          </div>
         </div>
         <div class="compare-tray" id="compareTray">
           <div class="compare-slot" data-slot="0">${ICONS.plus} Select a college above</div>
@@ -1009,7 +1013,8 @@ function buildCleanSubpages() {
           <ul style="margin:0 0 18px 18px;line-height:1.7;font-size:.9rem;color:var(--midnight)">${p.verificationChecks.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <button class="btn btn-primary" data-open-consult data-consult-topic="${esc(c.stream)}" data-consult-note="Enquiry for ${esc(c.name)}">Book 1-on-1 Guidance for ${esc(c.short)}</button>
-            <a href="../../compare-colleges/?ids=${esc(compareIds)}" class="btn btn-secondary">Compare ${esc(c.short)} Side by Side →</a>
+            <button type="button" class="btn btn-secondary" data-compare-toggle="${esc(c.id)}">+ Add to Compare</button>
+            <a href="../../compare-colleges/?ids=${esc(compareIds)}" class="btn btn-secondary">Compare Peers Side by Side →</a>
             <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Verify on NIRF ↗</a>
           </div>
         </div>
@@ -1358,7 +1363,182 @@ ErrorDocument 404 /404.html
   console.log(`✓ Infra files built (404.html, robots.txt, sitemap.xml with ${uniqueUrls.length} URLs, _redirects, .htaccess)`);
 }
 
+function parseFeeNoteAmount(noteText) {
+  const m = String(noteText || '').match(/₹\s?([\d,]+)\s*(?:\/\s*yr|per\s*year|total|in\s*total|lakh)/i);
+  if (!m) return null;
+  const raw = m[1].replace(/,/g, '');
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n)) return null;
+  return /lakh/i.test(m[0]) ? Math.round(n * 100000) : Math.round(n);
+}
+
+function buildStatutorySummary(c) {
+  const acc = String(c.accreditation || '');
+  const stream = String(c.stream || '');
+  const type = String(c.type || '');
+  const ugc = /ugc|deemed|state university|central university|institute of national importance|iit act|aiims act|iim act/i.test(acc) || /deemed/i.test(type)
+    ? (acc.match(/UGC[^·]*/i)?.[0]?.trim() || 'Listed / Recognized (verify active status on ugc.gov.in)')
+    : (/affiliated/i.test(acc) ? 'Operates via affiliating university under UGC norms' : 'Verify on ugc.gov.in / institutional Act');
+
+  const isTechOrMgmt = /engineering|management|computer|pharmacy/i.test(stream) && !/iit|iim/i.test(`${c.id} ${c.name}`);
+  const aicte = /aicte/i.test(acc)
+    ? 'AICTE approved noted — verify current academic session intake on aicte-india.org'
+    : (isTechOrMgmt ? 'Not specified / Verify applicability on aicte-india.org (Autonomous Universities follow UGC norms)' : 'Not applicable / Statutory University or INI Act');
+
+  const council = /medical|mbbs/i.test(stream)
+    ? (/nmc/i.test(acc) ? 'NMC approved medical seats (verify on nmc.org.in)' : 'Check NMC seat matrix on nmc.org.in')
+    : (/law/i.test(stream)
+      ? (/bci/i.test(acc) ? 'Bar Council of India (BCI) approval noted' : 'Verify BCI recognition on barcouncilofindia.org')
+      : (/pharmacy/i.test(stream) ? 'Verify PCI approval on pci.nic.in' : 'Standard UGC / AICTE statutory purview'));
+
+  const naac = acc.match(/NAAC[^·]*/i)?.[0]?.trim() || 'Check active NAAC grade/cycle on naac.gov.in';
+  return { ugc, aicte, naac, council, raw: acc || 'Verify statutory approvals directly on official portals.' };
+}
+
+function buildCompareBundle() {
+  const rankingLookup = new Map();
+  for (const [category, rows] of Object.entries(DATA.rankingsByStream || {})) {
+    for (const r of rows || []) {
+      if (!r?.id) continue;
+      if (!rankingLookup.has(r.id)) rankingLookup.set(r.id, []);
+      rankingLookup.get(r.id).push({
+        category,
+        rank: r.rank,
+        score: typeof r.score === 'number' ? r.score : null,
+        scoreText: r.scoreText || '',
+        year: 2025,
+        sourceUrl: 'https://www.nirfindia.org/'
+      });
+    }
+  }
+
+  const records = DATA.colleges.map(c => {
+    const profile = c.slug ? (COLLEGE_PROFILES[c.slug] || null) : null;
+    const nirfRanks = rankingLookup.get(c.id) || [];
+    const statutory = buildStatutorySummary(c);
+
+    // Explicitly flag any fee divergence between directory figure and detailed campus profile note
+    const noteAmt = profile ? parseFeeNoteAmount(profile.feeAndHostelNote) : null;
+    let feeDiscrepancyNote = '';
+    if (noteAmt && c.feeNum && Math.abs(noteAmt - c.feeNum) / Math.max(c.feeNum, 1) > 0.08 && !/total|lakh/i.test(profile.feeAndHostelNote.slice(0, 120))) {
+      feeDiscrepancyNote = `Source note difference flagged: Directory lists ${c.fees}, while campus profile benchmark cites ₹${noteAmt.toLocaleString('en-IN')} depending on branch/intake year — confirm exact 2026–27 fee schedule on ${c.officialUrl}`;
+    } else if (noteAmt && c.feeNum && /Starts|around/i.test(profile?.feeAndHostelNote || '') && Math.abs(noteAmt - c.feeNum) / Math.max(c.feeNum, 1) > 0.08) {
+      feeDiscrepancyNote = `Fee range variance: Directory shows ${c.fees} while programme note cites ₹${noteAmt.toLocaleString('en-IN')}/yr — verify exact branch/category schedule on official portal.`;
+    }
+
+    const isTotalSubsidized = /total/i.test(c.fees) && c.id === 'aiimsd';
+    const isInclusiveResidential = /inclusive of tuition, facilities & mandatory campus housing/i.test(c.fees);
+    const feeBasis = isTotalSubsidized
+      ? 'total_subsidized_course'
+      : (isInclusiveResidential ? 'annual_inclusive_residential' : 'annual_tuition');
+
+    const matchedExams = (DATA.exams || [])
+      .filter(ex => {
+        const keyTok = ex.name.split(/\s+/)[0].toLowerCase();
+        return c.exams.toLowerCase().includes(keyTok) || c.exams.toLowerCase().includes(ex.id.toLowerCase());
+      })
+      .map(ex => ({
+        name: ex.name,
+        calendarNote: ex.date,
+        officialUrl: ex.officialUrl
+      }));
+
+    const affiliation = (c.accreditation || '').match(/[^·]*affiliated[^·]*/i)?.[0]?.trim()
+      || (/deemed|autonomous/i.test(c.type) ? `${c.type} University (Degree-awarding)` : 'Institutional / Statutory University Governance');
+
+    return {
+      id: c.id,
+      slug: c.slug || '',
+      profileUrl: c.slug ? `colleges/${c.slug}/` : '',
+      basic: {
+        name: c.name,
+        short: c.short,
+        type: c.type,
+        city: c.city,
+        state: c.state,
+        regionCluster: c.regionCluster || c.state,
+        est: c.est || null,
+        affiliation,
+        officialUrl: c.officialUrl,
+        admissionsUrl: c.admissionsUrl || c.officialUrl,
+        campusSummary: profile?.overview || `${c.type} institution in ${c.city}, ${c.state} offering ${c.courses}. Detailed campus facility specs are not published in our directory — verify directly on ${c.officialUrl}.`
+      },
+      programmes: {
+        stream: c.stream,
+        degreeLevel: c.degree,
+        catalogueSummary: c.courses,
+        mode: 'Full-Time On-Campus (check institutional portal for specific specializations)',
+        structured: profile?.programmes || null,
+        distinctionNote: profile?.distinction || ''
+      },
+      fees: {
+        annualDisplay: c.fees,
+        totalDisplay: c.totalFee || 'Information currently unavailable — confirm total multi-year outlay on official portal.',
+        feeNum: typeof c.feeNum === 'number' ? c.feeNum : null,
+        feeBasis,
+        hostelAndEscalationNote: profile?.feeAndHostelNote || (isInclusiveResidential ? 'Mandatory residential/dining charges included in published annual fee (verify breakup).' : 'Hostel, mess, caution deposit & annual escalation billed separately — Information currently unavailable in directory; verify on official portal.'),
+        scholarshipNote: profile?.scholarshipNote || 'Central NSP / State Domicile & institutional merit schemes may apply — confirm exact CGPA/income rules on official portal.',
+        discrepancyNote: feeDiscrepancyNote
+      },
+      accreditation: {
+        summary: statutory.raw,
+        ugcStatus: statutory.ugc,
+        aicteStatus: statutory.aicte,
+        naacStatus: statutory.naac,
+        councilApproval: statutory.council,
+        nirf2025Display: c.nirf2025 || 'Information currently unavailable',
+        nirfRanks
+      },
+      placements: {
+        placementRatePct: null,
+        medianSalaryLpa: null,
+        averageSalaryLpa: null,
+        highestSalaryLpa: null,
+        topRecruiters: null,
+        internshipNote: null,
+        reportYear: null,
+        statusNote: 'Audited branch-wise median salary, placement %, and batch size are not stored inside our directory (to avoid unverified claims). Inspect official NIRF Institutional Data PDFs (nirfindia.org) for 3-year audited median outcomes.'
+      },
+      infrastructure: {
+        campusSummary: profile?.overview || null,
+        labsAndLibrary: null,
+        hostelAvailability: profile?.feeAndHostelNote ? 'Campus hostel noted in fee structure (verify room types & seat priority on official portal)' : null,
+        sportsAndSupport: null,
+        statusNote: 'Verified itemized facility metrics (labs, library volumes, sports, transport) are currently unavailable in our directory — check official institutional website or campus visit notices.'
+      },
+      admissions: {
+        acceptedExams: c.exams,
+        examCalendars: matchedExams,
+        admissionSteps: profile?.admissionSteps || null,
+        verificationChecks: profile?.verificationChecks || [
+          `Confirm active 2026–27 fee breakup and hostel schedule on ${c.officialUrl}`,
+          'Verify active statutory recognition on ugc.gov.in / aicte-india.org / nmc.org.in before fee deposit',
+          'Check audited 3-year graduation & median salary outcomes on nirfindia.org'
+        ],
+        deadlineNote: 'Institutional application deadlines change round-by-round — confirm live dates on official admissions portal (see linked national NTA/counselling windows where published).'
+      },
+      provenance: {
+        verificationStatus: c.verificationStatus || 'REQUIRES OFFICIAL VERIFICATION',
+        sourceUrl: c.sourceUrl || c.officialUrl,
+        lastVerified: c.lastVerified || 'December 2026',
+        academicCycle: '2026–27 (Indicative)'
+      }
+    };
+  });
+
+  const outPath = path.join(ROOT, 'assets/data/compare-profiles.json');
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify({
+    generatedAt: TODAY,
+    total: records.length,
+    methodologyNote: 'All facts originate from Admission-360 source-verified datasets (VERIFIED_COLLEGES, COLLEGE_PROFILES, NIRF 2025 rankings, NTA exam calendars). Missing placement or campus facility metrics are explicitly returned as null rather than fabricated.',
+    colleges: records
+  }, null, 2), 'utf8');
+  console.log(`✓ Built assets/data/compare-profiles.json (${records.length} normalized comparison records)`);
+}
+
 buildHomePage();
 buildRootPages();
 buildCleanSubpages();
 buildInfraFiles();
+buildCompareBundle();

@@ -180,7 +180,7 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Colleges in India</span></nav>
         <h1>Colleges &amp; Universities in India: Fees, Exams &amp; Approvals</h1>
         <p>Filter institutions by city, stream, degree level, ownership type, and annual tuition — then compare up to 3 colleges side by side.</p>
-        <div class="page-hero-stats"><span class="ph-pill"><strong>18</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a></div>
+        <div class="page-hero-stats"><span class="ph-pill"><strong>53</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a></div>
       </div>
     </section>
     <section class="section"><div class="container">
@@ -1581,7 +1581,10 @@
       <div class="compare-shell" id="compare" style="margin-top:44px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
           <div><h2 style="font-family:var(--font-display);font-size:1.45rem;color:var(--midnight)">Side-by-Side Comparison Tray</h2><p id="compareHint" style="font-size:.82rem;color:var(--muted)">Select up to 3 colleges using the "Compare" checkboxes above.</p></div>
-          <a href="compare-colleges/" class="btn btn-secondary btn-sm">Open Standalone Compare Page →</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-secondary btn-sm" id="clearCompareBtn" hidden>Clear All</button>
+            <a href="compare-colleges/" class="btn btn-secondary btn-sm" id="openComparePageBtn">Open Standalone Compare Page →</a>
+          </div>
         </div>
         <div class="compare-tray" id="compareTray">
           <div class="compare-slot" data-slot="0">undefined Select a college above</div>
@@ -1639,6 +1642,7 @@
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/layout.js" defer></script>
+  <script src="assets/js/compare.js" defer></script>
   <script src="assets/js/pages.js" defer></script>
   <script src="assets/js/ollie-intel.js" defer></script>
   <script src="assets/js/companion.js" defer></script>

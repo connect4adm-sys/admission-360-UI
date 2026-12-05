@@ -694,13 +694,47 @@ export const VERTICAL_HUBS = [
         <button type="button" class="btn btn-secondary btn-sm" data-preset-ids="abes,bennett,srmchennai">Private B.Tech: ABES vs Bennett vs SRM</button>
       </div>
       <div class="compare-shell">
+        <div id="cmpAlertBar" class="cmp-alert" hidden></div>
+
+        <div class="cmp-search-row">
+          <div class="form-field" style="margin:0;flex:1;min-width:220px"><label for="cmpSearchFilter">Filter College Dropdowns (${DATA.colleges.length} Verified Institutions)</label><input type="search" id="cmpSearchFilter" placeholder="Type name, city, exam or stream to narrow dropdowns..."></div>
+          <div class="cmp-action-btns">
+            <button type="button" class="btn btn-secondary btn-sm" id="cmpClearBtn">Clear All</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cmpCopyUrlBtn">Copy Share Link</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cmpSaveBtn">Save Shortlist</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cmpExportBtn">Download Report</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cmpPrintBtn">Print</button>
+          </div>
+        </div>
+
+        <div id="cmpSavedBar" class="cmp-saved-bar" hidden></div>
+
         <div class="compare-select-bar">
           <div class="form-field" style="margin:0"><label for="cmp1">College 1</label><select id="cmp1"><option value="">Choose college...</option>${DATA.colleges.map(c => `<option value="${c.id}">${c.name} (${c.city})</option>`).join('')}</select></div>
           <div class="form-field" style="margin:0"><label for="cmp2">College 2</label><select id="cmp2"><option value="">Choose college...</option>${DATA.colleges.map(c => `<option value="${c.id}">${c.name} (${c.city})</option>`).join('')}</select></div>
           <div class="form-field" style="margin:0"><label for="cmp3">College 3 (Optional)</label><select id="cmp3"><option value="">Choose college...</option>${DATA.colleges.map(c => `<option value="${c.id}">${c.name} (${c.city})</option>`).join('')}</select></div>
-          <button class="btn btn-primary" id="cmpRunBtn">Compare Selected</button>
+          <button type="button" class="btn btn-primary" id="cmpRunBtn">Compare Selected</button>
         </div>
+
+        <div id="cmpSlotsCards" class="cmp-slots-cards"></div>
+
+        <div class="cmp-filter-toolbar" id="cmpFactorToolbar">
+          <div class="cmp-factor-pills" role="tablist" aria-label="Filter comparison factors">
+            <button type="button" class="cmp-pill active" data-cmp-factor="all">All Factors</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="basic">Basic Info</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="courses">Courses</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="fees">Fees</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="accreditation">Accreditation &amp; NIRF</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="placements">Placements</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="infrastructure">Infrastructure</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="admissions">Admissions</button>
+            <button type="button" class="cmp-pill" data-cmp-factor="location">Location</button>
+          </div>
+          <label class="cmp-diff-toggle"><input type="checkbox" id="cmpDiffOnlyChk"> Highlight Differences Only</label>
+        </div>
+
         <div class="compare-table-wrap show"><table class="compare-table" id="cmpFullTable"><thead></thead><tbody></tbody></table></div>
+        <div id="cmpIntelligencePanel" class="cmp-intel-panel"></div>
         <p id="cmpShareUrl" style="font-size:.78rem;color:var(--muted);margin-top:14px"></p>
       </div>
 
