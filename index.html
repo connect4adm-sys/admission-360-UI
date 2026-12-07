@@ -261,8 +261,11 @@
     <!-- ==================== FULL-BLEED BACKGROUND-IMAGE HERO ==================== -->
     <section class="hero">
       <div class="hero-bg-media" aria-hidden="true">
-        <img src="assets/img/hero/india-campus-hero.jpg" alt="Sunlit Indian university campus avenue with students"
-          fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero/hero-bg-mobile.jpg">
+          <img src="assets/img/hero/hero-bg.jpg" alt=""
+            fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+        </picture>
       </div>
       <div class="hero-bg-scrim" aria-hidden="true"></div>
       <div class="hero-bg-glow" aria-hidden="true"></div>
@@ -277,7 +280,7 @@
               2025 disclosures, and MCC/JoSAA counselling rules in one transparent resource.</p>
             <div class="quick-links">
               <span class="ql-label">Popular:</span>
-              <a href="courses.html" class="ql-chip">Explore All Courses</a>
+              <a href="courses.html" class="ql-chip ql-chip-primary">Explore All Courses</a>
               <a href="courses/btech/" class="ql-chip">B.Tech</a>
               <a href="courses/mba/" class="ql-chip">MBA</a>
               <a href="neet-guidance.html" class="ql-chip">MBBS / NEET</a>
@@ -287,6 +290,12 @@
               <a href="study-abroad.html" class="ql-chip">Study Abroad</a>
               <a href="resources.html" class="ql-chip">Checklists &amp; Portals</a>
             </div>
+          </div>
+
+          <div class="hero-student-wrap" aria-hidden="true">
+            <img class="hero-student-img" src="assets/img/hero/hero-student.png"
+              alt="Smiling Indian college student holding notebooks with headphones"
+              width="760" height="750" fetchpriority="high" decoding="async">
           </div>
 
           <aside class="hero-pulse" aria-label="Admissions Pulse">
