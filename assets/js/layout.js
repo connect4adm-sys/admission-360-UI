@@ -294,18 +294,18 @@
       <img src="${BASE}assets/img/counsellor-portrait.jpg" alt="Admission-360 Indian education counsellor" width="380" height="480" loading="lazy" decoding="async">
       <div class="consult-live"><span class="live-dot"></span><span>Counsellors Available</span></div>
       <div class="consult-media-caption">
-        <h3>Your Personal Admission Roadmap</h3>
+        <h3>Your shortlist, sorted.</h3>
         <div class="consult-media-pills">
-          <span>Free 15-min call</span>
-          <span>No spam guarantee</span>
+          <span>15-min free call</span>
+          <span>Zero spam</span>
           <span>Noida HQ</span>
         </div>
       </div>
     </div>
     <div class="consult-body">
       <span class="consult-badge">${ICONS.check}Free 1-on-1 Session</span>
-      <h2 id="consultTitle">Talk to an Admission Expert</h2>
-      <p>Get structured help on shortlisting, JoSAA / NEET / UPTAC rules, fees, and Study Abroad options.</p>
+      <h2 id="consultTitle">Stuck between colleges? Let’s sort it.</h2>
+      <p id="consultSub">Real numbers on JoSAA, NEET, UPTAC, private fees, or study abroad. No sales pitch.</p>
       <div class="consult-source-pill" id="consultSourceBox" hidden></div>
       <form id="consultForm" novalidate>
         <input type="hidden" id="cSourceTopic" value="">
@@ -336,7 +336,7 @@
         <span aria-hidden="true">·</span>
         <a href="${phoneHref}" data-track="call_click">${phoneDisplay}</a>
       </div>
-      <div class="consult-micro-trust">✓ Free initial call &nbsp;·&nbsp; ✓ Zero guaranteed-seat claims &nbsp;·&nbsp; ✓ Transparent fees</div>
+      <div class="consult-micro-trust">✓ Free 15-min call &nbsp;·&nbsp; ✓ Zero fake seat promises &nbsp;·&nbsp; ✓ Clear fee math</div>
     </div>
   </div>
 </div>
@@ -453,6 +453,24 @@
   window.observeReveals();
 
   /* 9. Consultation Modal Open/Close with Pre-filled Topic & Honest Lead Submission */
+  const CONSULT_COPY_POOL = [
+    {
+      title: 'Stuck between colleges? Let’s sort it.',
+      sub: 'Real numbers on JoSAA, NEET, UPTAC, private fees, or study abroad. No sales pitch.'
+    },
+    {
+      title: 'Skip the 40-tab spiral.',
+      sub: 'Tell us your rank, stream, and budget, and we’ll narrow down a realistic shortlist.'
+    },
+    {
+      title: 'Need a real sanity check?',
+      sub: '15 minutes with our Noida desk on cutoffs, total fees, and backup options.'
+    },
+    {
+      title: 'Let’s map out your next move.',
+      sub: 'Straight answers on admissions, counselling rounds, and fee breakdowns.'
+    }
+  ];
   const consultModal = document.getElementById('consultModal');
   let lastConsultTrigger = null;
 
@@ -493,6 +511,13 @@
     const badgeEl = consultModal.querySelector('.consult-badge');
     if (badgeEl) {
       badgeEl.innerHTML = `${ICONS.check}${explicitTopic ? `Topic: ${explicitTopic}` : (bodyLabel ? `From: ${bodyLabel}` : 'Free 1-on-1 Session')}`;
+    }
+    const titleEl = document.getElementById('consultTitle');
+    const subEl = document.getElementById('consultSub');
+    if (titleEl && subEl) {
+      const pick = CONSULT_COPY_POOL[Math.floor(Math.random() * CONSULT_COPY_POOL.length)];
+      titleEl.textContent = pick.title;
+      subEl.textContent = pick.sub;
     }
     const statusEl = document.getElementById('consultStatus');
     if (statusEl) { statusEl.innerHTML = ''; statusEl.style.display = 'none'; }
@@ -542,8 +567,8 @@
       const name = nameEl.value.trim();
       const phone = phoneEl.value.trim();
       const phoneDigits = phone.replace(/[^\d]/g, '');
-      if (!name) { nameEl.focus(); window.showToast('Please enter your name.'); return; }
-      if (phoneDigits.length < 10 || phoneDigits.length > 15) { phoneEl.focus(); window.showToast('Please enter a valid 10–15 digit WhatsApp/mobile number.'); return; }
+      if (!name) { nameEl.focus(); window.showToast('Add your name first.'); return; }
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) { phoneEl.focus(); window.showToast('Enter a valid 10–15 digit phone or WhatsApp number.'); return; }
       const sourceTopic = (sourceInput?.value || document.body?.dataset?.entityLabel || goalEl?.value || 'Direct Enquiry').trim();
       const sourceCategory = consultModal.dataset.sourceCategory || document.body?.dataset?.entityType || 'General Admission';
       const result = await window.A360_SUBMIT_LEAD?.({

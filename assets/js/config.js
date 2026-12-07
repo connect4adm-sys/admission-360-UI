@@ -250,16 +250,16 @@ window.dataLayer = window.dataLayer || [];
 
     container.innerHTML = `
       <div class="lead-handoff" role="status" aria-live="polite">
-        <h4>${isError ? 'Online form delivery unavailable — send directly in 1 click' : 'Your enquiry is prepared — send directly to our Noida HQ desk'}</h4>
+        <h4>${isError ? 'Quick backup: send your details in 1 tap' : 'All packed — send it straight to our Noida desk'}</h4>
         <p>${isError
-          ? 'Our automated endpoint could not complete your request. Your details are pre-filled below so nothing is lost:'
-          : 'Click WhatsApp, Email, or Call below to send your pre-filled topic and details directly to an Admission-360 counsellor:'}</p>
+          ? 'The form server had a hiccup, so nothing is lost. Your details are pre-filled below:'
+          : 'Tap WhatsApp, Email, or Call below. Your topic and details are already filled in:'}</p>
         <div class="handoff-actions">
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm" data-track-handoff="whatsapp">Send via WhatsApp</a>
           <a href="${mailHref}" class="btn btn-primary btn-sm" data-track-handoff="email">Send via Email</a>
           <a href="${telHref}" class="btn btn-secondary btn-sm" data-track-handoff="call">Call ${esc(brand.phone || '+91 7500803666')}</a>
         </div>
-        <small>All enquiry topic details are pre-filled above so our counselling team knows exactly what you need.</small>
+        <small>Your page topic is pre-filled so you won't have to explain everything from scratch.</small>
       </div>`;
     container.style.display = 'block';
     container.classList.add('show');

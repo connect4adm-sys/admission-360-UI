@@ -941,22 +941,22 @@
           else if (annualComparable.length) {
             const low = [...annualComparable].sort((a, b) => a.fees.feeNum - b.fees.feeNum)[0];
             guidance = `${low.basic.short} currently has the lowest indicative base tuition (${low.fees.annualDisplay}) in this comparison.`;
-          } else guidance = 'Fee formats differ across selected institutions — compare multi-year net cost after scholarships.';
+          } else guidance = 'Fee formats differ across selected institutions, so compare the full multi-year net cost after scholarships.';
         } else if (activePriority === 'nirf') {
           guidance = topNirf
             ? `${topNirf.basic.short} holds the strongest verified NIRF 2025 rank in this selection (${topNirf.accreditation.nirfRanks.map(n => `#${n.rank} ${n.category}`).join(', ')}). Check branch-specific median packages before prioritizing rank alone.`
-            : 'None of the selected institutions appear in the top NIRF bands included in our directory — check nirfindia.org Institutional Data PDFs directly.';
+            : 'None of the selected institutions appear in the top NIRF bands included in our directory. Check nirfindia.org Institutional Data PDFs directly.';
         } else if (activePriority === 'govt') {
           const govs = records.filter(r => /Government/i.test(r.basic.type));
           guidance = govs.length
-            ? `Government / Public options in this shortlist: ${govs.map(g => g.basic.short).join(', ')} — verify exact entrance cutoff rank requirements.`
-            : 'No Government institutions are currently in this shortlist — compare UGC/AICTE approvals and total 4-year private fee burden carefully.';
+            ? `Government / Public options in this shortlist: ${govs.map(g => g.basic.short).join(', ')}. Verify exact entrance cutoff rank requirements.`
+            : 'No Government institutions are currently in this shortlist. Compare UGC/AICTE approvals and total 4-year private fee burden carefully.';
         } else if (activePriority === 'flex') {
           guidance = directAlt
             ? `${directAlt.basic.short} lists flexible admission routes (${directAlt.admissions.acceptedExams}), whereas rank-only institutes require qualifying centralized counselling cutoffs.`
-            : 'All selected colleges prioritize national/state entrance exams — verify rank cutoffs for your target branch and category.';
+            : 'All selected colleges prioritize national/state entrance exams. Verify rank cutoffs for your target branch and category.';
         } else {
-          guidance = `${affordabilitySummary} No single option fits every student — choose based on your target course eligibility, realistic exam rank, and 4-year family budget.`;
+          guidance = `${affordabilitySummary} No single option fits everyone, so weigh course eligibility, your expected rank, and the full 4-year budget.`;
         }
         return `<p style="margin-top:8px;font-size:.86rem;line-height:1.55;color:var(--midnight)">${esc(guidance)}</p>`;
       }
@@ -964,8 +964,8 @@
       intelEl.innerHTML = `
         <div class="cmp-intel-head">
           <div>
-            <h3>Intelligent Comparison Summary &amp; Decision Analysis</h3>
-            <p class="muted">Generated strictly from verified Admission-360 facts — highlighting real differences, missing data, and verification steps without declaring a blind winner.</p>
+            <h3>Side-by-Side Breakdown</h3>
+            <p class="muted">Built from verified Admission-360 data so you can spot real fee gaps, missing disclosures, and what to double-check.</p>
           </div>
         </div>
 
@@ -976,7 +976,7 @@
           </div>
           <div class="cmp-callout">
             <h4>Key Structural Differences</h4>
-            <ul>${(keyDiffs.length ? keyDiffs : ['All selected institutions sit within the same academic track and fee basis — focus on branch specialization, accepted cutoffs, and NIRF outcomes.']).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+            <ul>${(keyDiffs.length ? keyDiffs : ['All selected institutions sit within the same academic track and fee basis. Focus on branch specialization, accepted cutoffs, and NIRF outcomes.']).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
           </div>
         </div>
 
@@ -984,16 +984,16 @@
 
         ${suitedBadges.length ? `
           <div class="cmp-suited-box">
-            <h4>Best Suited For (Evidence-Supported Context Only)</h4>
+            <h4>Quick Fit Check</h4>
             <div class="cmp-suited-list">
-              ${suitedBadges.map(b => `<div class="cmp-suited-item"><span class="badge badge-sage">${esc(b.label)}</span> <strong>${esc(b.text)}</strong> <small class="muted">— ${esc(b.why)}</small></div>`).join('')}
+              ${suitedBadges.map(b => `<div class="cmp-suited-item"><span class="badge badge-sage">${esc(b.label)}</span> <strong>${esc(b.text)}</strong> <small class="muted">(${esc(b.why)})</small></div>`).join('')}
             </div>
           </div>
         ` : ''}
 
         <div class="cmp-callout-grid" style="margin-top:16px">
           <div class="cmp-callout cmp-help-box">
-            <h4>Help Me Choose (Based on Your Priority)</h4>
+            <h4>Still torn? Pick what matters most</h4>
             <div class="cmp-priority-pills">
               ${[
                 ['balanced', 'Balanced View'],

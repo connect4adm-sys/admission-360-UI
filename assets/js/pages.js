@@ -45,10 +45,6 @@
     return hay.includes(f);
   }
 
-  function normalizePhoneDigits(val) {
-    return String(val || '').replace(/[^\d]/g, '');
-  }
-
   function renderCollegeCard(c, isChecked, showCompare) {
     const detailUrl = collegeDetailHref(c);
     const colImg = /^https?:\/\//i.test(c.img || '') ? c.img : `${BASE}${c.img}`;
@@ -265,7 +261,7 @@
         targetLabel = `Filter Colleges in ${city}`;
       }
       const summary = [ex !== 'Select exam' ? ex : '', sc, course !== 'Select course' ? course : '', city !== 'Select location' ? city : ''].filter(Boolean).join(' · ');
-      note.innerHTML = `Guidance route ready${summary ? ` for <strong>${summary}</strong>` : ''}: <a href="${targetHref}" style="color:#fff;text-decoration:underline;font-weight:700">${targetLabel} →</a> or <button type="button" data-open-consult data-consult-topic="${ex !== 'Select exam' ? ex : course}" data-consult-note="${summary}" style="color:#A8C4EC;text-decoration:underline;font-weight:700">request a manual counsellor shortlist</button>.`;
+      note.innerHTML = `Sorted${summary ? ` for <strong>${summary}</strong>` : ''}: jump straight to <a href="${targetHref}" style="color:#fff;text-decoration:underline;font-weight:700">${targetLabel} →</a> or <button type="button" data-open-consult data-consult-topic="${ex !== 'Select exam' ? ex : course}" data-consult-note="${summary}" style="color:#A8C4EC;text-decoration:underline;font-weight:700">get a real counsellor to sanity-check your list</button>.`;
       window.A360_TRACK?.('pathway_helper_submit', { exam: ex, course, city });
     });
 
@@ -341,7 +337,7 @@
       const emailEl = form.querySelector('input[type="email"]');
       const statusEl = document.getElementById('newsletterStatus');
       if (!emailEl || !/^\S+@\S+\.\S+$/.test(emailEl.value.trim())) {
-        window.showToast('Please enter a valid email address.');
+        window.showToast('Drop a valid email address so we can send updates.');
         return;
       }
       await window.A360_SUBMIT_LEAD?.({

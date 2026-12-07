@@ -35,6 +35,13 @@ function getIcon(name) {
   return ICONS[name] || ICONS.book;
 }
 
+function pickVariant(key, arr) {
+  let h = 0;
+  const s = String(key || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return arr[h % arr.length];
+}
+
 function renderProgrammeCardHtml(p, base = '') {
   const detailMap = {
     btech: 'courses/btech/',
@@ -212,7 +219,7 @@ function buildRootPages() {
       { name: 'Colleges in India', href: 'colleges.html', url: '/colleges.html' }
     ],
     h1: 'Colleges & Universities in India: Fees, Exams & Approvals',
-    heroLead: 'Filter institutions by city, stream, degree level, ownership type, and annual tuition — then compare up to 3 colleges side by side.',
+    heroLead: 'Filter colleges by city, stream, degree level, ownership, and annual tuition, then stack up to 3 options side by side.',
     heroPills: `<span class="ph-pill"><strong>${DATA.colleges.length}</strong> Curated Institutions</span><span class="ph-pill"><strong>Annual Tuition</strong> Standardized</span><a href="compare-colleges/" class="ph-pill">3-College Compare &amp; Cost Tool →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -453,8 +460,8 @@ function buildRootPages() {
       { name: 'Home', href: 'index.html', url: '/index.html' },
       { name: 'Admissions & Counselling', href: 'admissions.html', url: '/admissions.html' }
     ],
-    h1: 'Admission Counselling Services & Transparent Fee Guide',
-    heroLead: 'Practical counselling support for Central/State portals, private university applications, and full-cycle shortlisting — without fake seat guarantees.',
+    h1: 'Admission Counselling Services & Fee Guide',
+    heroLead: 'Practical support for Central/State portals, private college applications, and shortlisting. Zero fake seat promises.',
     heroPills: `<a href="engineering-counselling/" class="ph-pill">Engineering Track →</a><a href="private-medical-college-fees/" class="ph-pill">Medical Track →</a><a href="mba-admission-guidance/" class="ph-pill">MBA Track →</a><a href="cuet-ug-counselling/" class="ph-pill">CUET UG →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -548,7 +555,7 @@ function buildRootPages() {
       { name: 'Student Reviews', href: 'reviews.html', url: '/reviews.html' }
     ],
     h1: 'Student Experiences & Moderated Counselling Feedback',
-    heroLead: 'Read feedback from students who navigated admissions, fee comparisons, and document verification — plus share your own campus experience.',
+    heroLead: 'Honest feedback from students who actually went through admissions, fee checks, and document rounds, plus share your own take.',
     heroPills: `<span class="ph-pill">Zero Fake Star Rich Snippets</span><a href="about.html" class="ph-pill">Editorial Transparency →</a><a href="admissions.html" class="ph-pill">Counselling Scope →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -660,7 +667,7 @@ function buildRootPages() {
       { name: 'Blog & Guides', href: 'blog.html', url: '/blog.html' }
     ],
     h1: 'Admission Guides, Counselling Strategy & Cutoff Explainers',
-    heroLead: 'Searchable long-form guides authored for Indian students and parents — every article links directly to official statutory portals.',
+    heroLead: 'No-fluff admission guides for Indian students and parents. Every breakdown links straight back to official portals.',
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
         <h2>Start Here by Admission Stage</h2>
@@ -746,7 +753,7 @@ function buildRootPages() {
       { name: 'Application Forms Directory', href: 'live-forms.html', url: '/live-forms.html' }
     ],
     h1: 'University Admission Forms Directory (With Official Portal Links)',
-    heroLead: 'Review eligibility highlights and indicative application fees across 27 Indian institutions — always submit forms directly via official university websites.',
+    heroLead: 'Scan eligibility highlights and indicative form fees across 27 Indian colleges, and apply directly on official portals.',
     heroPills: `<a href="blog/college-application-forms-deadlines-guide/" class="ph-pill">Smart 3-Form Strategy →</a><a href="blog/avoid-admission-counselling-scams-india/" class="ph-pill">Payment Safety Rules →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -784,7 +791,7 @@ function buildRootPages() {
       { name: 'Online Degrees', href: 'online-degrees.html', url: '/online-degrees.html' }
     ],
     h1: 'Online Degrees in India: MBA, BBA, BCA & MCA Comparison',
-    heroLead: 'For graduates and working professionals — evaluate indicative fees, online proctored exam formats, DEB-ID verification, and Online vs ODL rules.',
+    heroLead: 'For graduates and working pros: compare fees, proctored exam rules, DEB-ID checks, and Online vs ODL recognition.',
     heroPills: `<a href="https://deb.ugc.ac.in/" target="_blank" rel="noopener noreferrer" class="ph-pill">Verify on UGC-DEB Portal ↗</a><a href="mba-admission-guidance/" class="ph-pill">Compare Full-Time vs Online MBA →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -821,7 +828,7 @@ function buildRootPages() {
       { name: 'About Us', href: 'about.html', url: '/about.html' }
     ],
     h1: 'About Admission-360: Student-First Educational Guidance',
-    heroLead: 'Helping Indian students and parents make informed, budget-clear admission choices backed by official portal sources and transparent disclosures.',
+    heroLead: 'Helping Indian students and families make budget-clear college calls backed by official portal data and clear disclosures.',
     heroPills: `<a href="reviews.html" class="ph-pill">Student Reviews →</a><a href="legal.html" class="ph-pill">Policies &amp; Refund Rules →</a><a href="contact.html" class="ph-pill">Contact Noida HQ →</a>`,
     mainHtml: `<section class="section"><div class="container">
       <div class="aeo-box">
@@ -864,7 +871,7 @@ function buildRootPages() {
       { name: 'Contact Us', href: 'contact.html', url: '/contact.html' }
     ],
     h1: 'Contact Admission-360 Counselling Desk & Noida Head Office',
-    heroLead: 'Speak directly on phone or WhatsApp for honest shortlisting help, fee breakdowns, and counselling portal timelines.',
+    heroLead: 'Call or WhatsApp our Noida desk directly for a straight shortlist check, fee math, and portal deadline dates.',
     mainHtml: `<section class="section"><div class="container">
       <div class="enquiry-band">
         <div class="enquiry-copy">
@@ -1022,7 +1029,11 @@ function buildCleanSubpages() {
           <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;color:var(--sapphire-deep)">Things to Verify Before Paying Any Seat Deposit</h3>
           <ul style="margin:0 0 18px 18px;line-height:1.7;font-size:.9rem;color:var(--midnight)">${p.verificationChecks.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn btn-primary" data-open-consult data-consult-topic="${esc(c.stream)}" data-consult-note="Enquiry for ${esc(c.name)}">Book 1-on-1 Guidance for ${esc(c.short)}</button>
+            <button class="btn btn-primary" data-open-consult data-consult-topic="${esc(c.stream)}" data-consult-note="Enquiry for ${esc(c.name)}">${esc(pickVariant(slug, [
+              `Sort out ${c.short} with our desk`,
+              `Check if ${c.short} fits your rank`,
+              `Ask a counsellor about ${c.short}`
+            ]))}</button>
             <button type="button" class="btn btn-secondary" data-compare-toggle="${esc(c.id)}">+ Add to Compare</button>
             <a href="../../compare-colleges/?ids=${esc(compareIds)}" class="btn btn-secondary">Compare Peers Side by Side →</a>
             <a href="https://www.nirfindia.org/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Verify on NIRF ↗</a>
@@ -1229,8 +1240,16 @@ function buildCleanSubpages() {
         </div>
 
         <div class="cta-banner" style="margin-bottom:36px">
-          <div><h2>Compare Peer Destinations Alongside ${esc(sa.name)}</h2><p>Explore sibling guides (${sa.peers.map(p => `<a href="../${esc(p)}/" style="color:var(--sky);text-decoration:underline">${esc(p.toUpperCase())}</a>`).join(' · ')}) or review all <a href="../../study-abroad.html" style="color:var(--sky);text-decoration:underline">30 Country Guides →</a></p></div>
-          <button type="button" class="btn btn-primary" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Shortlist ${esc(sa.name)}">Request ${esc(sa.name)} Consultation</button>
+          <div><h2>${esc(pickVariant(sa.slug, [
+            `Stacking up other countries next to ${sa.name}?`,
+            `Not locked on ${sa.name} yet? Compare peers.`,
+            `Weighing ${sa.name} against nearby intakes?`
+          ]))}</h2><p>Check out sibling guides (${sa.peers.map(p => `<a href="../${esc(p)}/" style="color:var(--sky);text-decoration:underline">${esc(p.toUpperCase())}</a>`).join(' · ')}) or browse all <a href="../../study-abroad.html" style="color:var(--sky);text-decoration:underline">30 Country Guides →</a></p></div>
+          <button type="button" class="btn btn-primary" data-open-consult data-consult-topic="Study Abroad" data-consult-note="Shortlist ${esc(sa.name)}">${esc(pickVariant(sa.slug + '_btn', [
+            `Sanity-check ${sa.name} plan`,
+            `Chat about ${sa.name} intakes`,
+            `Compare ${sa.name} budgets`
+          ]))}</button>
         </div>
 
         <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px">Study in ${esc(sa.name)} FAQs</h2>
@@ -1278,9 +1297,17 @@ function buildCleanSubpages() {
             ${b.toc.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join('')}
           </div>
           <div class="compare-shell">
-            <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px">Need Personalised Help?</h3>
-            <p style="font-size:.84rem;color:var(--muted);line-height:1.55;margin-bottom:14px">Speak with an Admission-360 counsellor for shortlist clarity, fee comparisons, and choice filling.</p>
-            <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-note="Guide: ${esc(b.slug)}">Book 1-on-1 Session</button>
+            ${(() => {
+              const card = pickVariant(b.slug, [
+                { h: 'Stuck mid-read?', p: 'Get a 15-min shortlist check, fee math breakdown, and realistic backups from our desk.', b: 'Get a Free Shortlist Call' },
+                { h: 'Want a second opinion?', p: 'Talk to our Noida counsellors for cutoff reality checks and choice-filling order help.', b: 'Chat With a Counsellor' },
+                { h: 'Too many conflicting numbers?', p: 'Let us compare your exam score, budget, and total fees side by side on a quick call.', b: 'Sort My Options Free' },
+                { h: 'Still unsure what fits your score?', p: 'Skip the guesswork. Our team walks you through fees, forms, and safe backup colleges.', b: 'Book 1-on-1 Sanity Check' }
+              ]);
+              return `<h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px">${esc(card.h)}</h3>
+            <p style="font-size:.84rem;color:var(--muted);line-height:1.55;margin-bottom:14px">${esc(card.p)}</p>
+            <button class="btn btn-primary btn-sm btn-block" data-open-consult data-consult-note="Guide: ${esc(b.slug)}">${esc(card.b)}</button>`;
+            })()}
             <a href="${esc(DATA.brand.whatsappHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm btn-block" style="margin-top:8px">${ICONS.wa} Ask on WhatsApp</a>
           </div>
         </aside>
@@ -1324,8 +1351,8 @@ function buildInfraFiles() {
     title: 'Page Not Found (404) | Admission-360',
     description: 'The page you are looking for moved or does not exist. Explore colleges, courses, entrance exams, and NEET/JoSAA counselling on Admission-360.',
     breadcrumbs: [{ name: 'Home', href: '/index.html', url: '/index.html' }, { name: '404 Not Found', href: '/404.html', url: '/404.html' }],
-    h1: 'We Could Not Find That Page (404)',
-    heroLead: 'The URL may have moved during our site upgrade, or it was typed incorrectly. Jump directly to our verified directories below.',
+    h1: 'Wrong Turn — Page Not Found (404)',
+    heroLead: 'Looks like that link moved or had a typo. No stress, jump straight back into the verified directories below.',
     mainHtml: `<section class="section"><div class="container">
       <div class="portal-grid">
         <div class="portal-card"><strong>Homepage</strong><span>Return to Admission-360 search &amp; overview</span><a href="/index.html">Go to Homepage →</a></div>

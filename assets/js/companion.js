@@ -946,12 +946,20 @@
     `;
   }
 
+  const SPEECH_BUBBLE_PROMPTS = [
+    'Too many tabs open? Ping Ollie.',
+    "Hey, I'm Ollie. Tired of college hunting? Let's sort it.",
+    'Confused by fees or cutoffs? Ask Ollie.',
+    "Hey! I'm Ollie. Drop your score, we'll narrow it down."
+  ];
+
   function mountWidget() {
+    const speechStarter = SPEECH_BUBBLE_PROMPTS[Math.floor(Math.random() * SPEECH_BUBBLE_PROMPTS.length)];
     const root = document.createElement('div');
     root.innerHTML = `
       <div class="a360-companion" id="a360CompanionRoot" data-ollie-state="idle" aria-label="Ollie Student Companion">
         <div class="a360-speech" id="a360SpeechBubble">
-          <button type="button" class="a360-speech-trigger" id="a360SpeechOpen">Hi, I'm Ollie — I know you're tired of searching? Let's chat.</button>
+          <button type="button" class="a360-speech-trigger" id="a360SpeechOpen">${speechStarter}</button>
           <button type="button" class="a360-speech-dismiss" id="a360SpeechClose" aria-label="Minimize Ollie greeting">&times;</button>
         </div>
         <div class="a360-mascot-row">
@@ -999,7 +1007,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           </button>
           <button type="button" class="a360-lang-btn" id="a360LangBtn" title="Switch voice input language">EN/HI</button>
-          <input type="text" id="a360ChatInput" placeholder="Ask Ollie or tap the mic..." autocomplete="off" maxlength="600">
+          <input type="text" id="a360ChatInput" placeholder="Drop your doubt or tap the mic..." autocomplete="off" maxlength="600">
           <button type="submit" class="a360-send-btn">Send</button>
         </form>
 
@@ -1020,8 +1028,8 @@
         </div>
 
         <form class="a360-callback-card" id="a360CallbackForm" hidden>
-          <h4>Connect With an Admission-360 Counsellor</h4>
-          <p>Optional 1-on-1 call with our Noida desk. Shares your consent summary — no automatic booking claim until confirmed (<a href="${BASE}legal.html#privacy" style="color:var(--sapphire-deep);text-decoration:underline">Privacy</a>).</p>
+          <h4>Rather talk to a human?</h4>
+          <p>Optional 1-on-1 call with our Noida desk. Shares only what you approve (<a href="${BASE}legal.html#privacy" style="color:var(--sapphire-deep);text-decoration:underline">Privacy</a>).</p>
           <div class="a360-cb-grid">
             <div class="a360-cb-field"><label for="a360CbName">Your Name</label><input type="text" id="a360CbName" required placeholder="Student or Parent name"></div>
             <div class="a360-cb-field"><label for="a360CbPhone">Contact Number</label><input type="tel" id="a360CbPhone" required placeholder="+91 / 10–15 digits"></div>
@@ -1459,15 +1467,31 @@
       const pageCtx = resolvePageContext(kb);
       renderChips(pageCtx);
       setOllieState('greeting');
-      let greetingText = `Hi, I'm Ollie. Take a breath — you don't have to figure out everything on this website alone.\n\nShare what you're navigating right now in English, Hindi, or Hinglish, or tap the mic to talk.`;
+      const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+      let greetingText = pickOne([
+        `Hey, I'm Ollie. Take a breather, no need to figure out all of this solo.\n\nDrop whatever's stressing you out in English, Hindi, or Hinglish, or just tap the mic.`,
+        `Hi! Ollie here. Swamped with college options?\n\nTell me your stream, rough rank, or budget in English, Hindi, or Hinglish and we'll narrow it down.`
+      ]);
       if (pageCtx.entity?.kind === 'college') {
-        greetingText = `Hi, I'm Ollie. You're checking out ${pageCtx.entity.item.name} — ask me about its fees, accepted exams, or whether it genuinely fits your goals.`;
+        greetingText = pickOne([
+          `Hey, I'm Ollie. Checking out ${pageCtx.entity.item.name}? Ask me the real fee breakdown, accepted exams, or whether it actually matches your rank.`,
+          `Hi! Looking at ${pageCtx.entity.item.name}? Ping me about cutoffs, hostel/total fees, or peer alternatives.`
+        ]);
       } else if (pageCtx.entity?.kind === 'country') {
-        greetingText = `Hi, I'm Ollie. Looking at Study in ${pageCtx.entity.item.name}? We can break down INR costs, visa proof rules, or whether it fits your stream.`;
+        greetingText = pickOne([
+          `Hey, I'm Ollie. Eyeing Study in ${pageCtx.entity.item.name}? We can break down INR living-fund rules, visa proofs, or whether it fits your stream.`,
+          `Hi! Exploring ${pageCtx.entity.item.name}? Ask me about realistic total costs in INR, scholarships, or post-study work rules.`
+        ]);
       } else if (pageCtx.entity?.kind === 'course') {
-        greetingText = `Hi, I'm Ollie. Exploring ${PAGE_LABEL}? Ask me about subject eligibility, real day-to-day study, or backup plans.`;
+        greetingText = pickOne([
+          `Hey, I'm Ollie. Checking out ${PAGE_LABEL}? Ask me subject eligibility, what the syllabus actually feels like, or solid backup plans.`,
+          `Hi! Exploring ${PAGE_LABEL}? Tell me your Class 12 subjects or goal and we'll map out realistic options.`
+        ]);
       } else if (PAGE_KEY === 'exams' || PAGE_KEY === 'neet') {
-        greetingText = `Hi, I'm Ollie. Entrance calendars and rank cutoffs can feel intense — ask about dates, counselling rules, or simply talk through how preparation feels.`;
+        greetingText = pickOne([
+          `Hey, I'm Ollie. Exam dates and rank cutoffs get overwhelming fast. Ask me about schedules, counselling rules, or just talk through where you stand.`,
+          `Hi! Looking at entrance timelines or cutoffs? Drop your exam or score and we'll sort out the next steps together.`
+        ]);
       }
       appendMessage('bot', greetingText, { lang: 'en', emotion: 'neutral', speakAloud: false });
       setTimeout(() => { if (currentState === 'greeting') setOllieState('idle'); }, 2200);
