@@ -531,7 +531,7 @@
       if (phoneDigits.length < 10 || phoneDigits.length > 15) { phoneEl.focus(); window.showToast('Please enter a valid 10–15 digit WhatsApp/mobile number.'); return; }
       const sourceTopic = (sourceInput?.value || document.body?.dataset?.entityLabel || goalEl?.value || 'Direct Enquiry').trim();
       const sourceCategory = consultModal.dataset.sourceCategory || document.body?.dataset?.entityType || 'General Admission';
-      await window.A360_SUBMIT_LEAD?.({
+      const result = await window.A360_SUBMIT_LEAD?.({
         form,
         kind: '1-on-1 Counselling',
         payload: {
@@ -544,6 +544,27 @@
         statusEl,
         submitBtn
       });
+      const bookingUrl = C.zohoBookingUrl || 'https://admission360.zohobookings.in/counseling';
+      const shouldRedirect = Boolean(
+        result && result.reason !== 'spam' && result.reason !== 'duplicate' &&
+        (result.ok || result.mode === 'handoff' || result.mode === 'error_handoff')
+      );
+      if (shouldRedirect && bookingUrl) {
+        if (!result.ok) form?.reset();
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Redirecting to Booking...';
+        }
+        if (statusEl) {
+          statusEl.innerHTML = `<div class="consult-success"><h3>Request Submitted — Redirecting...</h3><p>Taking you to our counselling slot booking page. If you are not redirected automatically, <a href="${bookingUrl}">click here to book your slot</a>.</p></div>`;
+          statusEl.style.display = 'block';
+          statusEl.classList.add('show');
+        }
+        window.showToast?.('Request submitted! Redirecting to counselling booking...');
+        setTimeout(() => {
+          window.location.assign(bookingUrl);
+        }, 450);
+      }
     });
   }
 
