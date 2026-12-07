@@ -35,9 +35,8 @@ export function renderHeader(BASE, page) {
   const waHref = DATA.brand.whatsappHref;
   return `<header class="site-header" id="header">
   <div class="container nav-inner">
-    <a href="${BASE}index.html" class="logo" aria-label="Admission360 home">
-      <img src="${BASE}assets/img/admission-360-logo.jpg" alt="Admission-360 Official Logo" class="logo-img" width="40" height="40" decoding="async" fetchpriority="high">
-      <span>Admission<em>360</em></span>
+    <a href="${BASE}index.html" class="logo logo-brand" aria-label="Admission360 home">
+      <img src="${BASE}assets/img/admission-360-wordmark.png" alt="Admission360 — College, Course, Admission, Career" class="logo-wordmark" width="814" height="155" decoding="async" fetchpriority="high">
     </a>
 
     <nav class="main-nav" aria-label="Primary">

@@ -248,6 +248,20 @@
    color: var(--sapphire)
 }
 
+.logo.logo-brand {
+   gap: 0;
+   padding: 2px 0
+}
+
+.logo-wordmark {
+   display: block;
+   height: 44px;
+   width: auto;
+   max-width: 236px;
+   object-fit: contain;
+   flex-shrink: 0
+}
+
 .main-nav {
    display: flex;
    align-items: center;
@@ -554,6 +568,11 @@
       gap: 10px
    }
 
+   .logo-wordmark {
+      height: 38px;
+      max-width: 204px
+   }
+
    .nav-link {
       padding: 8px 8px;
       font-size: .82rem
@@ -582,6 +601,10 @@
 }
 
 @media(max-width:640px) {
+   .logo-wordmark {
+      height: 36px;
+      max-width: 192px
+   }
 
    .nav-actions .btn span,
    .consult-cta span {
@@ -3254,6 +3277,10 @@ body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
     font-size: .98rem;
     gap: 7px;
   }
+  .logo-wordmark {
+    height: 31px;
+    max-width: 166px;
+  }
   .logo-img {
     width: 32px;
     height: 32px;
@@ -3306,6 +3333,10 @@ body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
     font-size: .82rem;
     gap: 5px;
     min-width: 0;
+  }
+  .logo-wordmark {
+    height: 24px;
+    max-width: 130px;
   }
   .logo-img {
     width: 24px;
