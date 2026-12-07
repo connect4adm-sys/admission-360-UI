@@ -947,10 +947,21 @@
   }
 
   const SPEECH_BUBBLE_PROMPTS = [
-    'Too many tabs open? Ping Ollie.',
-    "Hey, I'm Ollie. Tired of college hunting? Let's sort it.",
-    'Confused by fees or cutoffs? Ask Ollie.',
-    "Hey! I'm Ollie. Drop your score, we'll narrow it down."
+    "Hii, I'm Ollie AI. Tired of searching? Let's find your answer.",
+    "Still confused about what to do after 12th? Talk to me.",
+    "Can't decide between two courses? I'll help you choose.",
+    "Searching for a college that fits your budget? Let's find one.",
+    "Don't know which exam to prepare for? I've got answers.",
+    "Worried your marks won't get you a good college? Let's explore.",
+    "Confused about eligibility? Tell me your qualifications.",
+    "Looking for a college without an entrance exam? Let's check.",
+    "Can't figure out which college is actually worth it? Ask me.",
+    "Scholarship kaise milegi? Let's find out.",
+    "Got a dream course but don't know where to start?",
+    "Too many options, but no clear direction? Let's talk.",
+    "Not sure if your chosen college is genuine? Let's check.",
+    "Your rank, your budget, your options. Let's figure it out.",
+    "Admission deadlines confusing you? Let's sort them out."
   ];
 
   function mountWidget() {
