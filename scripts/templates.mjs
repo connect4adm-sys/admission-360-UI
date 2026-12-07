@@ -36,7 +36,7 @@ export function renderHeader(BASE, page) {
   return `<header class="site-header" id="header">
   <div class="container nav-inner">
     <a href="${BASE}index.html" class="logo logo-brand" aria-label="Admission360 home">
-      <img src="${BASE}assets/img/admission-360-wordmark.png" alt="Admission360 — College, Course, Admission, Career" class="logo-wordmark" width="814" height="155" decoding="async" fetchpriority="high">
+      <img src="${BASE}assets/img/admission-360-wordmark.png" alt="Admission360 — College, Course, Admission, Career" class="logo-wordmark" width="880" height="213" decoding="async" fetchpriority="high">
     </a>
 
     <nav class="main-nav" aria-label="Primary">

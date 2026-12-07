@@ -255,9 +255,9 @@
 
 .logo-wordmark {
    display: block;
-   height: 44px;
+   height: 48px;
    width: auto;
-   max-width: 236px;
+   max-width: 230px;
    object-fit: contain;
    flex-shrink: 0
 }
@@ -569,8 +569,8 @@
    }
 
    .logo-wordmark {
-      height: 38px;
-      max-width: 204px
+      height: 42px;
+      max-width: 200px
    }
 
    .nav-link {
@@ -602,8 +602,8 @@
 
 @media(max-width:640px) {
    .logo-wordmark {
-      height: 36px;
-      max-width: 192px
+      height: 38px;
+      max-width: 185px
    }
 
    .nav-actions .btn span,
@@ -3278,8 +3278,8 @@ body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
     gap: 7px;
   }
   .logo-wordmark {
-    height: 31px;
-    max-width: 166px;
+    height: 33px;
+    max-width: 160px;
   }
   .logo-img {
     width: 32px;
@@ -3335,8 +3335,8 @@ body:has(#a360CompareDock:not([hidden])) .toast{bottom:154px}
     min-width: 0;
   }
   .logo-wordmark {
-    height: 24px;
-    max-width: 130px;
+    height: 26px;
+    max-width: 126px;
   }
   .logo-img {
     width: 24px;
