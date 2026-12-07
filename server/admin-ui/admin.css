@@ -173,9 +173,32 @@ table.adm-table tr.clickable:hover{background:var(--sapphire-soft);cursor:pointe
 
 /* Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:200}
-.modal-card{width:min(760px,100%);max-height:88dvh;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
-.modal-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-card{width:min(860px,100%);max-height:90dvh;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.modal-card.wide{width:min(1040px,100%)}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .modal-body{padding:18px;overflow-y:auto}
+
+/* Centralized Education Platform & 22-Module Extensions */
+.nav-group-lbl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6E82A0;padding:12px 10px 4px}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-role-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#EEF3FA;border:1px solid var(--border);font-size:11px;font-weight:700;color:#123}
+.bulk-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;margin-bottom:12px}
+.tab-strip{display:flex;gap:6px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab-strip button{border:1px solid var(--border);background:var(--surface-alt);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.tab-strip button.active{background:#0474C4;border-color:#0474C4;color:#fff}
+.rel-chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rel-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#F1F5F9;border:1px solid var(--border);font-size:12px}
+.rel-chip button{border:none;background:none;color:#DC2626;font-weight:800;cursor:pointer;font-size:14px;line-height:1}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.media-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.media-card img{width:100%;height:120px;object-fit:cover;background:#F1F5F9}
+.media-card-body{padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prog-track{width:100%;height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0474C4,#2563EB);transition:width .2s}
+.badge-warn{background:#FEF3C7;color:#92400E}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-blue{background:#DBEAFE;color:#1E40AF}
+.diff-pre{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-size:11px;overflow:auto;max-height:260px}
 
 @media(max-width:1024px){
   .app-shell{grid-template-columns:1fr}

@@ -34,11 +34,27 @@
     locations: 'Geographical Location Analytics',
     sources: 'Traffic Sources & Attribution',
     leads: 'Leads Management CRM',
-    ollie: 'Ollie Privacy-First Intelligence',
-    blogs: 'Blog Management CMS',
-    footer: 'Footer Management',
+    ollie: 'Ollie Knowledge & Privacy-First Insights',
+    blogs: 'Blog & Content CMS',
+    footer: 'Footer, Header & URL Redirects',
     tracking: 'Tracking Configuration',
-    settings: 'Admin Security & Settings'
+    settings: 'Admin Security & Sessions',
+    colleges: 'Colleges Management',
+    universities: 'Universities Management',
+    courses: 'Courses & Programmes',
+    exams: 'Examinations & Schedules',
+    admissions: 'Admissions & Eligibility Cycles',
+    'fees-scholarships': 'Fees & Scholarships',
+    careers: 'Career Information',
+    taxonomies: 'Categories, Streams & Taxonomies',
+    'website-pages': 'Website Pages & Sections CMS',
+    media: 'Central Media Library',
+    'site-settings': 'Global Website Settings',
+    'import-export': 'Bulk Data Import & Export (10,000+)',
+    quality: 'Data Quality & Missing Info',
+    users: 'Admin Users & Role Permissions',
+    'audit-logs': 'Audit Trail & Governance',
+    'system-health': 'System Health, Sync & Backups'
   };
 
   function esc(s) {
@@ -105,6 +121,11 @@
     authScreen.hidden = true;
     appShell.hidden = false;
     rotateBanner.hidden = !me?.passwordMustRotate;
+    const badge = document.getElementById('topbarUserBadge');
+    if (badge && me?.username) {
+      badge.textContent = `${me.username} · ${me.roleLabel || me.role || 'super_admin'}`;
+    }
+    window.A360_ADMIN_CTX = { api, esc, fmtTime, fmtDur, openModal, closeModal, me, loadView };
     startLiveStream();
     loadView(activeView);
   }
@@ -259,18 +280,25 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
     document.querySelectorAll('.view-pane').forEach(p => { p.hidden = p.dataset.pane !== view; });
 
-    if (view === 'overview') await loadOverview();
+    if (view === 'overview') {
+      await Promise.allSettled([loadOverview(), window.A360_EDU_ADMIN?.loadPlatformOverview?.()]);
+    }
     else if (view === 'live') renderLiveView(await api('/api/admin/live'));
     else if (view === 'analytics') await loadAnalytics();
     else if (view === 'pages') await loadPagesAndSections();
     else if (view === 'locations') await loadLocations();
     else if (view === 'sources') await loadAcquisition();
     else if (view === 'leads') await loadLeads();
-    else if (view === 'ollie') await loadOllieIntelligence();
+    else if (view === 'ollie') {
+      await Promise.allSettled([loadOllieIntelligence(), window.A360_EDU_ADMIN?.loadOllieKbBanner?.()]);
+    }
     else if (view === 'blogs') await loadBlogs();
-    else if (view === 'footer') await loadFooter();
+    else if (view === 'footer') {
+      await Promise.allSettled([loadFooter(), window.A360_EDU_ADMIN?.loadRedirectsPanel?.()]);
+    }
     else if (view === 'tracking') await loadTrackingSettings();
     else if (view === 'settings') await loadAdminSettings();
+    else if (window.A360_EDU_ADMIN?.loadModule) await window.A360_EDU_ADMIN.loadModule(view);
   }
 
   function syncRangeBadge(range) {
@@ -1297,6 +1325,23 @@
     loadView(activeView);
   });
 
+  document.getElementById('globalPublishSyncBtn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('globalPublishSyncBtn');
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Syncing Website...';
+    try {
+      const res = await api('/api/admin/publish/sync', { method: 'POST', body: '{}' });
+      alert(`Website synchronized cleanly in ${res.durationMs}ms! Published: ${res.summary?.publishedColleges || 0} colleges, ${res.summary?.publishedCourses || 0} courses, ${res.summary?.publishedExams || 0} exams.`);
+      if (activeView === 'overview' || activeView === 'system-health') loadView(activeView);
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+
   document.getElementById('loginForm')?.addEventListener('submit', async e => {
     e.preventDefault();
     const errEl = document.getElementById('loginError');
@@ -1304,10 +1349,14 @@
     try {
       const res = await api('/api/admin/auth/login', {
         method: 'POST',
-        body: JSON.stringify({ password: document.getElementById('loginPassword').value })
+        body: JSON.stringify({
+          username: document.getElementById('loginUsername')?.value?.trim() || '',
+          password: document.getElementById('loginPassword').value
+        })
       });
       e.target.reset();
-      showApp(res);
+      const me = await api('/api/admin/auth/me').catch(() => res);
+      showApp(me);
     } catch (err) {
       errEl.textContent = err.message;
       errEl.hidden = false;

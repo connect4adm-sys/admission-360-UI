@@ -16,6 +16,10 @@
       <p class="auth-sub">Enter the administrator password to access analytics, live visitors, leads, blog CMS, and footer controls.</p>
       <form id="loginForm" class="auth-form">
         <div class="field">
+          <label for="loginUsername">Username <small style="font-weight:500;color:#64748B">(optional for primary Super Admin)</small></label>
+          <input type="text" id="loginUsername" autocomplete="username" placeholder="superadmin">
+        </div>
+        <div class="field">
           <label for="loginPassword">Administrator Password</label>
           <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Enter admin password">
         </div>
@@ -39,18 +43,45 @@
       </div>
 
       <nav class="side-nav" id="sideNav">
+        <div class="nav-group-lbl">Command Center</div>
         <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="system-health">System Health</button>
+
+        <div class="nav-group-lbl">Education Database</div>
+        <button type="button" class="nav-btn" data-view="colleges">Colleges</button>
+        <button type="button" class="nav-btn" data-view="universities">Universities</button>
+        <button type="button" class="nav-btn" data-view="courses">Courses &amp; Programmes</button>
+        <button type="button" class="nav-btn" data-view="exams">Examinations</button>
+        <button type="button" class="nav-btn" data-view="admissions">Admissions</button>
+        <button type="button" class="nav-btn" data-view="fees-scholarships">Fees &amp; Scholarships</button>
+        <button type="button" class="nav-btn" data-view="careers">Career Information</button>
+        <button type="button" class="nav-btn" data-view="taxonomies">Categories &amp; Taxonomy</button>
+
+        <div class="nav-group-lbl">Content &amp; Website</div>
+        <button type="button" class="nav-btn" data-view="blogs">Blog &amp; Content</button>
+        <button type="button" class="nav-btn" data-view="website-pages">Website Pages</button>
+        <button type="button" class="nav-btn" data-view="media">Media Library</button>
+        <button type="button" class="nav-btn" data-view="footer">Footer &amp; Navigation</button>
+        <button type="button" class="nav-btn" data-view="site-settings">Website Settings</button>
+
+        <div class="nav-group-lbl">Data Operations</div>
+        <button type="button" class="nav-btn" data-view="import-export">Data Import &amp; Export</button>
+        <button type="button" class="nav-btn" data-view="quality">Data Quality</button>
+
+        <div class="nav-group-lbl">Ollie &amp; Growth</div>
+        <button type="button" class="nav-btn" data-view="ollie">Ollie Knowledge &amp; Insights</button>
         <button type="button" class="nav-btn" data-view="live">Live Visitors <span class="live-pill" id="sideLiveBadge">0</span></button>
         <button type="button" class="nav-btn" data-view="analytics">Analytics</button>
-        <button type="button" class="nav-btn" data-view="pages">Pages &amp; Sections</button>
+        <button type="button" class="nav-btn" data-view="pages">Pages Engagement</button>
         <button type="button" class="nav-btn" data-view="locations">Locations</button>
         <button type="button" class="nav-btn" data-view="sources">Traffic Sources</button>
         <button type="button" class="nav-btn" data-view="leads">Leads CRM</button>
-        <button type="button" class="nav-btn" data-view="ollie">Ollie Intelligence</button>
-        <button type="button" class="nav-btn" data-view="blogs">Blog Management</button>
-        <button type="button" class="nav-btn" data-view="footer">Footer Management</button>
+
+        <div class="nav-group-lbl">Governance</div>
+        <button type="button" class="nav-btn" data-view="users">Admin Users &amp; RBAC</button>
+        <button type="button" class="nav-btn" data-view="audit-logs">Audit Logs</button>
         <button type="button" class="nav-btn" data-view="tracking">Tracking Config</button>
-        <button type="button" class="nav-btn" data-view="settings">Admin Settings</button>
+        <button type="button" class="nav-btn" data-view="settings">Admin Security</button>
       </nav>
 
       <div class="side-footer">
@@ -87,6 +118,10 @@
           </div>
           <span class="tz-chip" id="activeRangeChip">Asia/Kolkata</span>
         </div>
+        <div class="topbar-actions">
+          <span class="user-role-pill" id="topbarUserBadge">superadmin</span>
+          <button type="button" class="btn btn-primary btn-sm" id="globalPublishSyncBtn">Publish &amp; Sync Website</button>
+        </div>
       </header>
 
       <div class="rotate-banner" id="rotateBanner" hidden>
@@ -97,6 +132,7 @@
       <section class="content-area" id="contentArea">
         <!-- 1. OVERVIEW -->
         <div class="view-pane" data-pane="overview">
+          <div id="platformOverviewStrip" style="margin-bottom:18px"></div>
           <div class="kpi-grid" id="overviewKpis"></div>
           <div class="grid-2">
             <article class="panel">
@@ -221,6 +257,7 @@
 
         <!-- 7B. OLLIE PRIVACY-FIRST CONVERSATION INTELLIGENCE -->
         <div class="view-pane" data-pane="ollie" hidden>
+          <div id="ollieKbStatusBar" style="margin-bottom:14px"></div>
           <div class="info-banner ollie-privacy-banner" id="olliePrivacyBanner">
             Privacy-First Guarantee: Zero raw conversations, chat messages, or voice transcripts are stored or recoverable. Displays aggregated high-confidence educational signals only.
           </div>
@@ -480,6 +517,7 @@
               <div class="table-wrap" id="ftVersionsTable"></div>
             </article>
           </div>
+          <div id="footerRedirectsMount" style="margin-top:16px"></div>
         </div>
 
         <!-- 10. TRACKING CONFIGURATION -->
@@ -532,6 +570,23 @@
             </article>
           </div>
         </div>
+        <!-- CENTRALIZED EDUCATION & PLATFORM MODULE PANES -->
+        <div class="view-pane" data-pane="colleges" hidden><div id="pane_colleges"></div></div>
+        <div class="view-pane" data-pane="universities" hidden><div id="pane_universities"></div></div>
+        <div class="view-pane" data-pane="courses" hidden><div id="pane_courses"></div></div>
+        <div class="view-pane" data-pane="exams" hidden><div id="pane_exams"></div></div>
+        <div class="view-pane" data-pane="admissions" hidden><div id="pane_admissions"></div></div>
+        <div class="view-pane" data-pane="fees-scholarships" hidden><div id="pane_fees_scholarships"></div></div>
+        <div class="view-pane" data-pane="careers" hidden><div id="pane_careers"></div></div>
+        <div class="view-pane" data-pane="taxonomies" hidden><div id="pane_taxonomies"></div></div>
+        <div class="view-pane" data-pane="website-pages" hidden><div id="pane_website_pages"></div></div>
+        <div class="view-pane" data-pane="media" hidden><div id="pane_media"></div></div>
+        <div class="view-pane" data-pane="site-settings" hidden><div id="pane_site_settings"></div></div>
+        <div class="view-pane" data-pane="import-export" hidden><div id="pane_import_export"></div></div>
+        <div class="view-pane" data-pane="quality" hidden><div id="pane_quality"></div></div>
+        <div class="view-pane" data-pane="users" hidden><div id="pane_users"></div></div>
+        <div class="view-pane" data-pane="audit-logs" hidden><div id="pane_audit_logs"></div></div>
+        <div class="view-pane" data-pane="system-health" hidden><div id="pane_system_health"></div></div>
       </section>
     </div>
   </div>
@@ -547,6 +602,7 @@
     </div>
   </div>
 
+  <script src="__ADMIN_PREFIX__/assets/edu-admin.js" defer></script>
   <script src="__ADMIN_PREFIX__/assets/admin.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-07T10:24:27.555Z",
+  "settings": {
+    "brand": {
+      "websiteName": "Admission-360",
+      "tagline": "COLLEGE • COURSE • ADMISSION • CAREER",
+      "navbarLogo": "assets/img/admission-360-wordmark.png",
+      "footerLogo": "assets/img/admission-360-logo.jpg",
+      "favicon": "assets/img/admission-360-logo.jpg"
+    },
+    "contact": {
+      "phone": "+91 7500803666",
+      "phoneHref": "tel:+917500803666",
+      "email": "hello@admission-360.com",
+      "whatsappNumber": "917500803666",
+      "whatsappDefaultText": "Hi Admission-360, I visited your website and need admission & counselling guidance.",
+      "hqAddress": "C-240, Golden I - Techzone IV, Noida Extension, Uttar Pradesh - 201306",
+      "zohoBookingUrl": "https://admission360.zohobookings.in/counseling"
+    },
+    "seo_defaults": {
+      "defaultSeoTitle": "Admission-360 — Transparent College & Admission Guidance for India",
+      "defaultMetaDescription": "Evaluate Indian and study-abroad colleges, courses, entrance exams, NIRF rankings, annual vs total fees, and official counselling portals.",
+      "defaultOgImage": "assets/img/og-admission-360.jpg",
+      "canonicalBaseUrl": "https://www.admission-360.com"
+    },
+    "announcements": {
+      "enabled": false,
+      "text": "",
+      "ctaLabel": "Book Free Call",
+      "ctaAction": "consult"
+    },
+    "features": {
+      "enableCompare": true,
+      "enableOllie": true,
+      "enableDynamicDirectory": true,
+      "archiveVisibilityMode": "redirect_or_404"
+    },
+    "header_navigation": {
+      "topLinks": [
+        {
+          "label": "Colleges",
+          "href": "colleges.html"
+        },
+        {
+          "label": "Courses",
+          "href": "courses.html"
+        },
+        {
+          "label": "Exams",
+          "href": "exams.html"
+        },
+        {
+          "label": "Admissions",
+          "href": "admissions.html"
+        },
+        {
+          "label": "Rankings",
+          "href": "rankings.html"
+        },
+        {
+          "label": "Reviews",
+          "href": "reviews.html"
+        },
+        {
+          "label": "Study Abroad",
+          "href": "study-abroad.html"
+        },
+        {
+          "label": "Resources",
+          "href": "resources.html"
+        }
+      ],
+      "primaryCtaLabel": "1-on-1 Counselling"
+    }
+  }
+}

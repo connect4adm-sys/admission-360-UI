@@ -5,6 +5,7 @@ import { URL } from 'node:url';
 import { ENV, ROOT_DIR, SERVER_DIR } from './env.mjs';
 import { getDb } from './db.mjs';
 import {
+  authenticateAdminCredentials,
   applyAdminSecurityHeaders,
   buildSessionCookie,
   changeAdminPassword,
@@ -21,6 +22,68 @@ import {
   SESSION_COOKIE_NAME,
   verifyPassword
 } from './auth.mjs';
+import {
+  createDbBackup,
+  getRolePermissions,
+  hasPermission,
+  listAdminUsers,
+  listAuditLogs,
+  listDbBackups,
+  recordAudit,
+  requirePermission,
+  restoreDbBackup,
+  ROLES,
+  createAdminUser,
+  updateAdminUser
+} from './rbac.mjs';
+import {
+  bulkEntityAction,
+  connectRelation,
+  createRedirectSafe,
+  deleteOrArchiveEntity,
+  disconnectRelation,
+  duplicateEntity,
+  getDataQualityReport,
+  getEntity,
+  getPlatformDashboard,
+  listEntities,
+  listExamVersions,
+  lookupEntities,
+  restoreSavedEntityVersion,
+  saveEntity,
+  saveExamVersion
+} from './edu-crud.mjs';
+import {
+  exportEntitiesData,
+  getBackgroundJob,
+  getJobErrorReportCsv,
+  listBackgroundJobs,
+  previewImport,
+  retryImportJob,
+  runBulkImportSyncOrAsync
+} from './bulk-io.mjs';
+import {
+  deleteMediaAsset,
+  deleteRedirect,
+  getAllSiteSettings,
+  getMediaUsage,
+  getWebsitePage,
+  listMediaAssets,
+  listRedirects,
+  listWebsitePages,
+  restoreWebsitePageVersion,
+  saveSiteSetting,
+  saveWebsitePage,
+  updateMediaMeta,
+  uploadMediaAsset
+} from './media-cms.mjs';
+import {
+  buildDynamicSitemapXml,
+  buildOllieKbFromDb,
+  renderDynamicEntityPage,
+  syncPublishedPlatform
+} from './sync-engine.mjs';
+import { handlePublicCompareFromDb, handlePublicEduRoute } from './public-api.mjs';
 import { extractClientIp, hashIp, resolveIpLocation } from './geo.mjs';
 import {
   getAcquisitionReport,
@@ -121,17 +184,19 @@ function serveStaticFile(res, fullPath, isAdminAsset = false) {
 }
 
 export function createAdminServer() {
-  const db = getDb();
+  getDb();
 
   const scheduler = setInterval(() => {
     try {
-      if (promoteScheduledPosts(db) > 0) syncPublicBlogs(db);
+      const sdb = getDb();
+      if (promoteScheduledPosts(sdb) > 0) syncPublicBlogs(sdb);
     } catch { }
   }, 60000);
   if (scheduler.unref) scheduler.unref();
 
   const server = http.createServer(async (req, res) => {
     try {
+      const db = getDb();
       const urlObj = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
       const pathname = decodeURIComponent(urlObj.pathname);
       const query = Object.fromEntries(urlObj.searchParams.entries());
@@ -177,6 +242,7 @@ export function createAdminServer() {
       }
 
       if (pathname === '/api/public/compare' && method === 'GET') {
+        if (handlePublicCompareFromDb(db, query, res)) return;
         const ds = getCompareDataset();
         if (!ds || !ds.payload) {
           sendJson(res, 503, { ok: false, error: 'Comparison dataset unavailable' });
@@ -231,6 +297,10 @@ export function createAdminServer() {
         return;
       }
 
+      if (pathname.startsWith('/api/public/') && method === 'GET') {
+        if (handlePublicEduRoute(db, pathname, query, res)) return;
+      }
+
       if (pathname === '/api/public/events' && method === 'POST') {
         const body = await readJsonBody(req, 512 * 1024);
         const cfg = db.prepare('SELECT geo_mode FROM admin_config WHERE id = 1').get();
@@ -278,10 +348,12 @@ export function createAdminServer() {
         }
         const body = await readJsonBody(req, 64 * 1024);
         const cfg = db.prepare('SELECT password_hash, password_must_rotate FROM admin_config WHERE id = 1').get();
-        if (!cfg || !verifyPassword(body?.password || '', cfg.password_hash)) {
+        const authRes = authenticateAdminCredentials(db, body?.username || '', body?.password || '');
+        if (!authRes) {
           const fail = recordLoginFailure(db, ipHash);
+          recordAudit(db, { username: body?.username || 'unknown', role: 'anonymous', ip_hash: ipHash }, { action: 'login_failed', entityType: 'auth' });
           sendJson(res, 401, {
-            error: fail.locked ? 'Too many failed attempts. Temporarily locked for 15 minutes.' : 'Invalid password.',
+            error: fail.locked ? 'Too many failed attempts. Temporarily locked for 15 minutes.' : 'Invalid username or password.',
             attempts: fail.attempts,
             locked: fail.locked,
             retryAfterSec: fail.retryAfterSec
@@ -289,9 +361,16 @@ export function createAdminServer() {
           return;
         }
         clearLoginFailures(db, ipHash);
-        const sess = createSession(db, req, ipHash);
+        const sess = createSession(db, req, ipHash, authRes.user);
+        recordAudit(db, { user_id: sess.userId, username: sess.username, role: sess.role, ip_hash: ipHash }, { action: 'login_success', entityType: 'auth' });
         res.setHeader('Set-Cookie', buildSessionCookie(req, sess.rawToken));
-        sendJson(res, 200, { ok: true, passwordMustRotate: Boolean(cfg.password_must_rotate), expiresAt: sess.expiresAt });
+        sendJson(res, 200, {
+          ok: true,
+          username: sess.username,
+          role: sess.role,
+          passwordMustRotate: Boolean(cfg?.password_must_rotate) && sess.username === 'superadmin',
+          expiresAt: sess.expiresAt
+        });
         return;
       }
 
@@ -312,9 +391,15 @@ export function createAdminServer() {
         const tz = cfgRow?.reporting_timezone || 'Asia/Kolkata';
 
         if (pathname === '/api/admin/auth/me' && method === 'GET') {
+          const role = session.role || 'super_admin';
           sendJson(res, 200, {
             authenticated: true,
-            passwordMustRotate: Boolean(cfgRow.password_must_rotate),
+            userId: session.user_id || null,
+            username: session.username || 'superadmin',
+            role,
+            roleLabel: ROLES[role]?.label || role,
+            permissions: getRolePermissions(role),
+            passwordMustRotate: Boolean(cfgRow.password_must_rotate) && (session.username || 'superadmin') === 'superadmin',
             expiresAt: session.expires_at,
             timezone: tz
           });
@@ -323,8 +408,9 @@ export function createAdminServer() {
 
         if (pathname === '/api/admin/auth/password' && method === 'POST') {
           const body = await readJsonBody(req);
-          const out = changeAdminPassword(db, body?.currentPassword || '', body?.newPassword || '', session.token_hash);
+          const out = changeAdminPassword(db, body?.currentPassword || '', body?.newPassword || '', session.token_hash, session.user_id || null);
           if (!out.ok) { sendJson(res, 400, { error: out.error }); return; }
+          recordAudit(db, session, { action: 'password_change', entityType: 'auth' });
           sendJson(res, 200, { ok: true });
           return;
         }
@@ -392,6 +478,7 @@ export function createAdminServer() {
         }
 
         if (pathname === '/api/admin/leads/export' && method === 'GET') {
+          if (!requirePermission(session, res, 'leads:read')) return;
           const range = query.startDate ? { startDate: query.startDate, endDate: query.endDate || query.startDate } : resolveDateRange(query, tz);
           const exp = exportLeads(db, { ...query, startDate: range.startDate, endDate: range.endDate }, query.format || 'csv');
           res.writeHead(200, {
@@ -403,6 +490,7 @@ export function createAdminServer() {
         }
 
         if (pathname === '/api/admin/leads' && method === 'GET') {
+          if (!requirePermission(session, res, 'leads:read')) return;
           const range = query.allDates === '1' ? {} : resolveDateRange(query, tz);
           sendJson(res, 200, listLeads(db, { ...query, startDate: range.startDate, endDate: range.endDate }));
           return;
@@ -412,12 +500,14 @@ export function createAdminServer() {
         if (leadMatch) {
           const id = parseInt(leadMatch[1], 10);
           if (method === 'GET') {
+            if (!requirePermission(session, res, 'leads:read')) return;
             const row = getLead(db, id);
             if (!row) { sendJson(res, 404, { error: 'Lead not found' }); return; }
             sendJson(res, 200, { lead: row });
             return;
           }
           if (method === 'PATCH') {
+            if (!requirePermission(session, res, 'leads:write')) return;
             const body = await readJsonBody(req);
             const row = updateLead(db, id, body);
             if (!row) { sendJson(res, 404, { error: 'Lead not found' }); return; }
@@ -428,27 +518,32 @@ export function createAdminServer() {
 
         /* ----- BLOG CMS APIS ----- */
         if (pathname === '/api/admin/blogs' && method === 'GET') {
+          if (!requirePermission(session, res, 'blogs:read')) return;
           sendJson(res, 200, listPosts(db, query));
           return;
         }
         if (pathname === '/api/admin/blogs' && method === 'POST') {
           const body = await readJsonBody(req, 3 * 1024 * 1024);
+          if (!requirePermission(session, res, body.status === 'published' ? 'blogs:publish' : 'blogs:write')) return;
           const out = savePost(db, body, null);
           sendJson(res, out.ok ? 201 : (out.status || 400), out);
           return;
         }
         if (pathname === '/api/admin/blogs/bulk' && method === 'POST') {
           const body = await readJsonBody(req);
+          if (!requirePermission(session, res, body.status === 'published' ? 'blogs:publish' : 'blogs:write')) return;
           sendJson(res, 200, bulkUpdatePosts(db, body));
           return;
         }
         const blogRevMatch = pathname.match(/^\/api\/admin\/blogs\/(\d+)\/revisions$/);
         if (blogRevMatch && method === 'GET') {
+          if (!requirePermission(session, res, 'blogs:read')) return;
           sendJson(res, 200, { revisions: listRevisions(db, parseInt(blogRevMatch[1], 10)) });
           return;
         }
         const blogRestoreMatch = pathname.match(/^\/api\/admin\/blogs\/(\d+)\/restore\/(\d+)$/);
         if (blogRestoreMatch && method === 'POST') {
+          if (!requirePermission(session, res, 'blogs:write')) return;
           const out = restoreRevision(db, parseInt(blogRestoreMatch[1], 10), parseInt(blogRestoreMatch[2], 10));
           if (!out || !out.ok) { sendJson(res, 404, { error: 'Revision not found' }); return; }
           sendJson(res, 200, out);
@@ -458,6 +553,7 @@ export function createAdminServer() {
         if (blogItemMatch) {
           const id = parseInt(blogItemMatch[1], 10);
           if (method === 'GET') {
+            if (!requirePermission(session, res, 'blogs:read')) return;
             const post = getPost(db, id);
             if (!post) { sendJson(res, 404, { error: 'Article not found' }); return; }
             sendJson(res, 200, { post });
@@ -465,11 +561,14 @@ export function createAdminServer() {
           }
           if (method === 'PUT') {
             const body = await readJsonBody(req, 3 * 1024 * 1024);
+            const perm = body.status === 'published' ? 'blogs:publish' : 'blogs:write';
+            if (!requirePermission(session, res, perm)) return;
             const out = savePost(db, body, id);
             sendJson(res, out.ok ? 200 : (out.status || 400), out);
             return;
           }
           if (method === 'DELETE') {
+            if (!requirePermission(session, res, 'blogs:delete')) return;
             const ok = deletePost(db, id);
             sendJson(res, ok ? 200 : 404, { ok });
             return;
@@ -477,6 +576,7 @@ export function createAdminServer() {
         }
 
         if (pathname === '/api/admin/uploads' && method === 'POST') {
+          if (!requirePermission(session, res, 'media:write')) return;
           const body = await readJsonBody(req, 8 * 1024 * 1024);
           const b64 = String(body?.dataUrl || '').replace(/^data:image\/[a-zA-Z+]+;base64,/, '');
           const buf = Buffer.from(b64, 'base64');
@@ -487,15 +587,18 @@ export function createAdminServer() {
 
         /* ----- FOOTER CMS APIS ----- */
         if (pathname === '/api/admin/footer' && method === 'GET') {
+          if (!requirePermission(session, res, 'footer:read')) return;
           sendJson(res, 200, getFooterState(db));
           return;
         }
         if (pathname === '/api/admin/footer/draft' && method === 'POST') {
+          if (!requirePermission(session, res, 'footer:write')) return;
           const body = await readJsonBody(req);
           sendJson(res, 200, saveFooterDraft(db, body?.config || body, body?.note));
           return;
         }
         if (pathname === '/api/admin/footer/publish' && method === 'POST') {
+          if (!requirePermission(session, res, 'footer:publish')) return;
           const body = await readJsonBody(req);
           sendJson(res, 200, publishFooter(db, body?.config || body, body?.note));
           return;
@@ -503,14 +606,403 @@ export function createAdminServer() {
         const footRestMatch = pathname.match(/^\/api\/admin\/footer\/restore\/(\d+)$/);
         if (footRestMatch && method === 'POST') {
           const body = await readJsonBody(req);
+          if (!requirePermission(session, res, body?.publish ? 'footer:publish' : 'footer:write')) return;
           const out = restoreFooterVersion(db, parseInt(footRestMatch[1], 10), Boolean(body?.publish));
           if (!out) { sendJson(res, 404, { error: 'Footer version not found' }); return; }
           sendJson(res, 200, out);
           return;
         }
 
+        /* ----- CENTRALIZED PLATFORM, EDU CRUD, RELATIONS, JOBS, MEDIA, PAGES, RBAC & SYNC ----- */
+        if (pathname === '/api/admin/platform/dashboard' && method === 'GET') {
+          if (!requirePermission(session, res, 'dashboard:read')) return;
+          sendJson(res, 200, getPlatformDashboard(db));
+          return;
+        }
+        if (pathname === '/api/admin/platform/quality' && method === 'GET') {
+          if (!requirePermission(session, res, 'quality:read')) return;
+          sendJson(res, 200, getDataQualityReport(db, query));
+          return;
+        }
+        if (pathname === '/api/admin/edu/lookup' && method === 'GET') {
+          if (!requirePermission(session, res, 'edu:read')) return;
+          sendJson(res, 200, lookupEntities(db, query));
+          return;
+        }
+        if (pathname === '/api/admin/edu/relations') {
+          if (method === 'POST') {
+            if (!requirePermission(session, res, 'edu:write')) return;
+            const body = await readJsonBody(req);
+            const out = connectRelation(db, body.relationType, body.leftId, body.rightId, body, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+          if (method === 'DELETE') {
+            if (!requirePermission(session, res, 'edu:write')) return;
+            const body = await readJsonBody(req);
+            const out = disconnectRelation(db, body.relationType, body.leftId, body.rightId, body, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+        }
+        const examVerM = pathname.match(/^\/api\/admin\/edu\/exams\/(\d+)\/versions$/);
+        if (examVerM) {
+          const eid = parseInt(examVerM[1], 10);
+          if (method === 'GET') {
+            if (!requirePermission(session, res, 'edu:read')) return;
+            sendJson(res, 200, { versions: listExamVersions(db, eid) });
+            return;
+          }
+          if (method === 'POST') {
+            if (!requirePermission(session, res, 'edu:write')) return;
+            const body = await readJsonBody(req);
+            const out = saveExamVersion(db, eid, body, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+        }
+        const eduBulkM = pathname.match(/^\/api\/admin\/edu\/([a-z]+)\/bulk$/);
+        if (eduBulkM && method === 'POST') {
+          const ent = eduBulkM[1];
+          const body = await readJsonBody(req);
+          const perm = body.action === 'delete' ? 'edu:delete' : (['publish', 'unpublish'].includes(body.action) ? 'edu:publish' : (body.action === 'set_verification' ? 'edu:verify' : 'edu:write'));
+          if (!requirePermission(session, res, perm)) return;
+          const out = bulkEntityAction(db, ent, body, session);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        const eduDupM = pathname.match(/^\/api\/admin\/edu\/([a-z]+)\/(\d+)\/duplicate$/);
+        if (eduDupM && method === 'POST') {
+          if (!requirePermission(session, res, 'edu:write')) return;
+          const out = duplicateEntity(db, eduDupM[1], parseInt(eduDupM[2], 10), session);
+          sendJson(res, out.ok ? 201 : (out.status || 400), out);
+          return;
+        }
+        const eduRestoreM = pathname.match(/^\/api\/admin\/edu\/([a-z]+)\/(\d+)\/restore\/(\d+)$/);
+        if (eduRestoreM && method === 'POST') {
+          if (!requirePermission(session, res, 'edu:write')) return;
+          const out = restoreSavedEntityVersion(db, eduRestoreM[1], parseInt(eduRestoreM[2], 10), parseInt(eduRestoreM[3], 10), session);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        const eduItemM = pathname.match(/^\/api\/admin\/edu\/([a-z]+)\/(\d+)$/);
+        if (eduItemM) {
+          const ent = eduItemM[1];
+          const id = parseInt(eduItemM[2], 10);
+          if (method === 'GET') {
+            if (!requirePermission(session, res, 'edu:read')) return;
+            const item = getEntity(db, ent, id);
+            if (!item) { sendJson(res, 404, { error: 'Record not found' }); return; }
+            sendJson(res, 200, { item });
+            return;
+          }
+          if (method === 'PUT') {
+            const body = await readJsonBody(req, 3 * 1024 * 1024);
+            const perm = body.status === 'published' ? 'edu:publish' : (body.verification_status && !body.name && !body.title ? 'edu:verify' : 'edu:write');
+            const allowed = hasPermission(session.role, perm) || (perm === 'edu:verify' && hasPermission(session.role, 'edu:write'));
+            if (!allowed) { requirePermission(session, res, perm); return; }
+            const out = saveEntity(db, ent, body, id, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+          if (method === 'DELETE') {
+            if (!requirePermission(session, res, 'edu:delete')) return;
+            const out = deleteOrArchiveEntity(db, ent, id, { hardDelete: query.hard === '1' }, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+        }
+        const eduListM = pathname.match(/^\/api\/admin\/edu\/([a-z]+)$/);
+        if (eduListM) {
+          const ent = eduListM[1];
+          if (method === 'GET') {
+            const perm = ent === 'taxonomies' ? 'taxonomy:read' : 'edu:read';
+            if (!requirePermission(session, res, perm)) return;
+            const out = listEntities(db, ent, query);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+          if (method === 'POST') {
+            const body = await readJsonBody(req, 3 * 1024 * 1024);
+            const perm = ent === 'taxonomies' ? 'taxonomy:write' : 'edu:write';
+            if (!requirePermission(session, res, perm)) return;
+            const out = saveEntity(db, ent, body, null, session);
+            sendJson(res, out.ok ? 201 : (out.status || 400), out);
+            return;
+          }
+        }
+
+        /* ----- BULK IMPORT, EXPORT & BACKGROUND JOBS ----- */
+        if (pathname === '/api/admin/jobs' && method === 'GET') {
+          if (!hasPermission(session.role, 'import:run') && !hasPermission(session.role, 'dashboard:read')) {
+            requirePermission(session, res, 'dashboard:read');
+            return;
+          }
+          sendJson(res, 200, { jobs: listBackgroundJobs(db, query.limit) });
+          return;
+        }
+        if (pathname === '/api/admin/jobs/import/preview' && method === 'POST') {
+          if (!requirePermission(session, res, 'import:run')) return;
+          const body = await readJsonBody(req, 25 * 1024 * 1024);
+          const out = previewImport(db, body);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        if (pathname === '/api/admin/jobs/import/execute' && method === 'POST') {
+          if (!requirePermission(session, res, 'import:run')) return;
+          const body = await readJsonBody(req, 25 * 1024 * 1024);
+          const out = await runBulkImportSyncOrAsync(db, body, session, { asyncBg: Boolean(body.async) });
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        const jobErrM = pathname.match(/^\/api\/admin\/jobs\/(\d+)\/errors\.csv$/);
+        if (jobErrM && method === 'GET') {
+          if (!requirePermission(session, res, 'import:run')) return;
+          const csv = getJobErrorReportCsv(db, parseInt(jobErrM[1], 10));
+          if (!csv) { sendJson(res, 404, { error: 'Job not found' }); return; }
+          res.writeHead(200, { 'Content-Type': csv.contentType, 'Content-Disposition': `attachment; filename="${csv.filename}"` });
+          res.end(csv.body);
+          return;
+        }
+        const jobRetryM = pathname.match(/^\/api\/admin\/jobs\/(\d+)\/retry$/);
+        if (jobRetryM && method === 'POST') {
+          if (!requirePermission(session, res, 'import:run')) return;
+          const out = await retryImportJob(db, parseInt(jobRetryM[1], 10), session);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        const jobItemM = pathname.match(/^\/api\/admin\/jobs\/(\d+)$/);
+        if (jobItemM && method === 'GET') {
+          if (!requirePermission(session, res, 'dashboard:read')) return;
+          const job = getBackgroundJob(db, parseInt(jobItemM[1], 10));
+          if (!job) { sendJson(res, 404, { error: 'Job not found' }); return; }
+          sendJson(res, 200, { job });
+          return;
+        }
+        const expM = pathname.match(/^\/api\/admin\/jobs\/export\/([a-z]+)$/);
+        if (expM && method === 'GET') {
+          if (!requirePermission(session, res, 'export:run')) return;
+          const ids = query.ids ? String(query.ids).split(',').filter(Boolean) : [];
+          const out = exportEntitiesData(db, { entity: expM[1], format: query.format || 'csv', ids, filters: query });
+          if (!out.ok) { sendJson(res, out.status || 400, out); return; }
+          res.writeHead(200, { 'Content-Type': out.contentType, 'Content-Disposition': `attachment; filename="${out.filename}"` });
+          res.end(out.body);
+          return;
+        }
+
+        /* ----- MEDIA LIBRARY ----- */
+        if (pathname === '/api/admin/media' && method === 'GET') {
+          if (!requirePermission(session, res, 'media:read')) return;
+          sendJson(res, 200, listMediaAssets(db, query));
+          return;
+        }
+        if (pathname === '/api/admin/media' && method === 'POST') {
+          if (!requirePermission(session, res, 'media:write')) return;
+          const body = await readJsonBody(req, 10 * 1024 * 1024);
+          const out = uploadMediaAsset(db, body, session);
+          sendJson(res, out.ok ? 201 : (out.status || 400), out);
+          return;
+        }
+        const mediaUsageM = pathname.match(/^\/api\/admin\/media\/(\d+)\/usage$/);
+        if (mediaUsageM && method === 'GET') {
+          if (!requirePermission(session, res, 'media:read')) return;
+          const row = db.prepare('SELECT file_path FROM media_assets WHERE id = ?').get(parseInt(mediaUsageM[1], 10));
+          if (!row) { sendJson(res, 404, { error: 'Media asset not found' }); return; }
+          sendJson(res, 200, { filePath: row.file_path, usage: getMediaUsage(db, row.file_path) });
+          return;
+        }
+        const mediaItemM = pathname.match(/^\/api\/admin\/media\/(\d+)$/);
+        if (mediaItemM) {
+          const mid = parseInt(mediaItemM[1], 10);
+          if (method === 'PATCH') {
+            if (!requirePermission(session, res, 'media:write')) return;
+            const body = await readJsonBody(req);
+            const out = updateMediaMeta(db, mid, body, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+          if (method === 'DELETE') {
+            if (!requirePermission(session, res, 'media:delete')) return;
+            const out = deleteMediaAsset(db, mid, { force: query.force === '1' }, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+        }
+
+        /* ----- WEBSITE PAGES CMS ----- */
+        if (pathname === '/api/admin/website-pages' && method === 'GET') {
+          if (!requirePermission(session, res, 'pages:read')) return;
+          sendJson(res, 200, { pages: listWebsitePages(db) });
+          return;
+        }
+        if (pathname === '/api/admin/website-pages' && method === 'POST') {
+          if (!requirePermission(session, res, 'pages:write')) return;
+          const body = await readJsonBody(req, 3 * 1024 * 1024);
+          const out = saveWebsitePage(db, body, null, session);
+          sendJson(res, out.ok ? 201 : (out.status || 400), out);
+          return;
+        }
+        const wpRestM = pathname.match(/^\/api\/admin\/website-pages\/(\d+)\/restore\/(\d+)$/);
+        if (wpRestM && method === 'POST') {
+          if (!requirePermission(session, res, 'pages:write')) return;
+          const out = restoreWebsitePageVersion(db, parseInt(wpRestM[1], 10), parseInt(wpRestM[2], 10), session);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        const wpItemM = pathname.match(/^\/api\/admin\/website-pages\/(\d+)$/);
+        if (wpItemM) {
+          const pid = parseInt(wpItemM[1], 10);
+          if (method === 'GET') {
+            if (!requirePermission(session, res, 'pages:read')) return;
+            const page = getWebsitePage(db, pid);
+            if (!page) { sendJson(res, 404, { error: 'Page not found' }); return; }
+            sendJson(res, 200, { page });
+            return;
+          }
+          if (method === 'PUT') {
+            if (!requirePermission(session, res, 'pages:write')) return;
+            const body = await readJsonBody(req, 3 * 1024 * 1024);
+            const out = saveWebsitePage(db, body, pid, session);
+            sendJson(res, out.ok ? 200 : (out.status || 400), out);
+            return;
+          }
+        }
+
+        /* ----- SITE SETTINGS, REDIRECTS, RBAC USERS, AUDIT LOGS, PUBLISH & SYSTEM HEALTH ----- */
+        if (pathname === '/api/admin/site-settings' && method === 'GET') {
+          if (!requirePermission(session, res, 'settings:read')) return;
+          sendJson(res, 200, { settings: getAllSiteSettings(db) });
+          return;
+        }
+        const setKeyM = pathname.match(/^\/api\/admin\/site-settings\/([a-z0-9_-]+)$/i);
+        if (setKeyM && method === 'PUT') {
+          if (!requirePermission(session, res, 'settings:content')) return;
+          const body = await readJsonBody(req);
+          const out = saveSiteSetting(db, setKeyM[1], body, session);
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        if (pathname === '/api/admin/redirects' && method === 'GET') {
+          if (!requirePermission(session, res, 'redirects:read')) return;
+          sendJson(res, 200, { redirects: listRedirects(db, query) });
+          return;
+        }
+        if (pathname === '/api/admin/redirects' && method === 'POST') {
+          if (!requirePermission(session, res, 'redirects:write')) return;
+          const body = await readJsonBody(req);
+          const out = createRedirectSafe(db, body.fromPath, body.toPath, body.entityType || 'manual', null, session.username);
+          if (out.ok) recordAudit(db, session, { action: 'create_redirect', entityType: 'url_redirects', entityLabel: `${out.fromPath} -> ${out.toPath}` });
+          sendJson(res, out.ok ? 201 : 400, out);
+          return;
+        }
+        const redirDelM = pathname.match(/^\/api\/admin\/redirects\/(\d+)$/);
+        if (redirDelM && method === 'DELETE') {
+          if (!requirePermission(session, res, 'redirects:delete')) return;
+          const ok = deleteRedirect(db, parseInt(redirDelM[1], 10), session);
+          sendJson(res, ok ? 200 : 404, { ok });
+          return;
+        }
+        if (pathname === '/api/admin/users' && method === 'GET') {
+          if (!requirePermission(session, res, 'users:read')) return;
+          sendJson(res, 200, { roles: ROLES, users: listAdminUsers(db) });
+          return;
+        }
+        if (pathname === '/api/admin/users' && method === 'POST') {
+          if (!requirePermission(session, res, 'users:write')) return;
+          const body = await readJsonBody(req);
+          const out = createAdminUser(db, body);
+          if (out.ok) recordAudit(db, session, { action: 'create_user', entityType: 'admin_users', entityId: out.user.id, entityLabel: `${out.user.username} (${out.user.role})` });
+          sendJson(res, out.ok ? 201 : 400, out);
+          return;
+        }
+        const usrM = pathname.match(/^\/api\/admin\/users\/(\d+)$/);
+        if (usrM && method === 'PUT') {
+          if (!requirePermission(session, res, 'users:write')) return;
+          const body = await readJsonBody(req);
+          const out = updateAdminUser(db, parseInt(usrM[1], 10), body, session.user_id || null);
+          if (out.ok) recordAudit(db, session, { action: 'update_user', entityType: 'admin_users', entityId: out.user.id, entityLabel: `${out.user.username} (${out.user.role})` });
+          sendJson(res, out.ok ? 200 : (out.status || 400), out);
+          return;
+        }
+        if (pathname === '/api/admin/audit-logs' && method === 'GET') {
+          if (!requirePermission(session, res, 'audit:read')) return;
+          sendJson(res, 200, listAuditLogs(db, query));
+          return;
+        }
+        if (pathname === '/api/admin/publish/sync' && method === 'POST') {
+          if (!requirePermission(session, res, 'publish:run')) return;
+          const out = syncPublishedPlatform(db, { trigger: 'manual', actorName: session.username || 'admin', session });
+          sendJson(res, out.ok ? 200 : 500, out);
+          return;
+        }
+        if (pathname === '/api/admin/publish/history' && method === 'GET') {
+          if (!requirePermission(session, res, 'dashboard:read')) return;
+          const history = db.prepare('SELECT * FROM publish_events ORDER BY id DESC LIMIT 30').all();
+          sendJson(res, 200, { history });
+          return;
+        }
+        if (pathname === '/api/admin/ollie/kb-status' && method === 'GET') {
+          if (!requirePermission(session, res, 'ollie:read')) return;
+          const kb = buildOllieKbFromDb(db);
+          sendJson(res, 200, {
+            generatedAt: kb.generatedAt,
+            counts: {
+              colleges: kb.colleges.length,
+              universities: kb.universities.length,
+              courses: kb.courses.length,
+              exams: kb.exams.length,
+              scholarships: kb.scholarships.length,
+              admissions: kb.admissions.length,
+              blogs: kb.blogs.length
+            }
+          });
+          return;
+        }
+        if (pathname === '/api/admin/system/health' && method === 'GET') {
+          if (!requirePermission(session, res, 'dashboard:read')) return;
+          const dbStat = fs.existsSync(ENV.DB_PATH) ? fs.statSync(ENV.DB_PATH).size : 0;
+          const integrity = db.prepare('PRAGMA integrity_check').get()?.integrity_check || 'unknown';
+          const backups = listDbBackups();
+          const lastSync = db.prepare('SELECT * FROM publish_events ORDER BY id DESC LIMIT 1').get() || null;
+          const recentJobs = listBackgroundJobs(db, 10);
+          sendJson(res, 200, {
+            uptimeSeconds: Math.round(process.uptime()),
+            nodeVersion: process.version,
+            dbSizeBytes: dbStat,
+            dbIntegrity: integrity,
+            backupsCount: backups.length,
+            latestBackup: backups[0] || null,
+            lastPublishSync: lastSync,
+            recentJobs
+          });
+          return;
+        }
+        if (pathname === '/api/admin/system/backups' && method === 'GET') {
+          if (!requirePermission(session, res, 'system:backup')) return;
+          sendJson(res, 200, { backups: listDbBackups() });
+          return;
+        }
+        if (pathname === '/api/admin/system/backup' && method === 'POST') {
+          if (!requirePermission(session, res, 'system:backup')) return;
+          const b = createDbBackup(db, 'manual');
+          recordAudit(db, session, { action: 'create_backup', entityType: 'system', entityLabel: b.filename });
+          sendJson(res, 201, { ok: true, backup: b, backups: listDbBackups() });
+          return;
+        }
+        if (pathname === '/api/admin/system/restore' && method === 'POST') {
+          if (!requirePermission(session, res, 'system:restore')) return;
+          const body = await readJsonBody(req);
+          const out = restoreDbBackup(db, body?.filename || '');
+          if (out.ok) {
+            try { recordAudit(getDb(), session, { action: 'restore_backup', entityType: 'system', entityLabel: out.restoredFrom }); } catch { }
+          }
+          sendJson(res, out.ok ? 200 : 400, out);
+          return;
+        }
+
         /* ----- TRACKING SETTINGS & MAINTENANCE ----- */
         if (pathname === '/api/admin/settings' && method === 'GET') {
+          if (!requirePermission(session, res, 'settings:read')) return;
           sendJson(res, 200, {
             reportingTimezone: cfgRow.reporting_timezone,
             liveActiveSeconds: cfgRow.live_active_seconds,
@@ -525,6 +1017,7 @@ export function createAdminServer() {
           return;
         }
         if (pathname === '/api/admin/settings' && method === 'PUT') {
+          if (!requirePermission(session, res, 'system:settings')) return;
           const b = await readJsonBody(req);
           const nextTz = String(b.reportingTimezone || cfgRow.reporting_timezone).slice(0, 50);
           const nextLive = Math.min(600, Math.max(15, parseInt(b.liveActiveSeconds ?? cfgRow.live_active_seconds, 10) || 60));
@@ -544,6 +1037,7 @@ export function createAdminServer() {
           return;
         }
         if (pathname === '/api/admin/maintenance/cleanup' && method === 'POST') {
+          if (!requirePermission(session, res, 'system:settings')) return;
           sendJson(res, 200, { ok: true, ...runRetentionCleanup(db) });
           return;
         }
@@ -552,12 +1046,43 @@ export function createAdminServer() {
         return;
       }
 
-      /* ==================== 5. PUBLIC STATIC WEBSITE ==================== */
+      /* ==================== 5. PUBLIC STATIC + DYNAMIC WEBSITE ==================== */
+      if (pathname === '/sitemap.xml' && method === 'GET') {
+        const xml = buildDynamicSitemapXml(db);
+        res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+        res.end(xml);
+        return;
+      }
+
+      // Check permanent / temporary redirects from slug changes or SEO manager
+      const redirRow = db.prepare('SELECT to_path, http_status FROM url_redirects WHERE from_path IN (?, ?) AND is_active = 1 LIMIT 1')
+        .get(pathname, pathname.endsWith('/') ? pathname.slice(0, -1) : `${pathname}/`);
+      if (redirRow && redirRow.to_path !== pathname) {
+        res.writeHead(redirRow.http_status || 301, { Location: redirRow.to_path });
+        res.end();
+        return;
+      }
+
       const rel = pathname.replace(/^\/+/, '');
       if (/^(server|scripts|\.git|docs)\b/i.test(rel) || /\.env/i.test(rel) || rel === '.htaccess') {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
         res.end('Not found');
         return;
+      }
+
+      // If static URL belongs to an entity explicitly marked unpublished/archived in DB, hide it publicly
+      const dynMatch = pathname.match(/^\/(colleges|universities|courses|exams|scholarships|careers)\/([^/]+)\/?$/);
+      if (dynMatch) {
+        const [, entType, entSlug] = dynMatch;
+        const tbl = entType;
+        const dbRow = db.prepare(`SELECT status, deleted_at FROM ${tbl} WHERE slug = ? LIMIT 1`).get(entSlug);
+        if (dbRow && (dbRow.status !== 'published' || dbRow.deleted_at !== null)) {
+          const notFound = path.join(ROOT_DIR, '404.html');
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+          if (fs.existsSync(notFound)) fs.createReadStream(notFound).pipe(res);
+          else res.end('404 Not Found');
+          return;
+        }
       }
 
       let candidate = path.join(ROOT_DIR, rel);
@@ -571,6 +1096,16 @@ export function createAdminServer() {
       }
 
       if (serveStaticFile(res, candidate, false)) return;
+
+      // Dynamic SSR Fallback for Admin-Created Published Entities (/colleges/:slug/, /universities/:slug/, etc.)
+      if (dynMatch) {
+        const html = renderDynamicEntityPage(db, dynMatch[1], dynMatch[2]);
+        if (html) {
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(html);
+          return;
+        }
+      }
 
       const notFoundHtml = path.join(ROOT_DIR, '404.html');
       if (fs.existsSync(notFoundHtml)) {

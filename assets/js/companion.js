@@ -376,10 +376,23 @@
   function prefetchFullKb() {
     if (kbFetchStarted) return;
     kbFetchStarted = true;
-    fetch(`${BASE}assets/data/companion-kb.json`, { cache: 'default' })
+    const isLiveOrigin = location.protocol !== 'file:' && !location.hostname.endsWith('.github.io');
+    const kbUrl = isLiveOrigin ? `${BASE}api/public/ollie-kb` : `${BASE}assets/data/companion-kb.json`;
+    fetch(kbUrl, { cache: isLiveOrigin ? 'no-store' : 'default' })
       .then(res => (res.ok ? res.json() : null))
-      .then(data => { if (data && Array.isArray(data.colleges)) kbCache = data; })
-      .catch(() => { });
+      .catch(() => null)
+      .then(data => {
+        if (data && Array.isArray(data.colleges)) {
+          kbCache = data;
+          return;
+        }
+        if (isLiveOrigin) {
+          fetch(`${BASE}assets/data/companion-kb.json`, { cache: 'default' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(fallback => { if (fallback && Array.isArray(fallback.colleges)) kbCache = fallback; })
+            .catch(() => { });
+        }
+      });
     fetch(`${BASE}assets/data/website-route-index.json`, { cache: 'default' })
       .then(res => (res.ok ? res.json() : null))
       .then(data => { if (data && Array.isArray(data.routes)) routeIndexCache = data; })

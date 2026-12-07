@@ -8,6 +8,7 @@
   const I = window.A360_ICONS;
   const page = document.body.dataset.page || 'home';
   const BASE = document.body.dataset.base || '';
+  const isLiveApiOrigin = location.protocol !== 'file:' && !location.hostname.endsWith('.github.io');
 
   function normalizePhoneDigits(v) {
     return String(v || '').replace(/[^\d]/g, '');
@@ -185,6 +186,13 @@
       });
     });
 
+    let liveSearchTimer = null;
+    function renderSuggestionItems(items) {
+      if (!suggestions) return;
+      if (!items.length) { suggestions.classList.remove('open'); return; }
+      suggestions.innerHTML = items.map(item => `<a href="${item.href}" class="suggestion-item"><span class="type">${item.type}</span><span>${item.label}</span></a>`).join('');
+      suggestions.classList.add('open');
+    }
     function showSuggestions(query) {
       if (!suggestions) return;
       const q = query.toLowerCase().trim();
@@ -194,9 +202,21 @@
         if (activeSearchCat !== 'all' && catMap[activeSearchCat] && item.type !== catMap[activeSearchCat]) return false;
         return item.label.toLowerCase().includes(q);
       }).slice(0, 6);
-      if (!filtered.length) { suggestions.classList.remove('open'); return; }
-      suggestions.innerHTML = filtered.map(item => `<a href="${item.href}" class="suggestion-item"><span class="type">${item.type}</span><span>${item.label}</span></a>`).join('');
-      suggestions.classList.add('open');
+      renderSuggestionItems(filtered);
+      if (isLiveApiOrigin && q.length >= 2) {
+        clearTimeout(liveSearchTimer);
+        liveSearchTimer = setTimeout(() => {
+          const typeMap = { college: 'colleges', course: 'courses', exam: 'exams', university: 'universities' };
+          const apiType = typeMap[activeSearchCat] || 'all';
+          fetch(`${BASE}api/public/search?q=${encodeURIComponent(q)}&type=${encodeURIComponent(apiType)}`, { cache: 'no-store' })
+            .then(r => (r.ok ? r.json() : null))
+            .then(res => {
+              if (!res?.ok || !Array.isArray(res.results) || (searchInput?.value.toLowerCase().trim() !== q)) return;
+              if (res.results.length) renderSuggestionItems(res.results.slice(0, 8));
+            })
+            .catch(() => { });
+        }, 180);
+      }
     }
 
     if (searchInput) {
@@ -350,6 +370,7 @@
     const fSort = document.getElementById('colSort');
     const grid = document.getElementById('collegeGrid');
     const countEl = document.getElementById('colCount');
+    if (!grid || !fFee || !fSearch || !countEl) return;
 
     if (params.get('search') || params.get('q')) fSearch.value = params.get('search') || params.get('q');
     if (params.get('city')) fCity.value = params.get('city');
@@ -361,7 +382,36 @@
       fFeeLabel.textContent = v >= 600000 ? 'Any (up to ₹6.0L+/yr)' : `Up to ₹${(v / 100000).toFixed(1)}L / yr`;
     }
 
-    function applyFilters() {
+    let currentPage = 1;
+    let apiReqSeq = 0;
+
+    function renderGridItems(items, totalLabel) {
+      countEl.textContent = totalLabel;
+      const hasCmp = id => Boolean(window.A360_COMPARE?.has(id));
+      grid.innerHTML = items.length
+        ? items.map(c => renderCollegeCard(c, hasCmp(c.compareId || c.id), true)).join('')
+        : `<div class="review-empty" style="grid-column:1/-1"><h3>No colleges match those filters</h3><p>Try resetting filters or broadening your annual tuition range.</p><button class="btn btn-primary" id="resetCollegesEmpty">Reset filters</button></div>`;
+      document.getElementById('resetCollegesEmpty')?.addEventListener('click', resetAll);
+      window.A360_COMPARE?.syncPageControls();
+      window.observeReveals(grid);
+    }
+
+    function renderPager(pageNum, totalPages) {
+      let pager = document.getElementById('colPagination');
+      if (!pager && grid?.parentElement) {
+        pager = document.createElement('div');
+        pager.id = 'colPagination';
+        pager.style.cssText = 'display:flex;justify-content:center;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap';
+        grid.parentElement.appendChild(pager);
+      }
+      if (!pager) return;
+      if (totalPages <= 1) { pager.innerHTML = ''; return; }
+      pager.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" id="colPrevPage" ${pageNum <= 1 ? 'disabled' : ''}>← Previous</button><span style="font-size:.9rem;color:var(--muted)">Page ${pageNum} of ${totalPages}</span><button type="button" class="btn btn-secondary btn-sm" id="colNextPage" ${pageNum >= totalPages ? 'disabled' : ''}>Next →</button>`;
+      document.getElementById('colPrevPage')?.addEventListener('click', () => { currentPage = Math.max(1, pageNum - 1); applyFilters(true); window.scrollTo({ top: grid.offsetTop - 90, behavior: 'smooth' }); });
+      document.getElementById('colNextPage')?.addEventListener('click', () => { currentPage = Math.min(totalPages, pageNum + 1); applyFilters(true); window.scrollTo({ top: grid.offsetTop - 90, behavior: 'smooth' }); });
+    }
+
+    function applyLocalFilters() {
       const q = fSearch.value.trim().toLowerCase();
       const city = fCity.value;
       const stream = fStream.value;
@@ -384,27 +434,54 @@
       else if (sortMode === 'fee-desc') items.sort((a, b) => b.feeNum - a.feeNum);
       else if (sortMode === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
 
-      countEl.textContent = `Showing ${items.length} of ${D.colleges.length} curated institutions (verify latest prospectus fees on official college portals)`;
-      const hasCmp = id => Boolean(window.A360_COMPARE?.has(id));
-      grid.innerHTML = items.length
-        ? items.map(c => renderCollegeCard(c, hasCmp(c.id), true)).join('')
-        : `<div class="review-empty" style="grid-column:1/-1"><h3>No colleges match those filters</h3><p>Try resetting filters or broadening your annual tuition range.</p><button class="btn btn-primary" id="resetCollegesEmpty">Reset filters</button></div>`;
+      renderPager(1, 1);
+      renderGridItems(items, `Showing ${items.length} of ${D.colleges.length} curated institutions (verify latest prospectus fees on official college portals)`);
+    }
 
-      document.getElementById('resetCollegesEmpty')?.addEventListener('click', resetAll);
-      window.A360_COMPARE?.syncPageControls();
-      window.observeReveals(grid);
+    function applyFilters(keepPage = false) {
+      if (!keepPage) currentPage = 1;
+      if (!isLiveApiOrigin) { applyLocalFilters(); return; }
+      const reqId = ++apiReqSeq;
+      const sortMap = { 'fee-asc': 'fee_asc', 'fee-desc': 'fee_desc', 'name': 'name', 'featured': 'featured' };
+      const qs = new URLSearchParams({
+        page: String(currentPage),
+        pageSize: '24',
+        sort: sortMap[fSort?.value || 'featured'] || 'featured'
+      });
+      if (fSearch.value.trim()) qs.set('search', fSearch.value.trim());
+      if (fCity.value) qs.set('city', fCity.value);
+      if (fStream.value) qs.set('stream', fStream.value);
+      if (fType.value) qs.set('type', fType.value);
+      if (fDegree.value) qs.set('degree', fDegree.value);
+      if (parseInt(fFee.value, 10) < 600000) qs.set('maxFee', fFee.value);
+
+      fetch(`${BASE}api/public/colleges?${qs.toString()}`, { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(res => {
+          if (reqId !== apiReqSeq) return;
+          if (!res?.ok || !Array.isArray(res.items)) { applyLocalFilters(); return; }
+          const normalized = res.items.map(it => ({
+            ...it,
+            id: it.compareId || it.slug,
+            img: it.img || 'assets/img/og-admission-360.jpg',
+            feeNum: Number(it.feeNum || 0)
+          }));
+          renderGridItems(normalized, `Showing ${normalized.length} of ${res.total} institutions (live verified database · Page ${res.page}/${res.totalPages})`);
+          renderPager(res.page, res.totalPages);
+        })
+        .catch(() => { if (reqId === apiReqSeq) applyLocalFilters(); });
     }
 
     function resetAll() {
       fSearch.value = ''; fCity.value = ''; fStream.value = ''; fType.value = ''; fDegree.value = ''; fFee.value = 600000;
       if (fSort) fSort.value = 'featured';
-      updateFeeLabel(); applyFilters();
+      updateFeeLabel(); applyFilters(false);
     }
 
-    [fSearch, fCity, fStream, fType, fDegree, fSort].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', applyFilters));
-    fFee.addEventListener('input', () => { updateFeeLabel(); applyFilters(); });
+    [fSearch, fCity, fStream, fType, fDegree, fSort].filter(Boolean).forEach(el => el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => applyFilters(false)));
+    fFee.addEventListener('input', () => { updateFeeLabel(); applyFilters(false); });
     document.getElementById('resetColleges')?.addEventListener('click', resetAll);
-    updateFeeLabel(); applyFilters(); window.A360_COMPARE?.syncPageControls();
+    updateFeeLabel(); applyFilters(false); window.A360_COMPARE?.syncPageControls();
   }
 
   /* ==================== 2B. DEDICATED COMPARE COLLEGES PAGE ==================== */
@@ -443,27 +520,28 @@
       });
     });
 
+    let liveCourses = D.programmes;
     function renderCourses() {
       if (!grid) return;
       const q = (search?.value || '').trim().toLowerCase();
       const st = streamSel?.value || '';
       const goal = goalSel?.value || '';
-      const items = D.programmes.filter(p => {
+      const items = liveCourses.filter(p => {
         if (level !== 'all' && p.level !== level) return false;
         if (st && p.stream.toLowerCase() !== st.toLowerCase()) return false;
         if (goal && p.goal !== goal) return false;
-        if (q && !(`${p.title} ${p.stream} ${p.tags.join(' ')} ${p.exams} ${p.eligibility}`.toLowerCase().includes(q))) return false;
+        if (q && !(`${p.title} ${p.stream} ${(p.tags || []).join(' ')} ${p.exams} ${p.eligibility}`.toLowerCase().includes(q))) return false;
         return true;
       });
       grid.innerHTML = items.length ? items.map(p => `
         <div class="programme-card">
           <div class="pc-head">
-            <span class="icon-box ${p.colorClass}">${I[p.icon] || I.book}</span>
+            <span class="icon-box ${p.colorClass || ''}">${I[p.icon] || I.book}</span>
             <div style="flex:1;min-width:0"><h3>${p.title}</h3><span class="duration">${I.calendar} ${p.duration} · ${p.level} · ${p.stream}</span></div>
           </div>
           <p style="font-size:.82rem;color:var(--muted);line-height:1.5;margin:6px 0"><strong>Eligibility:</strong> ${p.eligibility}<br><strong>Exams:</strong> ${p.exams}<br><strong>Indicative Fee:</strong> ${p.feeRange}</p>
-          <div class="meta">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}<span class="tag">${p.goal}</span></div>
-          <a href="${courseDetailHref(p)}" class="link">${p.slug ? `Full ${p.title.split(' ')[0]} Guide` : `Find colleges offering ${p.title}`} ${I.arrow}</a>
+          <div class="meta">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}${p.goal ? `<span class="tag">${p.goal}</span>` : ''}</div>
+          <a href="${courseDetailHref(p)}" class="link">${p.slug ? `Explore ${p.title.split(' ')[0]} Guide` : `Find colleges offering ${p.title}`} ${I.arrow}</a>
         </div>`).join('') : `<div class="review-empty" style="grid-column:1/-1"><h3>No matching courses</h3><p>Try clearing search, stream, or career goal filters.</p></div>`;
     }
 
@@ -471,6 +549,31 @@
     streamSel?.addEventListener('change', renderCourses);
     goalSel?.addEventListener('change', renderCourses);
     renderCourses();
+    if (isLiveApiOrigin) {
+      fetch(`${BASE}api/public/courses?pageSize=100`, { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(res => {
+          if (!res?.ok || !Array.isArray(res.items) || !res.items.length) return;
+          liveCourses = res.items.map(it => {
+            let ex = {}; try { ex = JSON.parse(it.extra_json || '{}'); } catch { }
+            return {
+              slug: it.has_dedicated_page && ex.guideSlug ? ex.guideSlug : it.slug,
+              title: it.name,
+              level: it.education_level,
+              stream: it.stream,
+              duration: it.duration,
+              eligibility: it.eligibility_criteria,
+              exams: it.exams_summary,
+              feeRange: it.fee_range_display,
+              goal: it.career_goal || '',
+              tags: Array.isArray(ex.tags) ? ex.tags : [it.stream],
+              colorClass: ex.colorClass || ''
+            };
+          });
+          renderCourses();
+        })
+        .catch(() => { });
+    }
     window.observeReveals();
   }
 
@@ -479,15 +582,37 @@
     const examCardsEl = document.getElementById('examsListGrid');
     if (examCardsEl) {
       let exStream = 'All';
+      let liveExams = D.exams;
       function renderExamList() {
-        const list = D.exams.filter(e => exStream === 'All' || e.stream.toLowerCase().includes(exStream.toLowerCase()));
+        const list = liveExams.filter(e => exStream === 'All' || (e.stream || '').toLowerCase().includes(exStream.toLowerCase()));
         examCardsEl.innerHTML = list.map(e => `
-          <div class="exam-card" id="${e.id}">
+          <div class="exam-card" id="${e.id || e.slug}">
             <div class="exam-head"><h3>${I[e.icon] || I.book}${e.name}</h3><span class="badge badge-neutral">${e.stream}</span></div>
             <p class="exam-detail"><strong>${e.full}</strong></p>
             <p style="font-size:.8rem;color:var(--muted);line-height:1.5"><strong>Eligibility:</strong> ${e.eligibility}<br><strong>Pattern:</strong> ${e.pattern}</p>
-            <div class="exam-footer"><span>${e.date}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="${e.officialUrl}" target="_blank" rel="noopener noreferrer">Official Site</a><a href="${e.counsellingPath}">Guide ${I.arrow}</a><button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${e.stream}" data-consult-note="Exam: ${e.name}">Enquire</button></div></div>
+            <div class="exam-footer"><span>${e.date}</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="${e.officialUrl}" target="_blank" rel="noopener noreferrer">Official Site</a><a href="${e.counsellingPath || `exams/${e.slug}/`}">Guide ${I.arrow}</a><button type="button" class="btn btn-primary btn-sm" data-open-consult data-consult-topic="${e.stream}" data-consult-note="Exam: ${e.name}">Enquire</button></div></div>
           </div>`).join('');
+      }
+      if (isLiveApiOrigin) {
+        fetch(`${BASE}api/public/exams`, { cache: 'no-store' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(res => {
+            if (!res?.ok || !Array.isArray(res.items) || !res.items.length) return;
+            liveExams = res.items.map(it => ({
+              id: it.external_code || it.slug,
+              slug: it.slug,
+              name: it.name,
+              full: it.conducting_authority || it.name,
+              stream: it.stream,
+              eligibility: it.eligibility,
+              pattern: it.exam_pattern,
+              date: it.important_dates,
+              officialUrl: it.official_website,
+              counsellingPath: it.counselling_path || `exams/${it.slug}/`
+            }));
+            renderExamList();
+          })
+          .catch(() => { });
       }
       document.querySelectorAll('[data-exam-stream]').forEach(tab => {
         tab.addEventListener('click', () => {

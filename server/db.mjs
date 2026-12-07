@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import { ENV, ROOT_DIR } from './env.mjs';
 import { ensureInitialAdminPassword } from './auth.mjs';
+import { initEduSchema } from './edu-schema.mjs';
 import { BLOG_PAGES } from '../scripts/content-articles.mjs';
 
 let dbInstance = null;
@@ -463,6 +464,7 @@ export function getDb() {
   `);
 
   ensureInitialAdminPassword(db);
+  initEduSchema(db);
   seedBlogPostsIfEmpty(db);
   seedFooterIfEmpty(db);
   dbInstance = db;

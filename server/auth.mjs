@@ -123,20 +123,51 @@ export function clearLoginFailures(db, ipHash) {
   db.prepare('DELETE FROM login_attempts WHERE ip_hash = ?').run(ipHash);
 }
 
-export function createSession(db, req, ipHash) {
+export function createSession(db, req, ipHash, user = null) {
   const rawToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = hashToken(rawToken);
   const now = Date.now();
   const expiresAt = now + SESSION_TTL_MS;
   const ua = String(req.headers['user-agent'] || 'Unknown').slice(0, 180);
+  const userId = user?.id || null;
+  const username = user?.username || 'superadmin';
+  const role = user?.role || 'super_admin';
 
   db.prepare('DELETE FROM admin_sessions WHERE expires_at <= ?').run(now);
   db.prepare(`
-    INSERT INTO admin_sessions (token_hash, ip_hash, user_agent, created_at, last_seen_at, expires_at)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `).run(tokenHash, ipHash, ua, now, now, expiresAt);
+    INSERT INTO admin_sessions (token_hash, ip_hash, user_agent, created_at, last_seen_at, expires_at, user_id, username, role)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(tokenHash, ipHash, ua, now, now, expiresAt, userId, username, role);
 
-  return { rawToken, tokenHash, expiresAt };
+  if (userId) {
+    try {
+      db.prepare('UPDATE admin_users SET last_login_at = ? WHERE id = ?').run(now, userId);
+    } catch { }
+  }
+
+  return { rawToken, tokenHash, expiresAt, userId, username, role };
+}
+
+export function authenticateAdminCredentials(db, usernameRaw, password) {
+  const username = String(usernameRaw || '').trim().toLowerCase();
+  if (username) {
+    const user = db.prepare('SELECT * FROM admin_users WHERE username = ?').get(username);
+    if (!user || !user.is_active) return null;
+    if (!verifyPassword(password, user.password_hash)) return null;
+    return { user, usedConfigFallback: false };
+  }
+  const superUser = db.prepare(`SELECT * FROM admin_users WHERE username = 'superadmin' AND is_active = 1`).get();
+  if (superUser && verifyPassword(password, superUser.password_hash)) {
+    return { user: superUser, usedConfigFallback: false };
+  }
+  const cfg = db.prepare('SELECT password_hash, password_must_rotate FROM admin_config WHERE id = 1').get();
+  if (cfg && verifyPassword(password, cfg.password_hash)) {
+    return {
+      user: superUser || { id: null, username: 'superadmin', role: 'super_admin', display_name: 'Primary Super Admin' },
+      usedConfigFallback: true
+    };
+  }
+  return null;
 }
 
 export function getAuthenticatedSession(db, req) {
@@ -170,9 +201,11 @@ export function revokeOtherSessions(db, keepTokenHash) {
   return res.changes || 0;
 }
 
-export function changeAdminPassword(db, currentPassword, newPassword, keepTokenHash) {
+export function changeAdminPassword(db, currentPassword, newPassword, keepTokenHash, userId = null) {
+  const user = userId ? db.prepare('SELECT * FROM admin_users WHERE id = ?').get(userId) : null;
   const cfg = db.prepare('SELECT password_hash FROM admin_config WHERE id = 1').get();
-  if (!cfg || !verifyPassword(currentPassword, cfg.password_hash)) {
+  const currentHash = user ? user.password_hash : cfg?.password_hash;
+  if (!currentHash || !verifyPassword(currentPassword, currentHash)) {
     return { ok: false, error: 'Current password is incorrect.' };
   }
   const cleanNew = String(newPassword || '');
@@ -182,8 +215,15 @@ export function changeAdminPassword(db, currentPassword, newPassword, keepTokenH
   if (cleanNew === currentPassword) {
     return { ok: false, error: 'Choose a new password different from the current password.' };
   }
-  db.prepare('UPDATE admin_config SET password_hash = ?, password_must_rotate = 0, updated_at = ? WHERE id = 1')
-    .run(hashPassword(cleanNew), Date.now());
+  const nextHash = hashPassword(cleanNew);
+  const now = Date.now();
+  if (user) {
+    db.prepare('UPDATE admin_users SET password_hash = ?, updated_at = ? WHERE id = ?').run(nextHash, now, user.id);
+  }
+  if (!user || user.username === 'superadmin') {
+    db.prepare('UPDATE admin_config SET password_hash = ?, password_must_rotate = 0, updated_at = ? WHERE id = 1')
+      .run(nextHash, now);
+  }
   db.prepare('DELETE FROM admin_sessions WHERE token_hash != ?').run(keepTokenHash);
   return { ok: true };
 }

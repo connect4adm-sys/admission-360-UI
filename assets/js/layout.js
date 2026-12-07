@@ -265,6 +265,22 @@
       .then(r => (r.ok ? r.json() : null))
       .then(data => { if (data && data.config && data.versionId > 1) applyFooterCfg(data.config); })
       .catch(() => { });
+
+    const setEp = location.hostname.endsWith('.github.io') ? `${BASE}assets/data/site-settings.json` : '/api/public/settings';
+    fetch(setEp, { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        const ann = data?.settings?.announcements;
+        if (ann?.enabled && ann.text && !document.getElementById('a360Announcement')) {
+          const bar = document.createElement('div');
+          bar.id = 'a360Announcement';
+          bar.style.cssText = 'background:#06457F;color:#fff;text-align:center;padding:8px 14px;font-size:.84rem;font-weight:600;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap';
+          bar.innerHTML = `<span>${escHtml(ann.text)}</span>${ann.ctaLabel ? `<button type="button" class="btn btn-sm" style="background:#fff;color:#06457F;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700" data-open-consult>${escHtml(ann.ctaLabel)}</button>` : ''}`;
+          const mainEl = document.querySelector('main');
+          if (mainEl) mainEl.prepend(bar);
+        }
+      })
+      .catch(() => { });
   })();
 
   /* 4. Inject Shared Consultation Modal, Toast & Mobile Sticky Bar */
