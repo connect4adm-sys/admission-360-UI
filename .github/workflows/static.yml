@@ -22,25 +22,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  # Build job uploads the static site artifact before deploy queries it
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Assemble clean public artifact
+        run: |
+          mkdir -p _site
+          tar --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./archive' --exclude='./scripts' --exclude='./docs' --exclude='./server' --exclude='./node_modules' -cf - . | tar -xf - -C _site
+          test -f _site/index.html
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '_site'
+
+  # Deploy job waits for build artifact finalization
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Assemble clean public artifact
-        run: |
-          mkdir -p _site
-          tar --exclude='./_site' --exclude='./.git' --exclude='./.github' --exclude='./archive' --exclude='./scripts' --exclude='./docs' --exclude='./server' --exclude='./node_modules' -cf - . | tar -xf - -C _site
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
